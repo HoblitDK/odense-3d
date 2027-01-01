@@ -119,6 +119,37 @@ def beds(k,R):
         if e['what']=='plant' and 'bed' in str(e.get('value')) and e.get('at') and 'Eventyr' not in e.get('street',''):
             q=np.array(e['at'],float)
             if inside(*q,4) and k.P.free(q,1.8) and not k.paths(Point(q).buffer(3.5),.4).intersects(Point(q).buffer(2.9)): bed(k,q,2.8,1.4,k.P.near_ang(q)[0],R)
+def hanging(k):
+    """white bell lamps on a wire over the street, from wall to wall"""
+    from street import items
+    done=[];P=k.P
+    for e in items():
+        if e['what']!='lamp' or 'hanging' not in str(e.get('value')): continue
+        L=[LineString([e['from'],e['to']])] if e.get('from') else [LineString([np.array(e['at'])-.5,np.array(e['at'])+.5])]
+        for l in L:
+            m=max(1,round(l.length/26))
+            for i in range(m):
+                p=np.array(l.interpolate((i+.5)/m,normalized=True).coords[0]);w=min((w for w in k.wy if w['t'].get('name')==e['street']),key=lambda w:w['l'].distance(Point(p)),default=None)
+                if w is None or w['l'].distance(Point(p))>12 or any(np.linalg.norm(p-q)<16 for q in done) or not inside(*p,4): continue
+                s=w['l'].project(Point(p));p=np.array(w['l'].interpolate(s).coords[0])[:2];q=np.array(w['l'].interpolate(min(s+1,w['l'].length)).coords[0])[:2]-np.array(w['l'].interpolate(max(s-1,0)).coords[0])[:2];n=unit([-q[1],q[0]]);H=[]
+                for sg in(1,-1):
+                    r=LineString([p,p+n*sg*17]);c=[r.project(Point(c_)) for j in P.bt.query(r,predicate='intersects') for g_ in[P.B[j].intersection(r)] if not g_.is_empty for c_ in[g_.coords[0] if g_.geom_type=='LineString' else g_.centroid.coords[0]]];H.append(min(c) if c else None)
+                M=k.M(p)
+                if None in H or sum(H)<3.5 or sum(H)>26 or M is None: continue
+                done.append(p);a,b=p+n*H[0],p-n*H[1];z=k.z(p)+6.1;lp=(a+b)/2
+                beam(M,'metal',(*a,z+.5),(*lp,z+.1),.022,(40,42,44));beam(M,'metal',(*b,z+.5),(*lp,z+.1),.022,(40,42,44))
+                N=12;A=np.linspace(0,2*math.pi,N+1);R_=[(.07,.12),(.10,-.12),(.2,-.24),(.34,-.5)]
+                for (r0,h0),(r1,h1) in zip(R_,R_[1:]):
+                    for x,y in zip(A,A[1:]): M.quad('plaster',(lp[0]+r1*math.cos(x),lp[1]+r1*math.sin(x),z+h1),(lp[0]+r1*math.cos(y),lp[1]+r1*math.sin(y),z+h1),(lp[0]+r0*math.cos(y),lp[1]+r0*math.sin(y),z+h0),(lp[0]+r0*math.cos(x),lp[1]+r0*math.sin(x),z+h0),(244,244,240))
+                disc(M,'plaster',lp,.33,z-.47,(255,250,232),12,.02)
+                P.I.setdefault('lamp',[]).append([round(float(lp[0]),2),round(z-6.1,2),round(-float(lp[1]),2),0,.01,1]);k.n['hanging lamps']=k.n.get('hanging lamps',0)+1
+def pots(k,R):
+    from street import items
+    for e in items():
+        if e['what']!='pot': continue
+        a,b=e.get('from'),e.get('to');n=int(e.get('n') or (3 if a and b else 1));Q=[np.array(a)+(np.array(b)-np.array(a))*(i+.5)/n for i in range(n)] if a and b else [np.array(e['at'],float)] if e.get('at') else []
+        for q in Q:
+            if k.P.free(q,.4): k.P.put('pot',q,R.random()*6,1.5,R.randrange(4),solid=.35,sep=1.2)
 def extra(P,near,far):
     k=Kit(P,near,far);R=random.Random(5)
-    butterflies(k,R);lilies(k,R);island(k,R);paperboat(k);domes(k,R);puls(k,R);carparks(k);posts(k);beds(k,R);print('seen in parks',k.n)
+    butterflies(k,R);lilies(k,R);island(k,R);paperboat(k);domes(k,R);puls(k,R);carparks(k);posts(k);beds(k,R);hanging(k);pots(k,R);print('seen in parks',k.n)

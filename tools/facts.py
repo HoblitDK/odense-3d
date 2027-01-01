@@ -24,6 +24,10 @@ def attach(bs,osm):
         if not F or b.p.area<25 or b.t.get('building') in('shed','garage','carport'): continue
         u=getattr(b,'unit',None);K=[u['adr']] if u and u['adr'] else []
         if not getattr(b,'rest',False): K+=[norm(b.t.get('addr:street','')+b.t.get('addr:housenumber',''))]+[A[i][1] for i in t.query(b.p.buffer(1.2),predicate='intersects')]+([b.id] if b.id<10**11 else [])
+        if b.p.area>900 and not u and not b.t.get('name') and K: # a whole block with many fronts: one picture must not repaint all of it
+            V=[k for k in K if isinstance(k,str) and re.search('[0-9]',k)];c=[F[k] for k in V if k in F];e=max(c,key=lambda q:sum(q is w for w in c),default=None)
+            if e is None or sum(e is w for w in c)<.3*len(V):
+                K=[b.id] if len([1 for w in {id(w):w for w in F.values()}.values() if w.get('osm')==b.id])==1 else []
         for k in K:
             if k in F: b.fact=F[k];USED[k]=b.id;break
     # an address point just outside its house: the nearest house without an entry, at most 14 m away

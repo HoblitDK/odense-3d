@@ -51,7 +51,7 @@ def copies():
     for e in W:
         f=f"{O}img/{e['n']:04d}.jpg"
         if not os.path.exists(f):
-            r=get(e['thumb'],2.2)
+            r=get(e['thumb'],3.1)
             if r is None: continue
             open(f,'wb').write(r.content)
         n+=1

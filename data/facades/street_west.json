@@ -1,0 +1,1850 @@
+[
+ {
+  "street": "Kongensgade",
+  "what": "bench",
+  "at": [
+   502,
+   -4
+  ],
+  "value": "dark wood bench",
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "bin",
+  "at": [
+   501,
+   0
+  ],
+  "value": "dark round steel bin",
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "plant",
+  "at": [
+   497,
+   8
+  ],
+  "value": "iron plant frame",
+  "h": 3,
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "tree",
+  "from": [
+   552,
+   -231
+  ],
+  "to": [
+   594,
+   -217
+  ],
+  "value": "round",
+  "h": 7,
+  "n": 4,
+  "note": "pollarded planes in a row before no. 71, asphalt-grey lane beside brick pavement",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1956472",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "lamp",
+  "at": [
+   546,
+   -234
+  ],
+  "value": "post_modern",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1956472",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "sign",
+  "at": [
+   659,
+   -178
+  ],
+  "value": "iron-framed gateway sign",
+  "note": "VINTAPPERSTRÆDE in tall thin letters, dark green frame",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211730",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Mageløs",
+  "what": "bench",
+  "at": [
+   750,
+   -238
+  ],
+  "value": "grey stone bench",
+  "source": "https://www.visitodense.com/paradis-ice-cream-parlour-gdk679615",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Mageløs",
+  "what": "lamp",
+  "at": [
+   757,
+   -240
+  ],
+  "value": "post_modern",
+  "note": "flat round hat",
+  "source": "https://www.visitodense.com/paradis-ice-cream-parlour-gdk679615",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Mageløs",
+  "what": "paving",
+  "from": [
+   745,
+   -245
+  ],
+  "to": [
+   760,
+   -238
+  ],
+  "value": "brick",
+  "col": [
+   186,
+   158,
+   128
+  ],
+  "source": "https://www.visitodense.com/paradis-ice-cream-parlour-gdk679615",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Mageløs",
+  "what": "pot",
+  "at": [
+   756,
+   -236
+  ],
+  "value": "rust-brown steel box with hedge",
+  "source": "https://www.visitodense.com/paradis-ice-cream-parlour-gdk679615",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "paving",
+  "from": [
+   640,
+   -120
+  ],
+  "to": [
+   605,
+   -65
+  ],
+  "value": "setts",
+  "col": [
+   132,
+   130,
+   128
+  ],
+  "note": "grey setts in arcs",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211729",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "other",
+  "from": [
+   654,
+   -150
+  ],
+  "to": [
+   610,
+   -70
+  ],
+  "value": "garlands over the lane",
+  "note": "coloured paper lamps, umbrellas or sunflowers on cross wires and steel pipes, changed during the year",
+  "source": "https://www.visitodense.com/vintapperstraede-latin-quarter-gdk1139925",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "lamp",
+  "from": [
+   618,
+   -80
+  ],
+  "to": [
+   606,
+   -60
+  ],
+  "value": "wall",
+  "n": 4,
+  "note": "old lantern lamps on iron brackets",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211729",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "other",
+  "at": [
+   618,
+   -100
+  ],
+  "value": "low pavilion with dark hipped roof, wooden posts and glass sides",
+  "source": "https://www.visitodense.com/vintapperstraede-latin-quarter-gdk1139925",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "pot",
+  "from": [
+   630,
+   -106
+  ],
+  "to": [
+   622,
+   -96
+  ],
+  "value": "small olive and box trees in wicker baskets",
+  "n": 5,
+  "source": "https://www.visitodense.com/olivia-brasserie-gdk1157482",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "rack",
+  "at": [
+   634,
+   -126
+  ],
+  "value": "bike parking",
+  "note": "bikes along the red timber warehouse",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3869721",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "art",
+  "value": "stone fountain with a rough stone basin and small toad figures",
+  "note": "the Skrubtudsen fountain by a white house, rust-brown plant box near; exact spot in the lane not seen",
+  "source": "https://www.visitodense.com/olivia-brasserie-gdk1157482",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "art",
+  "at": [
+   452,
+   -108
+  ],
+  "value": "stepped round seating under the stage roof",
+  "note": "low grey curved steps round the stage",
+  "source": "https://commons.wikimedia.org/wiki/File:Amfiscenen_p%C3%A5_Brandts.jpg",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "tree",
+  "at": [
+   432,
+   -112
+  ],
+  "value": "round",
+  "h": 13,
+  "n": 1,
+  "note": "lime tree in a gravel circle before the cinema cafe; other big trees further left",
+  "source": "https://commons.wikimedia.org/wiki/File:BrandtsOdense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2005",
+  "conf": "high"
+ },
+ {
+  "street": "Brandts Passage",
+  "what": "sign",
+  "at": [
+   502,
+   -244
+  ],
+  "value": "blue shield sign on iron bar with pale pot",
+  "note": "at the gateway from Vestergade",
+  "source": "https://commons.wikimedia.org/wiki/File:Brandts-Passage.jpg",
+  "lic": "CC BY-SA 1.0",
+  "date": "2007",
+  "conf": "high"
+ },
+ {
+  "street": "Ny Vestergade",
+  "what": "paving",
+  "from": [
+   494,
+   -455
+  ],
+  "to": [
+   450,
+   -360
+  ],
+  "value": "setts",
+  "col": [
+   168,
+   160,
+   150
+  ],
+  "note": "raised paved stretch in the southern part, zebra crossing and asphalt at Filosofgangen; cars parked along the west side",
+  "source": "https://commons.wikimedia.org/wiki/File:Ny_Vestergade_i_marts.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "tree",
+  "from": [
+   440,
+   -480
+  ],
+  "to": [
+   500,
+   -470
+  ],
+  "value": "round",
+  "h": 11,
+  "n": 5,
+  "note": "row of trees on the wooden river terrace with a silver-leaved willow between them",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_%C3%85_ved_Filosofgangen,_2025.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "seating",
+  "from": [
+   445,
+   -486
+  ],
+  "to": [
+   495,
+   -478
+  ],
+  "value": "cafe seating on terrace along the river",
+  "note": "red pedal boats moored at the quay",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_%C3%85_ved_Filosofgangen,_2025.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "other",
+  "from": [
+   345,
+   246
+  ],
+  "to": [
+   300,
+   222
+  ],
+  "value": "tram stop Kongensgade",
+  "note": "side platforms with black steel and glass shelters, dark round bins, pale wooden benches with black frames",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "paving",
+  "from": [
+   350,
+   248
+  ],
+  "to": [
+   300,
+   222
+  ],
+  "value": "brick",
+  "col": [
+   206,
+   164,
+   104
+  ],
+  "note": "yellow-orange brick laid across between the tracks and on platforms, grey edge bands",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "fence",
+  "from": [
+   340,
+   236
+  ],
+  "to": [
+   302,
+   216
+  ],
+  "value": "black steel bar fence",
+  "h": 1,
+  "note": "between the southern platform and the cycle lane",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "cyclelane",
+  "from": [
+   336,
+   233
+  ],
+  "to": [
+   302,
+   215
+  ],
+  "value": "asphalt",
+  "col": [
+   150,
+   148,
+   144
+  ],
+  "note": "granite kerb on both sides; yellow-grey brick pavement beside it",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "lamp",
+  "from": [
+   350,
+   250
+  ],
+  "to": [
+   305,
+   225
+  ],
+  "value": "post_modern",
+  "note": "tall black round masts carrying tram wires",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "pot",
+  "at": [
+   438,
+   97
+  ],
+  "value": "large grey wooden boxes with small trees",
+  "n": 2,
+  "note": "corner of Vindegade",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3513250",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "sign",
+  "at": [
+   436,
+   100
+  ],
+  "value": "blue pedestrian zone sign",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3513250",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "paving",
+  "from": [
+   420,
+   112
+  ],
+  "to": [
+   375,
+   175
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   160,
+   98
+  ],
+  "note": "yellow brick in herringbone in the northern part, dark slabs along the house fronts",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3184509",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "paving",
+  "from": [
+   618,
+   -85
+  ],
+  "to": [
+   598,
+   -50
+  ],
+  "value": "setts",
+  "col": [
+   140,
+   138,
+   132
+  ],
+  "note": "small grey setts with a smoother slab strip in the middle",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/4441170",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "paving",
+  "from": [
+   500,
+   -258
+  ],
+  "to": [
+   560,
+   -235
+  ],
+  "value": "brick",
+  "col": [
+   134,
+   126,
+   120
+  ],
+  "note": "grey-brown brick in herringbone, flat across the street, no raised kerb",
+  "source": "https://commons.wikimedia.org/wiki/File:3D_maleri_p%C3%A5_Vestergade_i_Odense.JPG",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "paving",
+  "from": [
+   395,
+   -310
+  ],
+  "to": [
+   440,
+   -290
+  ],
+  "value": "asphalt",
+  "col": [
+   104,
+   104,
+   106
+  ],
+  "note": "asphalt roadway turning in front of the wine shop; yellow-brown brick in basket pattern beside it",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "lamp",
+  "from": [
+   400,
+   -310
+  ],
+  "to": [
+   620,
+   -210
+  ],
+  "value": "hanging",
+  "note": "white bell lamps on wires over the middle of the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "lamp",
+  "at": [
+   575,
+   -236
+  ],
+  "value": "post_modern",
+  "note": "low posts with a flat round hat and glass cylinder",
+  "source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "tree",
+  "at": [
+   590,
+   -226
+  ],
+  "value": "round",
+  "h": 7,
+  "n": 3,
+  "note": "pollarded planes in a row in front of the supermarket",
+  "source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "tree",
+  "from": [
+   515,
+   -250
+  ],
+  "to": [
+   560,
+   -235
+  ],
+  "value": "round",
+  "h": 10,
+  "n": 4,
+  "note": "trees on both sides of the pedestrian street",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Festivals_i_Vestergade.JPG",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "street": "Vestergade",
+  "what": "awning",
+  "from": [
+   372,
+   -304
+  ],
+  "to": [
+   398,
+   -290
+  ],
+  "value": "striped",
+  "col": [
+   40,
+   90,
+   66
+  ],
+  "note": "green and white stripes along the wine shop",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "awning",
+  "from": [
+   572,
+   -250
+  ],
+  "to": [
+   592,
+   -242
+  ],
+  "value": "sloped",
+  "col": [
+   130,
+   30,
+   36
+  ],
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "rack",
+  "from": [
+   566,
+   -248
+  ],
+  "to": [
+   578,
+   -244
+  ],
+  "value": "low rack",
+  "note": "bikes along the supermarket front",
+  "source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "rack",
+  "at": [
+   425,
+   -298
+  ],
+  "value": "rack",
+  "note": "bikes in the middle of the street just inside the pedestrian zone",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "sign",
+  "at": [
+   412,
+   -305
+  ],
+  "value": "pedestrian zone sign with blue plates",
+  "note": "beside it an old-style dark finger post with a gold ball",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "pot",
+  "at": [
+   412,
+   -303
+  ],
+  "value": "large dark bowl",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "sign",
+  "at": [
+   794,
+   -84
+  ],
+  "value": "finger post",
+  "col": [
+   56,
+   58,
+   54
+  ],
+  "note": "dark green-black post with gold-ringed emblem on top and eight arms, at the corner with Jernbanegade",
+  "source": "https://commons.wikimedia.org/wiki/File:Cultural_street_sign_in_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Ove Sprogøes Plads",
+  "what": "tree",
+  "from": [
+   788,
+   -68
+  ],
+  "to": [
+   766,
+   -32
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 5,
+  "note": "small pruned trees in a row along the west side",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Ove Sprogøes Plads",
+  "what": "other",
+  "at": [
+   784,
+   -60
+  ],
+  "value": "playground",
+  "note": "two small wooden play towers with red roofs, rope bridge and blue slide on grey rubber",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Ove Sprogøes Plads",
+  "what": "seating",
+  "from": [
+   788,
+   -74
+  ],
+  "to": [
+   780,
+   -62
+  ],
+  "value": "cafe seating",
+  "note": "brown wicker chairs, cream parasols; green parasols further north",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Ove Sprogøes Plads",
+  "what": "paving",
+  "from": [
+   796,
+   -72
+  ],
+  "to": [
+   766,
+   -28
+  ],
+  "value": "brick",
+  "col": [
+   176,
+   158,
+   134
+  ],
+  "note": "pale yellow-grey brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Ove Sprogøes Plads",
+  "what": "bin",
+  "at": [
+   782,
+   -52
+  ],
+  "value": "dark round steel bin",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "lamp",
+  "at": [
+   785,
+   -54
+  ],
+  "value": "post_modern",
+  "n": 3,
+  "note": "posts with flat round hats; white bell lamps on wires too",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "paving",
+  "from": [
+   728,
+   85
+  ],
+  "to": [
+   735,
+   15
+  ],
+  "value": "brick",
+  "col": [
+   150,
+   142,
+   132
+  ],
+  "note": "long brick in herringbone with lengthwise rows, drain line along the east side",
+  "source": "https://commons.wikimedia.org/wiki/File:Jernbanegade_Fodg%C3%A6nger.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "pot",
+  "from": [
+   717,
+   70
+  ],
+  "to": [
+   714,
+   78
+  ],
+  "value": "large black bowls on feet",
+  "n": 3,
+  "note": "with small round wire-shaped trees, in front of the Grand Hotel",
+  "source": "https://commons.wikimedia.org/wiki/File:Jernbanegade_Fodg%C3%A6nger.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "fence",
+  "from": [
+   736,
+   70
+  ],
+  "to": [
+   742,
+   22
+  ],
+  "value": "low iron railing",
+  "col": [
+   40,
+   40,
+   40
+  ],
+  "note": "round the small lawn at the monastery gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Gr%C3%A5br%C3%B8dre_Kloster_towards_Jernbanegade-3.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "bollard",
+  "from": [
+   722,
+   38
+  ],
+  "to": [
+   736,
+   40
+  ],
+  "value": "dark steel",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Jernbanegade_Fodg%C3%A6nger.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "sign",
+  "at": [
+   729,
+   84
+  ],
+  "value": "finger post",
+  "col": [
+   70,
+   76,
+   74
+  ],
+  "note": "grey-black, gold emblem, at the corner of Slotsgade",
+  "source": "https://commons.wikimedia.org/wiki/File:Tourist_signs_Odense_Denmark.jpg",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "art",
+  "at": [
+   752,
+   -4
+  ],
+  "value": "bronze figure on a tall round granite column in a round granite basin",
+  "note": "fountain in the forecourt of Gråbrødre Kloster, figure in Renaissance dress; low granite block walls round it",
+  "source": "https://commons.wikimedia.org/wiki/File:Franciskanenklooster_in_Odense.jpg",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "tree",
+  "at": [
+   756,
+   6
+  ],
+  "value": "round",
+  "h": 13,
+  "n": 2,
+  "note": "two big many-stemmed trees in raised beds beside the fountain",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Gr%C3%A5br%C3%B8dre_Kloster_towards_Jernbanegade-1.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "paving",
+  "from": [
+   744,
+   4
+  ],
+  "to": [
+   756,
+   10
+  ],
+  "value": "cobble",
+  "col": [
+   120,
+   114,
+   106
+  ],
+  "note": "forecourt by the fountain",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Gr%C3%A5br%C3%B8dre_Kloster_towards_Jernbanegade-1.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "fence",
+  "from": [
+   744,
+   14
+  ],
+  "to": [
+   752,
+   -10
+  ],
+  "value": "granite block wall",
+  "col": [
+   140,
+   134,
+   116
+  ],
+  "note": "about 0.7 m high round the beds",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Gr%C3%A5br%C3%B8dre_Kloster_towards_Jernbanegade-2.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "paving",
+  "from": [
+   718,
+   222
+  ],
+  "to": [
+   712,
+   196
+  ],
+  "value": "slab",
+  "col": [
+   176,
+   166,
+   152
+  ],
+  "note": "theatre forecourt, band of small setts at the kerb",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Teater_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "lamp",
+  "at": [
+   716,
+   212
+  ],
+  "value": "post_old",
+  "n": 2,
+  "note": "black lantern posts and wall lanterns at the theatre doors; bell lamps on wires over the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Teater.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "pot",
+  "from": [
+   718,
+   226
+  ],
+  "to": [
+   716,
+   194
+  ],
+  "value": "planters",
+  "n": 6,
+  "note": "low square green planters and round pots before the theatre",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Teater_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jernbanegade",
+  "what": "sign",
+  "at": [
+   706,
+   232
+  ],
+  "value": "round advertising column",
+  "note": "at the north end of the theatre forecourt",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Teater_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "paving",
+  "from": [
+   812,
+   16
+  ],
+  "to": [
+   770,
+   -22
+  ],
+  "value": "brick",
+  "col": [
+   178,
+   164,
+   152
+  ],
+  "note": "long narrow bricks in blocks laid alternately, even surface",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "bench",
+  "from": [
+   800,
+   16
+  ],
+  "to": [
+   772,
+   -6
+  ],
+  "value": "long dark brick wall bench",
+  "note": "low dark wall with steps behind it along the monastery; wooden benches on the raised strip",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "other",
+  "at": [
+   795,
+   4
+  ],
+  "value": "ground fountain",
+  "note": "small water jets straight out of the paving, north-eastern half",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Square_in_Odense.jpg",
+  "lic": "CC0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "lamp",
+  "from": [
+   812,
+   8
+  ],
+  "to": [
+   775,
+   -20
+  ],
+  "value": "hanging",
+  "n": 4,
+  "note": "white bell lamps on wires across the square",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "seating",
+  "from": [
+   812,
+   -16
+  ],
+  "to": [
+   792,
+   -24
+  ],
+  "value": "cafe seating",
+  "note": "along the south side: grey awnings, black plant boxes, hedge in boxes, black tables",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads_2.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "rack",
+  "at": [
+   772,
+   -12
+  ],
+  "value": "bike parking",
+  "note": "many bikes near the west end by the monastery",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Gråbrødre Plads",
+  "what": "tree",
+  "at": [
+   803,
+   20
+  ],
+  "value": "round",
+  "h": 7,
+  "n": 3,
+  "note": "young trees in iron guards in front of the chapel gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Gr%C3%A5br%C3%B8dre_Kloster_towards_Gr%C3%A5br%C3%B8dreplads-2.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "lamp",
+  "from": [
+   595,
+   -170
+  ],
+  "to": [
+   440,
+   100
+  ],
+  "value": "hanging",
+  "note": "white bell lamps on wires over the middle of the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense,_Denmark_(48171924146).jpg",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "lamp",
+  "at": [
+   478,
+   38
+  ],
+  "value": "post_modern",
+  "note": "low posts with flat round hat",
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "tree",
+  "from": [
+   512,
+   -22
+  ],
+  "to": [
+   530,
+   -50
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 4,
+  "note": "trees along the pavement cafes, some in big rust-brown boxes",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense,_Denmark_(48171924146).jpg",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "pot",
+  "at": [
+   508,
+   -8
+  ],
+  "value": "large rust-brown square box with tree",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense,_Denmark_(48171924146).jpg",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "tree",
+  "at": [
+   437,
+   94
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 1,
+  "note": "young tree near the corner of Vindegade",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_61-63.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "seating",
+  "from": [
+   508,
+   -6
+  ],
+  "to": [
+   520,
+   -26
+  ],
+  "value": "cafe seating",
+  "note": "under long beige awnings on the east side",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense,_Denmark_(48171924146).jpg",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "art",
+  "at": [
+   478,
+   45
+  ],
+  "value": "helicopter on the house front",
+  "note": "small dark grey helicopter with bubble nose, fixed over the restaurant at no. 41",
+  "source": "https://commons.wikimedia.org/wiki/File:Hama_Sushi_Restaurant.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "plant",
+  "at": [
+   467,
+   62
+  ],
+  "value": "iron plant frame",
+  "h": 4,
+  "note": "dark flared iron trellis standing in the street",
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Kongensgade",
+  "what": "other",
+  "at": [
+   503,
+   -31
+  ],
+  "value": "decorated manhole cover",
+  "note": "round cast iron relief set in a square plate",
+  "source": "https://commons.wikimedia.org/wiki/File:Manhole_-_Odense.jpg",
+  "lic": "CC0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "street": "Vindegade",
+  "what": "other",
+  "from": [
+   500,
+   150
+  ],
+  "to": [
+   520,
+   150
+  ],
+  "value": "zebra crossings and traffic lights",
+  "note": "at the corner of Klostervej",
+  "source": "https://commons.wikimedia.org/wiki/File:Vernerhus.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vindegade",
+  "what": "lamp",
+  "at": [
+   505,
+   150
+  ],
+  "value": "hanging",
+  "n": 2,
+  "note": "white bell lamps",
+  "source": "https://commons.wikimedia.org/wiki/File:Vernerhus.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Klostervej",
+  "what": "paving",
+  "from": [
+   470,
+   180
+  ],
+  "to": [
+   492,
+   160
+  ],
+  "value": "other",
+  "col": [
+   168,
+   160,
+   148
+  ],
+  "note": "small gravel car park opposite nos. 17-21, yellow-brown brick edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Klostervej_No_17-23.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Klostervej",
+  "what": "paving",
+  "from": [
+   538,
+   110
+  ],
+  "to": [
+   580,
+   78
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   172,
+   120
+  ],
+  "note": "pavements of yellow brick, asphalt roadway",
+  "source": "https://commons.wikimedia.org/wiki/File:Klostervej_No_9.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "paving",
+  "from": [
+   655,
+   -155
+  ],
+  "to": [
+   605,
+   -60
+  ],
+  "value": "setts",
+  "col": [
+   126,
+   118,
+   116
+  ],
+  "note": "grey setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintapperstr%C3%A6de_i_Odense.JPG",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "seating",
+  "from": [
+   632,
+   -110
+  ],
+  "to": [
+   622,
+   -96
+  ],
+  "value": "cafe seating",
+  "note": "red and white checked cloths, wicker chairs, dark red awnings, flags on a line over the lane; house: red brick, orange tile roof sweeping low, three dark green gabled dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Olivia_Brasserie_i_Vintapperstr%C3%A6de.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "medium"
+ },
+ {
+  "street": "Vintapperstræde",
+  "what": "lamp",
+  "at": [
+   636,
+   -124
+  ],
+  "value": "wall",
+  "note": "old lantern lamps on iron brackets and signs on brackets",
+  "source": "https://commons.wikimedia.org/wiki/File:Vintapperstr%C3%A6de_i_Odense.JPG",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Ny Vestergade",
+  "what": "lamp",
+  "from": [
+   437,
+   -352
+  ],
+  "to": [
+   480,
+   -445
+  ],
+  "value": "hanging",
+  "note": "bell lamps on wires",
+  "source": "https://commons.wikimedia.org/wiki/File:Summer_in_Ny_Vestergade.jpg",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Ny Vestergade",
+  "what": "paving",
+  "from": [
+   440,
+   -360
+  ],
+  "to": [
+   480,
+   -445
+  ],
+  "value": "asphalt",
+  "col": [
+   138,
+   130,
+   118
+  ],
+  "note": "asphalt with yellow brick pavements",
+  "source": "https://commons.wikimedia.org/wiki/File:Summer_in_Ny_Vestergade.jpg",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Brandts Torv",
+  "what": "paving",
+  "from": [
+   440,
+   -40
+  ],
+  "to": [
+   455,
+   -60
+  ],
+  "value": "slab",
+  "col": [
+   132,
+   130,
+   130
+  ],
+  "note": "irregular natural stone slabs fitted like crazy paving",
+  "source": "https://commons.wikimedia.org/wiki/File:Brandts_Museum_set_fra_Gr%C3%B8nnegade.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "street": "Brandts Torv",
+  "what": "other",
+  "at": [
+   418,
+   -58
+  ],
+  "value": "glass bridge",
+  "note": "green-blue glass walkway at third-floor height joining the white entrance building with the house to the west",
+  "source": "https://commons.wikimedia.org/wiki/File:Brandts_Museum_set_fra_Gr%C3%B8nnegade.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "medium"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "art",
+  "at": [
+   440,
+   -105
+  ],
+  "value": "open-air stage roof",
+  "note": "large slanting white steel space frame on tree-like steel columns over a low stage in front of the mill",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Brandts-Amfiscenen.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "paving",
+  "from": [
+   430,
+   -125
+  ],
+  "to": [
+   462,
+   -105
+  ],
+  "value": "brick",
+  "col": [
+   172,
+   138,
+   118
+  ],
+  "note": "reddish brick, with strips of grey setts at the edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Brandts-Amfiscenen.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "seating",
+  "from": [
+   412,
+   -112
+  ],
+  "to": [
+   425,
+   -118
+  ],
+  "value": "cafe seating",
+  "note": "under green awnings and white parasols by the cinema cafe",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Cafebiografen.jpg",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "tree",
+  "at": [
+   425,
+   -120
+  ],
+  "value": "round",
+  "h": 14,
+  "n": 1,
+  "note": "big lime tree on the west side",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheonsgade_og_Rosenb%C3%A6k-kvarteret_set_fra_Amfipladsen.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "rack",
+  "from": [
+   418,
+   -126
+  ],
+  "to": [
+   428,
+   -114
+  ],
+  "value": "bike parking",
+  "note": "long row of bikes before the glass front",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheonsgade_og_Rosenb%C3%A6k-kvarteret_set_fra_Amfipladsen.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "street": "Amfipladsen",
+  "what": "lamp",
+  "at": [
+   462,
+   -122
+  ],
+  "value": "post_modern",
+  "note": "slim blue-grey posts with cone hats",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Brandts-Amfiscenen.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "high"
+ },
+ {
+  "street": "Pantheonsgade",
+  "what": "other",
+  "at": [
+   410,
+   -140
+  ],
+  "value": "glass building",
+  "note": "dark glass front with an open gateway through to Rosenbæk Torv; orange panel; 4-5 storeys",
+  "source": "https://commons.wikimedia.org/wiki/File:Pantheonsgade_og_Rosenb%C3%A6k-kvarteret_set_fra_Amfipladsen.JPG",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "medium"
+ },
+ {
+  "street": "Pantheons Passage",
+  "what": "other",
+  "at": [
+   402,
+   -100
+  ],
+  "value": "factory chimney",
+  "h": 35,
+  "note": "round red-brown brick chimney with a flared top; height guessed from the houses beside it",
+  "source": "https://commons.wikimedia.org/wiki/File:Gadefest_i_Pantheons_Passage.JPG",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "art",
+  "at": [
+   452,
+   -488
+  ],
+  "value": "dark bust on a tall square plinth",
+  "note": "by the steps of Kunstbygningen Filosoffen; flagpole beside it",
+  "source": "https://commons.wikimedia.org/wiki/File:Kunstbygningen_Filosoffen.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "paving",
+  "from": [
+   440,
+   -486
+  ],
+  "to": [
+   458,
+   -494
+  ],
+  "value": "brick",
+  "col": [
+   140,
+   118,
+   106
+  ],
+  "note": "brown brick terrace with three wide steps",
+  "source": "https://commons.wikimedia.org/wiki/File:Kunstbygningen_Filosoffen.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "tree",
+  "at": [
+   500,
+   -480
+  ],
+  "value": "weeping",
+  "h": 11,
+  "note": "willow on the small green bank by the weir",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Teater_Momentum.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "other",
+  "from": [
+   485,
+   -475
+  ],
+  "to": [
+   525,
+   -480
+  ],
+  "value": "low bridge and weir",
+  "note": "flat concrete bridge with steel railing; full-width weir about 1.5 m high",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Teater_Momentum.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "street": "Østre Stationsvej",
+  "what": "paving",
+  "at": [
+   338,
+   236
+  ],
+  "value": "brick",
+  "col": [
+   190,
+   142,
+   94
+  ],
+  "note": "yellow-brown brick slabs in herringbone; the tram tracks at the custom house lie in similar paving",
+  "source": "https://commons.wikimedia.org/wiki/File:National_cykling_route_6_on_%C3%98stre_Stationsvej_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Østre Stationsvej",
+  "what": "sign",
+  "at": [
+   338,
+   236
+  ],
+  "value": "blue cycle route signs in a low galvanised frame",
+  "source": "https://commons.wikimedia.org/wiki/File:National_cykling_route_6_on_%C3%98stre_Stationsvej_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Rosenbækvej",
+  "what": "paving",
+  "from": [
+   372,
+   -250
+  ],
+  "to": [
+   350,
+   -232
+  ],
+  "value": "asphalt",
+  "col": [
+   74,
+   76,
+   80
+  ],
+  "note": "yard, with brown brick path along the edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Rosenb%C3%A6kvej_1.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ }
+]

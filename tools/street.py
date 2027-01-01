@@ -17,6 +17,7 @@ def objects(osm):
     idx={k:STRtree(v) for k,v in have.items()};near={'lamp':9,'bench':4,'bin':4,'rack':6,'bollard':1.2,'tree':4,'seating':7,'art':12,'playground':16};used={}
     T={'lamp':{'highway':'street_lamp'},'bench':{'amenity':'bench'},'bin':{'amenity':'waste_basket'},'bollard':{'barrier':'bollard'},'tree':{'natural':'tree'},'seating':{'leisure':'outdoor_seating'},'rack':{'amenity':'bicycle_parking'},'art':{'tourism':'artwork','artwork_type':'statue'},'playground':{'leisure':'playground'}}
     all_=[LineString(o['g']) for o in osm if 'g' in o and o['t'].get('highway') and len(o['g'])>1];at_=STRtree(all_)
+    squares=[(o,p) for o in osm if 'g' in o and o['type']!='node' and (o['t'].get('highway') in('pedestrian','footway') and o['t'].get('area')=='yes' or o['t'].get('place')=='square' or o['t'].get('area:highway') in('pedestrian','footway')) for p in[poly_of(o)] if p is not None and 30<p.area<12000]
     ways=[o for o in osm if 'g' in o and o['t'].get('highway') and o['t'].get('name')];cnt={}
     def node(k,p,t):
         nonlocal n
@@ -42,8 +43,12 @@ def objects(osm):
             for l in getattr(l,'geoms',[l]):
                 if l.is_empty or l.length<1.5: continue
                 n+=1;out.append({'id':-2*10**6-n,'type':'way','t':{'barrier':'hedge' if 'hedge' in v else 'wall' if 'wall' in v else 'fence'},'g':np.array(l.coords),'nd':[(-n,0),(-n,1)]});cnt[k]=cnt.get(k,0)+1
-        elif k=='paving' and a and b:
-            s=next((SURF[q] for q in SURF if q in v),None);l=LineString([a,b])
+        elif k=='paving' and (a and b or at):
+            s=next((SURF[q] for q in SURF if q in v),None);l=LineString([a,b]) if a and b else Point(at).buffer(1.5).exterior;c=e.get('col')
+            if s=='bricks' and c and not isinstance(c[0],list): s=min((((c[0]-r)**2+(c[1]-g)**2+(c[2]-q)**2,n_) for n_,(r,g,q) in {'bricks':(164,104,82),'bricks_y':(200,164,110),'bricks_g':(146,134,122)}.items()))[1]
+            for w,p in squares if s else (): # a square drawn as an area
+                if p.contains(l.centroid) or p.intersection(l).length>.5*l.length and p.area<9000: w['t']['surface']=s;w['t']['pic']='1';cnt['square']=cnt.get('square',0)+1
+            if not(a and b): continue
             for w in ways if s else ():
                 if w['t']['name']==e.get('street') and w['t'].get('highway') in('pedestrian','living_street','residential','footway','unclassified') and LineString(w['g']).intersection(l.buffer(14)).length>.5*min(l.length,LineString(w['g']).length): w['t']['surface']=s;cnt[k]=cnt.get(k,0)+1
     print('seen in pictures',cnt);return out

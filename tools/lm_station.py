@@ -127,9 +127,9 @@ def surf(osm):
     east=bed.intersection(box(862,540,1130,620)).difference(unary_union([l.buffer(3.4) for l,t,i in g['rail']]));R.append(('grass',east))
     R.append(('ballast',bed.difference(unary_union([*g['plat'],dk.buffer(0),east,north,sq]))))
     return [(m,p) for m,p in R if not p.is_empty]
-# coloured block paving: the setts texture with a tint. klinker = yellow-buff clinker of the station quarter, tegl = red-brown brick of the shopping streets (both from photos)
+# coloured block paving: the setts texture with a tint. klinker = yellow-buff clinker of the station quarter, tegl, teglgul, teglgraa = red-brown, yellow and grey-brown brick of the shopping streets (all from photos)
 import ride,lod
-KL={'klinker':(226,206,180),'tegl':(196,136,112)};ride.CL.update({k:5 for k in KL});_drape,_tints=Ground.drape,lod.tints
+KL={'klinker':(226,206,180),'tegl':(196,136,112),'teglgul':(222,202,172),'teglgraa':(176,158,142)};ride.CL.update({k:5 for k in KL});_drape,_tints=Ground.drape,lod.tints
 def drape(g,tiles,mat,*a):
     if mat not in KL: return _drape(g,tiles,mat,*a)
     T={k:Mesh() for k in tiles};_drape(g,T,'setts',*a)

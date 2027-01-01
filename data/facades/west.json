@@ -1,0 +1,2698 @@
+[
+ {
+  "adr": "Vestergade 76",
+  "osm": 160415370,
+  "wall": "brick",
+  "wc": [
+   164,
+   88,
+   62
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "long plain 1960s front, white panels between paired windows, dark red awnings over SuperBrugsen shop windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 80",
+  "wall": "brick",
+  "wc": [
+   146,
+   98,
+   76
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   168,
+   168,
+   164
+  ],
+  "front": "light grey stone-faced ground floor, pharmacy; grey-white bay window in the middle of the first floor with a large grey eagle under it",
+  "source": "https://commons.wikimedia.org/wiki/File:Apoteket_%C3%98rnen.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 88",
+  "wall": "plaster",
+  "wc": [
+   190,
+   196,
+   192
+  ],
+  "front": "tall glass shop front in dark grey frames",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Festivals_i_Vestergade.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 90",
+  "wall": "plaster",
+  "wc": [
+   142,
+   152,
+   156
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "grey ground floor, white window frames",
+  "source": "https://commons.wikimedia.org/wiki/File:3D_maleri_p%C3%A5_Vestergade_i_Odense.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 92",
+  "wall": "plaster",
+  "wc": [
+   222,
+   208,
+   178
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   168,
+   84,
+   60
+  ],
+  "win": [
+   104,
+   66,
+   50
+  ],
+  "front": "white cornice, clock of a watch shop on the front",
+  "source": "https://commons.wikimedia.org/wiki/File:3D_maleri_p%C3%A5_Vestergade_i_Odense.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 75B",
+  "wall": "plaster",
+  "wc": [
+   212,
+   220,
+   222
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "pale grey rusticated ground floor, round-arched gateway to Brandts Passage",
+  "rust": true,
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Festivals_i_Vestergade.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vestergade 97",
+   "Vesterbro 1A"
+  ],
+  "osm": 4437391,
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   232
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   170,
+   86,
+   60
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "long low corner house; wine shop with black front, green-white striped awnings, upright green sign; five dormers clad in green copper",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 93",
+  "osm": 161429810,
+  "wall": "plaster",
+  "wc": [
+   172,
+   178,
+   182
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "light grey, white cornice, flat-topped dormers, shop windows in white piers",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vesterbro 2",
+  "osm": 531794594,
+  "wall": "brick",
+  "wc": [
+   136,
+   70,
+   52
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   92,
+   58,
+   48
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "corner house with a square corner tower and grey metal onion dome with spire; gables on both sides; dark shop fronts",
+  "source": "https://commons.wikimedia.org/wiki/File:Vestergade_2,_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Vesterbro 3",
+  "osm": 11509603,
+  "wall": "brick",
+  "wc": [
+   126,
+   62,
+   48
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "quoin": true,
+  "ped": true,
+  "kvist": true,
+  "front": "tall narrow house with a big white scrolled gable, bay window in the middle, glass shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Vesterbro_1-5.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Vesterbro 5",
+  "osm": 11509603,
+  "wall": "brick",
+  "wc": [
+   104,
+   62,
+   48
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "shop front half light blue, half ochre with green awning; wide dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Vesterbro_1-5.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Vesterbro 1B",
+  "osm": 4437391,
+  "wall": "plaster",
+  "wc": [
+   230,
+   234,
+   238
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "white house west of the wine shop, two-window street gable, gateway with black sign at the left",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Vesterbro_1-5.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 95B",
+  "osm": 148316497,
+  "wall": "brick",
+  "wc": [
+   168,
+   166,
+   160
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "painted grey brick, pointed gable left with flat part beside it, black double door, small balcony",
+  "source": "https://commons.wikimedia.org/wiki/File:Teater_95b.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vestergade 33",
+   "Jernbanegade 2"
+  ],
+  "wall": "brick",
+  "wc": [
+   160,
+   70,
+   54
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   150,
+   160,
+   160
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "kvist": true,
+  "front": "red front with white trim; round-arched cafe windows and doors on the ground floor, arched windows above, cut-off corner with the entrance",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Festivals_Gadeperformance.jpg",
+  "by": "HCAFestivals",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 4",
+  "wall": "brick",
+  "wc": [
+   148,
+   128,
+   110
+  ],
+  "floors": 5,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   80,
+   76,
+   74
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "grey-brown brick with pale bands and stacked bay windows, street gable, arched shop windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Ove_Sprog%C3%B8es_Plads.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 18",
+  "osm": 6025084,
+  "wall": "brick",
+  "wc": [
+   128,
+   62,
+   48
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   70,
+   74,
+   80
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "kvist": true,
+  "front": "two square corner towers with pointed slate roofs and flagpoles, white bay windows, white-trimmed arched windows, balcony and arched stone entrance at the cut-off corner",
+  "source": "https://commons.wikimedia.org/wiki/File:First_Hotel_Grand_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 16",
+  "wall": "cladding",
+  "wc": [
+   150,
+   160,
+   170
+  ],
+  "floors": 6,
+  "roof": "flat",
+  "win": [
+   150,
+   160,
+   170
+  ],
+  "front": "plain 1960s front with window bands in grey metal; dark shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:Jernbanegade_Fodg%C3%A6nger.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Jernbanegade 12",
+   "Jernbanegade 14"
+  ],
+  "wall": "brick",
+  "wc": [
+   146,
+   80,
+   62
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "brick with bays, part of the front pale blue-grey below; heavy eaves, flat dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Jernbanegade_Fodg%C3%A6nger.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Jernbanegade 13",
+  "osm": 125691264,
+  "wall": "plaster",
+  "wc": [
+   222,
+   216,
+   202
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "win": [
+   60,
+   58,
+   56
+  ],
+  "light": [
+   150,
+   138,
+   112
+  ],
+  "rust": true,
+  "dent": true,
+  "front": "former Fyns Kunstmuseum: temple front with four tall fluted columns and triangular gable with a statue on top; grey-brown pilasters, carved friezes between the storeys, small balcony over the door",
+  "source": "https://commons.wikimedia.org/wiki/File:Funen_Art_Academy,_Jernbanegade_13,_5000_Odense_C.jpg",
+  "by": "Det Fynske Kunstakademi",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 17",
+  "wall": "plaster",
+  "wc": [
+   232,
+   226,
+   208
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "cream gable front, wide window bands with green awnings",
+  "source": "https://commons.wikimedia.org/wiki/File:Denmark_2016-11-27_(31529860616).jpg",
+  "by": "Guillaume Baviere from Uppsala, Sweden",
+  "lic": "CC BY-SA 2.0",
+  "date": "2016",
+  "conf": "medium"
+ },
+ {
+  "adr": "Jernbanegade 21",
+  "osm": 25667917,
+  "wall": "brick",
+  "wc": [
+   166,
+   98,
+   70
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   44,
+   46,
+   52
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   206,
+   200,
+   188
+  ],
+  "front": "tall middle part with a curved stone gable and stone relief of centaurs, three arched windows, three dark arched doors; dark glass-block wings with curved fronts on both sides",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Teater_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Gråbrødre Plads 1",
+  "osm": 1962955,
+  "wall": "brick",
+  "wc": [
+   178,
+   98,
+   66
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   126,
+   122,
+   114
+  ],
+  "win": [
+   70,
+   62,
+   54
+  ],
+  "dent": true,
+  "year": 1872,
+  "front": "on the square: high cellar, stepped middle gable with 1872 on it, round-arched stone doorway, stepped end gables; the chapel next to it has a stepped gable with bell turret and red tile roof",
+  "source": "https://commons.wikimedia.org/wiki/File:1872_building_Greyfriars_Abbey_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 41",
+  "wall": "brick",
+  "wc": [
+   166,
+   190,
+   214
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "pale blue painted brick, arched first-floor windows; blue shop front with three blue arches, white folding doors; a real dark grey helicopter hangs over it",
+  "source": "https://commons.wikimedia.org/wiki/File:Hama_Sushi_Restaurant.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 43",
+  "wall": "plaster",
+  "wc": [
+   236,
+   226,
+   184
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "dark grey shop front with glass; seen as far as no. 45",
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 39",
+  "wall": "plaster",
+  "wc": [
+   240,
+   234,
+   206
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "ped": true,
+  "dent": true,
+  "front": "white upper floor with cream ground floor, white glass folding doors",
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 47",
+  "wall": "plaster",
+  "wc": [
+   232,
+   232,
+   230
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   140,
+   82,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 49",
+  "wall": "plaster",
+  "wc": [
+   226,
+   228,
+   228
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   150,
+   84,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "small street gable; first floor with a dark window band",
+  "source": "https://commons.wikimedia.org/wiki/File:OY-HAD_Jolly_Air_at_Hama_Sushi_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 21",
+  "wall": "plaster",
+  "wc": [
+   172,
+   46,
+   44
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   158,
+   80,
+   60
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "quoin": true,
+  "front": "seven windows wide, white bands and trim, two shops under a grey canopy",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 23",
+  "wall": "plaster",
+  "wc": [
+   126,
+   146,
+   118
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "green front, white trim",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 19",
+  "wall": "plaster",
+  "wc": [
+   186,
+   182,
+   170
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "pale stone-like front with heavy cornice",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 36A",
+  "wall": "brick",
+  "wc": [
+   172,
+   58,
+   50
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "corner house, red with white trim; dark shop front with big windows round the cut-off corner",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense,_Denmark_(48171924146).jpg",
+  "by": "Seiya Ishibashi from Tokyo, Japan",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Kongensgade 61",
+   "Kongensgade 63",
+   "Vindegade 53"
+  ],
+  "osm": 191912286,
+  "wall": "brick",
+  "wc": [
+   142,
+   90,
+   70
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   64,
+   64,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "corner house with cut-off corner, two rounded stacked bays and pointed gables on Kongensgade; white band over black-framed shop windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_61-63.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Kongensgade 71",
+   "Østre Stationsvej 44"
+  ],
+  "osm": 191912286,
+  "wall": "brick",
+  "wc": [
+   168,
+   88,
+   62
+  ],
+  "floors": 5,
+  "roof": "mansard",
+  "rm": "copper",
+  "rc": [
+   120,
+   176,
+   150
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "curved corner with two green onion domes, tall dark glazed bay, balconies, stone ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%98stre_Stationsvej_-_Kongensgade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Vindegade 45",
+  "osm": 478263210,
+  "wall": "brick",
+  "wc": [
+   164,
+   92,
+   74
+  ],
+  "floors": 4,
+  "roof": "mansard",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "Hotel Windsor, cut-off corner with small pointed gable; ground floor painted white with arched windows, red signs",
+  "source": "https://commons.wikimedia.org/wiki/File:Milling_Hotel_Windsor.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vindegade 51",
+   "Klostervej 15"
+  ],
+  "osm": 160391733,
+  "wall": "brick",
+  "wc": [
+   172,
+   98,
+   66
+  ],
+  "floors": 4,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   84,
+   88,
+   94
+  ],
+  "win": [
+   96,
+   40,
+   36
+  ],
+  "dent": true,
+  "kvist": true,
+  "front": "arched windows with dark red frames, brick bands, dark plinth, big zinc dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Vernerhus.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klostervej 19",
+  "osm": 160391727,
+  "wall": "brick",
+  "wc": [
+   178,
+   98,
+   64
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   108,
+   112,
+   116
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "source": "https://commons.wikimedia.org/wiki/File:Klostervej_No_17-23.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klostervej 21",
+  "osm": 160391720,
+  "wall": "brick",
+  "wc": [
+   140,
+   100,
+   78
+  ],
+  "floors": 5,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   172,
+   84,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "stacked small bay windows, gateway",
+  "source": "https://commons.wikimedia.org/wiki/File:Klostervej_No_17-23.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klostervej 9",
+  "osm": 160391750,
+  "wall": "brick",
+  "wc": [
+   150,
+   106,
+   78
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   184,
+   104,
+   72
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "almost covered in green climbing plants; two stepped gables to the street, arched windows, white door with steps, high cellar",
+  "source": "https://commons.wikimedia.org/wiki/File:Klostervej_No_9.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klostervej 7",
+  "osm": 160391734,
+  "wall": "brick",
+  "wc": [
+   166,
+   98,
+   70
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   82,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   166,
+   98,
+   70
+  ],
+  "front": "long low former wine works with high cellar; large bell-shaped gable to the street, row of curved gables along the yard side, rough stone plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:Vingaarden.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klostervej 3",
+  "osm": 193123108,
+  "wall": "concrete",
+  "wc": [
+   226,
+   226,
+   222
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "car park over shops: white concrete, open dark bays above, white small-paned shop windows below, cars on the roof behind railings",
+  "source": "https://commons.wikimedia.org/wiki/File:Faraos_Cigarer_Odense.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Ny Vestergade 3",
+  "osm": 283980029,
+  "wall": "brick",
+  "wc": [
+   124,
+   66,
+   54
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "dark red brick rows, arched first-floor windows, pale stone piers at the cafe",
+  "source": "https://commons.wikimedia.org/wiki/File:Summer_in_Ny_Vestergade.jpg",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "adr": "Ny Vestergade 4",
+  "osm": 283980037,
+  "wall": "brick",
+  "wc": [
+   224,
+   192,
+   134
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "win": [
+   70,
+   120,
+   116
+  ],
+  "kvist": true,
+  "dent": true,
+  "front": "yellow brick rows with pale trim, high dark cellar, white and brick houses further south",
+  "source": "https://commons.wikimedia.org/wiki/File:Art_Installation_in_Ny_Vestergade.jpg",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Filosofgangen 19A",
+  "osm": 263323873,
+  "wall": "plaster",
+  "wc": [
+   196,
+   178,
+   122
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   210,
+   196,
+   150
+  ],
+  "front": "Teater Momentum side: ochre, arched windows; two small spired turrets on the roof; low yellow-orange wing towards the river with small Venetian windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Summer_in_Ny_Vestergade.jpg",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Brandts Torv 1",
+   "Amfipladsen 1"
+  ],
+  "osm": 117476023,
+  "wall": "brick",
+  "wc": [
+   196,
+   172,
+   126
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "win": [
+   86,
+   96,
+   100
+  ],
+  "front": "long mill in yellow brick with thin red bands; square stair towers; glazed bays added on the square side; east end grey-brown plaster; entrance building on Brandts Torv white plaster with rounded corner, ribbon of steel windows, open piers",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Brandts-Amfiscenen.JPG",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "high"
+ },
+ {
+  "adr": "Rosenbækvej 1",
+  "osm": 574862200,
+  "wall": "timber",
+  "wc": [
+   226,
+   196,
+   120
+  ],
+  "beam": [
+   62,
+   46,
+   38
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   126,
+   70,
+   54
+  ],
+  "win": [
+   56,
+   58,
+   56
+  ],
+  "front": "yellow panels, dark brown frame, low yellow brick lean-to with black roof and black gates; beside it a 2-storey yellow painted brick wing with dark mansard roof",
+  "source": "https://commons.wikimedia.org/wiki/File:Rosenb%C3%A6kvej_1.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Østre Stationsvej 43",
+  "osm": 135259089,
+  "wall": "brick",
+  "wc": [
+   166,
+   80,
+   56
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   176,
+   166,
+   146
+  ],
+  "dent": true,
+  "front": "old custom house: two square towers with steep slate roofs, clock and royal arms over an arched stone doorway with green doors, pale bands, grey stone plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Toldkammer_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Munkemøllestræde 3",
+  "osm": 161173752,
+  "wall": "timber",
+  "wc": [
+   228,
+   204,
+   148
+  ],
+  "beam": [
+   44,
+   42,
+   42
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   134,
+   86,
+   80
+  ],
+  "win": [
+   62,
+   84,
+   84
+  ],
+  "front": "garden side: pale yellow panels, black frame, small-paned green-grey windows, brown door",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Barndomshjemmet.JPG",
+  "by": "Ipigott",
+  "lic": "Public domain",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "adr": "Slotsgade 4",
+  "wall": "brick",
+  "wc": [
+   172,
+   90,
+   62
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   112,
+   86,
+   70
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   172,
+   90,
+   62
+  ],
+  "kvist": true,
+  "front": "small one-storey corner house with arched windows and two small pointed dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Tourist_signs_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 82",
+  "wall": "plaster",
+  "wc": [
+   150,
+   46,
+   46
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "ped": true,
+  "quoin": true,
+  "front": "seven windows wide, white trim and bands, middle window with gable and white balustrade; red ground floor with two shops",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/2324754",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 84",
+  "wall": "plaster",
+  "wc": [
+   160,
+   52,
+   46
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   120,
+   86,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "red front, lower than no. 82; gateway to Inspirations Passage near by",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/2324754",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 86",
+  "wall": "plaster",
+  "wc": [
+   172,
+   52,
+   40
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Festivals_i_Vestergade.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 60",
+  "wall": "plaster",
+  "wc": [
+   92,
+   80,
+   70
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "win": [
+   190,
+   184,
+   170
+  ],
+  "light": [
+   92,
+   80,
+   70
+  ],
+  "front": "narrow dark brown front, four tall small-paned steel windows on each upper floor, dark glass ground floor; house number from a letting page that shows it beside no. 62",
+  "source": "https://commons.wikimedia.org/wiki/File:Bar_W_i_Vestergade_Odense.JPG",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 62",
+  "wall": "brick",
+  "wc": [
+   150,
+   92,
+   72
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "pale yellow stone strips between the window groups, arched windows on top floor under a row of small brick arches; dark grey shop front",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1133379",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 58",
+  "wall": "plaster",
+  "wc": [
+   238,
+   236,
+   230
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   84,
+   78
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "white with four windows, black shop sign, roof windows",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1133379",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 57",
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   234
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "roof": "gabled",
+  "front": "plain white front; modern slanted glass bays on the upper floors; shop with grey awning",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211730",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 59",
+  "wall": "plaster",
+  "wc": [
+   206,
+   210,
+   212
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale grey, dark grey ground floor with shops",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211730",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 55",
+  "wall": "plaster",
+  "wc": [
+   238,
+   228,
+   202
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "cream, tall windows with yellow garland reliefs under them; iron-framed gateway with sign to Vintapperstræde at the left end; black awning",
+  "source": "https://www.companyspace.com/rent/office-spaces/odense-c/3778948",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 53",
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   232
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "ped": true,
+  "dent": true,
+  "front": "ornate white plaster front",
+  "source": "https://www.companyspace.com/rent/office-spaces/odense-c/3778948",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 51",
+  "wall": "plaster",
+  "wc": [
+   228,
+   220,
+   196
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "quoin": true,
+  "front": "cream upper floors, black panelled shop front with large glass, open passage at the left (51-53); the letting picture may be touched up at shop level",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/2982251",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 49",
+  "wall": "brick",
+  "wc": [
+   140,
+   118,
+   82
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   176,
+   82,
+   58
+  ],
+  "win": [
+   64,
+   58,
+   52
+  ],
+  "kvist": true,
+  "front": "olive-brown front, restaurant with black doorway and passage",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/2982251",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 71",
+  "wall": "brick",
+  "wc": [
+   132,
+   76,
+   62
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "long 1960s building: pale concrete grid with glass on ground and first floor, dark red brick with window bands above; passage in the middle; red doors; picture partly touched up by the letting agent",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1956472",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vestergade 36",
+  "wall": "cladding",
+  "wc": [
+   222,
+   220,
+   214
+  ],
+  "front": "white stone-faced ground floor, black show windows with red inside, gilt wreath sign",
+  "source": "https://www.visitodense.com/c-antonsen-gold-and-silver-smith-gdk613113",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 20",
+  "wall": "cladding",
+  "wc": [
+   46,
+   48,
+   50
+  ],
+  "roof": "flat",
+  "year": 1969,
+  "front": "Magasin: dark glass and black panels, full-width glass doors (the year is from a city plan)",
+  "source": "https://www.visitodense.com/magasin-odense-gdk725929",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vestergade 29T",
+   "Jernbanegade 1"
+  ],
+  "wall": "brick",
+  "wc": [
+   160,
+   100,
+   76
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   96,
+   80,
+   76
+  ],
+  "win": [
+   206,
+   188,
+   150
+  ],
+  "kvist": true,
+  "dent": true,
+  "front": "corner house with stacked bay windows on both sides, small brick gables and dormers, grey-green stone band over big shop windows",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/4441173",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Gråbrødre Plads 4",
+  "osm": 1300002080538,
+  "wall": "cladding",
+  "wc": [
+   150,
+   58,
+   46
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "win": [
+   72,
+   84,
+   100
+  ],
+  "light": [
+   170,
+   166,
+   162
+  ],
+  "front": "pale concrete grid with dark red ribbed panels and blue-grey window bands; white columned doorway with triangular gable; grey cafe awnings",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A5br%C3%B8dre_Plads_2.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 24A",
+  "wall": "brick",
+  "wc": [
+   150,
+   90,
+   66
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "corner house; arched windows; white plastered ground floor with black-framed show windows",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/1133364",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Jernbanegade 26",
+  "wall": "plaster",
+  "wc": [
+   206,
+   200,
+   186
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "pale grey plaster, trim over windows, shop front",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/1133364",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 33",
+  "wall": "plaster",
+  "wc": [
+   236,
+   238,
+   240
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   150,
+   152,
+   154
+  ],
+  "year": 1885,
+  "front": "smooth white front, black awnings over a full-width shop front",
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 35",
+  "wall": "plaster",
+  "wc": [
+   168,
+   190,
+   200
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   196,
+   104,
+   66
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale blue, one gabled dormer, shop front",
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 37",
+  "wall": "plaster",
+  "wc": [
+   206,
+   204,
+   198
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 31B",
+  "wall": "brick",
+  "wc": [
+   176,
+   100,
+   68
+  ],
+  "front": "black ground floor with large window and white awning",
+  "source": "https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 31A",
+  "wall": "brick",
+  "wc": [
+   158,
+   88,
+   64
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "brick with a street gable and dark roof with dormers; brown panelled pub front under long grey awnings",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/4157768",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 29A",
+  "wall": "plaster",
+  "wc": [
+   240,
+   234,
+   226
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "white with carved plaster panels between the windows, arched top-floor windows; wide glass shop front under dark canopy",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1956474",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 34",
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   234
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   150,
+   84,
+   62
+  ],
+  "win": [
+   56,
+   52,
+   50
+  ],
+  "front": "white with dark windows, dark red shop sign",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3540357",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Kongensgade 36B",
+   "Kongensgade 36C"
+  ],
+  "wall": "brick",
+  "wc": [
+   172,
+   54,
+   58
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "ped": true,
+  "front": "same red front as 36A; dark grey ground floor with wide windows",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211728",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 48",
+  "wall": "brick",
+  "wc": [
+   142,
+   142,
+   142
+  ],
+  "win": [
+   226,
+   218,
+   192
+  ],
+  "light": [
+   222,
+   214,
+   190
+  ],
+  "dent": true,
+  "front": "grey painted brick with cream trim, arched windows in groups on the first floor, diamond patterns above; black glass shop front",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3982010",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 50",
+  "wall": "plaster",
+  "wc": [
+   228,
+   228,
+   222
+  ],
+  "win": [
+   92,
+   92,
+   92
+  ],
+  "front": "rough white front, three brown-framed openings",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3367170",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 52",
+  "wall": "plaster",
+  "wc": [
+   90,
+   94,
+   100
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "dark grey, five windows, black and white glass shop fronts",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1133378",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 9",
+  "wall": "plaster",
+  "wc": [
+   232,
+   230,
+   224
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "white upper floors, dark blue-grey glass shop front; iron-framed gateway to Vintapperstræde next to it",
+  "source": "https://commons.wikimedia.org/wiki/File:Carlsens_Barbershop,_Kongensgade_9.jpg",
+  "by": "Carlsensbshop",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 72",
+  "osm": 145428793,
+  "wall": "brick",
+  "wc": [
+   164,
+   76,
+   54
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "red brick block with white windows, one-storey glass pavilion with slanted glass roof in front at the corner; lower brown brick wing with arches",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1133411",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 78",
+  "osm": 145428793,
+  "wall": "brick",
+  "wc": [
+   150,
+   80,
+   66
+  ],
+  "floors": 4,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "end facing the tram line: bronze-green panels at the corner, red-brown brick beyond, white arches along the ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Kongensgade_Station_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Vestre Stationsvej 1",
+   "Vestre Stationsvej 3"
+  ],
+  "osm": 590118441,
+  "wall": "brick",
+  "wc": [
+   104,
+   80,
+   70
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "win": [
+   70,
+   74,
+   78
+  ],
+  "front": "dark brown brick, rounded east end, tall window strips with bronze and grey panels, glass stair tower, shops and fitness on the ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Kongensgade_Station_before_the_opening_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Vindegade 67",
+  "osm": 13810807,
+  "wall": "plaster",
+  "wc": [
+   72,
+   70,
+   80
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   146,
+   104,
+   80
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "eight windows wide, row of white glass doors on the ground floor",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3896175",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vindegade 69",
+  "osm": 13810807,
+  "wall": "plaster",
+  "wc": [
+   228,
+   146,
+   70
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange, white panelled door; house on the left of no. 67",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3896175",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vindegade 57",
+  "osm": 13810807,
+  "wall": "plaster",
+  "wc": [
+   62,
+   72,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   228,
+   228,
+   224
+  ],
+  "dent": true,
+  "front": "dark green with white toothed cornices, iron sign bracket; house number from the tourist office page",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Smagl%C3%B8se_Caf%C3%A9_i_Vindegade.JPG",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "adr": "Klaregade 6",
+  "wall": "plaster",
+  "wc": [
+   226,
+   160,
+   62
+  ],
+  "win": [
+   72,
+   84,
+   110
+  ],
+  "front": "orange-yellow front, deeper orange ground floor, striped awning, sign bracket",
+  "source": "https://www.visitodense.com/mammas-delikatessen-gdk936277",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Klaregade 10",
+  "wall": "plaster",
+  "wc": [
+   232,
+   232,
+   238
+  ],
+  "win": [
+   48,
+   46,
+   48
+  ],
+  "front": "white, four dark windows, glass shop front between black pillars, green lantern lamps",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1956023",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Klaregade 14",
+  "wall": "plaster",
+  "wc": [
+   236,
+   222,
+   186
+  ],
+  "rust": true,
+  "source": "https://www.visitodense.com/georg-jensen-damask-in-odense-gdk613037",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Mageløs 1",
+  "osm": 161108854,
+  "wall": "plaster",
+  "wc": [
+   150,
+   162,
+   180
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "corner house with cut-off corner: blue-grey upper floors, bright red ice cream shop on the ground floor, light blue shop beside it",
+  "source": "https://www.visitodense.com/paradis-ice-cream-parlour-gdk679615",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Pogestræde 24",
+  "wall": "plaster",
+  "wc": [
+   78,
+   70,
+   64
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   74,
+   92,
+   122
+  ],
+  "win": [
+   70,
+   66,
+   62
+  ],
+  "kvist": true,
+  "front": "dark brown-grey low house, blue-grey glazed tiles, two gabled dormers, large shop windows behind iron railings",
+  "source": "https://www.visitodense.com/dr-adams-clothing-gdk935461",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vintapperstræde 4",
+  "osm": 161080423,
+  "wall": "timber",
+  "wc": [
+   170,
+   62,
+   56
+  ],
+  "beam": [
+   44,
+   40,
+   42
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   146,
+   92,
+   76
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "free-standing old warehouse: red panels, black frame, tall gable with windows up to the top, outside wooden stair",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3869721",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vintapperstræde 2",
+  "wall": "plaster",
+  "wc": [
+   104,
+   104,
+   102
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "metalroof",
+  "rc": [
+   104,
+   112,
+   112
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "plain dark grey, large square windows, gable towards the lane",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3869722",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vintapperstræde 41",
+  "wall": "brick",
+  "wc": [
+   142,
+   104,
+   92
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   86,
+   72,
+   70
+  ],
+  "win": [
+   44,
+   58,
+   52
+  ],
+  "front": "low brick workshop, big small-paned dark green windows, lantern lamps, cellar openings",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3211729",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vintapperstræde 47",
+  "wall": "brick",
+  "wc": [
+   170,
+   94,
+   74
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   170,
+   90,
+   66
+  ],
+  "win": [
+   62,
+   66,
+   70
+  ],
+  "front": "low brick row with tall dark windows, lantern lamps",
+  "source": "https://www.visitodense.com/mr-torp-small-classic-cafe-gdk1102336",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Vintapperstræde 31",
+  "wall": "brick",
+  "wc": [
+   184,
+   92,
+   62
+  ],
+  "win": [
+   60,
+   70,
+   64
+  ],
+  "front": "brick pub with arched doors, round white C4 plaque, barrel over the door, flower boxes, lanterns",
+  "source": "https://www.visitodense.com/christian-4th-beer-specialists-gdk783470",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vintapperstræde 37",
+  "wall": "brick",
+  "wc": [
+   150,
+   84,
+   62
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   206,
+   118,
+   74
+  ],
+  "win": [
+   70,
+   76,
+   70
+  ],
+  "kvist": true,
+  "front": "brasserie: roof sweeping low, dark green gabled dormers, black small-paned glass front, dark red awnings; number from the tourist office page",
+  "source": "https://commons.wikimedia.org/wiki/File:Olivia_Brasserie_i_Vintapperstr%C3%A6de.JPG",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "adr": "Slotsgade 24",
+  "wall": "brick",
+  "wc": [
+   146,
+   86,
+   74
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "brick above pale plaster ground floor; passage to Vintapperstræde through a black iron gateway with sign, brown-framed show windows",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/3621777",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Brandts Passage 25",
+   "Brandts Passage 27"
+  ],
+  "wall": "brick",
+  "wc": [
+   204,
+   180,
+   134
+  ],
+  "win": [
+   46,
+   70,
+   62
+  ],
+  "front": "yellow brick, large dark green small-paned windows, white awnings on iron arms; next wall has red brick bands",
+  "source": "https://www.visitodense.com/jean-paul-gdk1103297",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Farvergården 33",
+   "Farvergården 35"
+  ],
+  "osm": 117471913,
+  "wall": "plaster",
+  "wc": [
+   196,
+   108,
+   78
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "metalroof",
+  "rc": [
+   120,
+   128,
+   132
+  ],
+  "win": [
+   62,
+   60,
+   58
+  ],
+  "front": "Studenterhuset: orange-red plaster, big glass box over the entrance, pale round columns",
+  "source": "https://commons.wikimedia.org/wiki/File:Studenterhus_Odense.jpg",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 15",
+  "wall": "plaster",
+  "wc": [
+   236,
+   232,
+   228
+  ],
+  "front": "white with five tall black-framed shop openings between white piers, dark plinth",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1133408",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 62",
+  "osm": 13810807,
+  "wall": "plaster",
+  "wc": [
+   206,
+   172,
+   154
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "rust": true,
+  "dent": true,
+  "front": "pink-beige upper floors with pale trim, black grooved ground floor, arched doorway with granite steps and number 62 over it, black wood-clad shop",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3184509",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 64",
+  "osm": 13810807,
+  "wall": "brick",
+  "wc": [
+   196,
+   166,
+   110
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "yellow brick with heavy trim, white shop sign band",
+  "source": "https://www.companyspace.com/rent/restaurants/odense-c/3184509",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vintapperstræde 43",
+  "wall": "brick",
+  "wc": [
+   170,
+   100,
+   76
+  ],
+  "floors": 1,
+  "rm": "tile",
+  "rc": [
+   90,
+   84,
+   82
+  ],
+  "win": [
+   58,
+   64,
+   56
+  ],
+  "kvist": true,
+  "front": "low brick row, tall dark green shop windows, ornate iron railing before the cellar",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/4441171",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vintapperstræde 53",
+   "Vintapperstræde 51"
+  ],
+  "wall": "brick",
+  "wc": [
+   152,
+   92,
+   76
+  ],
+  "floors": 1,
+  "win": [
+   56,
+   60,
+   62
+  ],
+  "front": "low brick shop with tall narrow dark windows, lantern lamp, black gate at no. 51",
+  "source": "https://www.companyspace.com/rent/shops/odense-c/1543939",
+  "by": "",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ }
+]
