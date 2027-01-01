@@ -20,7 +20,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(3800,48,32),new THREE.ShaderMa
  fragmentShader:`varying vec3 d;uniform sampler2D tD,tO;uniform float over,day,dusk,rot,time,gain;uniform vec3 sun;
  float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
  void main(){vec3 v=normalize(d);float y=max(v.y,.004);vec2 uv=vec2(atan(v.z,v.x)/6.28318+.5+rot,asin(y)/3.14159+.5);
- vec3 a=texture2D(tD,uv).rgb;a*=a;a*=3.08;vec3 o=texture2D(tO,uv).rgb;o*=o;o*=3.1;vec3 c=mix(a,o*.72,over);float l=dot(c,vec3(.3,.5,.2));
+ vec3 a=texture2D(tD,uv).rgb;a*=a;a*=3.08;vec3 o=texture2D(tO,uv).rgb;o*=o;o*=3.1;{float bl=clamp((a.b-a.r)*2.2,0.,1.);a=mix(a,mix(vec3(dot(a,vec3(.3,.5,.2))),a,.58)*1.12+vec3(.03,.045,.05),bl);}vec3 c=mix(a,o*.72,over);float l=dot(c,vec3(.3,.5,.2));
  float s=max(dot(v,sun),0.);vec3 dk=mix(vec3(.16,.2,.36),vec3(1.25,.55,.22),exp(-y*5.)*(.35+.65*pow(s,2.)));float cl=smoothstep(.25,.95,l);dk=mix(dk,dk*.55+vec3(.5,.22,.16)*pow(s,3.),cl*.6);
  vec3 nt=mix(vec3(.006,.010,.022),vec3(.030,.030,.040),exp(-y*6.));nt+=cl*vec3(.014,.014,.018);vec3 g=floor(v*190.);float st=step(.9972,h(g))*(1.-cl)*(1.-over)*smoothstep(.02,.3,v.y);nt+=st*vec3(.5,.55,.65)*(.5+.5*sin(time*2.+h(g+3.)*40.));
  c=mix(nt,c,day);c=mix(c,dk*(1.-.6*over),dusk*.82);c+=vec3(1.,.85,.6)*(pow(s,900.)*18.+pow(s,24.)*.16)*day*(1.-over);
