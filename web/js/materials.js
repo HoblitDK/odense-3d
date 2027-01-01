@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 export const U={time:{value:0},night:{value:0},wet:{value:0},lit:{value:.5},snow:{value:0},lampE:{value:new THREE.Vector4(0,0,1,1)},lamp:{value:null}};
 // street lamp light baked into a map of the whole area: R light, G ground height; lights walls, trees and ground at night
+const FLOOD=[[-1494,-86,98,1.5]]; // floodlights on match evenings: x, z, radius, strength
 export function lampMap(L,ht,ex){const s=2,w=(ex[1]-ex[0])/s,h=(ex[3]-ex[2])/s,d=new Float32Array(w*h*2),R=17;U.lampE.value.set(-ex[0],ex[3],1/(w*s),1/(h*s));for(const l of L){const x=(l[0]-ex[0])/s,z=(l[2]+ex[3])/s,g=ht(l[0],l[2]);for(let j=Math.max(0,Math.floor(z-R/s));j<Math.min(h,z+R/s);j++)for(let i=Math.max(0,Math.floor(x-R/s));i<Math.min(w,x+R/s);i++){const q=Math.hypot(i+.5-x,j+.5-z)*s;if(q>R)continue;const k=(j*w+i)*2,f=1-(q/R)**2,v=f*f/(1+(q/4.5)**2);if(v>.002){d[k+1]=Math.max(d[k+1],g+.01);d[k]+=v}}}
+  for(const[x,z,r,v]of FLOOD)for(let j=Math.max(0,Math.floor((z-r+ex[3])/s));j<Math.min(h,(z+r+ex[3])/s);j++)for(let i=Math.max(0,Math.floor((x-r-ex[0])/s));i<Math.min(w,(x+r-ex[0])/s);i++){const X=ex[0]+(i+.5)*s,Z=(j+.5)*s-ex[3],q=Math.hypot(X-x,Z-z)/r;if(q<1){const k=(j*w+i)*2;d[k+1]=Math.max(d[k+1],ht(X,Z)+5);d[k]+=v*Math.min(1,(1-q)*3)}}
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*2+1;if(!d[k])d[k]=ht((i+.5)*s+ex[0],(j+.5)*s-ex[3])}
   const n=new Uint16Array(w*h*2);for(let i=0;i<n.length;i++)n[i]=THREE.DataUtils.toHalfFloat(d[i]);const t=new THREE.DataTexture(n,w,h,THREE.RGFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;U.lamp.value=t}
 const T=new THREE.TextureLoader();export const tex=(n,srgb=true,rep=true)=>{const t=T.load('tex/'+n);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
