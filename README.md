@@ -20,7 +20,7 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 | B, M, H | bell, sound, help |
 
 ## Estimated parts
-Many roof heights, facade colours, windows and plants are estimated from age and use. [DECISIONS.md](DECISIONS.md) lists the sources and the estimates.
+Outlines, roofs, trees, hedges and road edges are measured (GeoDanmark and the Danish height model). Many facade colours, windows and plant species are estimated from age and use. [DECISIONS.md](DECISIONS.md) lists the sources and the estimates.
 
 ## Sources and licences
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The data files in `web/data` are derived from it and are available under ODbL.

@@ -86,3 +86,15 @@ Only the methods are used. No code, model or picture comes from that site.
 - Rooms behind the windows, curtains and goods, and detail by distance existed already.
 - Textures that stay compressed on the graphics card wait until there are photo textures. Today's 30 small textures would gain little.
 - Measured on the development PC: 4.6-5.9 ms per picture against 4.0-5.0 ms before.
+
+## Measured houses, trees and streets (2027-01-01)
+The user made a free Datafordeler login, so the sources first asked for are now used. The table under "Data sources" shows the first version.
+- **Files:** GeoDanmark for the municipality (data of 2026-12-27) and the height model, surface and terrain at 0.4 m (delivery dated 2026-06-20). `tools/fetch_open.py` fetches them. The login lies outside the project.
+- **Outlines** (`outlines.py`): every house has the GeoDanmark outline. The OpenStreetMap record is kept for name, use and address. Landmarks that are modelled by hand, and Gartnerbyen, keep their own outlines.
+- **Roofs** (`roofs.py`): planes are fitted to the surface model inside each outline. Typical error is 3 cm. Where the fit is poor (about 1,200 buildings) the old rules are used: ESTIMATED.
+- **Trees** (`realthings.py`): mapped trees plus crowns found in the surface model. The species is ESTIMATED except where OpenStreetMap has it. No trees are invented outside Gartnerbyen any more.
+- **Lamp posts:** GeoDanmark masts. The lamp type is ESTIMATED.
+- **Hedges and fences:** position from GeoDanmark, height from the surface model. Hedge or fence is decided by the thickness: ESTIMATED.
+- **Road edges** (`kerbs.py`): the real edge on both sides every 2 m, where it is mapped (about 180 km). Other ways keep a standard width: ESTIMATED.
+- **Gartnerbyen** keeps the model from plans and pictures, because it is newer than parts of the height survey.
+- **Slanted photos** (Dataforsyningen): the service refuses the key, also when called as the official guide says. Not used yet.
