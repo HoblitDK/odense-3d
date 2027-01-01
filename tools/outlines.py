@@ -4,10 +4,11 @@ A merged town block becomes its real houses and back buildings, and sheds and ga
 and floors from OpenStreetMap are kept. Landmarks, churches, Gartnerbyen and buildings drawn in parts keep their own outline.
 """
 import os,numpy as np,shapely
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon,LineString
+from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import opendata
-from common import poly_of,inside,dtm,B_BOX,A_BOX
+from common import poly_of,inside,dtm,B_BOX,A_BOX,num,polys
 LOG={}
 ODD={'church','cathedral','chapel','roof','carport','construction','stadium','grandstand','greenhouse','train_station','parking','bridge','no'}
 def height(p):
@@ -55,6 +56,13 @@ def apply(osm):
         id=5*10**9+int(a['id_lokalid'])%(4*10**9) if str(a.get('id_lokalid','')).isdigit() else 5*10**9+i
         if g.area>60 and 12.566*g.area/g.length**2>.97 and 970<g.centroid.x<1120 and 150<g.centroid.y<270: landmarks.CUSTOM[id]=landmarks.round_
         out.append(mk(id,g,{'building':'shed' if g.area<34 or h<2.9 and g.area<60 else 'yes'},3));n['new']+=1
+    W=[LineString(o['g']) for o in osm if o['type']=='way' and 'highway' in o['t'] and o['t']['highway'] not in('steps','corridor','elevator') and 'g' in o and len(o['g'])>1 and 'tunnel' not in o['t'] and num(o['t'].get('layer'),0)>=0];wt=STRtree(W)
+    for k,o in enumerate(out): # a wall that reaches into a narrow lane is moved back so the lane stays open
+        if not o.get('geo') or 'building' not in o['t']: continue
+        p=poly_of(o);q=[W[i] for i in wt.query(p,predicate='dwithin',distance=1.2) if not W[i].intersects(p)]
+        if not q: continue
+        r=max(polys(p.difference(unary_union([l.buffer(1.2) for l in q]))),key=lambda v:v.area,default=None)
+        if r is not None and r.area>.8*p.area: out[k]=mk(o['id'],r.simplify(.05),o['t'],o['geo']);n['shaved']=n.get('shaved',0)+1
     LOG.update(n);return out
 def mk(id,g,t,k):
     r=[np.array(g.exterior.coords)]

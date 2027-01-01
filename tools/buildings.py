@@ -124,9 +124,11 @@ def load(osm,ground):
     homes.sort(out,osm,CORE_P)
     M=lambda b:getattr(b,'geo',0) and not b.parts and b.id not in landmarks.CUSTOM and b.id not in landmarks.SKIPB
     if any(getattr(b,'geo',0) for b in out): roofs.pre([b.p for b in out if M(b)])
+    import ortho;RC=ortho.colours([b.p for b in out if M(b)])
     for b in out:
         attrs(b,ground)
         if M(b) and not b.gart and not b.sacral: b.ok=roofs.apply(b,obb,split)
+        if M(b) and not b.gart and not b.sacral and RC: ortho.dress(b,RC.get(roofs.key(b.p)))
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
     return out

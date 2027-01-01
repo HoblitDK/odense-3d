@@ -262,11 +262,12 @@ class Props:
             m.quad(mat,(*(a-n),za+h),(*(b-n),zb+h),(*(b+n),zb+h),(*(a+n),za+h),col)
             m.quad(mat,(*(a+n),za-.1),(*(a-n),za-.1),(*(a-n),za+h),(*(a+n),za+h),col);m.quad(mat,(*(b-n),zb-.1),(*(b+n),zb-.1),(*(b+n),zb+h),(*(b-n),zb+h),col)
     def hedges(s,tiles):
-        big=unary_union([w['l'].buffer(max(w['w']/2+.3,1.5)) for w in s.g.ways if w['h']!='steps']+[w['l'].buffer(1.75) for w in s.g.ride])
+        big=[w['l'].buffer(max(w['w']/2+.3,1.5)) for w in s.g.ways if w['h']!='steps']+[w['l'].buffer(1.75) for w in s.g.ride];bt_=STRtree(big)
         for o in s.osm:
             b=o['t'].get('barrier')
             if b not in('hedge','fence','wall','retaining_wall') or 'g' not in o: continue
-            l=LineString(o['g']).intersection(AREA_IN).difference(big)
+            l=LineString(o['g']).intersection(AREA_IN);q=[big[i] for i in bt_.query(l,predicate='intersects')]
+            if q: l=l.difference(unary_union(q))
             for q in ([l] if l.geom_type=='LineString' else getattr(l,'geoms',[])):
                 if q.geom_type!='LineString' or q.length<.6: continue
                 h=num(o['t'].get('height'))
