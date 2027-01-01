@@ -26,6 +26,12 @@ class Props:
         return True
     def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None):
         """ang: heading of local +x axis, math angle in (x,n)"""
+        if solid or k=='rack':
+            if not hasattr(s,'wt'): s.wl=[w['l'] for w in s.g.ways if w['h']!='steps'];s.wt=STRtree(s.wl)
+            m=.62+(solid or .4)
+            if any(s.wl[i].distance(Point(p))<m for i in s.wt.query(Point(p).buffer(m))): # never block a street or path
+                if k in('tree','lamp','statue','fountain'): solid=0
+                else: return False
         if sep:
             c=(int(p[0]//sep),int(p[1]//sep))
             for i in(-1,0,1):

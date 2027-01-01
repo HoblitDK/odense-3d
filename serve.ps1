@@ -3,7 +3,7 @@ param([int]$port=8377,[switch]$NoOpen,[switch]$NoPython)
 $root=Join-Path $PSScriptRoot 'web'
 $py=@((Join-Path $PSScriptRoot '.venv\Scripts\python.exe'))|Where-Object{Test-Path $_}|Select-Object -First 1
 $url="http://localhost:$port/"
-if($py -and !$NoPython){ if(!$NoOpen){Start-Process $url}; Write-Host "Odense 3D: $url  (close this window to stop)"; & $py -m http.server $port --bind 127.0.0.1 --directory $root; exit }
+if($py -and !$NoPython){ if(!$NoOpen){Start-Process $url}; Write-Host "Odense 3D: $url  (close this window to stop)"; & $py (Join-Path $PSScriptRoot "tools\serve.py") $port $root; exit }
 $l=New-Object System.Net.HttpListener; $l.Prefixes.Add($url); $l.Start(); if(!$NoOpen){Start-Process $url}
 Write-Host "Odense 3D: $url  (close this window to stop)"
 $mime=@{'.html'='text/html; charset=utf-8';'.js'='text/javascript';'.css'='text/css';'.json'='application/json';'.png'='image/png';'.jpg'='image/jpeg';'.glb'='model/gltf-binary'}
