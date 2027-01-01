@@ -5,6 +5,22 @@ from meshio import tri
 GREEN=(112,128,74);OAK=(176,124,84);STEEL=(120,126,128)
 MUSEUM=912530995;BIRTH=822368659;CHILD=161173752
 RAAD_OLD={380725476,381204087,380725472,380725474}   # the 1883 wing of City Hall, facing Flakhaven
+KEEP={12383197,12383198,148202529}   # large modern buildings that stay whole when blocks are split into houses
+def bx(M,mat,c,ax,ay,sx,sy,z0,z1,col,bottom=False):
+    """Mesh.box for any axis order: a left-handed pair (wall direction, outward normal) would turn the faces inside out"""
+    M.box(mat,c,ax,ay if ax[0]*ay[1]-ax[1]*ay[0]>0 else (-ay[0],-ay[1]),sx,sy,z0,z1,col,bottom)
+def trim(M,mat,c,d,n,sx,sy,z0,z1,col,caps=True):
+    """bar on a wall: like bx but without the hidden back; c centre, d along the wall, n outward"""
+    if sx<.01 or z1-z0<.005: return
+    c=np.asarray(c,float);a=c-d*sx/2+n*sy/2;b=c+d*sx/2+n*sy/2;e=-n*sy;h=z1-z0;P=[];U=[]
+    for p,q in((a,b),(a+e,a),(b,b+e)): P+=[(*p,z0),(*q,z0),(*q,z1),(*p,z1)];w=np.linalg.norm(q-p);U+=[(0,0),(w,0),(w,h),(0,h)]
+    if caps: P+=[(*a,z1),(*b,z1),(*(b+e),z1),(*(a+e),z1),(*(a+e),z0),(*(b+e),z0),(*b,z0),(*a,z0)];U+=[(0,0),(sx,0),(sx,sy),(0,sy)]*2
+    k=len(P)//4;M.add(mat,P,[f for i in range(k) for f in((4*i,4*i+1,4*i+2),(4*i,4*i+2,4*i+3))],U,col)
+def lancet(M,m,d,n,x,z,w,h,mat,col,o):
+    """flat pointed-arch panel on a wall; m wall point, x offset along d, o distance from the wall"""
+    k=w*.866;S=(.25,.5,.75);r=lambda t:-w/2+math.sqrt(max(w*w-(k*t)**2,0));y=z+h-k
+    pts=[(-w/2,z),(w/2,z),(w/2,y)]+[(r(t),y+k*t) for t in S]+[(0,z+h)]+[(-r(t),y+k*t) for t in S[::-1]]+[(-w/2,y)]
+    v,f=tri(Polygon(pts));M.add(mat,np.array([(*(m+d*(x+q[0])+n*o),q[1]) for q in v]),f,v,col)
 def beam(M,mat,p,q,w,col):
     """square bar between two 3d points (x,n,h)"""
     p,q=np.asarray(p,float),np.asarray(q,float);d=(q-p)/np.linalg.norm(q-p);a=np.cross(d,(0,0,1.));a=a/np.linalg.norm(a) if np.linalg.norm(a)>1e-3 else np.array([1.,0,0]);b=np.cross(d,a);c=[p+a*i*w/2+b*j*w/2 for i,j in((-1,-1),(1,-1),(1,1),(-1,1))]
@@ -25,9 +41,9 @@ def pavilion(s,M,p,G,h,hero,seed,planted=True):
                 lv=[(0,ht)] if ht<4.6 else [(0,3.3),(3.3,ht)]
                 for z0,z1 in lv: s.addwin((a+b)/2-o*.22,G+z0+.04,o,L-.04,z1-z0-.06,3 if i%3 else 6,(70,62,54),seed+i)
                 M.quad('granite',(*a,G-.5),(*b,G-.5),(*b,G+.05),(*a,G+.05),(120,118,114))
-            M.box('wood',a+o*.3,d,o,.11,.34,G-.3,G+ht+.1,OAK)
+            bx(M,'wood',a+o*.3,d,o,.11,.34,G-.3,G+ht+.1,OAK)
             if solid or i%2:
-                for k in(.33,.66): M.box('wood',a+(b-a)*k+o*.3,d,o,.07,.26,G-.3,G+ht+.1,tuple(c*R.uniform(.86,1.08) for c in OAK))
+                for k in(.33,.66): bx(M,'wood',a+(b-a)*k+o*.3,d,o,.07,.26,G-.3,G+ht+.1,tuple(c*R.uniform(.86,1.08) for c in OAK))
             if i%4==1 and not solid: 
                 z=ht*.5;beam(M,'wood',(*(a+o*.3),G+.2),(*(b+o*.3),G+ht),.09,OAK);beam(M,'wood',(*(b+o*.3),G+.2),(*(a+o*.3),G+ht),.09,OAK)
         else: M.quad('wood_w',(*a,G-.5),(*b,G-.5),(*b,G+h),(*a,G+h),OAK,[(0,0),(L,0),(L,h),(0,h)],uv1=[(0,0),(1,0),(1,1),(0,1)])
@@ -35,7 +51,7 @@ def pavilion(s,M,p,G,h,hero,seed,planted=True):
     for i in range(m):
         a,b=e[i],e[(i+1)%m];M.quad('steel',(*a,G+h-.45),(*b,G+h-.45),(*b,G+h+.12),(*a,G+h+.12),STEEL);M.quad('steel',(*b,G+h),(*a,G+h),(*a,G+h+.12),(*b,G+h+.12),STEEL)
         if hero and planted:
-            c=a+(np.array(p.centroid.coords[0])-a)*.06;M.box('metal',c,(1,0),(0,1),.04,.04,G+h,G+h+1.05,(150,154,156));b2=b+(np.array(p.centroid.coords[0])-b)*.06;beam(M,'metal',(*c,G+h+1.03),(*b2,G+h+1.03),.035,(150,154,156));beam(M,'metal',(*c,G+h+.55),(*b2,G+h+.55),.015,(150,154,156))
+            c=a+(np.array(p.centroid.coords[0])-a)*.06;bx(M,'metal',c,(1,0),(0,1),.04,.04,G+h,G+h+1.05,(150,154,156));b2=b+(np.array(p.centroid.coords[0])-b)*.06;beam(M,'metal',(*c,G+h+1.03),(*b2,G+h+1.03),.035,(150,154,156));beam(M,'metal',(*c,G+h+.55),(*b2,G+h+.55),.015,(150,154,156))
     M.flat('wood',ov,G+h-.45,(206,160,116),True);M.flat('grass',ov,G+h+.05,(235,240,215))
     if hero and planted:
         for w in(.55,.3): # hedge rings on the roof
@@ -64,22 +80,20 @@ def cathedral(s,b,M,hero):
         L=np.linalg.norm(e-a);d=(e-a)/L;n=np.array([d[1],-d[0]]);m=(a+e)/2
         if (m+n-np.array(tw[0].p.centroid.coords[0]))@n<0: n=-n
         west=n[0]<-.8
-        for z in(G+13,G+19.5,G+27,G+34.5): M.box('brick',m+n*.06,d,n,L+.3,.3,z,z+.35,BR)
-        def lancet(x,z,w,h,mat,col,o):
-            pts=[(-w/2,z),(w/2,z),(w/2,z+h-w*.866)]+[(-w/2+math.sqrt(max(w*w-(w*.866*t)**2,0)),z+h-w*.866*(1-t)) for t in(.25,.5,.75)]+[(0,z+h)]+[(w/2-math.sqrt(max(w*w-(w*.866*t)**2,0)),z+h-w*.866*(1-t)) for t in(.75,.5,.25)]+[(-w/2,z+h-w*.866)]
-            v,f=tri(Polygon(pts));P=np.array([(*(m+d*(x+q[0])+n*o),q[1]) for q in v]);M.add(mat,P,f,v,col);M.add(mat,P,np.asarray(f)[:,::-1],v,col)
-        for x in(-L*.27,0,L*.27): lancet(x,G+28.2,1.25,5.2,'brick',(150,88,66),.05);lancet(x,G+28.4,.85,4.6,'wood',(70,62,54),.09)
-        for x in(-L*.2,L*.2): lancet(x,G+20.6,1.5,5.2,'brick',(178,112,86),.05)
+        for z in(G+13,G+19.5,G+27,G+34.5): bx(M,'brick',m+n*.06,d,n,L+.3,.3,z,z+.35,BR)
+        for x in(-L*.27,0,L*.27): lancet(M,m,d,n,x,G+28.2,1.25,5.2,'brick',(150,88,66),.05);lancet(M,m,d,n,x,G+28.4,.85,4.6,'wood',(70,62,54),.09)
+        for x in(-L*.2,L*.2): lancet(M,m,d,n,x,G+20.6,1.5,5.2,'brick',(178,112,86),.05)
         if west:
-            for i,(w,h) in enumerate([(4.4,6.6),(3.8,6.1),(3.2,5.6)]): lancet(0,G-.1,w,h,'brick',[(150,86,64),(198,130,100),(140,80,60)][i],.1+i*.05)
-            lancet(0,G-.1,2.6,5.0,'wood',(84,58,40),.3);M.box('granite',m+n*.9,d,n,4.6,1.8,G-.5,G+.14,(190,186,178))
-            for x in(-.62,0,.62): M.box('metal',m+d*x+n*.33,d,n,.05,.04,G+.1,G+4,(40,36,32))
+            for i,(w,h) in enumerate([(4.4,6.6),(3.8,6.1),(3.2,5.6)]): lancet(M,m,d,n,0,G-.1,w,h,'brick',[(150,86,64),(198,130,100),(140,80,60)][i],.1+i*.05)
+            lancet(M,m,d,n,0,G-.1,2.6,5.0,'wood',(84,58,40),.3);bx(M,'granite',m+n*.9,d,n,4.6,1.8,G-.5,G+.14,(190,186,178))
+            for x in(-.62,0,.62): bx(M,'metal',m+d*x+n*.33,d,n,.05,.04,G+.1,G+4,(40,36,32))
 CUSTOM={MUSEUM:museum,CATH:cathedral}
 def override(b,parent):
     """fixed facts about single buildings, from photos with a free licence and general references"""
     pid=parent.id if parent else b.id
     if b.id==BIRTH or pid==BIRTH: b.parts=[];b.style='old';b.wm='plaster';b.wc=(232,188,98);b.L=1;b.fh=b.g=2.35;b.eave=2.6;b.rs='hipped';b.rm='tile';b.rc=(168,84,62);b.pitch=math.radians(50);b.rise=None;b.cfg=(2.3,1.25,1.0,.92,0,(186,190,184),.07);b.plain=True
-    if b.id==CHILD: b.style='timber';b.L=1;b.fh=b.g=2.3;b.eave=2.5;b.rs='gabled';b.rise=None;b.wm='plaster';b.wc=(226,196,120);b.rm='tile';b.rc=(168,84,62);b.plain=True
+    if b.id==CHILD: b.style='timber';b.L=1;b.fh=b.g=2.3;b.eave=2.5;b.rs='gabled';b.rise=None;b.wm='plaster';b.wc=(226,196,120);b.rm='tile';b.rc=(168,84,62);b.plain=True;b.beam=(46,36,31)
+    if b.name=='Odense Koncerthus': b.style='m70';b.wm='brick';b.wc=(168,110,86);b.beam=None # opened 1982; the register match was a small timber shed
     if pid==87551335:
         b.wc=(168,92,72);b.rc=b.rc if b.id!=pid else (90,94,104)
         if b.id in RAAD_OLD: b.raad=True;b.cfg=(3.4,1.7,2.9,1.1,8,(88,64,50),.32);b.L=max(2,round(b.eave/4.6));b.fh=b.g=(b.eave-.35)/b.L
