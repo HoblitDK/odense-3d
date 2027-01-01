@@ -60,7 +60,7 @@ class Gardens:
             if m: m.box(mat,(c[i]+c[i+1])/2,d[i],(-d[i][1],d[i][0]),L+.02,w,min(z[i],z[i+1])-.2,zz+h,col,'lrfb');m.box('granite',(c[i]+c[i+1])/2,d[i],(-d[i][1],d[i][0]),L+.04,w+.1,zz+h,zz+h+.06,cap,'lrfbt')
     def boards(s,l,h,col,kind=0):
         """wooden fence. kind 0: lying boards, 1: pickets, 2: closed board fence"""
-        s.solid(l.buffer(.1,cap_style='flat'));c,d,v,z=s.frame(l,1.9);dk=tuple(x*.82 for x in col)
+        s.solid(l.buffer(.1,cap_style='flat'));c,d,v,z=s.frame(l,2.4);dk=tuple(x*.82 for x in col)
         for i in range(len(c)):
             m=s.q(c[i]);e=d[min(i,len(d)-1)]
             if m: m.box('wood',c[i],e,(-e[1],e[0]),.09,.09,z[i]-.1,z[i]+h+.04,dk)

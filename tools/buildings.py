@@ -331,6 +331,14 @@ def split(p,depth=0):
     if not best: return [p]
     r=[q for q in polys(shapely.ops.split(p,LineString(best[1:]))) if q.area>1]
     return [s for q in r for s in split(q,depth+1)] if len(r)>1 else [p]
+def bend(P,a,d):
+    """points between a and d where the lowest roof plane changes"""
+    L=float(np.linalg.norm(d-a));t=set()
+    for i in range(len(P)):
+        for j in range(i):
+            f=[(P[i][0]-P[j][0])*q[0]+(P[i][1]-P[j][1])*q[1]+P[i][2]-P[j][2] for q in(a,d)]
+            if f[0]*f[1]<0: k=f[0]/(f[0]-f[1]);t.add(round(k,4)) if .02<k*L<L-.02 else None
+    return [a+(d-a)*k for k in sorted(t) if abs(sorted(p[0]*(a+(d-a)*k)[0]+p[1]*(a+(d-a)*k)[1]+p[2] for p in P)[0]-sorted(p[0]*(a+(d-a)*k)[0]+p[1]*(a+(d-a)*k)[1]+p[2] for p in P)[1])<.01]
 def roof_pieces(b,street):
     p=b.p
     if getattr(b,'unit',None) and b.rs=='gabled': return [(p,planes_for(p,'gabled',min(b.rise,7.5) if b.rise else None,b.pitch,b.unit['d']))]
@@ -496,16 +504,18 @@ class Builder:
                     v,f=tri(k);h=a*v[:,0]+bb*v[:,1]+c;sl=math.hypot(a,bb)
                     d=np.array([-a,-bb])/sl if sl>1e-6 else np.array([0,1.]);t=np.array([d[1],-d[0]]);uv=np.c_[v@t,-(v@d)*math.sqrt(1+sl*sl)]
                     mat=b.rm if sl<3 else b.wm
-                    M.add(mat,np.c_[v,E+h],f,uv,b.rc)
+                    M.add(mat,np.c_[v,E+h],f,uv if not getattr(b,'ty',None) else np.round(uv*(4 if mat=='felt' else 32))/(4 if mat=='felt' else 32),b.rc)
                     if hero and mat=='tile' and sl>.3 and k.area>12: s.patches(M,k,a,bb,c,E,d,t,b,r)
-                    if ov and hero: M.add('frame',np.c_[v,E+h-.14],f[:,::-1],v,(225,220,210))
-                if ov:
-                    c=np.array(g.exterior.coords);c=np.array(shapely.segmentize(LineString(c),1.5).coords) if hero else c
+                    if ov and hero: M.add('frame',np.c_[v,E+h-.14],f[:,::-1],v if not getattr(b,'ty',None) else v*0,(225,220,210))
+                if ov and (hero or not getattr(b,'ty',None)):
+                    c=np.array(g.exterior.coords);c=np.array(shapely.segmentize(LineString(c),1.5 if not getattr(b,'ty',None) else 9 if b.rs=='flat' else 60).coords) if hero else c
+                    if getattr(b,'ty',None) and len(P)>1: # only split where the roof bends
+                        c=np.array([q_ for a,d in zip(c,c[1:]) for q_ in [a]+bend(P,a,d)]+[c[-1]])
                     for a,d in zip(c,c[1:]):
                         ha,hd=E+hp(P,a),E+hp(P,d)
                         if b.p.buffer(-.02).contains(Point((a+d)/2)): continue
                         if len(pcs)>1 and getattr(b,'ty',None) and any(q2 is not q and hp(P2,(a+d)/2)>hp(P,(a+d)/2)+.12 and q2.distance(Point((a+d)/2))<ov+.02 for q2,P2 in pcs): continue # hidden behind a higher gable
-                        M.quad('frame' if hero else 'wood',(*a,ha-.15),(*d,hd-.15),(*d,hd),(*a,ha),(215,210,200) if b.style!='func' else (90,84,78))
+                        M.quad('frame' if hero else 'wood',(*a,ha-.15),(*d,hd-.15),(*d,hd),(*a,ha),(215,210,200) if b.style!='func' else (90,84,78),[(0,0)]*4 if getattr(b,'ty',None) else None)
             if getattr(b,'stack',False): cc=np.array(q.centroid.coords[0]);h=hp(P,cc);bx(M,'brick',cc,(1,0),(0,1),.8,.6,E+h-.8,E+h+.9,(165,92,70));bx(M,'brick',cc,(1,0),(0,1),.92,.72,E+h+.65,E+h+.78,(150,84,66))
             if getattr(b,'ty',None):
                 if hero: homes.roofbits(s,b,M,q,P,E,q.area>=max(k.area for k,_ in pcs)-.01,r)

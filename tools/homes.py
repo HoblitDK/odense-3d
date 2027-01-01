@@ -41,7 +41,7 @@ class Q:
     def flush(s,M):
         for mat,(P,C,U) in s.m.items():
             P=np.array(P,float);k=len(P);N=np.cross(P[:,1]-P[:,0],P[:,3]-P[:,0]);N/=np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9);i=np.arange(k)[:,None]*4
-            M.add(mat,P.reshape(-1,3),np.concatenate([i+(0,1,2),i+(0,2,3)],1).reshape(-1,3),(lambda k:np.round(np.array(U,float).reshape(-1,2)*k)/k)(8 if mat in('hedge','metal') else 32),np.repeat(np.array(C,float),4,0),np.repeat(N,4,0))
+            M.add(mat,P.reshape(-1,3),np.concatenate([i+(0,1,2),i+(0,2,3)],1).reshape(-1,3),(lambda k:np.round(np.array(U,float).reshape(-1,2)*k)/k)(0.001 if mat=='metal' else 4 if mat=='hedge' else 8 if mat in('granite','wood','concrete','asphalt2') else 4 if mat in('felt','gravel','soil','plaster') else 16 if mat=='slab' else 32),np.repeat(np.array(C,float),4,0),np.repeat(N,4,0))
         s.m={}
 # ---------- which type ----------
 def context(osm):
@@ -395,7 +395,7 @@ def wall(s,b,M,e,z0,E,top):
     # ---- plinth, cellar windows, bands
     pc=S['plc'];cut=sorted((o[0]-.02,o[1]+.02) for o in O if o[2]<F0+.3);x=0;ph=F0-.06 if S['pl']>.3 or ty in('industry','hall') else b.z+.12;cel=ty=='block30' and S['pl']>.8
     for x0,x1 in cut+[(L,L)]:
-        if x0-x>.06: rect('granite',x,x0,z0,ph,.035,pc);q.q('granite',pt(x,ph,.035),pt(x0,ph,.035),pt(x0,ph,0),pt(x,ph,0),pc)
+        if x0-x>.06: rect('granite',x,x0,z0,ph,.035,pc);S['pl']>.5 and q.q('granite',pt(x,ph,.035),pt(x0,ph,.035),pt(x0,ph,0),pt(x,ph,0),pc)
         x=max(x,x1)
     if cel: [s.addwin(a+d*((o[0]+o[1])/2)+n*.04,b.z+.28,n,.8,.42,TWO,fc,b.id) for o in O if F0<o[2]<F0+1 and gz((o[0]+o[1])/2)<b.z+.12 and o[1]-o[0]<2.6]
     if S['band'] and mat in('brick','plaster') and b.L>1 and ty not in BIG: [rect(mat if mat=='brick' else 'plaster',.0,L,F0+fh*fl-.1,F0+fh*fl+.05,.018,(226,214,190) if era=='villa' else S['dark']) for fl in range(1,b.L)]
@@ -425,7 +425,7 @@ def wall(s,b,M,e,z0,E,top):
             q.box('metal',u,v,(v[1],-v[0]),g,.05,z+.98,z+1.04,(90,92,94),'fbtu')
     # ---- gutter and downpipes
     if b.rs!='flat' and ty not in('allot',) and e.get('eav'):
-        ov=b.sp.get('ov',.28);y=E-ov*e.get('sl',0)-.08;q.box('metal',a+d*L/2+n*(ov+.06),d,n,L,.11,y,y+.11,(118,122,118),'ftub')
+        ov=b.sp.get('ov',.28);y=E-ov*e.get('sl',0)-.08;q.box('metal',a+d*L/2+n*(ov+.06),d,n,L,.11,y,y+.11,(118,122,118),'ftu')
         if L>4: q.box('metal',a+d*.22+n*.08,d,n,.08,.08,gz(.2),y,(118,122,118),'lrf')
     elif b.rs=='flat' and L>6: q.box('metal',a+d*.3+n*.06,d,n,.09,.09,gz(.3),top-.1,(110,112,112),'lrf')
     q.flush(M)
