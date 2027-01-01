@@ -2,7 +2,7 @@
 import sys,time,math,numpy as np,shapely
 from common import *
 from meshio import Mesh
-EXT=box(X0,N0,X1,N1)
+EXT=AREA;EXT_B=AREA.boundary;shapely.prepare(EXT_B)
 # Gartnerbyen: the height survey is from the last building phase. Steep cones of 1-2.4 m (about 45 degrees, some right on finished paths) are
 # heaps of soil, and the trench in front of the shops at Gartnertorvet is an open excavation: both are smoothed over. ESTIMATED
 def _gfix():
@@ -28,7 +28,7 @@ def width(t):
 class Ground:
     def __init__(g,osm):
         import pickle
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('osm.json'),raw('dtm_1m.npy'))]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'))]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
@@ -137,7 +137,8 @@ class Ground:
         x=np.atleast_1d(np.asarray(x,float));n=np.atleast_1d(np.asarray(n,float));z=dtm(x,n)
         if deck:
             for d in g.decks:
-                m=shapely.contains_xy(d['p'].buffer(.05),x,n)
+                if 'b' not in d: d['b']=d['p'].buffer(.05);shapely.prepare(d['b'])
+                a=d['b'].bounds;m=(x>a[0])&(x<a[2])&(n>a[1])&(n<a[3]);m[m]=shapely.contains_xy(d['b'],x[m],n[m])
                 if m.any(): s=np.clip((x[m]*d['d'][0]+n[m]*d['d'][1]-d['s0'])/(d['s1']-d['s0']),0,1);L=d['s1']-d['s0'];z[m]=d['h0']*(1-s)+d['h1']*s+np.sin(s*np.pi)*min(.35,L*.01)
         return z
     def mesh(g,tiles,detail):
@@ -191,7 +192,7 @@ class Ground:
             # exterior ccw: road on the left; outward normal to the right
             d=np.diff(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);nr=np.c_[d[:,1],-d[:,0]]
             vn=nr+np.roll(nr,1,0);vn=np.r_[vn,vn[:1]];vn/=np.maximum(np.linalg.norm(vn,axis=1,keepdims=True),.5)
-            o=c+vn*.14;z=g.h(c[:,0],c[:,1],True);edge=(abs(c[:,0]-X0)<.1)|(abs(c[:,0]-X1)<.1)|(abs(c[:,1]-N0)<.1)|(abs(c[:,1]-N1)<.1)
+            o=c+vn*.14;z=g.h(c[:,0],c[:,1],True);edge=shapely.distance(EXT_B,shapely.points(c))<.1
             s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c,axis=0),axis=1))]
             for i in range(len(c)-1):
                 if edge[i] and edge[i+1]: continue

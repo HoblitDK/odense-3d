@@ -70,7 +70,7 @@ def read_glz(path):
     for v in g['bufferViews']:
         if v.get('d'): a=o+v['byteOffset'];e=a+v['n'];d[a:e]=unpack(bytes(d[a:e]),v['d'])
     return bytes(d)
-def write_glb(path,groups,colors=None,quant=True):
+def write_glb(path,groups,colors=None,quant=True,tail=b''):
     """groups: {nodename: merged dict}"""
     bufs=[];views=[];acc=[];mats=[];mi={};nodes=[];meshes=[];off=0
     z=path.endswith('.glz')
@@ -109,4 +109,4 @@ def write_glb(path,groups,colors=None,quant=True):
     import gzip,io
     f=io.BytesIO()
     if 1: f.write(struct.pack('<III',0x46546C67,2,28+len(j)+len(b)));f.write(struct.pack('<II',len(j),0x4E4F534A)+j);f.write(struct.pack('<II',len(b),0x004E4942)+b)
-    d=f.getvalue();open(path,'wb').write(gzip.compress(d,7,mtime=0) if path.endswith('.glz') else d)
+    d=f.getvalue()+tail;open(path,'wb').write(gzip.compress(d,7,mtime=0) if path.endswith('.glz') else d)

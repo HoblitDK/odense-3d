@@ -6,7 +6,7 @@ import surfaces,buildings,props,ride,lod
 from surfaces import Ground,tkey,cells
 from buildings import Builder,protos
 from meshio import Mesh,write_glb
-OUT=os.path.join(ROOT,'web','data');NI,NJ=int(-(-(X1-X0)//TILE)),int(-(-(N1-N0)//TILE))
+OUT=os.path.join(ROOT,'web','data')
 COL={'glass':(.25,.32,.36),'frame':(1,1,1)}
 def setup():
     osm=load_osm();g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
@@ -46,33 +46,28 @@ def main():
         if rt[k-1]==rt[k+1]: del rt[k:k+2];k=max(1,k-1)
         else: k+=1
     route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
-    keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
+    keys=list(KEYS);cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
     ex=cf.ProcessPoolExecutor(n);RL=[(w['l'],list(w['l'].coords)) for w in g.ride];tb=lambda k:box(X0+k[0]*TILE-60,N0+k[1]*TILE-60,X0+(k[0]+1)*TILE+60,N0+(k[1]+1)*TILE+60);fut=[ex.submit(work,([k],route,[c for l,c in RL if l.intersects(tb(k))])) for k in keys]
     gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground');gl=lod.ground(g,keys);log('coarse ground')
     P=props.Props(osm,g,bd);P.run(gt);log('props '+str({k:len(v) for k,v in P.I.items()}))
     wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
-    for f in fut:
+    for f in fut: # same order as keys
         for k,(H,F,G,w,s,e) in f.result().items():
             for i,tb in e[:2]: print('ERR',i,tb[-400:])
-            errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp);size+=os.path.getsize(f'{OUT}/tiles/{fn}')
+            errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp,tail=np.array([(q[0],q[2],-q[1],q[3],-q[4],q[5],q[6],q[7],q[8]/255,q[9]/255,q[10]/255,q[11]) for q in w],np.float32).tobytes());size+=os.path.getsize(f'{OUT}/tiles/{fn}')
             a,b=lod.write(f'{OUT}/tiles/{k[0]}_{k[1]}.lod.glz',[gl[k].merged(),F,G]);ls[0]+=a;ls[1]+=b
             for q,m in enumerate(grp.values()): trs[q]+=sum(len(v[1]) for v in m.values())
-            wins[k]=w;signs+=s;tiles[f'{k[0]}_{k[1]}']={'hero':bool(H)}
+            wins[k]=w;signs+=s;tiles[f'{k[0]}_{k[1]}']=int(bool(H))
     log(f'tiles {size/1e6:.1f} MB, errors {errs}, tris ground/hero/far/base {trs}; distant copies {ls[0]/1e6:.1f} MB, {ls[1]} tris')
-    off=0;A=[]
-    for k in tiles:
-        i,j=map(int,k.split('_'));w=wins[i,j];tiles[k]['w']=[off,len(w)];off+=len(w)
-        for q in w: A.append((q[0],q[2],-q[1],q[3],-q[4],q[5],q[6],q[7],q[8]/255,q[9]/255,q[10]/255,q[11]))
-    open(OUT+'/windows.glz','wb').write(gzip.compress(np.array(A,np.float32).tobytes(),7,mtime=0));log(f'windows {len(A)}')
+    log(f'windows {sum(len(w) for w in wins.values())}')
     write_glb(OUT+'/windows.glb',{k:m.merged() for k,m in protos().items()},quant=False)
     # height grid, 2 m, cm
-    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hq=np.round(hz*100).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
+    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hz[shapely.distance(AREA,shapely.points(gx.ravel(),gn.ravel()))>12]=0;hq=np.diff(np.round(hz*100).astype(np.int16).reshape(gx.shape),axis=1,prepend=0).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
     # class map 0.5 m
     im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride])
-    im.save(OUT+'/class.png',optimize=True)
-    used=[t for _,t in bd.shops]
-    json.dump({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,
+    a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
+    W_=json.dumps({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t],
-        'water':[[round(z,2),[[round(x,1),round(-n,1)] for x,n in p.simplify(1).exterior.coords]] for p,z in g.waterlv]},open(OUT+'/world.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+        'water':[[round(z,2),[[round(x,1),round(-n,1)] for x,n in p.simplify(1).exterior.coords]] for p,z in g.waterlv]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))
     log('done');ex.shutdown()
 if __name__=='__main__': main()

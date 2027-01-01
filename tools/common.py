@@ -6,15 +6,29 @@ from pyproj import Transformer
 from scipy.ndimage import gaussian_filter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OE,ON=587000,6139800
-TILE=128
-# model extent, local metres (x east, n north)
-X0,X1,N0,N1=-1400,1400,-520,520
+# model extent, local metres (x east, n north); only the squares in area.py are built
+from area import TILE,X0,X1,N0,N1,NI,NJ,KEYS,AREA,AREA_IN,FULL,inside
 A_BOX=box(800,-240,1200,310)
 B_BOX=box(-1180,-360,-590,200)
 T=Transformer.from_crs(4326,25832,always_xy=True)
 def raw(p): return os.path.join(ROOT,'data','raw',p)
+OSM_SRC=['osm.json','big/osm0.json','big/osm1.json','big/osm2.json']
 def load_osm():
-    E=json.load(open(raw('osm.json'),encoding='utf8'))['elements'];out=[]
+    """all tagged map objects near the full area, from a prepared copy"""
+    import pickle;c=raw('big/osm.pkl');m=[os.path.getmtime(raw(f)) for f in OSM_SRC]
+    if os.path.exists(c):
+        k,o=pickle.load(open(c,'rb'))
+        if k==m: return o
+    o=read_osm();pickle.dump((m,o),open(c,'wb'));return o
+def read_osm():
+    E=[];seen=set();out=[];a,b,c,d=FULL.buffer(150).bounds
+    for f in OSM_SRC: # the first file wins, so the first version of the map keeps its shapes
+        for e in json.load(open(raw(f),encoding='utf8'))['elements']:
+            k=(e['type'],e['id'])
+            if k not in seen: seen.add(k);E.append(e)
+    def far(o):
+        g=[np.array([o['p']])] if 'p' in o else [o['g']] if 'g' in o else [m for _,m in o['m']]
+        return not any(q[:,0].max()>a and q[:,0].min()<c and q[:,1].max()>b and q[:,1].min()<d for q in g)
     for e in E:
         t=e.get('tags') or {}
         if not t: continue
@@ -27,7 +41,7 @@ def load_osm():
             o['g']=conv(e['geometry']);o['nd']=e['nodes']
         else:
             o['m']=[(m.get('role'),conv(m['geometry'])) for m in e.get('members',[]) if m.get('geometry') and len([q for q in m['geometry'] if q])>1]
-        out.append(o)
+        if not far(o): out.append(o)
     return out
 def poly_of(o):
     if 'g' in o:
@@ -47,9 +61,13 @@ def polys(g):
     if g is None or g.is_empty: return []
     if g.geom_type=='Polygon': return [g]
     return [q for q in getattr(g,'geoms',[]) for q in polys(q)]
-# terrain: grid starts at E585200,N6138900, 1 m
-_H=gaussian_filter(np.load(raw('dtm_1m.npy')).astype(np.float64),1.3)
-GX,GN=585200-OE,6138900-ON
+# terrain: grid starts at E584300,N6137450, 1 m
+GX,GN=584300-OE,6137450-ON
+def _terrain():
+    c=raw('big/dtm_smooth.npy')
+    if not os.path.exists(c): np.save(c,gaussian_filter(np.load(raw('big/dtm_1m.npy')).astype(np.float64),1.3).astype(np.float32))
+    return np.load(c)
+_H=_terrain()
 # The 2018-19 terrain survey caught the H.C. Andersen museum as a building site: smooth that plot over from its surroundings
 def _patch(H,x0,x1,n0,n1):
     i0,i1,j0,j1=x0-GX,x1-GX,n0-GN,n1-GN;S=H[j0:j1,i0:i1].copy()

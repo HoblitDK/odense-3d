@@ -36,7 +36,7 @@ def obb(p):
     return q.mean(0),unit(a),unit(b),np.linalg.norm(a),np.linalg.norm(b),p.area/max(r.area,.01)
 # ---------- attributes ----------
 def load(osm,ground):
-    F=json.load(open(raw('fbb_view_polygon_alle.json'),encoding='utf8'))['features'];D=json.load(open(raw('fbb_details.json'),encoding='utf8'));fp=[];fd=[]
+    F=json.load(open(raw('big/fbb_view_polygon_alle.json'),encoding='utf8'))['features'];D=json.load(open(raw('fbb_details.json'),encoding='utf8'));fp=[];fd=[]
     for f in F:
         d=D.get(str(f['properties']['bygningsid']))
         if not d: continue
@@ -48,7 +48,7 @@ def load(osm,ground):
         t=o['t']
         if o['type']=='node' or not('building' in t or 'building:part' in t) or t.get('building') in('no',): continue
         p=poly_of(o)
-        if p is None or not(X0+4<p.centroid.x<X1-4 and N0+4<p.centroid.y<N1-4): continue
+        if p is None or not inside(p.centroid.x,p.centroid.y): continue
         for k,q in enumerate(polys(p)):
             q=q.simplify(.06)
             if q.area<5 or q.geom_type!='Polygon': continue
@@ -170,7 +170,7 @@ TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5'
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
 def attrs(b,ground,parent=None):
     t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y)
-    b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and b.p.intersects(main_streets(ground))
+    b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and t.get('building') not in('shed','garage','garages','carport','greenhouse','roof') or b.p.intersects(main_streets(ground)) and a>25
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
     if b.zhi-b.z>1.5: b.z=float(np.percentile(z,25))
@@ -395,6 +395,7 @@ class Builder:
         if b.id in landmarks.CUSTOM: landmarks.CUSTOM[b.id](s,b,M,hero);return
         if gartner.build(s,b,M,hero): return
         if b.gart and hero: b.gb=[]
+        if b.t.get('building') in('roof','carport') and not b.parts: s.canopy(b,M,hero);return
         if b.parts and b.covered>.55:
             lo=b.p.difference(unary_union([k.p for k in b.parts]).buffer(.05))
             for k in b.parts: s.one(k,M,hero)
@@ -406,6 +407,19 @@ class Builder:
             if k.p.area<b.p.area: s.one(k,M,hero)
         s.one(b,M,hero)
         if b.gart and hero and b.sid in TREK: gartner.corners(s,b,M)
+    def canopy(s,b,M,hero):
+        """open roof on posts (platforms, petrol stations, covered yards)"""
+        p=b.p;o=obb(p);h=num(b.t.get('height')) or (4.1 if p.area>120 else 2.5);z=float(np.median(dtm(*shapely.get_coordinates(p).T)))+h;pale,dark=(206,206,200),(92,96,98)
+        M.flat('felt',p,z+.34,(88,90,92));M.flat('concrete',p,z,pale,True);c=np.array(shapely.geometry.polygon.orient(p,1).exterior.coords)
+        for a,d in zip(c,c[1:]):
+            L=np.linalg.norm(d-a)
+            if L>.05: M.quad('metal',(*a,z-.05),(*d,z-.05),(*d,z+.42),(*a,z+.42),dark,[(0,0),(L,0),(L,.47),(0,.47)])
+        if not o: return
+        rows=[0] if o[4]<11 else [-o[4]/2+2,o[4]/2-2];k=max(2,round(o[3]/9))
+        for i in range(k):
+            for r in rows:
+                q=o[0]+o[1]*((i+.5)/k-.5)*o[3]+o[2]*r
+                if p.buffer(.3).contains(Point(q)): g=float(dtm(*q));bx(M,'metal',q,o[1],o[2],.26,.26,g,z,dark);hero and bx(M,'metal',q,o[1],o[2],.3,min(o[4]*.7,5),z-.28,z,dark)
     def one(s,b,M,hero):
         r=rng(b.id+b.p.area.__int__());p=b.p;z0=b.z-.4 if b.minh==0 else b.z+b.minh;E=b.z+b.eave
         xy=np.array(p.exterior.coords);edges=[]

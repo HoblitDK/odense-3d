@@ -4,10 +4,10 @@ import io,sys,gzip,json,struct,concurrent.futures as cf,requests
 from common import *
 from PIL import Image,ImageDraw
 from scipy.ndimage import map_coordinates,gaussian_filter,zoom
-WX,WN0,WN1,G=3600,-2600,2500,20
+WX,WN0,WN1,G=3608,-2600,2504,16 # grid lines fall on the edges of the detailed squares
 OUT=os.path.join(ROOT,"web","data");rng=np.random.default_rng
 def terrain():
-    f=raw('wide/h.npy')
+    f=raw('wide/h16.npy')
     if os.path.exists(f): return np.load(f)
     xs=np.arange(-WX,WX+1,G);ns=np.arange(WN0,WN1+1,G);gx,gn=np.meshgrid(xs,ns);lo,la=Transformer.from_crs(25832,4326,always_xy=True).transform(gx+OE,gn+ON);Z=14;n=2**Z
     tx=(lo+180)/360*n;ty=(1-np.arcsinh(np.tan(np.radians(la)))/np.pi)/2*n;a,b,c,d=int(tx.min()),int(tx.max()),int(ty.min()),int(ty.max());M=np.zeros(((d-c+1)*512,(b-a+1)*512),np.float32)
@@ -52,11 +52,12 @@ def split(p,n=0):
 def main():
     H=terrain();hn,hw=H.shape;hf=lambda x,n:map_coordinates(H,[(np.asarray(n)-WN0)/G,(np.asarray(x)+WX)/G],order=1,mode='nearest')
     # the detailed terrain decides the heights along the seam
-    D=np.load(raw('dtm_1m.npy'))
+    D=np.load(raw('big/dtm_1m.npy'))
+    E1=AREA.buffer(1);shapely.prepare(E1)
     for i in range(hw):
         for j in range(hn):
             x,n=-WX+i*G,WN0+j*G
-            if X0<=x<=X1 and N0<=n<=N1: H[j,i]=D[int(n+ON-6138900),int(x+OE-585200)]
+            if E1.contains(Point(x,n)): H[j,i]=D[int(n-GN),int(x-GX)]
     E=load();S=2.5;SS=2;W_,H_=int(2*WX/S)*SS,int((WN1-WN0)/S)*SS;k=SS/S;im=Image.new('RGB',(W_,H_),(104,124,72));d=ImageDraw.Draw(im);R=np.random.default_rng(5)
     px=lambda c:[((x+WX)*k,(WN1-n)*k) for x,n in np.asarray(c)[:,:2]]
     def fill(p,col):
@@ -111,7 +112,7 @@ def main():
         for p in getattr(p,'geoms',[p]):
             if p.geom_type!='Polygon' or p.area<9: continue
             c=p.centroid
-            if X0+4<c.x<X1-4 and N0+4<c.y<N1-4 or abs(c.x)>WX-20 or not WN0+20<c.y<WN1-20: continue
+            if inside(c.x,c.y) or abs(c.x)>WX-20 or not WN0+20<c.y<WN1-20: continue
             q=Polygon(p.exterior).simplify(.35)
             if q.geom_type!='Polygon' or not q.is_valid or q.area<8: continue
             r=rng(o['id']);A=q.area;dc=math.hypot(c.x-900,c.y-60);lv=num(t.get('building:levels'));flat=b in('industrial','commercial','retail','warehouse','office','school','hospital','university','garages','garage','carport','greenhouse','sports_centre','supermarket') or A>900
@@ -141,7 +142,7 @@ def main():
             a=R.uniform(0,6.28);c=q.centroid;D_=math.sqrt(q.area)*.6+R.uniform(4,12);tr.append((c.x+D_*math.cos(a),c.y+D_*math.sin(a),R.uniform(4,10)))
     TR=np.array(tr);pts=shapely.points(TR[:,0],TR[:,1]);bad=np.zeros(len(TR),bool)
     for st in(bt,rt): bad[st.query(pts,predicate='within')[0]]=True
-    bad|=(abs(TR[:,0])>WX-30)|(TR[:,1]<WN0+30)|(TR[:,1]>WN1-30)|((TR[:,0]>X0-3)&(TR[:,0]<X1+3)&(TR[:,1]>N0-3)&(TR[:,1]<N1+3));TR=TR[~bad]
+    bad|=(abs(TR[:,0])>WX-30)|(TR[:,1]<WN0+30)|(TR[:,1]>WN1-30)|shapely.contains_xy(AREA.buffer(3),TR[:,0],TR[:,1]);TR=TR[~bad]
     im=im.resize((W_//SS,H_//SS),Image.LANCZOS);a=np.asarray(im,np.float32).copy();sh=np.asarray(fm.resize(im.size,Image.BILINEAR),np.float32)/255;a*=(1-.42*np.clip(gaussian_filter(sh,2.2)*1.5,0,1))[...,None];nz=sum(zoom(R.normal(size=(H_//SS//s+2,W_//SS//s+2)),s,order=1)[:H_//SS,:W_//SS]*w for s,w in((2,4),(9,5),(40,6)));a=np.clip(a+nz[...,None]*np.array([1,1,.7]),0,255).astype('uint8');Image.fromarray(a).save(OUT+'/wide.webp',quality=82,method=6)
     o=bytearray();h16=lambda v:int(round(v*100))
     o+=struct.pack('<8i',hw,hn,G,-WX,WN0,len(B),len(TR),hb.size[0]);o+=np.round(H*100).astype('<i2').tobytes();o+=np.asarray(hb).tobytes()
@@ -154,7 +155,7 @@ def main():
     # roads as strips with sharp edges
     rs=[];nr=0
     for w,g,c in roads:
-        L=LineString(g).simplify(.3).intersection(box(-WX+5,WN0+5,WX-5,WN1-5)).difference(box(X0,N0,X1,N1))
+        L=LineString(g).simplify(.3).intersection(box(-WX+5,WN0+5,WX-5,WN1-5)).difference(AREA)
         for l in getattr(L,'geoms',[L]):
             if l.geom_type!='LineString' or l.length<2: continue
             q=np.array(shapely.segmentize(l,18).coords)[:,:2];rs+=[len(q),int(w*10),int(c[0]>140)]+[int(v)&0xffff for v in np.round(q*5).ravel()];nr+=1

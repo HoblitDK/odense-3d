@@ -15,7 +15,7 @@ def gateways(osm,g,inside):
         t=o['t'];h=t.get('highway')
         if 'g' not in o or h not in W or h in SKIP or o['id'] in have or 'tunnel' not in t: continue
         l=LineString(o['g'])
-        if not box(X0+2,N0+2,X1-2,N1-2).contains(l): continue
+        if not AREA_IN.contains(l): continue
         why='private or indoor' if t.get('indoor')=='yes' or t.get('access') in('private','no') or t.get('foot')=='no' else f'underground, {l.length:.0f} m' if l.length>24 or t.get('tunnel')=='culvert' else 'an underpass, not through a house' if not inside(l) else 'leads only into a basement' if not(o['nd'][0] in nodes and o['nd'][-1] in nodes) else None
         if why: log.append(f'not ridden: way {o["id"]} ({h}) at {l.centroid.x:.0f},{l.centroid.y:.0f}: {why}');continue
         g.ways.append({'id':o['id'],'h':h,'w':min(width(t),3.2),'l':l,'t':{k:v for k,v in t.items() if k not in('layer','tunnel')},'br':False,'nd':o['nd'],'mat':SURF.get(t.get('surface'),'asphalt'),'gate':1});out.append(l)
@@ -106,7 +106,7 @@ class Clear:
 def lines(g,bd,cm):
     """ridden ways with their lines moved clear of obstacles. Returns ways (nd, c) and a log"""
     K=Clear(cm);use=collections.Counter(n for w in g.ways if w['h'] not in SKIP for n in set(w['nd']));mv={};out=[];log=[];new=0;nsh=0
-    inb=lambda p:abs(p[0])<X1-3 and abs(p[1])<N1-3
+    inb=lambda p:inside(p[0],p[1],3)
     for w in g.ways:
         if w['h'] in SKIP: continue
         for k,(n,c) in enumerate(zip(w['nd'],w['l'].coords)):

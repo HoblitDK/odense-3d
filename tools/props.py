@@ -20,7 +20,7 @@ class Props:
         s.rb=unary_union([l.buffer(2.1) for l,k,t in ground.rails if 'tunnel' not in t]);shapely.prepare(s.rb);s.solid=[];s.occ={};s.wl=[w['l'] for w in ground.ride];s.wt=STRtree(s.wl)
     def free(s,p,r=.4,road=True,water=True):
         P=Point(p)
-        if not(X0+2<p[0]<X1-2 and N0+2<p[1]<N1-2): return False
+        if not inside(p[0],p[1],2): return False
         if len(s.bt.query(P.buffer(r),predicate='intersects')): return False
         if road and s.road.intersects(P.buffer(r*.6)) or s.rb.intersects(P.buffer(.3)): return False
         if water and s.water.contains(P): return False
@@ -75,15 +75,16 @@ class Props:
                 for x in np.arange(max(a,X0),min(c,X1),st):
                     for y in np.arange(max(b,N0),min(d,N1),st):
                         q=(x+R.uniform(-.4,.4)*st,y+R.uniform(-.4,.4)*st)
-                        if p.contains(Point(q)) and s.free(q,.8 if wood else .4): 
+                        if inside(*q,2) and p.contains(Point(q)) and s.free(q,.8 if wood else .4): 
                             if wood: s.tree(q,sc=R.uniform(.7,1.3))
                             else: s.put('bush',q,R.random()*6.28,R.uniform(.7,1.3),R.randrange(3))
         # gardens: private trees and bushes around detached houses (estimated)
         for b in s.bld.bs:
-            if b.t.get('building') in('detached','house','allotment_house') and not b.core:
+            k=b.t.get('building')
+            if inside(*b.c,20) and not b.core and (k in('detached','house','allotment_house','terrace','semidetached_house') or k in('yes','residential','apartments') and 55<b.p.area<1500):
                 c=np.array(b.c)
-                for _ in range(3):
-                    q=c+np.array([R.uniform(-14,14),R.uniform(-14,14)])
+                for _ in range(3 if b.p.area<250 else 6):
+                    w_=8+.75*math.sqrt(b.p.area);q=c+np.array([R.uniform(-w_,w_),R.uniform(-w_,w_)])
                     if s.free(q,1.3): s.tree(q,sc=R.uniform(.3,.6)) if R.random()<.45 else s.put('bush',q,R.random()*6,R.uniform(.8,1.5),R.randrange(3))
     def near_ang(s,p,default=0):
         i=s.bld.wt.nearest(Point(p));l=s.bld.ways[i]['l'];a=l.project(Point(p));q=np.array(l.interpolate(a).coords[0]);r=np.array(l.interpolate(min(a+1,l.length)).coords[0])-np.array(l.interpolate(max(a-1,0)).coords[0]);v=q-np.array(p)
@@ -94,7 +95,7 @@ class Props:
             if p is None: 
                 if t.get('leisure')=='outdoor_seating' or t.get('amenity')=='bicycle_parking': p=tuple(o['g'].mean(0)) if 'g' in o else None
                 if p is None: continue
-            if not(X0+3<p[0]<X1-3 and N0+3<p[1]<N1-3): continue
+            if not inside(p[0],p[1],3): continue
             am,hw=t.get('amenity'),t.get('highway');al,fa,_=s.near_ang(p);di=num(t.get('direction'))
             inb=not s.free(p,.05,False)
             if inb and hw not in('crossing','traffic_signals'): continue
@@ -178,7 +179,7 @@ class Props:
         for o in s.osm:
             if 'p' not in o: continue
             t,p=o['t'],np.array(o['p']);hw=t.get('highway')
-            if not(X0+5<p[0]<X1-5 and N0+5<p[1]<N1-5): continue
+            if not inside(p[0],p[1],5): continue
             if hw in('crossing','traffic_signals','give_way','stop') or 'crossing' in t:
                 c=[(w,i) for w,i in nw.get(o['id'],[]) if w['h'] in DRIVE and w['h']!='service']
                 if not c: continue
@@ -242,7 +243,7 @@ class Props:
         for o in s.osm:
             b=o['t'].get('barrier')
             if b not in('hedge','fence','wall','retaining_wall') or 'g' not in o: continue
-            l=LineString(o['g']).intersection(box(X0+1,N0+1,X1-1,N1-1)).difference(big)
+            l=LineString(o['g']).intersection(AREA_IN).difference(big)
             for q in ([l] if l.geom_type=='LineString' else getattr(l,'geoms',[])):
                 if q.geom_type!='LineString' or q.length<.6: continue
                 h=num(o['t'].get('height'))
@@ -256,7 +257,7 @@ class Props:
         for o in s.osm: # steps
             if o['t'].get('highway')=='steps' and 'g' in o:
                 l=LineString(o['g']);w=num(o['t'].get('width'),2)
-                if not box(X0+5,N0+5,X1-5,N1-5).contains(l) or num(o['t'].get('layer'),0)<0: continue
+                if not AREA_IN.contains(l) or num(o['t'].get('layer'),0)<0: continue
                 z0,z1=s.g.h([l.coords[0][0],l.coords[-1][0]],[l.coords[0][1],l.coords[-1][1]],True);n=max(2,int(l.length/.38))
                 if abs(z1-z0)<.3: continue
                 for p,d,sd in along(l,.38):
@@ -268,7 +269,7 @@ class Props:
         for p in ps:
             if p is None: continue
             for q in polys(p):
-                if not box(X0+5,N0+5,X1-5,N1-5).contains(q): continue
+                if not AREA_IN.contains(q): continue
                 from buildings import obb
                 c,u,v,L,W,_=obb(q);shapely.prepare(q)
                 rows=[-W/2+2.6] if W<9 else [-W/2+2.6,W/2-2.6]+([0-2.6,2.6] if W>32 else [])

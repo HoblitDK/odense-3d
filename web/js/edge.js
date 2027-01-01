@@ -8,12 +8,12 @@ const wait=()=>new Promise(r=>setTimeout(r,6));
 export class Edge{
   async load(S,W){const[buf,tex]=await Promise.all([gz('data/wide.glz'),new THREE.TextureLoader().loadAsync('data/wide.webp')]),D=new DataView(buf);let o=0;const i4=()=>{const v=D.getInt32(o,true);o+=4;return v};
     const hw=i4(),hn=i4(),G=i4(),x0=i4(),n0=i4(),nb=i4(),nt=i4(),rw=i4(),H=new Int16Array(buf.slice(o,o+=hw*hn*2)),rh=Math.round((hn-1)*G/4),RH=new Uint8Array(buf.slice(o,o+=rw*rh));const nu=i4(),B=new Uint16Array(buf.slice(o,o+=nu*2)),T=new Int16Array(buf.slice(o,o+=nt*8)),nrd=i4(),RD=new Uint16Array(buf.slice(o+4)),sg=v=>v>32767?v-65536:v;
-    const x1=x0+(hw-1)*G,n1=n0+(hn-1)*G,E=[W.x0,W.x1,W.n0,W.n1];Object.assign(this,{x0,x1,n0,n1});this.ht=(x,z)=>{const u=Math.min(Math.max((x-x0)/G,0),hw-1.001),v=Math.min(Math.max((-z-n0)/G,0),hn-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*hw+i;return((H[k]*(1-a)+H[k+1]*a)*(1-b)+(H[k+hw]*(1-a)+H[k+hw+1]*a)*b)/100};
+    const x1=x0+(hw-1)*G,n1=n0+(hn-1)*G;Object.assign(this,{x0,x1,n0,n1});this.ht=(x,z)=>{const u=Math.min(Math.max((x-x0)/G,0),hw-1.001),v=Math.min(Math.max((-z-n0)/G,0),hn-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*hw+i;return((H[k]*(1-a)+H[k+1]*a)*(1-b)+(H[k+hw]*(1-a)+H[k+hw+1]*a)*b)/100};
     this.roof=(x,z)=>{const i=Math.floor((x-x0)/4),j=Math.floor((n1+z)/4);if(i<0||j<0||i>=rw||j>=rh)return-99;const h=RH[j*rw+i]/2.5;return h?this.ht(x,z)+h:-99};
     const g=this.g=new THREE.Group();S.add(g);
     // ground, with a hole where the detailed map lies and a skirt along the seam
     const P=new Float32Array((hw*hn)*3),V=new Float32Array(hw*hn*2),I=[];for(let j=0;j<hn;j++)for(let i=0;i<hw;i++){const k=j*hw+i;P.set([x0+i*G,H[k]/100,-(n0+j*G)],k*3);V.set([i/(hw-1),j/(hn-1)],k*2)}
-    const hole=(i,j)=>{const x=x0+(i+.5)*G,n=n0+(j+.5)*G;return x>E[0]&&x<E[1]&&n>E[2]&&n<E[3]};const p2=[...P],v2=[...V];
+    const hole=(i,j)=>{return W.at(x0+(i+.5)*G,-(n0+(j+.5)*G))>=0};const p2=[...P],v2=[...V];
     for(let j=0;j<hn-1;j++)for(let i=0;i<hw-1;i++){const a=j*hw+i,b=a+1,c=a+hw,d=c+1;if(!hole(i,j)){I.push(a,b,d,a,d,c);continue}for(const[di,dj,p,q]of[[-1,0,a,c],[1,0,b,d],[0,-1,a,b],[0,1,c,d]])if(!hole(i+di,j+dj)){const n=p2.length/3;for(const[k,dy]of[[p,.02],[q,.02],[p,-3],[q,-3]]){p2.push(P[k*3],P[k*3+1]+dy,P[k*3+2]);v2.push(V[k*2],V[k*2+1])}I.push(n,n+1,n+3,n,n+3,n+2)}}
     const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(p2,3));gg.setAttribute('uv',new THREE.Float32BufferAttribute(v2,2));gg.setIndex(I);gg.computeVertexNormals();this.roads(g,nrd,RD,sg,W);
     tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;const gm=new THREE.MeshStandardMaterial({map:tex,roughness:.96,side:THREE.DoubleSide});gm.onBeforeCompile=s=>{s.uniforms.uNight=U.night;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');

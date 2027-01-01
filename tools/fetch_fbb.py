@@ -2,10 +2,13 @@
 import json,re,html,time,concurrent.futures as cf,requests,os
 OUT='data/raw/fbb_details.json'
 done=json.load(open(OUT,encoding='utf8')) if os.path.exists(OUT) else {}
+import sys;sys.path.insert(0,'tools')
+from area import FULL
+from shapely.geometry import shape,Point
 ids={}
-for f in json.load(open('data/raw/fbb_view_polygon_alle.json',encoding='utf8'))['features']:
-    b=f['properties']['bygningsid'];x,y=f['geometry']['coordinates'][0][0][0]
-    if 585550<x<588350 and 6139350<y<6140350: ids[b]=min(abs(x-587960)+abs(y-6139900),abs(x-586100)+abs(y-6139800))
+for f in json.load(open('data/raw/big/fbb_view_polygon_alle.json',encoding='utf8'))['features']:
+    b=f['properties']['bygningsid'];p=shape(f['geometry']);c=p.centroid;q=Point(c.x-587000,c.y-6139800)
+    if p.area>38 and FULL.distance(q)<20: ids[b]=(q.x<0)*3000+(q.y<-780)*6000+q.distance(Point(600,400)) # sheds are left out
 todo=sorted((i for i in ids if str(i) not in done),key=ids.get)
 print(len(ids),'buildings,',len(todo),'to fetch',flush=True)
 s=requests.Session();s.headers['User-Agent']='odm-build/1.0'

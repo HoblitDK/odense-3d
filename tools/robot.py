@@ -1,5 +1,5 @@
 import sys,json,collections;sys.stdout.reconfigure(encoding='utf8');B=[];n=km=0
-for k in range(3):
+for k in range(6):
     t=open(f'{sys.argv[1]}/rob{k}.txt',encoding='utf8',errors='replace').read();l=[x for x in t.splitlines() if x.startswith('0 {')]
     if not l: print(k,t[:400]);continue
     d=json.loads(l[0][2:]);n+=d['n'];km+=d['km'];B+=d['bad'];print('part',k,d['n'],'ways',d['km'],'km',d['sec'],'s',len(d['bad']),'faults')
