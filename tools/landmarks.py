@@ -91,12 +91,14 @@ CUSTOM={MUSEUM:museum,CATH:cathedral}
 def override(b,parent):
     """fixed facts about single buildings, from photos with a free licence and general references"""
     pid=parent.id if parent else b.id
-    if b.id==BIRTH or pid==BIRTH: b.parts=[];b.style='old';b.wm='plaster';b.wc=(232,188,98);b.L=1;b.fh=b.g=2.35;b.eave=2.6;b.rs='hipped';b.rm='tile';b.rc=(168,84,62);b.pitch=math.radians(50);b.rise=None;b.cfg=(2.3,1.25,1.0,.92,0,(186,190,184),.07);b.plain=True
+    if b.id==BIRTH or pid==BIRTH: b.parts=[];b.style='old';b.wm='plaster';b.wc=(232,188,98);b.L=1;b.fh=b.g=2.35;b.eave=2.6;b.rs='pyramidal';b.stack=True;b.rm='tile';b.rc=(168,84,62);b.rise=4.4;b.p=shapely.geometry.polygon.orient(b.p.convex_hull.simplify(.3),1);b.cfg=(2.3,1.25,1.0,.92,0,(186,190,184),.07);b.plain=True
     if b.id==CHILD: b.style='timber';b.L=1;b.fh=b.g=2.3;b.eave=2.5;b.rs='gabled';b.rise=None;b.wm='plaster';b.wc=(226,196,120);b.rm='tile';b.rc=(168,84,62);b.plain=True;b.beam=(46,36,31)
+    if pid==124203875: b.style='b1900';b.wm='brick' if b.wm!='plaster' else b.wm;b.cfg=(3.0,1.15,1.75,.95,2,(240,238,230),.16);b.fac['win']=(240,238,230);b.fac['sur']=0 # the old monastery beside the cathedral: small paned windows (ESTIMATED), not modern bands
     if b.name=='Odense Koncerthus': b.style='m70';b.wm='brick';b.wc=(168,110,86);b.beam=None # opened 1982; the register match was a small timber shed
     if pid==87551335:
         b.wc=(168,92,72);b.rc=b.rc if b.id!=pid else (90,94,104)
-        if b.id in RAAD_OLD: b.raad=True;b.cfg=(3.4,1.7,2.9,1.1,8,(88,64,50),.32);b.L=max(2,round(b.eave/4.6));b.fh=b.g=(b.eave-.35)/b.L
+        if b.wm=='plaster': b.wm='brick'
+        if b.id in RAAD_OLD: b.raad=True;b.style='b1900';b.cfg=(3.4,1.7,2.9,1.1,8,(88,64,50),.32);b.L=max(2,round(b.eave/4.6));b.fh=b.g=(b.eave-.35)/b.L
     t=(parent or b).t
     if t.get('building') in('church','cathedral') and 'Domkirke' in str(t.get('name'))+str(t.get('alt_name'))+str(t.get('official_name')) or pid==CATH:
         if parent is None or t.get('building:material')!='copper' and b.t.get('building:material')!='copper': b.wm='brick';b.wc=(168,96,70)

@@ -164,7 +164,7 @@ def rowsplit(p,W,wt,AD,ADR,at,msz):
 MAIN={'Vestergade','Nedergade','Overgade','Kongensgade','Overstræde','Klingenberg','Jernbanegade','Albani Torv','Albanigade','Skulkenborg','Claus Bergs Gade','Gråbrødre Plads','Pantheonsgade'}
 def main_streets(g):
     """strip along the shopping streets where facades get real openings"""
-    if not hasattr(g,'mainst'): g.mainst=unary_union([w['l'].buffer(13) for w in g.ways if w['t'].get('name') in MAIN]).intersection(box(500,-420,1330,420));shapely.prepare(g.mainst)
+    if not hasattr(g,'mainst'): g.mainst=unary_union([w['l'].buffer(13) for w in g.ways if w['t'].get('name') in MAIN]).intersection(box(420,-420,1330,420));shapely.prepare(g.mainst)
     return g.mainst
 TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5','VESTERGADE59'}
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
@@ -461,13 +461,14 @@ class Builder:
                     mat=b.rm if sl<3 else b.wm
                     M.add(mat,np.c_[v,E+h],f,uv,b.rc)
                     if hero and mat=='tile' and sl>.3 and k.area>12: s.patches(M,k,a,bb,c,E,d,t,b,r)
-                    if ov and hero: M.add('wood',np.c_[v,E+h-.14],f[:,::-1],v,(225,220,210))
+                    if ov and hero: M.add('frame',np.c_[v,E+h-.14],f[:,::-1],v,(225,220,210))
                 if ov:
                     c=np.array(g.exterior.coords);c=np.array(shapely.segmentize(LineString(c),1.5).coords) if hero else c
                     for a,d in zip(c,c[1:]):
                         ha,hd=E+hp(P,a),E+hp(P,d)
                         if b.p.buffer(-.02).contains(Point((a+d)/2)): continue
-                        M.quad('wood',(*a,ha-.15),(*d,hd-.15),(*d,hd),(*a,ha),(215,210,200) if b.style!='func' else (90,84,78))
+                        M.quad('frame' if hero else 'wood',(*a,ha-.15),(*d,hd-.15),(*d,hd),(*a,ha),(215,210,200) if b.style!='func' else (90,84,78))
+            if getattr(b,'stack',False): cc=np.array(q.centroid.coords[0]);h=hp(P,cc);bx(M,'brick',cc,(1,0),(0,1),.8,.6,E+h-.8,E+h+.9,(165,92,70));bx(M,'brick',cc,(1,0),(0,1),.92,.72,E+h+.65,E+h+.78,(150,84,66))
             # ridge tiles, chimneys, dormers
             if len(P)>=2 and b.rs in('gabled','half-hipped','hipped') and not (b.part and b.minh>0) and b.style!='shed':
                 o=obb(q);v2=np.array([-P[0][0],-P[0][1]]);v2=unit(v2);ax=np.array([-v2[1],v2[0]]);c=np.array(q.centroid.coords[0]);qq=np.array(q.exterior.coords);lo,hi=(qq@ax).min(),(qq@ax).max();sl=math.hypot(P[0][0],P[0][1])
@@ -541,7 +542,7 @@ class Builder:
         if b.style=='gartner' and b.L<=3 and L>12: pass
         pt=lambda x,z,o=0:(*(a+d*x+n*o),z)
         nbtop=min([k.z+k.eave for k in e['nb']],default=None) if e['nb'] else None
-        e['eav']=True
+        e['eav']=True;e['sl']=0 if flat or not pcs or len(pcs[0][1])<2 else math.hypot(*pcs[0][1][0][:2])
         # gable/profile part above eave
         if not flat:
             ts={0,L}
@@ -558,11 +559,11 @@ class Builder:
                 for g in polys(poly):
                     v,f=tri(g);P3=np.array([pt(x,E+y) for x,y in v]);M.add(gm,P3,f,np.c_[v[:,0],v[:,1]+E],gc)
                 gh=max(hs)
-                if hero and not e['nb'] and gh>3 and b.minh==0 and not b.sacral and b.style not in('shed',):
+                if hero and not e['nb'] and gh>3 and b.minh==0 and not b.sacral and not getattr(b,'raad',False) and b.style not in('shed',):
                     tm=ts[hs.index(gh)];k=1 if gh<4.5 else 2
                     for x in([tm] if k==1 else [tm-1.1,tm+1.1]):
                         if .8<x<L-.8: s.addwin(a+d*x+n*.02,E+.7,n,.95,1.3,PANED if b.style in('old','timber') else DANNE if b.style=='b1900' else SQUARE,(244,242,236));bx(M,'granite',a+d*x+n*.04,d,n,1.15,.14,E+.62,E+.69,(200,196,188))
-                if hero and b.sacral and not e['nb'] and gh>2.2 and L>3: # blind pointed niches as on Gothic brick gables (ESTIMATED number and size)
+                if hero and (b.sacral or getattr(b,'raad',False)) and not e['nb'] and gh>2.2 and L>3: # blind pointed niches as on Gothic brick gables (ESTIMATED number and size)
                     k=5 if L>9 else 3;w=min(1.15,L*.5/k);dk=tuple(v*.74 for v in col)
                     for i in range(k):
                         x=ts[hs.index(gh)]+(i-(k-1)/2)*w*1.45;hh=min(np.interp(x-w/2,ts,hs),np.interp(x+w/2,ts,hs))-.55-.35
@@ -607,6 +608,12 @@ class Builder:
         gz=float(dtm(*(a+d*L/2+n*.5)))
         if b.minh>0 or st=='shed' or e['nb']: 
             q(0,L,z0,top)
+            if e['nb'] and nbtop is not None and st in('old','timber','b1900','func') and not b.sacral and b.minh==0 and L>3: # rear windows that look out over a lower neighbour
+                m=max(1,round(L/3))
+                for fl in range(b.L):
+                    zz=G+(b.g+b.fh*(fl-1) if fl else 0)+.85
+                    if zz>nbtop+.35 and zz+1.35<E-.1:
+                        for k in range(m): s.addwin(a+d*(L*(k+.5)/m)+n*.02,zz,n,1.05,1.35,PANED if st in('old','timber') else DANNE,(240,238,230),b.id)
             if st=='shed' and L>2.2 and front: s.addwin(a+d*L*.5+n*.02,G+.1,n,min(2.4,L-.6),2.05,GARAGE,(225,222,214))
             return
         cfg={ # bay, win w, win h, sill, type, frame, recess
@@ -716,10 +723,12 @@ class Builder:
         if st in('b1900','old') and not raad:
             cm='plaster' if mat=='plaster' or fac['light'] and fac['sur']==2 else mat;cc=tuple(min(255,v*1.1+10) for v in col) if mat=='plaster' else fac['light'] if cm=='plaster' else tuple(v*.9 for v in col)
             if e['eav']:
+                E0=E;E=E-(.23*e.get('sl',0)+.13 if e.get('sl') else 0) # stay below the roof, which comes down over the wall
                 trim(M,cm,a+d*L/2+n*.07,d,n,L,.16,E-.36,E-.2,cc);trim(M,cm,a+d*L/2+n*.11,d,n,L,.24,E-.2,E-.02,cc)
                 if fac['dent'] and front and st=='b1900':
                     m=int(L/.34)
-                    for k in range(m): trim(M,cm,a+d*(L*(k+.5)/m)+n*.06,d,n,.15,.12,E-.52,E-.36,cc,False)
+                    for k in range(m): trim(M,cm,a+d*(L*(k+.5)/m)+n*.06,d,n,.15,.12,E-.49,E-.36,cc,False)
+                E=E0
             if b.L>1 and st=='b1900': # string courses
                 for fl in range(1,b.L):
                     z=G+b.g+b.fh*(fl-1)
@@ -764,14 +773,14 @@ class Builder:
                     far=min([abs((k[0] if sg>0 else k[1])-x) for k in H]+[1.6])-.16
                     if far>.45: x1=x+sg*min(far,1.1);o=.032;P4=[pt(x,z1_-.5,o),pt(x+sg*.17,z1_-.5,o),pt(x1,z0_+.12,o),pt(x1-sg*.17,z0_+.12,o)];M.quad('wood',*(P4[::-1] if sg>0 else P4),bm)
         if b.rs!='flat' and st!='timber':
-            bx(M,'metal',a+d*L/2+n*.345,d,n,L,.12,E-.17,E-.07,(112,116,112),True) if e['eav'] else None
-            if L>4 and e['eav'] and not(un and not front): bx(M,'metal',a+d*.25+n*.1,d,n,.09,.09,gz,E-.25,(112,116,112))
+            bx(M,'metal',a+d*L/2+n*.34,d,n,L,.12,E-.28*e.get('sl',0)-.1,E-.28*e.get('sl',0)+.02,(112,116,112),True) if e['eav'] else None
+            if L>4 and e['eav'] and not(un and not front): bx(M,'metal',a+d*.25+n*.1,d,n,.09,.09,gz,E-.28*e.get('sl',0)-.1,(112,116,112))
         if shop:
             bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(b.g-.52,3.1)
             trim(M,'metal',a+d*L/2+n*.05,d,n,L-.3,.12,yb,yb+.44,bc);trim(M,'metal',a+d*L/2+n*.08,d,n,L-.24,.2,yb+.44,yb+.5,bc)
             if st in('old','b1900'): # timber shopfront: posts between the panes, panel below
                 xs=[0.2]+[L*k/nb for k in range(1,nb)]+[L-.2]
-                for x in xs: trim(M,'wood',a+d*x+n*.05,d,n,.22,.1,gz-.2,yb,bc,False)
+                for x in xs: trim(M,'frame',a+d*x+n*.05,d,n,.22,.1,gz-.2,yb,bc,False)
             used=[]
             for t,x in shops[:6]:
                 x=min(max(x,1.6),L-1.6) if L>3.4 else L/2

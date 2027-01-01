@@ -10,6 +10,7 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 const SHOP=`
 vec3 spal(float h){vec3 c=.44+.26*cos(6.2832*(h+vec3(.0,.10,.22)));return mix(vec3(dot(c,vec3(.33))),c,.5)*(.55+.75*fract(h*7.7));}
 vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
+  r=floor(r*500.+.5)/500.; // the value arrives interpolated: without this the hashes below flicker
   float px=length(fwidth(p))*.7+1e-4,far=smoothstep(.03,.10,px),D=kd>3.5?4.2:3.1;em=vec3(0.);
   vec3 wall=mix(mix(vec3(.60,.53,.43),vec3(.50,.49,.47),step(.5,fract(r*7.))),vec3(.66,.66,.63),step(2.5,kd)*step(kd,3.5)),wood=mix(vec3(.42,.29,.18),vec3(.24,.17,.12),fract(r*5.));
   float H=S.y+.3,tc=o.y>1e-4?(H-p.y)/o.y:1e3,tf=o.y<-1e-4?(-.2-p.y)/o.y:1e3;vec3 c;float lit=1.;
@@ -54,7 +55,6 @@ function patch(m,o={}){
     Object.assign(s.uniforms,{uTime:U.time,uNight:U.night,uWet:U.wet,uLit:U.lit});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;${o.inst?'attribute vec4 iw;attribute vec2 is2;varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}`)
       .replace('#include <project_vertex>',`#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);${o.inst?'vI=iw;vQ=uv;vS=is2;':''}${o.win?'vB=uv1;':''}`);
-    if(o.wall)s.vertexShader=s.vertexShader.replace('#include <shadowmap_vertex>',THREE.ShaderChunk.shadowmap_vertex.replaceAll('.shadowNormalBias','.shadowNormalBias*2.6')); // stops vertical shadow stripes on walls that the sun only grazes
     if(o.win)s.vertexShader=s.vertexShader.replace('#include <uv_pars_vertex>','#include <uv_pars_vertex>\n#ifndef USE_UV1\nattribute vec2 uv1;\n#endif');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;uniform float uTime,uNight,uWet,uLit;${o.inst?'varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}${NOISE}${o.inst?SHOP:''}`);
     if(o.macro)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -73,7 +73,7 @@ function patch(m,o={}){
     if(o.inst)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       // glass with a cheap room behind it
       vec3 wem=vec3(0.);{vec3 V=normalize(vW-cameraPosition);vec3 N=normalize(vI.xyz);vec3 X=vec3(N.z,0.,-N.x);float vz=max(-dot(V,N),.12);vec2 o=vec2(dot(V,X),V.y)/vz;vec2 p=(vQ-vec2(.0,.0))*vS;p.x*=1.;
-      if(vI.w>=1.){vec3 day;diffuseColor.rgb=shop(p,o,vS,floor(vI.w+.001)-1.,fract(vI.w),day);wem=day*(.22+1.1*uNight*step(.12,fract(vI.w*7.1)));}
+      if(vI.w>=1.){vec3 day;diffuseColor.rgb=shop(p,o,vS,floor(vI.w+.001)-1.,fract(vI.w),day);wem=day*mix(vec3(1.),vec3(1.,.84,.62),uNight)*(.42+.55*uNight*step(.12,fract(vI.w*7.1)));}
       else{float dep=1.9;vec2 b=p+o*dep;float r=vI.w;float cur=smoothstep(.34,.3,min(vQ.x,1.-vQ.x)*(1.3+r));
       vec3 room=mix(vec3(.20,.17,.14),vec3(.30,.29,.27),fract(r*7.3));float fl=step(b.y,-.35),ce=step(vS.y+.45,b.y);room*=mix(1.,.45,fl)*mix(1.,1.5,ce);room*=.55+.45*vn(b*1.6+r*40.);
       vec3 ct=mix(vec3(.62,.6,.56),vec3(.5,.45,.38),fract(r*13.));float cv=fract(r*3.7)<.35?0.:cur;
