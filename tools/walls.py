@@ -72,7 +72,12 @@ def openings(A,eave):
     # second way: upright edges (window sides and bars). Shadow lines, plinths and light that changes down the wall have none
     X=nd.gaussian_filter(B,(1.3,.7,0));E=np.abs(X[:,2:]-X[:,:-2]).max(2)/np.maximum(nd.gaussian_filter(L,4)[:,1:-1],25);E=np.pad(E,((0,0),(1,1)));bad=nd.binary_dilation(~k,np.ones((5,5)));E[bad]=0
     E=nd.grey_opening(nd.grey_closing(E,(5,9)),(4,5));v=E[use];te=float(np.clip(.45*np.percentile(v,88),max(.035,1.5*np.percentile(v,25)),.2));e=_find(E,te,use,h,w)
-    O=e[0] if _like(e[0])>1.15*_like(a[0])+.3 else a[0];I=e[1] if O is e[0] else a[1]
+    D=np.linalg.norm(G-med,axis=2);D[~use]=np.nan # gaps between dark windows have upright edges too: the find must differ more from the wall than what is beside it
+    def real(q):
+        p,y,W,H,v=q;i=np.nanmean(D[y:y+H,p:p+W]);o=np.r_[D[y:y+H,max(0,p-5):max(0,p-1)].ravel(),D[y:y+H,p+W+1:p+W+5].ravel()];return not np.isfinite(o).any() or i>1.12*np.nanmean(o)
+    eo=[q for q in e[0] if real(q)];eo=eo if len(eo)>.7*len(e[0]) else [];la=_like(a[0])
+    O,I=(eo,e[1]) if la<2.2 and _like(eo)>1.15*la+.5 or la<4 and _like(eo)>1.8*la else a
+    if O and np.median([L[y+1:y+H-1,p+1:p+W-1].mean()/ref*np.median(g[y:y+H]) for p,y,W,H,v in O])>1.04 and np.median([L[y+1:y+H-1,p+1:p+W-1].std()/max(L[y:y+H,p:p+W].mean(),1) for p,y,W,H,v in O])<.1: return med,[[0,9,.1,.1,0]],cover # light and even: wall between wide dark windows, not windows
     return _finish(O,I,h,w,med,cover)
 def _like(O):
     """how much finds look like a house front: several alike in a row"""
@@ -155,9 +160,17 @@ def measure(b,edges):
         if m is None: continue
         O[key(a,c)]=dict(col=[round(float(v),1) for v in m],sun=sunny(V[0][4]),open=R,cover=round(cv,2),n=len(V),L=round(L,2),top=round(top,2));O[key(a,c)]['_A']=A
     return O
+def _some(L):
+    class H: pass
+    o={}
+    for z,e in L:
+        b=H();b.z=z
+        for k,r in measure(b,e).items(): r.pop('_A');o[k]=r
+    return o
 def sunny(o): return bool(o[0]*math.sin(math.radians(165))+o[1]*math.cos(math.radians(165))>.12) # 21 March, 11-12 o'clock
 def key(a,c): return tuple(round(float(v),1) for v in(*a,*c))
 def edges(bd,b):
+    import buildings
     c=np.array(b.p.exterior.coords);c=c if b.p.exterior.is_ccw else c[::-1];o=[]
     for a,e in zip(c,c[1:]):
         for p,q in bd.runs(b,a,e):
@@ -165,7 +178,7 @@ def edges(bd,b):
             if L<2.2: continue
             d=(q-p)/L;n=np.array([d[1],-d[0]])
             if bd.neighbour(b,(p+q)/2+n*.35): continue
-            o.append((p,q,b.eave))
+            up=buildings.lift(b,buildings.roof_pieces(b,None),p,q) if b.rs!='flat' and getattr(b,'meas',None) else 0;o.append((p,q,b.eave+(up if up>=1.3 else 0)))
     return o
 _D=None
 def data():
@@ -178,7 +191,7 @@ def tidy(r):
     mid=[o for o in O if not edge(o)];O=mid+[o for o in O if edge(o) and sum(abs(o[1]-q[1])<.25 and abs(o[2]-q[2])<.35*q[2] for q in mid)>1]
     O+=[[o[0],o[1],o[2]-.15,o[3],o[4]] for o in r['open'] if o not in O and o[1]<.5 and 1.6<o[3]<2.8 and .8<o[2]<1.7 and .4<o[0]<L-.4]
     door=[o for o in O if o[1]<.5 and .75<o[2]<2.9 and o[3]>=1.55];win=[o for o in O if o not in door]
-    if not win and not door: return [] if r['cover']>.85 and not r['open'] and (r['sun'] or L<7) else None
+    if not win and not door: return [] if r['cover']>.85 and not r['open'] and (r['sun'] or L<3.5) else None
     if r['cover']<.6: return None
     rows=[]
     for o in sorted(win,key=lambda o:-o[4]*o[2]):
@@ -195,6 +208,10 @@ def tidy(r):
     n=sum(len(q[2]) for q in R)
     if n<(1 if L<5 or door else 2): return None
     if L>9 and n*3.9<L*max(1,len(R)*.6) and not r['sun']: return None
+    if R and not r['sun']:
+        big=max(R,key=lambda q:len(q[2]));g=np.diff([o[0] for o in big[2]])
+        if len(big[2])<3 and L>5.5 or any(h<.75 or o[1]>3 for z,h,q in R for o in q) or len(g)>1 and g.max()>3.4*np.median(g): return None
+    if len(door)>2: return None
     R.sort();D=sorted((o[0],min(o[2],1.9),1) for o in door)
     if D:
         if R and R[0][0]<2.1: R[0]=(R[0][0],R[0][1],sorted([w for w in R[0][2] if all(abs(w[0]-d[0])>(w[1]+d[1])/2+.05 for d in D)]+D))
@@ -219,7 +236,7 @@ def dress(b,ks):
             if l>188 or l>150 and red<1.3: b.wm='plaster'
             elif red>1.5 and l<165: b.wm='brick'
         b.wc=c;b.seenwall=True
-    Z=sorted(z+h/2 for q in b.wrec.values() if q for z,h,w in q if sum(1 for o in w if not o[2])>1);B=[]
+    Z=sorted(z+h/2 for k,q in b.wrec.items() if q and R[k]['top']<b.eave+.6 for z,h,w in q if sum(1 for o in w if not o[2])>1);B=[]
     for z in Z:
         if B and z-B[-1][-1]<1.1: B[-1].append(z)
         else: B.append([z])
@@ -235,10 +252,20 @@ if __name__=='__main__':
     from shapely.geometry import box
     x0,n0,x1,n1=map(float,sys.argv[1:5]);osm,g,bd=build.setup();t=time.time();D=pickle.load(open(FILE,'rb')) if os.path.exists(FILE) else {};S=[];n=0;B=[b for b in bd.bs if box(x0,n0,x1,n1).contains(b.p.centroid) and b.eave>2 and b.p.area>20]
     D={k:v for k,v in D.items()}
-    for b in B:
-        for k,r in measure(b,edges(bd,b)).items():
-            A=r.pop('_A');D[k]=r;n+=1
-            if len(sys.argv)>5: S.append((A,r))
+    jobs=int(os.environ.get('ODM_JOBS',1));ds=sorted(((b,edges(bd,b)) for b in B),key=lambda q:(q[0].p.centroid.x//150,q[0].p.centroid.y))
+    if jobs>1 and len(B)>60:
+        from multiprocessing import Pool
+        class H: pass
+        L=[(b.z,[(a,c,t) for a,c,t in e]) for b,e in ds];L=[L[i:i+25] for i in range(0,len(L),25)]
+        with Pool(jobs) as P:
+            for i,q in enumerate(P.imap_unordered(_some,L)):
+                D.update(q);n+=len(q)
+                if i%20==19: print(i+1,'of',len(L),round(time.time()-t),'s',flush=True);pickle.dump(D,open(FILE,'wb'))
+    else:
+        for b,e in ds:
+            for k,r in measure(b,e).items():
+                A=r.pop('_A');D[k]=r;n+=1
+                if len(sys.argv)>5: S.append((A,r))
     pickle.dump(D,open(FILE,'wb'));print(len(B),'houses',n,'walls',round(time.time()-t,1),'s')
     if S:
         from PIL import Image,ImageDraw

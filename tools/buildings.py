@@ -140,6 +140,16 @@ def photo_walls(bd):
     for b in bd.bs:
         if getattr(b,'geo',0) and not b.parts and not b.gart and not b.sacral and b.id not in landmarks.CUSTOM:
             walls.dress(b,[walls.key(p,q) for p,q,_ in walls.edges(bd,b)]);n+=bool(getattr(b,'wrec',None))
+    # a house of unknown age with a steep roof, standing among old houses, is an old house
+    OLD=('old','timber','b1900');ch=[]
+    def agefree(b): # no year, or a year that cannot be right: a picture from before it already shows the house
+        d=str((getattr(b,'fact',None) or {}).get('date') or '')[:4];return b.year is None or d.isdigit() and int(d)<b.year or b.year>2010 and b.p.area<60
+    for b in bd.bs:
+        if b.style in('new','m70','func') and agefree(b) and not b.gart and getattr(b,'geo',0) and b.rs!='flat' and b.p.area<260 and not getattr(b,'ty',None) and not b.parts:
+            q=[bd.bs[i] for i in bd.tree.query(b.p.buffer(14)) if bd.bs[i] is not b and bd.bs[i].style!='shed' and bd.bs[i].p.area>25]
+            if len(q)>2 and sum(k.style in OLD for k in q)>.6*len(q): ch.append((b,'old' if sum(k.style!='b1900' for k in q if k.style in OLD)*2>=sum(k.style in OLD for k in q) else 'b1900'))
+    for b,k in ch: b.style=k
+    print('old among old',len(ch))
     print('houses with measured walls',n)
 def register(D):
     """building register by address: only main buildings (number 1, no sheds)"""
@@ -466,6 +476,13 @@ def steps(M,b,pcs,E):
                         e,f=a+u*s,a+u*t;h0,h1=hp(P,e),hp(P,f);k0,k1=hp(Q,e),hp(Q,f)
                         if max(h0-k0,h1-k1)<.12: continue
                         k0,k1=min(k0,h0),min(k1,h1);M.quad(b.wm,(*e,E+k0),(*f,E+k1),(*f,E+h1),(*e,E+h0),b.wc,[(s,E+k0),(t,E+k1),(t,E+h1),(s,E+h0)])
+def lift(b,pcs,a,c):
+    """how much higher than the lowest eave the roof meets this wall, all along it"""
+    if not getattr(b,'meas',None): return 0
+    d=c-a;v=[]
+    for t in np.linspace(.04,.96,7):
+        x=a+d*t;v.append(max([max(0,hp(P,x)) for q,P in pcs if q.distance(Point(x))<.15] or [0]))
+    return float(min(v))
 class Builder:
     def __init__(s,osm,ground):
         s.bs=load(osm,ground);s.tree=STRtree([b.p for b in s.bs]);s.win=[];s.signs=[];s.g=ground
@@ -560,7 +577,13 @@ class Builder:
         flat=b.rs=='flat' ;ov=0 if flat or b.part and b.minh>0 else .07 if getattr(b,'meas',None) else .28 if b.rs!='multi' else .1 # measured outlines are the edge of the roof
         s.roof(b,M,pcs,E,ov,oth,flat,hero,r)
         H=lambda x:max([max(0,hp(P,x)) for q,P in pcs if q.distance(Point(x))<.12] or [0])
-        for i,e in enumerate(edges): s.wall(b,M,e,i,z0,E,H,pcs,hero,r,flat)
+        import walls
+        for i,e in enumerate(edges):
+            up=lift(b,pcs,e['a'],e['b']) if hero and not flat and not e['nb'] and not getattr(b,'ty',None) and not b.sacral and not b.gart and b.style not in('shed','gartner') and b.minh==0 and e['L']>2.2 else 0
+            if up<1.3: s.wall(b,M,e,i,z0,E,H,pcs,hero,r,flat);continue
+            keep=b.L,b.g,b.fh;T=b.eave+up;w=walls.rows(b,e['a'],e['b']);m=[z+h/2 for z,h,_ in w or []] # this side of the house is taller than its lowest eave
+            b.L=len(m) if len(m)>1 or m and T<4 else max(1,round(T/max(2.5,min(3.3,b.fh))));b.g=(m[0]+m[1])/2+.1 if len(m)>1 else T/b.L;b.fh=(T-b.g)/max(1,b.L-1) if b.L>1 else T
+            s.wall(b,M,e,i,z0,E+up,lambda x:max(0,H(x)-up),pcs,hero,r,flat);b.L,b.g,b.fh=keep
         for ring in p.interiors:
             q=np.array(ring.coords)
             if ring.is_ccw: q=q[::-1]
