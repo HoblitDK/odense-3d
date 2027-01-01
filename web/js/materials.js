@@ -75,7 +75,7 @@ function patch(m,o={}){
       float sh=smoothstep(.55,1.,q.y)*.5+smoothstep(.7,1.,-q.x)*.25;
       vec3 gl=mix(vec3(.035,.045,.055),vec3(.16,.2,.24),h21(id+floor(vW.xz*.05)));gl=mix(gl,vec3(.72,.72,.69),fr);gl*=1.-sh;
       diffuseColor.rgb=mix(diffuseColor.rgb,gl,inn);wg=inn*(1.-fr);
-      float r=h21(id*1.7+floor(vW.xz*.037));wem=step(r,uLit*.55)*vec3(1.,.72,.4)*(.35+.9*h21(id+3.))*uNight*wg*1.1;}`)
+      float r=h21(id*1.7+floor(vW.xz*.037));wem=step(r,uLit*.55)*vec3(1.,.72,.4)*(.35+.9*h21(id+3.))*uNight*wg*.5;}`)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.12,wg);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,normalize(vNormal)*(gl_FrontFacing?1.:-1.),wg));').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
     if(o.inst)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       // glass with a cheap room behind it
@@ -102,7 +102,7 @@ const AS=`{float n1=vn(vW.xz*.045+3.),n2_=vn(vW.xz*.31+11.),fw=exp(-length(vW-ca
  float pat=step(.72,ph)*(1.-smoothstep(.98,1.0,pq)),seam=step(.72,ph)*smoothstep(.96,.99,pq)*(1.-smoothstep(1.,1.035,pq));
  float ck=abs(vn(vW.xz*.55)+.45*vn(vW.xz*2.3+5.)-.72),cr=(1.-smoothstep(.0,.014,ck))*smoothstep(.5,.62,vn(vW.xz*.07+20.))*fw;
  float st=smoothstep(.68,.86,vn(vW.xz*.62+31.))*.16+smoothstep(.72,.8,vn(vW.xz*2.1+9.))*.1*fw;
- diffuseColor.rgb*=(.9+.24*n1)*(1.-.16*pat)*(1.-.45*seam*fw)*(1.-.5*cr)*(1.-st);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.04,.93),smoothstep(.45,.8,n2_));}`,SL=`{float fw=exp(-length(vW-cameraPosition)*.045),n1=vn(vW.xz*.06+3.);float st=smoothstep(.6,.85,vn(vW.xz*.55+41.))*.2+smoothstep(.66,.8,vn(vW.xz*1.9+9.))*.12;
+ diffuseColor.rgb*=(.9+.24*n1)*(1.-.16*pat)*(1.-.45*seam*fw)*(1.-.22*cr)*(1.-st);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.04,.93),smoothstep(.45,.8,n2_));}`,SL=`{float fw=exp(-length(vW-cameraPosition)*.045),n1=vn(vW.xz*.06+3.);float st=smoothstep(.6,.85,vn(vW.xz*.55+41.))*.2+smoothstep(.66,.8,vn(vW.xz*1.9+9.))*.12;
  vec2 gc=vW.xz*2.6,gi=floor(gc);float gh=h21(gi),gum=step(.84,gh)*(1.-smoothstep(.035,.06,length(fract(gc)-.3-.4*vec2(fract(gh*13.),fract(gh*29.)))))*fw;
  vec2 tc=floor(vW.xz/vec2(.625,.8));diffuseColor.rgb*=(.84+.2*n1)*(1.-st)*(1.-.35*gum);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.97,1.,.94),smoothstep(.5,.8,vn(vW.xz*.21)));}`;
 export const M={};
