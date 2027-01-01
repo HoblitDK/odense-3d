@@ -1,5 +1,6 @@
 """Ground: classifies all land into surface polygons, drapes them on the terrain, adds kerbs, markings, rails, bridges, water."""
-import sys,time,math,numpy as np,shapely
+import sys,time,math,numpy as np,shapely,kerbs
+KON=kerbs.on()
 from common import *
 from meshio import Mesh
 EXT=AREA;EXT_B=AREA.boundary;shapely.prepare(EXT_B)
@@ -45,7 +46,7 @@ class Ground:
     def __init__(g,osm):
         import pickle,glob;_mods()
         import gartner;from buildings import GARTNER;gartner.seen(osm,GARTNER) # also needed when the ground comes from the cache
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','kerbs.py'),os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
@@ -82,9 +83,18 @@ class Ground:
             l=LineString(o['g'])
             if not l.intersects(EXT): continue
             if 'highway' in t and t['highway'] in W:
-                h=t['highway'];w=width(t);br='bridge' in t
+                h=t['highway'];w=width(t);br='bridge' in t;wl=w;mid=None;b=None
+                if KON and not br and h not in('steps','corridor','elevator') and not B_BOX.buffer(10).intersects(l): # the real edges where they are measured
+                    ct=[2.1 if t.get('cycleway:'+sd,t.get('cycleway:both',t.get('cycleway','no')))=='track' else 0 for sd in('left','right')]
+                    r=kerbs.strip(l,w,'road' if h in DRIVE else 'path',cut=ct)
+                    if r:
+                        b,wr,mid=r;g.measured=getattr(g,'measured',0)+l.length
+                        if t.get('oneway')=='yes' and wr>1.5*w: mid=None # both carriageways in one
+                        else: wl=w=wr
                 g.ways.append({'id':o['id'],'h':h,'w':w,'l':l,'t':t,'br':br,'nd':o['nd']})
-                b=l.buffer(w/2,cap_style='round' if h in DRIVE else 'flat',join_style='round',quad_segs=6)
+                if mid is not None: g.ways[-1]['mid']=mid
+                b0=l.buffer(w/2,cap_style='round' if h in DRIVE else 'flat',join_style='round',quad_segs=6)
+                b=b0 if b is None else b if b.is_valid else b.buffer(0)
                 if h in('steps','corridor','elevator'): continue
                 if br: bridges.append(l.buffer(w/2+3.2,cap_style='flat'))
                 if h in DRIVE:
@@ -111,7 +121,7 @@ class Ground:
         import landmarks
         g.top=[(m,p) for q in landmarks.MODS if hasattr(q,'surf') for m,p in q.surf(g.osm)]
         U=lambda a: unary_union([p for p in a if not p.is_empty]).intersection(EXT) if a else Polygon()
-        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
+        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
         g.decks=[]
         for c in polys(unary_union([b.buffer(2.5) for b in bridges if b.intersects(EXT)])):

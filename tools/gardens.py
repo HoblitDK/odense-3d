@@ -166,7 +166,7 @@ class Gardens:
         kind=r.choices(['hedge','wall','wood','bush','none'],[60,11,12,8,9])[0] if not row else est.choice(['hedge','hedge','hedge','wood','none']);hc=r.choice([(232,250,206),(250,255,214),(214,236,194),(255,250,206),(208,232,206)]);hh=r.choice([.95,1.2,1.5,1.75,1.8]) if not row else .95;wc=b.wc if b.wm=='brick' else (226,222,212);fcol=r.choice([WHITE,(126,98,76),(104,98,92),(158,130,100),(108,122,106)])
         if block: kind='hedge' if est.random()<.5 else 'none';hh=.8;hc=(196,222,170)
         if ty=='allot': kind=r.choice(['hedge','hedge','wood','none']);hh=r.choice([1.1,1.5,1.7])
-        if ring is not None and ring.area>25:
+        if ring is not None and ring.area>25 and not P.real: # where hedges and fences are measured none are invented
             # cut away what is at paths, houses and mapped fences
             E=ring.exterior.simplify(.35);E=LineString(E.coords);cut=[G.buffer(.05)] if gaps else [];cut+=[P.wl[i].buffer(CLEAR+.4) for i in P.wt.query(E.buffer(CLEAR+.5),predicate='intersects')]+[P.B[i].buffer(.75 if P.B[i] is not B else 1.3) for i in P.bt.query(E.buffer(1.4),predicate='intersects')]+([s.bar[i].buffer(1.3) for i in s.bart.query(E.buffer(1.3),predicate='intersects')] if s.bart else [])
             c=np.array(shapely.segmentize(E,4.5).coords);grp=[]

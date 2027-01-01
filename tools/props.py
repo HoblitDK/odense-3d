@@ -27,6 +27,7 @@ class Props:
         return True
     def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None):
         """ang: heading of local +x axis, math angle in (x,n)"""
+        if k=='tree' and s.real and not s.sure and not B_BOX.contains(Point(p)): return False # trees are measured: none are invented
         if solid or k=='rack':
             m=.85+(solid or .4)
             for _ in range(3): # never block a street or path: trees, lamps and statues move aside, other things are left out
@@ -51,7 +52,9 @@ class Props:
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
     def run(s,tiles):
-        s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
+        from scipy.spatial import cKDTree
+        q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
+        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
     def tree(s,p,t=None,sc=None,small=False):
         t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
@@ -59,8 +62,8 @@ class Props:
         elif 'til' in g or 'plat' in g or 'fag' in g or 'querc' in g: v=1
         elif 'salix' in g or 'pop' in g: v=2
         else: v=R.choice([0,0,1,1,2])
-        h=num(t.get('height'));cr=num(t.get('diameter_crown'));sc=sc or ((h/10) if h else (cr/7 if cr else R.uniform(.75,1.15)))
-        s.put('tree',p,R.random()*6.28,min(max(sc,.3),2.2),v,lift=.05,solid=.28,sep=2.2)
+        s.sure='real' in t or 'pic' in t;h=num(t.get('height'));cr=num(t.get('diameter_crown'));sc=sc or ((h/10) if h else (cr/7 if cr else R.uniform(.75,1.15)))
+        s.put('tree',p,R.random()*6.28,min(max(sc,.3),2.6),v,lift=.05,solid=.28,sep=2.2);s.sure=False
     def trees(s):
         for o in s.osm:
             t=o['t']
@@ -76,7 +79,7 @@ class Props:
                     for y in np.arange(max(b,N0),min(d,N1),st):
                         q=(x+R.uniform(-.4,.4)*st,y+R.uniform(-.4,.4)*st)
                         if inside(*q,2) and p.contains(Point(q)) and s.free(q,.8 if wood else .4): 
-                            if wood: s.tree(q,sc=R.uniform(.7,1.3))
+                            if wood: s.real or s.tree(q,sc=R.uniform(.7,1.3))
                             else: s.put('bush',q,R.random()*6.28,R.uniform(.7,1.3),R.randrange(3))
                 if wood: # undergrowth, denser in patches: ESTIMATED
                     for x in np.arange(max(a,X0),min(c,X1),5.5):
@@ -175,7 +178,7 @@ class Props:
         # junction nodes, keep dashes away
         J=[c for nd,l in nw.items() if sum((1 if i in(0,len(w['nd'])-1) else 2) for w,i in l if w['h'] in DRIVE and w['h']!='service')>2 for w,i in l[:1] for c in [w['l'].coords[i]]];jt=STRtree([Point(c) for c in J]) if J else None
         for w in s.g.ways:
-            h,l,t=w['h'],w['l'],w['t']
+            h,l,t=w['h'],w.get('mid') or w['l'],w['t']
             if h in('secondary','tertiary') and w.get('mat')=='asphalt':
                 lanes=int(num(t.get('lanes'),2));off=[0] if t.get('oneway')!='yes' and lanes<=2 else [(k-lanes/2)*w['w']/lanes for k in range(1,lanes)]
                 for of in off:
@@ -191,6 +194,7 @@ class Props:
             if h in DRIVE|{'cycleway','pedestrian'} and (t.get('lit')=='yes' or h in('tertiary','secondary','residential','pedestrian','living_street')) and h!='service' or h=='footway' and t.get('lit')=='yes':
                 core=CORE.contains(Point(l.interpolate(.5,True).coords[0]));st=27 if h in DRIVE else 24
                 for k,(p,d,sd) in enumerate(along(l,st,8)):
+                    if s.posts is not None and s.posts.query(p)[0]<38: continue # the real lamp posts are known here
                     sg=1 if k%2 else -1
                     for try_ in(sg,-sg):
                         n=np.array([-d[1],d[0]])*try_;q=p+n*(w['w']/2+(.55 if w.get('cy_'+('left' if try_>0 else 'right'))!='track' else 2.5))
@@ -267,7 +271,7 @@ class Props:
                 if q.geom_type!='LineString' or q.length<.6: continue
                 h=num(o['t'].get('height'))
                 old=A_BOX.intersects(q) or B_BOX.intersects(q) or CORE.contains(q.centroid);ft=o['t'].get('fence_type','')
-                if b=='hedge': s.strip(tiles,q,.7,h or 1.5,'hedge',(255,255,255)) if old else s.G.hedge(q,.8,h or 1.6,(206,230,180),R)
+                if b=='hedge': s.strip(tiles,q,.7,h or 1.5,'hedge',(255,255,255)) if old else s.G.hedge(q,.8,h or 1.6,[(206,230,180),(232,250,206),(250,255,214),(214,236,194),(208,232,206)][o['id']%5],R)
                 elif b=='fence' and not old: # kind from the tag, otherwise ESTIMATED: boards by houses, steel panels elsewhere
                     nb=[s.bld.bs[i] for i in s.bt.query(q.buffer(12),predicate='intersects')]
                     if ft=='wood' or not ft and sum(getattr(k,'ty',None) in gardens.HOME|{'row'} for k in nb)>len(nb)/2: s.G.boards(q,h or 1.5,(128,100,74),0)
