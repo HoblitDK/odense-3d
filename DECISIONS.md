@@ -77,3 +77,12 @@ Tokens that other public websites carry in their page source were seen and delib
 - Wikimedia limits how fast pictures may be fetched. The fetcher waits as long as the service asks.
 - Gartnerbyen now follows the builder's own pictures for brick, floors, roof and balconies (`gartner.seen`). One house with several bricks changes tone about every 15 m. The set-back top floors of Duftrankevej 136-268 and Hibiscusvej 70-116 are drawn as full floors.
 - Data map (O or "Datakort" in the helicopter, `tools/coverage.py`): "real data" counts outline 20, floors 15, roof 15, wall 15, front 15, year 10, colour 10 per house. "Detail" is the builder's own assessment of how finely the house is modelled. The two are kept apart.
+
+## Light, after the methods of the Copenhagen map (2027-01-01)
+Only the methods are used. No code, model or picture comes from that site.
+- Sun shadows in four steps of 12, 45, 180 and 1,000 m, each with its own pace (`web/js/shadow.js`). Seen from the helicopter the first steps grow.
+- Bounce light (`tools/bounce.py`, `data/light.glz`): for every 4 m and at four heights, how much sky is open and which colour the surroundings have. Houses, trees and ground come from the map's own data. The strength of the bounce is judged by eye.
+- Reflections in water and puddles are searched in the last picture. They are off at the lower quality levels.
+- Rooms behind the windows, curtains and goods, and detail by distance existed already.
+- Textures that stay compressed on the graphics card wait until there are photo textures. Today's 30 small textures would gain little.
+- Measured on the development PC: 4.6-5.9 ms per picture against 4.0-5.0 ms before.

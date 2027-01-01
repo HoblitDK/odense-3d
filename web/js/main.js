@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {make,M,U,tex,lampAll} from './materials.js';
-import {World} from './world.js';
+import {make,M,U,tex,lampAll,bounce} from './materials.js';
+import {World,gz} from './world.js';
 import {Bike,Pilot,Riders} from './bike.js';
 import {Life} from './life.js';
 import {Audio} from './audio.js';
@@ -9,6 +9,7 @@ import {Crowd,view,simplify,low} from './lod.js';
 import {Walk,Drive,Heli,roofMap} from './modes.js';
 import {Edge} from './edge.js';
 import {Cover} from './cover.js';
+import {Sun} from './shadow.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),T0=performance.now();
 const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
@@ -31,7 +32,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(3800,48,32),new THREE.ShaderMa
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`}));sky.frustumCulled=false;sky.renderOrder=-10;S.add(sky);
-const sun=new THREE.DirectionalLight(0xfff1dd,4);sun.castShadow=true;let SM=4096;sun.shadow.mapSize.set(SM,SM);sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;const SE=70;Object.assign(sun.shadow.camera,{left:-SE,right:SE,top:SE,bottom:-SE,near:10,far:420});S.add(sun,sun.target);
+let sun;
 const hemi=new THREE.HemisphereLight(0xbcd2ea,0x6b6152,.25);S.add(hemi);
 const pts=[...Array(5)].map(()=>{const p=new THREE.PointLight(0xffb870,0,26,1.6);S.add(p);return p});const head=new THREE.SpotLight(0xfff0d6,0,30,.42,.7,1.5);S.add(head,head.target);
 const pm=new THREE.PMREMGenerator(R),envS=new THREE.Scene(),skyE=new THREE.Mesh(sky.geometry,sky.material);skyE.frustumCulled=false;envS.add(skyE);const gr=new THREE.Mesh(new THREE.CircleGeometry(3000,24).rotateX(-Math.PI/2).translate(0,-12,0),new THREE.MeshBasicMaterial({color:0x55544e}));envS.add(gr);let envT=null;
@@ -39,13 +40,13 @@ const E={h:13.4,rain:0,rt:0};let sunDir=new THREE.Vector3();
 function light(full){const h=E.h,el=Math.sin((h-5.2)/15.6*Math.PI)*52*Math.PI/180,az=(h-13.2)*15*Math.PI/180+Math.PI; // clockwise from north; summer
   const day=THREE.MathUtils.smoothstep(el,-.06,.22),dusk=Math.max(0,1-Math.abs(el-.035)/.16)*(1-E.rain*.7),night=1-THREE.MathUtils.smoothstep(el,-.03,.16);
   sunDir.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)).normalize();const ov=Math.min(1,E.rain*1.4);skyU.over.value=ov;skyU.day.value=day;skyU.dusk.value=dusk;skyU.sun.value.copy(sunDir);skyU.rot.value=.5949-(Math.atan2(sunDir.z,sunDir.x)/6.28318+.5);
-  const mo=el<-.02;const L=mo?sunDir.clone().multiplyScalar(-1):sunDir;if(mo)L.set(-.45,.72,.4).normalize();else L.y=Math.max(L.y,.09);E.L=L.clone().normalize();sun.color.set(mo?0x8fa9d6:0xfff0da).lerp(new THREE.Color(0xff9a52),mo?0:dusk*.75);sun.intensity=(mo?.16:3.9*THREE.MathUtils.smoothstep(el,-.02,.2)+.35*dusk)*(1-ov*.86);
-  hemi.intensity=.5+.39*day;hemi.color.set(day>.3?0xbcd2ea:0x3d4f78);U.night.value=night;U.lit.value=h>23.2||h<6?.16:h>21?.62:.45;
+  const mo=el<-.02;const L=mo?sunDir.clone().multiplyScalar(-1):sunDir;if(mo)L.set(-.45,.72,.4).normalize();else L.y=Math.max(L.y,.09);E.L=L.clone().normalize();const sc=new THREE.Color(mo?0x8fa9d6:0xfff0da).lerp(new THREE.Color(0xff9a52),mo?0:dusk*.75),si=(mo?.16:3.9*THREE.MathUtils.smoothstep(el,-.02,.2)+.35*dusk)*(1-ov*.86);sun.set(sc,si);U.sunE.value.set(sc.r,sc.g,sc.b).multiplyScalar(si*(.35+.65*Math.max(0,E.L.y)));
+  hemi.intensity=.5+.39*day;hemi.color.set(day>.3?0xbcd2ea:0x3d4f78);U.night.value=night;U.giK.value=1-.5*night;U.lit.value=h>23.2||h<6?.16:h>21?.62:.45;
   const f=new THREE.Color(.55,.66,.74).lerp(new THREE.Color(.5,.53,.55),ov).multiplyScalar(day*.92).add(new THREE.Color(.014,.016,.022)).add(new THREE.Color(.34,.19,.12).multiplyScalar(dusk*.6));S.fog.color.copy(f);S.fog.density=E.fd=.00075+.0014*E.rain+.0003*night;
   W.glow&&(W.glow.emissiveIntensity=night*5,W.pool.opacity=night*.10,W.poolF.off=night<.03,W.moved=1);if(crowds.beam)crowds.beam.off=night<.03;life&&(life.lightM.opacity=night*.35);for(const m of W.sm||[])m.emissiveIntensity=night*.55;head.intensity=night*16;V.car&&(V.car.cock.material.emissiveIntensity=V.heli.cock.material.emissiveIntensity=night*.5);const on=night>.05;for(const p of pts)p.visible=on;head.visible=on;gr.material.color.setRGB(.10*day+.004,.098*day+.004,.088*day+.004);
-  R.toneMappingExposure=.86+.5*night+.1*ov;if(full){const g=skyU.gain.value;const t=pm.fromScene(envS,0,1,5000);if(envT)envT.dispose();envT=t;S.environment=t.texture;S.environmentIntensity=1.15+.1*night;skyU.gain.value=g}}
+  R.toneMappingExposure=.86+.5*night+.8*ov*day;if(full){const g=skyU.gain.value;const t=pm.fromScene(envS,0,1,5000);if(envT)envT.dispose();envT=t;S.environment=t.texture;S.environmentIntensity=1.15+.1*night;skyU.gain.value=g}}
 // ---------- world ----------
-const crowds=[];const W=new World(S);let bike,life,riders,pilot=null,mode=0,auto=false,ready=false,stat=(t,p)=>{$('#stat').textContent=t;$('#prog i').style.width=p*100+'%'};const snd=new Audio;
+const crowds=[];const W=new World(S);sun=new Sun(S,R,W,crowds);let bike,life,riders,pilot=null,mode=0,auto=false,ready=false,stat=(t,p)=>{$('#stat').textContent=t;$('#prog i').style.width=p*100+'%'};const snd=new Audio;
 const PL={a:{t:'Domkirken',p:[948,112],a:0},b:{t:'Gartnerbyen',p:[-880,62],a:0},hca:{t:'H.C. Andersens Hus',p:[1012,-170],a:0},rt:{t:'Rådhuset, Flakhaven',p:[930,55],a:0},tr:{t:'Trekløveren',p:[-1090,30],a:0},br:{t:'Broen over banen',p:[-900,285],a:0},st:{t:'Banegården',p:[770,-452],h:1.9,snap:false},hv:{t:'Havnen',p:[560,-1130],h:2.3,snap:false},sd:{t:'Stadion',p:[-1395,-130],h:3.3,snap:false},kg:{t:'Assistens Kirkegård',p:[-250,800],h:-1.2,snap:false},ou:{t:'Hospitalet (OUH)',p:[-330,1190],h:-1.7,snap:false}};
 const V={};let roofsAt=0;
 // how each way of travelling is filmed: distance, height, eye (forward, up, left), look down
@@ -87,17 +88,16 @@ function camera(dt){const b=bike;if(!drag){lookT-=dt;if(lookT<0){look[0]*=1-Math
   else if(fp){const bob=Math.sin(b.ped*2)*.006*Math.min(1,b.cad/3),A=b.a,c=Math.cos(A),s=Math.sin(A),L=b.lean,hx=-.44,hy=1.63+bob;cp.set(b.x+c*hx-s*Math.sin(L)*hy*.6*-1,cs.y+hy*Math.cos(L),b.z-s*hx-c*Math.sin(L)*hy*.6*-1);cam.position.copy(cp);const aa=b.a+look[0]+b.st*.22,pi=-.25+look[1]+b.pitch*.8;ct.set(cp.x+Math.cos(aa)*Math.cos(pi),cp.y+Math.sin(pi),cp.z-Math.sin(aa)*Math.cos(pi));cam.up.set(0,1,0);cam.lookAt(ct);cam.rotateZ(-L*.45*-1)}
   else{const A=cs.a+look[0],want=K.d[far],hi=(K.h[far]-look[1]*want*.7);let d=want;if(!hel)for(let k=.8;k<want;k+=.25){const c=W.c(b.x-Math.cos(A)*k,b.z+Math.sin(A)*k);if(c==9&&mode!=2){d=Math.max(.9,k-.35);break}}cs.d+=(d-cs.d)*Math.min(1,dt*(d<cs.d?12:2.5));const x=b.x-Math.cos(A)*cs.d,z=b.z+Math.sin(A)*cs.d;const fl=hel&&b.roofs?Math.max(W.ht(x,z),b.roofs(x,z)+.5):W.ht(x,z);cam.position.set(x,Math.max(cs.y+.3+hi*(.45+.55*cs.d/want),fl+.4),z);ct.set(b.x+Math.cos(A)*K.ah,cs.y+K.at+look[1]*.6-(hel?Math.min(3,b.alt*.05||0):0),b.z-Math.sin(A)*K.ah);cam.up.set(0,1,0);cam.lookAt(ct)}
   sky.position.copy(cam.position)}
-let SX=70;function shadow(){const alt=bike.kind=='heli'&&!bike.fix?bike.alt||0:0,want=alt<12?70:alt<45?130:alt<120?240:400;if(want!=SX){SX=want;Object.assign(sun.shadow.camera,{left:-SX,right:SX,top:SX,bottom:-SX});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035*SX/70}const SE=SX,L=E.L,f=SE*.55,A=mode==1?bike.a+look[0]:(cs?cs.a:bike.a)+look[0];let x=bike.x+Math.cos(A)*f,z=bike.z-Math.sin(A)*f,y=alt?W.ht(x,z):bike.y;const t=2*SE/SM,r=new THREE.Vector3(0,1,0).cross(L).normalize(),u=L.clone().cross(r),p=new THREE.Vector3(x,y,z),a=p.dot(r),b=p.dot(u);p.addScaledVector(r,Math.round(a/t)*t-a).addScaledVector(u,Math.round(b/t)*t-b);sun.target.position.copy(p);sun.position.copy(p).addScaledVector(L,200)}
+function shadow(now){const alt=bike.kind=='heli'&&!bike.fix?bike.alt||0:0,A=mode==1?bike.a+look[0]:(cs?cs.a:bike.a)+look[0];sun.update(bike.x,bike.y,bike.z,Math.cos(A),Math.sin(A),alt,E.L,now)}
 // ---------- what to draw ----------
 // people, cars, bicycles and trams live in meshes with one slot each; only the ones in view are copied into the meshes that are drawn
 function crowd(){for(const o of[...S.children]){if(!o.isInstancedMesh||o.proxy||crowds.seen.has(o))continue;const g=o.geometry,n=o.instanceMatrix.count,ci=W.cars.findIndex(c=>c.body===g||c.det===g),rk=Object.entries(riders.m).find(e=>e[1]===o)?.[0];let p={r:7};if(o===life.beam)p={r:12};else if(ci>=0){const q=W.cars[ci].det===g?1:0;p={r:3,to:35,to2:85,mid:W.carMid[ci][q],low:W.carLow[ci][q]}}else if(g.attributes.skn)p=rk?{r:2,to:40,to2:85,mid:simplify(g,.035),low:simplify(g,.09),far:260}:{r:1.4,to:40,to2:85,mid:simplify(g,.055),low:simplify(g,.11),far:260};else if(rk)p={r:2,to:30,low:low[rk]?.(),far:260};const c=new Crowd(S,o,p);crowds.push(c);if(o===life.beam)crowds.beam=c}}
 function cull(){cam.updateMatrixWorld();W.refresh(cam);view.set(cam,2);for(const c of crowds)c.refresh(W.k)}
-{const f=R.shadowMap.render;R.shadowMap.render=function(l,s,c){if(!l.length||s!==S||!this.autoUpdate&&!this.needsUpdate)return f.call(this,l,s,c);W.shadowPass(true,SX>100);f.call(this,l,s,c);W.shadowPass(false,SX>100)}}
 // ---------- picture quality ----------
 // 0 best ... 5 lightest: resolution goes down first, then contact shadows, bloom and grass
-const LV=[[1.75,4,1,1,1,4096,150,260,1,34],[1.4,4,1,1,1,4096,140,240,1,30],[1.15,2,1,1,1,4096,120,210,1,26],[1,2,0,1,1,2048,100,170,.85,22],[.85,2,0,0,0,2048,85,150,.75,18],[.66,0,0,0,0,1024,75,130,.65,14]];
+const LV=[[1.75,4,1,1,1,2048,150,260,1,34],[1.4,4,1,1,1,2048,140,240,1,30],[1.15,2,1,1,1,2048,120,210,1,26],[1,2,0,1,1,2048,100,170,.85,22],[.85,2,0,0,0,1024,85,150,.75,18],[.66,0,0,0,0,1024,75,130,.65,14]];
 let lev=0,levMin=0,good=0,bad=0,hold=8;const dts=[];
-function quality(l){lev=Math.max(levMin,Math.min(5,l));const[p,ms,ao,bl,gr_,sm,hd,dd,k,fine]=LV[lev];pr=Math.min((devicePixelRatio||1)*(lev>3?p:1),Q.get('pr')||p);post.samples=ms;post.w=0;post.useAO=!!ao;post.useBloom=!!bl;if(W.gr)W.gr.visible=!!gr_;W.gp&&(W.gp=[1e9,0]);if(sm!=SM){SM=sm;sun.shadow.mapSize.set(SM,SM);sun.shadow.map?.dispose();sun.shadow.map=null}Object.assign(W,{hd,dd,k,fine,lowCast:lev>2,moved:1});fit();if(W.w&&bike)W.update(cam.position.x,cam.position.z,cam.position.y)}
+function quality(l){lev=Math.max(levMin,Math.min(5,l));const[p,ms,ao,bl,gr_,sm,hd,dd,k,fine]=LV[lev];pr=Math.min((devicePixelRatio||1)*(lev>3?p:1),Q.get('pr')||p);post.samples=ms;post.w=0;post.useAO=!!ao;post.useBloom=!!bl;U.ssr.value=0;if(W.gr)W.gr.visible=!!gr_;W.gp&&(W.gp=[1e9,0]);sun.quality(sm,lev<2?[1,1,5]:lev<4?[1,2,8]:[2,3,12]);Object.assign(W,{hd,dd,k,fine,lowCast:lev>2,moved:1});fit();if(W.w&&bike)W.update(cam.position.x,cam.position.z,cam.position.y)}
 function startLevel(){const q=Q.get('q');let g='';try{const c=R.getContext(),e=c.getExtension('WEBGL_debug_renderer_info');g=c.getParameter(e?e.UNMASKED_RENDERER_WEBGL:c.RENDERER)}catch(e){}window.GPU=g;levMin=q=='low'?3:0;return q=='low'?3:q=='high'?0:/swiftshader|basic render|llvmpipe/i.test(g)?5:/intel(?!.*arc)|uhd|iris|radeon(\(tm\))? graphics|vega \d|mali|adreno|powervr/i.test(g)?3:0}
 // frame time decides; going up again is tried less often each time it did not last
 function adapt(ms){if(ms>300||document.hidden){dts.length=0;return}dts.push(ms);if(dts.length<45)return;const m=dts.sort((a,b)=>a-b)[22],w=dts[38];dts.length=0;const t=m*45/1000;if(m>27||w>45){bad+=t;good=0}else if(m<18.5&&w<26){good+=t;bad=0}else{bad=good=0}if(bad>1.5&&lev<5){if(performance.now()-adapt.up<15000)hold=Math.min(240,hold*2.5);quality(lev+1);bad=0}else if(good>hold&&lev>levMin){adapt.up=performance.now();quality(lev-1);good=0}}adapt.up=-1e9;
@@ -118,7 +118,7 @@ function tick(dt){U.time.value+=dt;fr++;sim(dt);life?.update(dt,bike,dens);if(ri
   if(fr%3==0){$('#dbtn').hidden=bike.kind!='heli';drawMap();$('#kmh').textContent=Math.round(Math.abs(bike.v)*3.6);if(bike.kind=='heli')$('#alt').textContent=Math.round(Math.max(0,bike.alt||0))+' m oppe'}
   if(fr%6==0&&life&&snd.c){let T=99,C=99,tv=0;for(const r of life.tr)for(const u of r.u){const d=Math.hypot(u.x-bike.x,u.z-bike.z);if(d<T){T=d;tv=Math.min(1,r.v/8)}}for(const c of life.cars)if(c.on)C=Math.min(C,Math.hypot(c.x-bike.x,c.z-bike.z));snd.update(dt*6,bike,{cls:W.c(bike.x,bike.z),wet:U.wet.value,rain:E.rain,night:U.night.value,tram:T,car:C,tv})}
   draw()}
-const draw=()=>{R.info.reset();post.render(S,cam,{night:U.night.value,time:U.time.value})};
+const draw=()=>{R.info.reset();post.render(S,cam,{night:U.night.value,time:U.time.value,ssr:lev<3?U:null})};
 let dens=+(Q.get('people')||1);
 async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('Bygger byen',.2);bike=new Bike(W);const st=Q.get('at')||'b';toStart(PL[st]?st:'b');
   const ks=Object.keys(W.w.tiles),dist=(k,p)=>{const[i,j]=k.split('_').map(Number);return Math.hypot(W.x0+(i+.5)*128-p[0],-(W.n0+(j+.5)*128)-p[1])};const s1=[bike.x,bike.z],near=ks.filter(k=>dist(k,s1)<270).sort((a,b)=>dist(a,s1)-dist(b,s1)),NEAR=760;
@@ -131,12 +131,12 @@ async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('
   // full tiles: always the nearest missing one; far behind they are dropped again
   const stream=async()=>{for(;;){const P=at();let m=NEAR,q;for(const k of ks){const t=W.tile(k);if(t.full||t.fw)continue;const d=dist(k,P);if(d<m){m=d;q=k}}if(!q){window.T_ALL??=1e-3*(performance.now()-T0);if(Q.has('shot')&&!ready)return;await new Promise(a=>setTimeout(a,250));continue}await W.loadTile(q).catch(e=>console.error(q,e));for(const t of W.tiles.values())if(t.full&&dist(t.k,P)>NEAR+230)W.drop(t);if(!Q.has('shot')&&m>400)await new Promise(a=>setTimeout(a,90))}};
   const S3=[1,2,3].map(stream);if(Q.has('shot'))await Promise.all(S3);window.LOAD=async(x,z)=>{const L=ks.filter(k=>dist(k,[x,z])<(window.LR||560)&&!W.tile(k).full);await Promise.all([0,1,2,3,4,5].map(async()=>{while(L.length)await W.loadTile(L.pop()).catch(e=>console.error(e))}));for(const t of W.tiles.values())if(t.full&&dist(t.k,[x,z])>1100)W.drop(t)};
-  await far;await new Edge().load(S,W).then(e=>{W.edge=e;e.update(cam.position.x,cam.position.z,cam.position.y-15)}).catch(e=>console.error('edge',e));window.T_ALL2=(performance.now()-T0)/1000;if(Q.has('shot'))go()}catch(e){console.error(e);stat('Kunne ikke starte: '+e.message,0)}}
+  await gz('data/light.glz').then(b=>bounce(b,W.x0,W.n0)).catch(e=>console.error('light',e));await far;await new Edge().load(S,W).then(e=>{W.edge=e;e.update(cam.position.x,cam.position.z,cam.position.y-15)}).catch(e=>console.error('edge',e));window.T_ALL2=(performance.now()-T0)/1000;if(Q.has('shot'))go()}catch(e){console.error(e);stat('Kunne ikke starte: '+e.message,0)}}
 function go(k){if(k)toStart(k);$('#start').classList.add('off');$('#hud').hidden=false;ready=true;if(!Q.has('shot')){snd.start();setTimeout(()=>$('#start').remove(),700)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 // draw calls and triangles of the main view and of the shadow pass apart
-function count(){const I=R.info.render,o=R.shadowMap.render;let a,b;R.shadowMap.render=function(...q){a=[I.calls,I.triangles];o.apply(this,q);b=[I.calls,I.triangles]};R.info.reset();R.shadowMap.needsUpdate=true;R.setRenderTarget(post.rt||null);R.render(S,cam);R.setRenderTarget(null);R.shadowMap.render=o;const s=[b[0]-a[0],b[1]-a[1]];return{main:[I.calls-s[0],I.triangles-s[1]],shadow:s,all:[I.calls,I.triangles]}}
+function count(){const I=R.info.render,o=R.shadowMap.render;let a,b;R.shadowMap.render=function(...q){a=[I.calls,I.triangles];o.apply(this,q);b=[I.calls,I.triangles]};R.info.reset();sun.all();R.setRenderTarget(post.rt||null);R.render(S,cam);R.setRenderTarget(null);R.shadowMap.render=o;const s=[b[0]-a[0],b[1]-a[1]];return{main:[I.calls-s[0],I.triangles-s[1]],shadow:s,all:[I.calls,I.triangles]}}
 window.G={count,quality,crowds,get lev(){return lev},M,ride,V,inp,key,needRoofs,post,S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:post.calls,tris:post.tris,geo:R.info.memory.geometries,pr}),
  view(x,y,z,tx,ty,tz){ // fixed camera for screenshots
-  cam.near=y-W.ht(x,z)>12?.8:.15;cam.updateProjectionMatrix();U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.vd=4200;W.update(x,z,y);W.edge?.update(x,z,y-15);W.moved=1;cull();{const l=Math.hypot(tx-x,tz-z)||1;W.grass(x,z,(tx-x)/l,(tz-z)/l)}const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);draw()}};
+  cam.near=y-W.ht(x,z)>12?.8:.15;cam.updateProjectionMatrix();U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.vd=4200;W.update(x,z,y);W.edge?.update(x,z,y-15);W.moved=1;cull();{const l=Math.hypot(tx-x,tz-z)||1;W.grass(x,z,(tx-x)/l,(tz-z)/l)}const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow(true);look=l;mode=m;Object.assign(bike,b);draw();draw()}};
 boot();

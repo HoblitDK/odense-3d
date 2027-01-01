@@ -1,5 +1,30 @@
 import * as THREE from 'three';
-export const U={time:{value:0},night:{value:0},wet:{value:0},lit:{value:.5},snow:{value:0},lampE:{value:new THREE.Vector4(0,0,1,1)},lamp:{value:null}};
+export const U={time:{value:0},night:{value:0},wet:{value:0},lit:{value:.5},snow:{value:0},lampE:{value:new THREE.Vector4(0,0,1,1)},lamp:{value:null},gi:{value:one([255,255,255,255])},gc:{value:one([90,90,80,0])},ge:{value:new THREE.Vector4(0,0,1,1)},sunE:{value:new THREE.Vector3()},giK:{value:1},prev:{value:null},pv:{value:new THREE.Matrix4()},ssr:{value:0}};U.prev.value=U.gc.value;
+function one(c){const t=new THREE.DataTexture(new Uint8Array(c),1,1);t.needsUpdate=true;return t}
+// bounce light (tools/bounce.py): share of open sky at four heights and the colour of the surroundings, every 4 m
+export function bounce(b,x0,n0){const[w,h]=new Uint32Array(b,0,2),q=new Uint8Array(b,8),N=w*h,mk=(c)=>{const d=new Uint8Array(N*4);for(let k=0;k<4;k++){const o=(c+k)*N;for(let j=0;j<h;j++){let p=0;for(let i=0;i<w;i++){const a=j*w+i;p=p+q[o+a]&255;d[a*4+k]=p}}}const t=new THREE.DataTexture(d,w,h);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t};
+  U.gi.value=mk(0);U.gc.value=mk(4);U.ge.value.set(-x0,-n0,1/(w*4),1/(h*4))}
+const giU=s=>Object.assign(s.uniforms,{uGI:U.gi,uGC:U.gc,uGE:U.ge,uSunE:U.sunE,uGK:U.giK}),giD='uniform sampler2D uGI,uGC;uniform vec4 uGE;uniform vec3 uSunE;uniform float uGK;',
+// reflections from the picture itself: the last frame (half size, distance in alpha) is searched along the mirrored view line
+ssrD=`uniform sampler2D uPrev;uniform mat4 uPV;uniform float uSSR;
+vec4 ssr(vec3 P,vec3 D,float j){float d=.18*(1.+j*.5),pd=0.;for(int i=0;i<22;i++){vec3 q=P+D*d;vec4 c=uPV*vec4(q,1.);if(c.w<.1)break;vec2 u=c.xy/c.w*.5+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)break;float z=textureLod(uPrev,u,0.).a,e=c.w-z;
+  if(e>.03+.002*c.w&&e<(d-pd)*1.3+.25){float a=pd,b=d;for(int k=0;k<4;k++){float m=.5*(a+b);c=uPV*vec4(P+D*m,1.);u=c.xy/c.w*.5+.5;if(c.w>textureLod(uPrev,u,0.).a)b=m;else a=m;}vec2 f=smoothstep(vec2(0.),vec2(.12),u)*smoothstep(vec2(0.),vec2(.12),1.-u);return vec4(min(textureLod(uPrev,u,0.).rgb,vec3(6.)),f.x*f.y*smoothstep(260.,120.,d));}
+  pd=d;d*=1.38;}return vec4(0.);}`,ssrC=w=>`
+#if defined( RE_IndirectSpecular )
+ {float sk=uSSR*${w?'1.':'smoothstep(.42,.12,material.roughness)*step(.05,uWet)'};if(sk>.01){vec3 D=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);D.y=abs(D.y);vec4 h=ssr(vW,normalize(D),fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))));radiance=mix(radiance,h.rgb,h.a*sk);}}
+#endif`,
+giC=P=>`#include <lights_fragment_maps>
+#if defined( RE_IndirectDiffuse )
+{vec3 nW=inverseTransformDirection(normalize(vNormal)*faceDirection,viewMatrix);vec2 gp=vec2(${P}.x+nW.x*2.6,-${P}.z-nW.z*2.6)*1.;gp=(gp+uGE.xy)*uGE.zw;
+ if(gp.x>0.&&gp.y>0.&&gp.x<1.&&gp.y<1.){vec4 sv=texture2D(uGI,gp);vec3 cb=texture2D(uGC,gp).rgb;cb*=cb;float gh=${P}.y-texture2D(uLamp,(${P}.xz+nW.xz*1.2+uLampE.xy)*uLampE.zw).g;
+  float s=gh<5.?mix(sv.r,sv.g,clamp((gh-1.5)/3.5,0.,1.)):gh<11.?mix(sv.g,sv.b,(gh-5.)/6.):mix(sv.b,sv.a,clamp((gh-11.)/11.,0.,1.));s=mix(s,1.,max(smoothstep(.3,.7,nW.y)*smoothstep(2.8,4.5,gh),smoothstep(22.,34.,gh)));
+  vec3 amb=iblIrradiance+irradiance;float so=s*(.35+.65*s)*.92+.08;vec3 be=cb*(amb*(1.-s)*.8+uSunE*(1.-.35*max(nW.y,0.))*(.12+.55*s*(1.-s)*2.));
+  iblIrradiance*=mix(1.,so,uGK);irradiance=irradiance*mix(1.,so,uGK)+be*uGK;
+  #if defined( RE_IndirectSpecular )
+  {vec3 rW=inverseTransformDirection(reflect(-geometryViewDir,geometryNormal),viewMatrix);float op=smoothstep(-.1,.35,rW.y-(1.-s)*.75+.12);radiance=mix(radiance,radiance*mix(.22,1.,op)+be*.32*(1.-op),uGK);}
+  #endif
+ }}
+#endif`;
 // street lamp light baked into a map of the whole area: R light, G ground height; lights walls, trees and ground at night
 const FLOOD=[[-1494,-86,98,1.5]]; // floodlights on match evenings: x, z, radius, strength
 export function lampMap(L,ht,ex){const s=2,w=(ex[1]-ex[0])/s,h=(ex[3]-ex[2])/s,d=new Float32Array(w*h*2),R=17;U.lampE.value.set(-ex[0],ex[3],1/(w*s),1/(h*s));for(const l of L){const x=(l[0]-ex[0])/s,z=(l[2]+ex[3])/s,g=ht(l[0],l[2]);for(let j=Math.max(0,Math.floor(z-R/s));j<Math.min(h,z+R/s);j++)for(let i=Math.max(0,Math.floor(x-R/s));i<Math.min(w,x+R/s);i++){const q=Math.hypot(i+.5-x,j+.5-z)*s;if(q>R)continue;const k=(j*w+i)*2,f=1-(q/R)**2,v=f*f/(1+(q/4.5)**2);if(v>.002){d[k+1]=Math.max(d[k+1],g+.01);d[k]+=v}}}
@@ -58,11 +83,12 @@ vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
   em+=c*vec3(1.,.9,.74)*.55;return c*.62;}`;
 function patch(m,o={}){
   m.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,{uTime:U.time,uNight:U.night,uWet:U.wet,uLit:U.lit,uLamp:U.lamp,uLampE:U.lampE});
+    Object.assign(s.uniforms,{uTime:U.time,uNight:U.night,uWet:U.wet,uLit:U.lit,uLamp:U.lamp,uLampE:U.lampE});giU(s);if(o.water||o.rain)Object.assign(s.uniforms,{uPrev:U.prev,uPV:U.pv,uSSR:U.ssr});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;${o.inst?'attribute vec4 iw;attribute vec2 is2;varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}`)
       .replace('#include <project_vertex>',`#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);${o.inst?'vI=iw;vQ=uv;vS=is2;':''}${o.win?'vB=uv1;':''}`);
     if(o.win)s.vertexShader=s.vertexShader.replace('#include <uv_pars_vertex>','#include <uv_pars_vertex>\n#ifndef USE_UV1\nattribute vec2 uv1;\n#endif');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;uniform float uTime,uNight,uWet,uLit;uniform vec4 uLampE;uniform sampler2D uLamp;${o.inst?'varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}${NOISE}${o.inst?SHOP:''}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;uniform float uTime,uNight,uWet,uLit;uniform vec4 uLampE;uniform sampler2D uLamp;${giD}${o.water||o.rain?ssrD:''}${o.inst?'varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}${NOISE}${o.inst?SHOP:''}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',giC('vW')+(o.water||o.rain?ssrC(o.water):''));
     if(!o.water)s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       if(uNight>.01){vec2 l=texture2D(uLamp,(vW.xz+vWN.xz*1.1+uLampE.xy)*uLampE.zw).rg;totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.70,.40)*l.r*uNight*.62*exp(-max(0.,vW.y-l.g-4.2)*.32);}`);
     if(o.macro)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -133,7 +159,7 @@ export function make(){
 export const patchMat=patch;
 // gives every other lit material in the scene (people, cars, bikes, benches) the same street lamp light
 export function lampAll(S){const done=new Set();S.traverse(o=>{for(const m of o.isMesh?[].concat(o.material):[]){if(!m.isMeshStandardMaterial||m.userData.lamp||done.has(m))continue;done.add(m);m.userData.lamp=1;const f=m.onBeforeCompile,k=m.customProgramCacheKey.bind(m);
-  m.onBeforeCompile=(s,r)=>{f&&f.call(m,s,r);if(s.fragmentShader.includes('uLamp'))return;s.uniforms.uLamp=U.lamp;s.uniforms.uLampE=U.lampE;s.uniforms.uNightL=U.night;
+  m.onBeforeCompile=(s,r)=>{f&&f.call(m,s,r);if(s.fragmentShader.includes('uLamp'))return;s.uniforms.uLamp=U.lamp;s.uniforms.uLampE=U.lampE;s.uniforms.uNightL=U.night;giU(s);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLw;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 lq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nlq=instanceMatrix*lq;\n#endif\nvLw=(modelMatrix*lq).xyz;}');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLw;uniform vec4 uLampE;uniform sampler2D uLamp;uniform float uNightL;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uNightL>.01){vec2 l=texture2D(uLamp,(vLw.xz+uLampE.xy)*uLampE.zw).rg;float up=.55+.45*dot(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.70,.40)*l.r*uNightL*.62*up*exp(-max(0.,vLw.y-l.g-4.2)*.32);}')};
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLw;uniform vec4 uLampE;uniform sampler2D uLamp;uniform float uNightL;'+giD).replace('#include <lights_fragment_maps>',giC('vLw')).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uNightL>.01){vec2 l=texture2D(uLamp,(vLw.xz+uLampE.xy)*uLampE.zw).rg;float up=.55+.45*dot(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.70,.40)*l.r*uNightL*.62*up*exp(-max(0.,vLw.y-l.g-4.2)*.32);}')};
   const src=f?String(f).length:0;m.customProgramCacheKey=()=>k()+'|lamp'+src;m.needsUpdate=true}})}

@@ -68,6 +68,7 @@ def main():
     write_glb(OUT+'/windows.glb',{k:m.merged() for k,m in protos().items()},quant=False)
     # height grid, 2 m, cm
     xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hz[shapely.distance(AREA,shapely.points(gx.ravel(),gn.ravel()))>12]=0;hq=np.diff(np.round(hz*100).astype(np.int16).reshape(gx.shape),axis=1,prepend=0).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
+    import bounce;bounce.run(g,bd,P.I.get('tree',[]),OUT+'/light.glz');log('bounce light')
     # class map 0.5 m
     im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride])
     a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))

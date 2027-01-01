@@ -42,8 +42,8 @@ export class World{
   update(cx,cz,cy=0){this.cx=cx;this.cz=cz;this.cy=Math.max(0,cy-this.ht(cx,cz)-6);for(const t of this.tiles.values())this.lod(t,cx,cz,this.cy)}
   // choose what to draw for this camera; cheap enough to run several times a second
   refresh(cam){const d=cam.position,e=cam.matrixWorld.elements,l=this.last??=[1e9,0,0,0,0,0],h=this.cy||0;if(!this.moved&&Math.hypot(d.x-l[0],d.y-l[1],d.z-l[2])<1.2+h*.02&&e[8]*l[3]+e[9]*l[4]+e[10]*l[5]>.9975)return;this.moved=0;this.last=[d.x,d.y,d.z,e[8],e[9],e[10]];view.set(cam);for(const f of this.fields)f.refresh(this.k);this.wins.refresh(this.fine)}
-  // called around the shadow pass: lighter copies cast the shadows
-  shadowPass(on,wide){for(const f of this.fields)f.shadow(on);if(wide||this.lowCast)for(const t of this.tiles.values())if(t.near&&t.hero&&t.far){t.hero.visible=!on;t.far.visible=on}}
+  // lists of what casts a shadow near (x,z), for one of the three near shadow steps
+  shadowFill(c,x,z,r){for(const f of this.fields)f.fill(c,x,z,r)}
   // ---- instanced props ----
   inst(list,geos,far,o={}){ // list of [x,y,z,ang,scale,v]; geos: [[geo,mat,tint?]]; o.mid: nearer levels [[until, geos, shadow geos]]
     if(!list.length)return;const f=new Field(this.s,list,[...(o.mid||[]),[far,geos,o.sh]],{scale:far<1000&&!o.exact,...o});this.fields.push(f);return f}
@@ -66,6 +66,8 @@ export class World{
       const tint=(p,c,i)=>{const r=((p[0]*13.7+p[2]*7.1)%1+1)%1;return c.setRGB(.86+.3*r,.92+.16*r,.8+.2*r)};
       L.forEach((p,i)=>p.i=i);const a=L.filter(p=>p.i%2),b=L.filter(p=>!(p.i%2)),vy=p=>.9+(((p[0]*3.1)%1+1)%1)*.25;
       const tr={vy,keep:70,exact:1};this.inst(a,[[A.leaf,n,tint],[A.trunk,bm]],near,tr);this.inst(b,[[A2.leaf,n,tint],[A2.trunk,bm]],near,tr);this.inst(L,[[B.leaf,n,tint],[B.trunk,bm]],1400,{near,...tr});(this.far??=[])[k]={parts:[[B.leaf,n,tint],[B.trunk,bm]],tr:{vy},h:(B.leaf.computeBoundingBox(),B.leaf.boundingBox.max.y)}}
+    // every tree as a small ball: only for the farthest shadow step
+    {const L=P.tree||[],g=new THREE.IcosahedronGeometry(1,0),m=this.trees=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial,L.length),d=new THREE.Object3D;L.forEach((p,i)=>{const h=this.far[p[5]].h*p[4];d.position.set(p[0],p[1]+h*.6,p[2]);d.scale.set(h*.27,h*.36,h*.27);d.updateMatrix();m.setMatrixAt(i,d.matrix)});m.castShadow=true;m.frustumCulled=false;m.visible=false;m.proxy=true;this.s.add(m)}
     for(let k=0;k<3;k++){const t=tex(`leaf${k}.png`,true,false),m=plant(new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.4,side:2,roughness:1}));this.inst((P.bush||[]).filter(p=>p[5]==k),[[Md.bush(k),m]],260)}
     this.inst(P.grassy||[],[[Md.grassy(),plant(new THREE.MeshStandardMaterial({map:tex('grassy.png',true,false),vertexColors:true,alphaTest:.35,side:2,roughness:1})),(p,c)=>c.setHex([0xffffff,0xe8dca8,0xc9b2d0,0x6c8752][p[5]])]],75,{cast:false});
     [0xd9607e,0xf0d9dc,0x8a1f3c,0xe8b04a].forEach((c,i)=>this.inst((P.holly||[]).filter(p=>p[5]==i),[[simplify(Md.holly(c),.09),v]],60,{mid:[[15,[[Md.holly(c),v]],[simplify(Md.holly(c),.14)]]]}));this.inst(P.pot||[],[[simplify(Md.pot(),.08),v]],70,{mid:[[18,[[Md.pot(),v]],[simplify(Md.pot(),.12)]]]});this.inst(P.bed||[],[[Md.bed(),v]],120);
