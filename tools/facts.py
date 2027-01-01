@@ -36,7 +36,7 @@ def attach(bs,osm):
                 if len(i) and L[i[0]].fact is None: L[i[0]].fact=F[k];USED[k]=L[i[0]].id
 RGB=lambda v:tuple(int(min(255,max(0,c))) for c in v)
 # a colour read from a daylight picture -> the tint that gives that colour in the map's light (the wall textures darken and saturate)
-LIFT={'brick':.6,'timber':.62,'plaster':.78,'concrete':.8,'cladding':.85,'wood':.75}
+LIFT={'brick':.6,'timber':.62,'plaster':.78,'concrete':.8,'cladding':.62,'wood':.75}
 def lift(v,g): return RGB([255*(max(0,c)/255)**g for c in v])
 def finish(b):
     """colours, materials and details, after the rules have guessed theirs"""
@@ -47,7 +47,7 @@ def finish(b):
     if e.get('rm') in('tile','slate','felt','copper','metalroof') and (b.rs!='flat' or e['rm'] in('felt','copper','metalroof')):
         if e['rm']!=b.rm and not e.get('rc'): b.rc={'tile':(188,100,70),'slate':(110,112,116),'felt':(96,95,95),'copper':(130,170,150),'metalroof':(120,126,130)}[e['rm']]
         b.rm=e['rm']
-    if e.get('rc'): b.rc=lift(e['rc'],.85)
+    if e.get('rc'): b.rc=lift(e['rc'],.72)
     if e.get('win'): b.fac['win']=RGB(e['win']);b.fac['seen']=True
     if e.get('beam'): b.beam=RGB(e['beam'])
     if getattr(b,'ty',None): # suburban house types set their own height and roof

@@ -1,0 +1,1013 @@
+[
+ {
+  "street": "Gartnerparken",
+  "what": "paving",
+  "from": [
+   -1002,
+   -72
+  ],
+  "to": [
+   -985,
+   -172
+  ],
+  "value": "gravel",
+  "col": [
+   196,
+   170,
+   134
+  ],
+  "note": "winding path about 3 m wide of pale compacted gravel, splits round an oval lawn in the south half",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "paving",
+  "from": [
+   -1010,
+   -70
+  ],
+  "to": [
+   -1016,
+   -165
+  ],
+  "value": "slab",
+  "col": [
+   186,
+   184,
+   178
+  ],
+  "note": "straight light grey path along the west edge, in front of the houses",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "other",
+  "at": [
+   -984,
+   -111
+  ],
+  "value": "pergola",
+  "note": "black steel frame shaped like a greenhouse, overgrown with climbers, long plank picnic tables inside on gravel",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "rack",
+  "at": [
+   -987,
+   -158
+  ],
+  "value": "fitness",
+  "note": "outdoor fitness bars on a pale sand bed",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "bench",
+  "at": [
+   -992,
+   -138
+  ],
+  "value": "picnic table",
+  "n": 2,
+  "note": "wood, on the oval lawn",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "tree",
+  "at": [
+   -995,
+   -125
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 14,
+  "note": "young trees spread over the lawns, stakes",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "lamp",
+  "at": [
+   -990,
+   -122
+  ],
+  "value": "post_modern",
+  "n": 5,
+  "note": "thin grey posts along the path",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerparken",
+  "what": "plant",
+  "at": [
+   -995,
+   -120
+  ],
+  "value": "lawn",
+  "note": "mown grass, a low stone wall on the east side by Gartnerbyen 60-64",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "paving",
+  "from": [
+   -892,
+   -112
+  ],
+  "to": [
+   -838,
+   -110
+  ],
+  "value": "brick",
+  "col": [
+   214,
+   172,
+   104
+  ],
+  "note": "yellow brick path along Gartnerbyen 108-116, herringbone/stretcher",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "paving",
+  "at": [
+   -868,
+   -131
+  ],
+  "value": "asphalt",
+  "col": [
+   150,
+   122,
+   104
+  ],
+  "note": "winding red-brown chipping paths edged with yellow bricks around curved beds",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "plant",
+  "at": [
+   -870,
+   -128
+  ],
+  "value": "ornamental grass and low shrubs",
+  "note": "beds with tall straw-coloured grasses",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "rack",
+  "at": [
+   -893,
+   -127
+  ],
+  "value": "bike shed",
+  "n": 2,
+  "note": "two long parallel sheds: vertical wood slats, pale translucent roof",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "other",
+  "at": [
+   -868,
+   -132
+  ],
+  "value": "common house",
+  "note": "small house with red-brown wood slats, white windows, grass roof, glass porch",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "bench",
+  "at": [
+   -872,
+   -124
+  ],
+  "value": "picnic table",
+  "n": 3,
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "lamp",
+  "at": [
+   -880,
+   -114
+  ],
+  "value": "bollard",
+  "n": 4,
+  "note": "low grey bollards with flat disc top",
+  "date": "2022",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "paving",
+  "at": [
+   -1141,
+   -160
+  ],
+  "value": "brick",
+  "col": [
+   208,
+   186,
+   136
+  ],
+  "note": "Trekloeveren yard: pale yellow round area",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "paving",
+  "from": [
+   -1160,
+   -155
+  ],
+  "to": [
+   -1122,
+   -152
+  ],
+  "value": "slab",
+  "col": [
+   168,
+   168,
+   168
+  ],
+  "note": "grey concrete block paths to the three towers",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "other",
+  "at": [
+   -1141,
+   -164
+  ],
+  "value": "pergola",
+  "note": "curved bronze steel pergola with wooden benches under it",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "other",
+  "at": [
+   -1143,
+   -138
+  ],
+  "value": "conservatory",
+  "note": "black steel glasshouse with pitched roof",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "lamp",
+  "at": [
+   -1138,
+   -152
+  ],
+  "value": "bollard",
+  "n": 8,
+  "note": "black bollards with light ring",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "rack",
+  "at": [
+   -1148,
+   -175
+  ],
+  "value": "bike shed",
+  "note": "long dark mesh shed with flat roof along the street",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "fence",
+  "from": [
+   -1175,
+   -160
+  ],
+  "to": [
+   -1110,
+   -190
+  ],
+  "value": "metal",
+  "col": [
+   50,
+   54,
+   58
+  ],
+  "note": "low dark fence along the street side with openings",
+  "date": "2023",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "paving",
+  "at": [
+   -1105,
+   -110
+  ],
+  "value": "slab",
+  "col": [
+   190,
+   190,
+   186
+  ],
+  "note": "large car park of light grey concrete blocks west of Gartnerbyen 22-24, planted strips with young trees; rusty/orange waste units",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "pot",
+  "from": [
+   -1075,
+   -105
+  ],
+  "to": [
+   -1068,
+   -165
+  ],
+  "value": "corten planter",
+  "n": 6,
+  "note": "long rusty-steel beds with white hydrangeas on the lawn east of Gartnerbyen 22-24",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-132-studieboliger-byggefelt-2-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "plant",
+  "from": [
+   -1073,
+   -105
+  ],
+  "to": [
+   -1066,
+   -165
+  ],
+  "value": "ornamental grass",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-132-studieboliger-byggefelt-2-7/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "other",
+  "at": [
+   -818,
+   -188
+  ],
+  "value": "roundabout",
+  "note": "round island with low evergreen ground cover and one staked tree, ring of granite setts, blue arrow signs",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-46-almene-familieboliger-byggefelt-1-4-oest/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "tree",
+  "from": [
+   -890,
+   -190
+  ],
+  "to": [
+   -1090,
+   -205
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 10,
+  "note": "young trees between parking bays; bays of grey-brown concrete blocks, asphalt lane",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnertorvet",
+  "what": "other",
+  "at": [
+   -981,
+   -208
+  ],
+  "value": "stairs",
+  "note": "terraced slope with planted steps and wooden seats beside the stairs up to the square",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "paving",
+  "from": [
+   -740,
+   -8
+  ],
+  "to": [
+   -1085,
+   -42
+  ],
+  "value": "asphalt",
+  "col": [
+   112,
+   112,
+   114
+  ],
+  "note": "main street: dark lane, parking bays on both sides and pavements in light grey concrete block",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "tree",
+  "from": [
+   -740,
+   -14
+  ],
+  "to": [
+   -1085,
+   -48
+  ],
+  "value": "round",
+  "h": 5,
+  "n": 20,
+  "note": "young trees in planted beds with thin steel edge between the parking bays, staked with wooden frames",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "lamp",
+  "from": [
+   -745,
+   -20
+  ],
+  "to": [
+   -1085,
+   -54
+  ],
+  "value": "post_modern",
+  "note": "slim grey steel posts, short arm, flat head, also a lower arm on the pavement side",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8-2/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "bin",
+  "at": [
+   -1060,
+   -50
+  ],
+  "value": "waste station",
+  "n": 2,
+  "note": "groups of 4 to 6 rusty-orange in-ground waste units in parking bays",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "paving",
+  "at": [
+   -1045,
+   -82
+  ],
+  "value": "slab",
+  "col": [
+   150,
+   154,
+   160
+  ],
+  "note": "yard of no. 11-25: blue-grey slabs beside grass-concrete blocks",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "other",
+  "at": [
+   -1043,
+   -78
+  ],
+  "value": "playground",
+  "note": "round sand play spot with edge of wooden posts, stepping slabs over grass",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "rack",
+  "at": [
+   -1020,
+   -72
+  ],
+  "value": "bike shed",
+  "n": 6,
+  "note": "small black mesh sheds with red sedum roof at the house corners",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "fence",
+  "from": [
+   -930,
+   4
+  ],
+  "to": [
+   -938,
+   -22
+  ],
+  "value": "wood",
+  "col": [
+   36,
+   66,
+   58
+  ],
+  "n": 10,
+  "note": "dark green horizontal boards between the front yards of no. 80-100; paved with grey-brown slabs",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-36-ejerboliger-byggefelt-2-1/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "plant",
+  "at": [
+   -945,
+   15
+  ],
+  "value": "beech hedge",
+  "note": "behind no. 80-100",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-36-ejerboliger-byggefelt-2-1/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "other",
+  "at": [
+   -1036,
+   4
+  ],
+  "value": "playground",
+  "note": "Akaciehaven yard: oval sand area with grey steel basket swing",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "paving",
+  "at": [
+   -1038,
+   2
+  ],
+  "value": "gravel",
+  "col": [
+   204,
+   182,
+   142
+  ],
+  "note": "winding pale gravel paths, rusty-steel edges, raised beds, wild grass",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "plant",
+  "at": [
+   -1040,
+   8
+  ],
+  "value": "shrubs and grass",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "other",
+  "at": [
+   -838,
+   -50
+  ],
+  "value": "playground",
+  "note": "yard of no. 151-167: round sand area with swing, winding path, picnic tables",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "other",
+  "at": [
+   -890,
+   -58
+  ],
+  "value": "playground",
+  "note": "yard of no. 71-93: oval sand area with grey steel swing on grass",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8-2/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Duftrankevej",
+  "what": "other",
+  "at": [
+   -966,
+   -66
+  ],
+  "value": "playground",
+  "note": "yard of no. 41-61: two round paved spots, one with two picnic tables; double bike shed with red sedum roof to the west",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnerbyen",
+  "what": "other",
+  "at": [
+   -1036,
+   -142
+  ],
+  "value": "playground",
+  "note": "yard of no. 30-40: round slab area, swing, lawn, light grey slab paths, long rows of bike stands",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen-102-boliger-byggefelt-2-6/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Guldrankevej",
+  "what": "tree",
+  "at": [
+   -990,
+   20
+  ],
+  "value": "fruit",
+  "h": 3,
+  "n": 6,
+  "note": "small apple trees on lawn beside no. 1-21, picnic table, shrubs along the terraces",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Guldrankevej",
+  "what": "other",
+  "from": [
+   -850,
+   52
+  ],
+  "to": [
+   -975,
+   40
+  ],
+  "value": "shed",
+  "n": 30,
+  "note": "one brown or grey shed with rusty or sedum roof in front of each house in the long row",
+  "date": "2024",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Hibiscusvej",
+  "what": "other",
+  "at": [
+   -779,
+   -46
+  ],
+  "value": "playground",
+  "note": "Lommeparken: large natural-wood climbing frame with a carved log figure on pale sand",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Hibiscusvej",
+  "what": "tree",
+  "from": [
+   -765,
+   -60
+  ],
+  "to": [
+   -830,
+   -100
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 10,
+  "note": "staked young trees, a pine, on lawn",
+  "date": "2019",
+  "source": "https://skjode.dk/gartnerbyen-88-almene-familieboliger/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Hibiscusvej",
+  "what": "rack",
+  "at": [
+   -740,
+   -100
+  ],
+  "value": "bike shelter",
+  "n": 3,
+  "note": "open black steel shelters with two-tier racks on the railway side",
+  "date": "2019",
+  "source": "https://skjode.dk/gartnerbyen-88-almene-familieboliger/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "other",
+  "from": [
+   -1116,
+   -318
+  ],
+  "to": [
+   -1354,
+   -338
+  ],
+  "value": "green tram track",
+  "note": "double track in grass/sedum, black overhead-line masts in the middle",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "paving",
+  "from": [
+   -1120,
+   -306
+  ],
+  "to": [
+   -1350,
+   -326
+  ],
+  "value": "slab",
+  "col": [
+   196,
+   156,
+   122
+  ],
+  "note": "pavement in reddish-sand paving, north side",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "tree",
+  "from": [
+   -1130,
+   -308
+  ],
+  "to": [
+   -1350,
+   -328
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 17,
+  "note": "clipped round trees in the strip on the north side",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "seating",
+  "at": [
+   -1256,
+   -326
+  ],
+  "value": "tram shelter",
+  "n": 3,
+  "note": "Bolbro station: dark steel and glass shelters, reddish paving between the tracks and the road",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Glimmer-Ghettoen",
+  "what": "paving",
+  "at": [
+   -1235,
+   -426
+  ],
+  "value": "gravel",
+  "col": [
+   190,
+   164,
+   130
+  ],
+  "note": "round path loop enclosing a lawn with a few boulders, tall leafy trees around",
+  "date": "2022",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Roesskovsvej",
+  "what": "paving",
+  "at": [
+   -1170,
+   -613
+  ],
+  "value": "slab",
+  "col": [
+   206,
+   198,
+   186
+  ],
+  "note": "Christians Park: pale paving between the four blocks, parking on grass-concrete, black carport-like bike shelters, black wood seats, sand play area with small black play house",
+  "date": "2023",
+  "source": "https://juulfrost.dk/en/project/christians-park",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1312,
+   -739
+  ],
+  "value": "two lakes",
+  "note": "two rain-water lakes with natural banks, wild flowers and reeds; railway with trees to the south",
+  "date": "2022",
+  "source": "https://juulfrost.dk/en/project/pulsparken",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1305,
+   -735
+  ],
+  "value": "footbridge",
+  "note": "zigzag path of rusty-red steel grating with steps down to the water, viewing deck, benches",
+  "date": "2022",
+  "source": "https://juulfrost.dk/en/project/pulsparken",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "paving",
+  "at": [
+   -1312,
+   -725
+  ],
+  "value": "asphalt",
+  "col": [
+   170,
+   108,
+   96
+  ],
+  "note": "paths and low mounds with red surface and white markings; other paths grey asphalt",
+  "date": "2022",
+  "source": "https://juulfrost.dk/en/project/pulsparken",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1260,
+   -715
+  ],
+  "value": "playground",
+  "note": "red swing frames, steel training bars on pale sand, round red mound",
+  "date": "2022",
+  "source": "https://juulfrost.dk/en/project/pulsparken",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "lamp",
+  "at": [
+   -1290,
+   -725
+  ],
+  "value": "bollard",
+  "n": 10,
+  "note": "low black bollards along the paths",
+  "date": "2022",
+  "source": "https://juulfrost.dk/en/project/pulsparken",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ }
+]

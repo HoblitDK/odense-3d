@@ -26,6 +26,19 @@ class Busy(list):
         list.append(s,p)
         for k in s.cells(p): s.h.setdefault(k,[]).append(p)
     def hit(s,p): return any(q.intersects(p) for k in s.cells(p) for q in s.h.get(k,()))
+FX={} # what pictures show, by the last six digits of the building number (data/facades/gartner.json)
+def seen(osm,table):
+    """floors and roof shape from pictures go into the table; colours and balconies are kept in FX"""
+    from facts import load_facts,norm
+    F=load_facts();B=[(o['id']%1000000,poly_of(o)) for o in osm if o['type']!='node' and 'building' in o['t'] and o['id']%1000000 in table]
+    B=[(i,p) for i,p in B if p is not None and B_BOX.contains(p.centroid)];T=STRtree([p for _,p in B]);V={}
+    for o in osm:
+        if o['type']=='node' and 'p' in o and 'addr:housenumber' in o['t'] and B_BOX.contains(Point(o['p'])):
+            e=F.get(norm(o['t'].get('addr:street','')+o['t']['addr:housenumber']));j=T.query_nearest(Point(o['p']),max_distance=3) if e else ()
+            if len(j): V.setdefault(B[j[0]][0],[]).append(e)
+    for i,L in V.items():
+        e=max(L,key=lambda q:sum(q is w for w in L));FX[i]=e;f,t,d,r=table[i];table[i]=(int(e.get('floors') or f),t,d,{'flat':'flat','gabled':'gable'}.get(e.get('roof'),r))
+    return V
 class House:
     """footprint, edges, entrances and style of one building"""
 def houses(osm,ways,table):
@@ -39,6 +52,8 @@ def houses(osm,ways,table):
         if sid not in table or not B_BOX.contains(p.centroid) or o['t'].get('building')=='shed': continue
         h=House();h.id=o['id'];h.sid=sid;h.p=p;h.L=table[sid][0];h.row=sid in ROWS;h.trek=sid in TREK;h.old=sid in OLD;h.ents=[];h.terr=[]
         r=random.Random(sid*7+1);h.bay=3.35 if h.trek else 4.05 if h.old else r.choice([3.1,3.3,3.55]);h.pat=r.choice(['LBNB','LNBL','BLNB','LBBN','BLB']);h.shift=r.choice([0,0,.34]);h.win=r.randrange(3);h.rail=r.randrange(3);h.relief=r.randrange(4);h.dark=r.random()<.4;h.bal=table[sid][2]
+        h.fx=FX.get(sid,{})
+        if 'rail' in h.fx: h.rail=h.fx['rail'];h.bal=max(h.bal,.5) if not h.row else h.bal
         if h.trek: h.pat='BLNL';h.shift=.0;h.win=0;h.rail=1;h.relief=3;h.dark=True;h.bal=1
         if h.old: h.pat='BB';h.win=1;h.relief=0;h.dark=False;h.bal=0
         q=np.array(p.minimum_rotated_rectangle.exterior.coords)[:4];u,v=q[1]-q[0],q[2]-q[1];h.ax=(u if np.linalg.norm(u)>np.linalg.norm(v) else v)/max(np.linalg.norm(u),np.linalg.norm(v));h.W=min(np.linalg.norm(u),np.linalg.norm(v));h.Len=max(np.linalg.norm(u),np.linalg.norm(v))
@@ -440,9 +455,9 @@ def roof(s,b,M,E,hero):
     for _ in range(int(p.area/70)):
         c=m+u*(r.random()-.5)*h.Len*.9+v*(r.random()-.5)*h.W*.8;a=r.choice([(.5,.5,.9),(.35,.35,.7),(1.3,.9,.9)])
         box_('metal',c,a[0],a[1],0,a[2],(150,154,156),p.buffer(-1.1))
-def rail(M,m,d,l,z,kind,hero=True):
+def rail(M,m,d,l,z,kind,hero=True,c=None):
     """railing centred on m along d: 0 glass, 1 upright bars, 2 folded sheet"""
-    o=rot(d);col=(52,55,58) if kind!=2 else (122,110,96);M.box('metal',m,d,o,l,.05,z+1.04,z+1.09,col,True)
+    o=rot(d);col=c or((52,55,58) if kind!=2 else (122,110,96));M.box('metal',m,d,o,l,.05,z+1.04,z+1.09,col,True)
     if kind==0: M.quad('railglass',(*(m-d*l/2),z+.03),(*(m+d*l/2),z+.03),(*(m+d*l/2),z+1.04),(*(m-d*l/2),z+1.04),(170,192,196))
     elif kind==1:
         M.box('metal',m,d,o,l,.03,z+.06,z+.1,col)
@@ -463,7 +478,7 @@ def slab(M,g,z,hero,kind):
     for a,b in zip(c,c[1:]): M.quad('metal' if kind==2 else 'concrete',(*a,z-.2),(*b,z-.2),(*b,z),(*a,z),(122,110,96) if kind==2 else (200,200,196))
 def wall(s,b,M,e,z0,E,top):
     """street-level wall of a district building"""
-    h=house(s,b);a,d,n,L=e['a'],e['d'],e['n'],e['L'];G=b.z;mat='brick';base=np.array(TREK_TINT[h.sid] if h.trek else b.wc,float);tc=lambda f:tuple(np.clip(base*f,0,255))
+    h=house(s,b);a,d,n,L=e['a'],e['d'],e['n'],e['L'];G=b.z;mat=b.wm if b.wm in('concrete','cladding') else 'brick';base=np.array(b.wc if h.fx else TREK_TINT[h.sid] if h.trek else b.wc,float);tc=lambda f:tuple(np.clip(base*f,0,255))
     R=random.Random(h.sid+int(a[0]*9)+int(a[1]*5));pt=lambda x,z,o=0:(*(a+d*x+n*o),z)
     if e is None: return
     if not hasattr(b,'gb'): b.gb=[]
@@ -473,8 +488,13 @@ def wall(s,b,M,e,z0,E,top):
     q=lambda x0,x1,y0,y1,c,m=mat,o=0:M.quad(m,pt(x0,y0,o),pt(x1,y0,o),pt(x1,y1,o),pt(x0,y1,o),c,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]) if x1-x0>.005 and y1-y0>.005 else None
     if bl: q(0,L,zb,top,tc(1));return
     F,bd=openings(h,a,d,n,L,me['long'],me['kar'],en,b.fh);kar=me['kar'];M_w=mat
+    TN=h.fx.get('tones')
+    if TN and not bd and L>20: bd=[L*i/round(L/15) for i in range(round(L/15)+1)] if round(L/15)>1 else bd # one brick per stair
     def tint(x,fl):
         f=1
+        if TN:
+            from facts import lift
+            i=max(0,min(len(bd)-2,int(np.searchsorted(bd,x))-1)) if len(bd)>1 else 0;return lift(TN[(i*5//2+int(abs((a+d*min(x,L))@h.ax)/6) if len(bd)<2 else i*5//2)%len(TN)],.6)
         if h.row and bd:
             i=max(0,min(len(bd)-2,int(np.searchsorted(bd,x))-1));f=(1.0,.9,1.1,.96)[(i*3+h.sid)%4]
         if h.dark and fl==0: f*=.78 if not h.trek else .62
@@ -485,9 +505,10 @@ def wall(s,b,M,e,z0,E,top):
         k=int(round((near(o['c'])-G)/b.fh))
         if 0<k<h.L: F[0].remove(o);F[k]=[v for v in F[k] if v['x1']<o['x0']-.15 or v['x0']>o['x1']+.15]+[o]
     y=G;cuts=sorted({0.,L}|{float(v) for v in bd})
-    def fill(x0,x1,y0,y1,fl): # brick, split at party walls
+    BAND=(168,149,136) if h.trek else None # brown brick between the windows of the tower blocks
+    def fill(x0,x1,y0,y1,fl,cc=None): # brick, split at party walls
         c=[x0]+[v for v in cuts if x0+.01<v<x1-.01]+[x1]
-        for p0,p1 in zip(c,c[1:]): q(p0,p1,y0,y1,tint((p0+p1)/2,fl),M_w)
+        for p0,p1 in zip(c,c[1:]): q(p0,p1,y0,y1,cc or tint((p0+p1)/2,fl),M_w)
     fill(0,L,zb,G,0)
     for fl in range(h.L):
         f0,f1=G+fl*b.fh,G+(fl+1)*b.fh if fl<h.L-1 else E;x=0
@@ -497,7 +518,7 @@ def wall(s,b,M,e,z0,E,top):
             if y1<g+(1.9 if k=='door' else 1.1): continue        # below the ground outside
             if k!='door': y0=max(y0,g+.06)
             u0,u1=o['x0'],o['x1'];w=u1-u0;c=o['c'];cen=a+d*c
-            fill(x,u0,f0,f1,fl);fill(u0,u1,f0,y0,fl);fill(u0,u1,y1,f1,fl);x=u1;col=tint(c,fl);rc=.24;fc=BRONZE if h.trek else (44,46,50) if h.sid%4 else (96,84,72)
+            fill(x,u0,f0,f1,fl);fill(u0,u1,f0,y0,fl,BAND);fill(u0,u1,y1,f1,fl,BAND);x=u1;col=tint(c,fl);rc=.24;fc=BRONZE if h.trek else tuple(h.fx['win']) if h.fx.get('win') else (44,46,50) if h.sid%4 else (96,84,72)
             if k=='door':
                 dp=o['dep'];wood=OAK if h.sid%2 else (104,84,66)
                 for sx,sg in((u0,1),(u1,-1)):
@@ -522,8 +543,8 @@ def wall(s,b,M,e,z0,E,top):
                 bw=min(3.3,2*c-.3,2*(L-c)-.3);dd=1.6;g_=rect(a,d,n,c-bw/2,c+bw/2,.0,dd);wy,rd=under(s,g_);ok=bw>2 and y0-.25-g>(4.6 if rd else 3.15 if wy else 2.3)
                 ok=ok and not any(abs(t-y0)<1 and g_.buffer(.35).intersects(k_) for t,k_ in b.gb) and not rect(a,d,n,c-bw/2,c+bw/2,.06,dd+.9).intersects(b.p) and all(s.bs[i] is b or not s.bs[i].p.intersects(g_.buffer(.9)) for i in s.tree.query(g_.buffer(.9)))
                 if ok:
-                    b.gb.append((y0,g_));z=y0-.03;slab(M,g_,z,True,h.rail);mm=cen+n*(dd-.03);rail(M,mm,d,bw,z,h.rail)
-                    for sg in(-1,1): rail(M,cen+d*sg*(bw/2-.03)+n*dd/2,n,dd-.04,z,h.rail)
+                    b.gb.append((y0,g_));z=y0-.03;slab(M,g_,z,True,h.rail);mm=cen+n*(dd-.03);rail(M,mm,d,bw,z,h.rail,c=h.fx.get('railc'))
+                    for sg in(-1,1): rail(M,cen+d*sg*(bw/2-.03)+n*dd/2,n,dd-.04,z,h.rail,c=h.fx.get('railc'))
                     if R.random()<.45: pc=cen+d*R.choice([-1,1])*(bw/2-.45)+n*(dd-.4);M.box('wood',pc,d,n,.6,.3,z,z+.35,(120,90,66));M.box('hedge',pc,d,n,.56,.28,z+.35,z+.35+R.uniform(.25,.6),(200,220,150))
                     if R.random()<.5: pc=cen+d*.2+n*(dd-.75);M.box('wood',pc,d,n,.55,.55,z+.68,z+.72,(196,170,140),True);M.box('metal',pc,d,n,.05,.05,z,z+.68,STEEL);[M.box('wood',pc+d*t*.62,d,n,.4,.4,z+.42,z+.46,(70,66,62),True) or M.box('wood',pc+d*t*.8,d,n,.04,.4,z+.42,z+.85,(70,66,62)) for t in(-1,1)]
                 else: k='fr'

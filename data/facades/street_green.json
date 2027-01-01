@@ -1,0 +1,2936 @@
+[
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "from": [
+   1037,
+   -163
+  ],
+  "to": [
+   1049,
+   -183
+  ],
+  "value": "bridge wood arched",
+  "col": [
+   168,
+   110,
+   60
+  ],
+  "deck": [
+   170,
+   165,
+   155
+  ],
+  "note": "Gently arched footbridge to the round island. Plank deck across, grey weathered; tapered square timber posts (honey brown) about 1.2 m apart with 2 thin galvanised steel rails; dark timber trestle legs with diagonal struts in the water.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "at": [
+   1049,
+   -185
+  ],
+  "value": "portal wood",
+  "col": [
+   140,
+   130,
+   118
+  ],
+  "note": "Plain square timber frame (two posts and a beam) where the bridge meets the island; grey weathered wood.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "from": [
+   1096,
+   -219
+  ],
+  "to": [
+   1111,
+   -235
+  ],
+  "value": "bridge wood flat",
+  "note": "Straight footbridge with timber railing on the south-east side, seen from the air.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "paving",
+  "at": [
+   1060,
+   -204
+  ],
+  "value": "gravel",
+  "col": [
+   190,
+   175,
+   158
+  ],
+  "rings": 3,
+  "note": "Round island: three ring paths of fine light gravel round a centre circle, edged with one row of small granite setts.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "paving",
+  "at": [
+   1045,
+   -215
+  ],
+  "value": "slab",
+  "col": [
+   125,
+   92,
+   75
+  ],
+  "note": "Pergola walk on the island rim: irregular reddish-brown stone slabs, mossy joints.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "paving",
+  "from": [
+   1031,
+   -282
+  ],
+  "to": [
+   1094,
+   -218
+  ],
+  "value": "gravel",
+  "col": [
+   196,
+   180,
+   160
+  ],
+  "note": "All main park paths are light beige compacted gravel, no kerb.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "paving",
+  "from": [
+   1016,
+   -271
+  ],
+  "to": [
+   1049,
+   -224
+  ],
+  "value": "gravel",
+  "col": [
+   196,
+   180,
+   160
+  ],
+  "note": "Same light gravel.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "fence",
+  "from": [
+   1040,
+   -204
+  ],
+  "to": [
+   1081,
+   -207
+  ],
+  "value": "pergola trellis",
+  "col": [
+   150,
+   138,
+   122
+  ],
+  "h": 2.6,
+  "note": "Pergola round the outer rim of the island: grey timber frames with square trellis and wire mesh, brick piers, covered in climbers (vine-like leaves); opens where paths come in.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "bench",
+  "at": [
+   1066,
+   -221
+  ],
+  "value": "wood backrest",
+  "n": 4,
+  "col": [
+   140,
+   128,
+   112
+  ],
+  "note": "Timber benches with backrest and thin iron armrests, grey weathered, standing inside the pergola facing the beds.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "bench",
+  "at": [
+   1055,
+   -207
+  ],
+  "value": "wood backrest",
+  "col": [
+   130,
+   110,
+   90
+  ],
+  "note": "Long timber benches placed in front of the clipped hedge ring.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "fence",
+  "at": [
+   1060,
+   -204
+  ],
+  "value": "hedge ring clipped",
+  "h": 1.3,
+  "col": [
+   70,
+   95,
+   40
+  ],
+  "note": "Round clipped hedge in the centre, broken by openings, box-like top.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1066,
+   -195
+  ],
+  "value": "bird bath bronze",
+  "hedge_h": 0.8,
+  "note": "Small basin with slender upright bronze bird-like figures, inside a low round clipped hedge.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1049,
+   -204
+  ],
+  "value": "bird bath bronze",
+  "hedge_h": 0.8,
+  "note": "Small basin with slender upright bronze bird-like figures, inside a low round clipped hedge.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1066,
+   -214
+  ],
+  "value": "bird bath bronze",
+  "hedge_h": 0.8,
+  "note": "Small basin with slender upright bronze bird-like figures, inside a low round clipped hedge.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "plant",
+  "at": [
+   1065,
+   -199
+  ],
+  "value": "flower bed",
+  "cols": [
+   [
+    240,
+    235,
+    200
+   ],
+   [
+    110,
+    20,
+    45
+   ],
+   [
+    225,
+    110,
+    50
+   ],
+   [
+    110,
+    60,
+    140
+   ],
+   [
+    225,
+    150,
+    170
+   ],
+   [
+    190,
+    30,
+    40
+   ]
+  ],
+  "h": 0.8,
+  "note": "Curved beds between the ring paths. Spring: mixed tulips (cream, dark red, orange, near black), purple allium. Late summer: dahlias in white, pink, red and perennials. Low black posts with a wire along the edge.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "plant",
+  "at": [
+   1057,
+   -213
+  ],
+  "value": "flower bed",
+  "cols": [
+   [
+    240,
+    235,
+    200
+   ],
+   [
+    225,
+    150,
+    170
+   ],
+   [
+    190,
+    30,
+    40
+   ]
+  ],
+  "h": 0.9,
+  "note": "Same planting, south-west half of the ring.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "plant",
+  "at": [
+   1066,
+   -245
+  ],
+  "value": "flower bed bulbs figure",
+  "size": [
+   16,
+   17
+  ],
+  "cols": [
+   [
+    190,
+    140,
+    45
+   ]
+  ],
+  "note": "Spring bulbs planted in the lawn as a large eye with rays, about 16 x 17 m, orange-yellow. Only in spring.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "tree",
+  "at": [
+   1073,
+   -193
+  ],
+  "value": "round",
+  "n": 6,
+  "h": 9,
+  "note": "Medium trees close round the island, fresh yellow-green in spring; 5-6 along the rim.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "tree",
+  "at": [
+   1050,
+   -264
+  ],
+  "value": "round",
+  "h": 14,
+  "note": "Large single tree on the lawn, full round crown, crown about 14 m wide.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "tree",
+  "at": [
+   1018,
+   -279
+  ],
+  "value": "weeping",
+  "h": 14,
+  "note": "Large willow, yellow in spring, by the water.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "at": [
+   1028,
+   -253
+  ],
+  "value": "playground",
+  "col": [
+   150,
+   135,
+   112
+  ],
+  "size": [
+   11,
+   11
+  ],
+  "note": "Round sand area about 11 m wide with a low wall of upright weathered logs and a part with higher palisade sticks; inside a big wooden chair/house with slate-blue boards, a seesaw and a small spring seat.",
+  "source": "https://www.visitodense.com/playground-in-eventyrhaven-gdk1142911",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1026,
+   -160
+  ],
+  "value": "statue H.C. Andersen",
+  "col": [
+   92,
+   120,
+   105
+  ],
+  "note": "Standing man in long coat, green-grey bronze, about 2.5 m on a pale reddish stone pedestal of about 2.5 m.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1059,
+   -168
+  ],
+  "value": "paper boat",
+  "col": [
+   232,
+   232,
+   225
+  ],
+  "size": [
+   3,
+   1,
+   1.4
+  ],
+  "note": "White folded-paper boat shape floating in the river, about 3 m long.",
+  "source": "https://www.visitodense.com/tourist/what-do/find-fairy-tale-sculptures-odense",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1102,
+   -118
+  ],
+  "value": "statue Echo",
+  "col": [
+   115,
+   185,
+   160
+  ],
+  "note": "Green bronze standing woman with hand at the mouth, on the lawn in front of a lilac hedge and a white block of flats.",
+  "source": "https://www.visitodense.com/echo-bronze-sculpture-gdk1077445",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "plant",
+  "at": [
+   1108,
+   -112
+  ],
+  "value": "hedge lilac",
+  "h": 2.5,
+  "cols": [
+   [
+    190,
+    130,
+    180
+   ]
+  ],
+  "note": "High free-growing lilac hedge with pink-purple flowers in May, behind the Echo statue.",
+  "source": "https://www.visitodense.com/echo-bronze-sculpture-gdk1077445",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "from": [
+   999,
+   -270
+  ],
+  "to": [
+   1049,
+   -178
+  ],
+  "value": "water edge reeds",
+  "note": "River banks are natural: grass and tall reed-like plants down to dark water, no wall.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "seating",
+  "at": [
+   957,
+   -234
+  ],
+  "value": "open-air stage",
+  "col": [
+   235,
+   230,
+   220
+  ],
+  "note": "Small stage with a fan-shaped white canopy and half-round gravel space in front.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "lamp",
+  "at": [
+   1031,
+   -282
+  ],
+  "value": "post_modern",
+  "note": "Slim post lamps along the gravel paths; grey bollard lamp about 0.9 m at the pergola.",
+  "source": "https://www.visitodense.com/fairy-tale-garden-odense-gdk1076982",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "fence",
+  "at": [
+   967,
+   -206
+  ],
+  "value": "hedge maze box",
+  "h": 0.5,
+  "col": [
+   120,
+   140,
+   50
+  ],
+  "note": "Herb garden of low clipped box hedges in a knot pattern, about 30 x 15 m, with a taller dark hedge round it.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "plant",
+  "at": [
+   967,
+   -206
+  ],
+  "value": "flower bed herbs",
+  "cols": [
+   [
+    245,
+    245,
+    240
+   ],
+   [
+    190,
+    60,
+    110
+   ]
+  ],
+  "note": "Herbs and white flowers (peony- and daisy-like) inside the box squares.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "tree",
+  "at": [
+   962,
+   -196
+  ],
+  "value": "round",
+  "h": 8,
+  "note": "Dark evergreen conifer (yew-like) at the monastery wall and an ivy-clad pillar about 2.5 m.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "bench",
+  "at": [
+   972,
+   -200
+  ],
+  "value": "wood backrest",
+  "n": 2,
+  "col": [
+   165,
+   155,
+   140
+  ],
+  "note": "Grey weathered timber benches against the hedge.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "seating",
+  "at": [
+   497,
+   -523
+  ],
+  "value": "steps concrete",
+  "col": [
+   150,
+   147,
+   142
+  ],
+  "seat": [
+   70,
+   62,
+   55
+  ],
+  "note": "Saabyes Stryg: wide curved grey concrete steps (4-5) down to the water, with dark timber seat boards on some; loose dark cube seats on top.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "seating",
+  "at": [
+   538,
+   -478
+  ],
+  "value": "steps concrete",
+  "col": [
+   150,
+   150,
+   148
+  ],
+  "note": "Curved concrete steps round the basin of the sea horse, same material.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "from": [
+   500,
+   -586
+  ],
+  "to": [
+   508,
+   -451
+  ],
+  "value": "weir curved",
+  "col": [
+   75,
+   68,
+   60
+  ],
+  "note": "Long curved dark weir wall with the river on one side and a shallow stony fast stream on the other. About 120 m long, 2-3 m total drop, built 2008.",
+  "source": "https://www.visitodense.com/tourist/plan-your-trip/fish-ladder-munkemose-gdk739492",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "at": [
+   500,
+   -575
+  ],
+  "value": "posts wood in water",
+  "n": 16,
+  "col": [
+   90,
+   80,
+   68
+  ],
+  "note": "Row of thick round timber posts standing in the river beside the weir, about 1 m above water.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "art",
+  "at": [
+   534,
+   -454
+  ],
+  "value": "sea horse fountain",
+  "col": [
+   45,
+   52,
+   50
+  ],
+  "h": 4,
+  "note": "Dark bronze horse with fish tail rearing out of the basin, about 4 m high, water jet from the nostrils.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "from": [
+   489,
+   -449
+  ],
+  "to": [
+   517,
+   -495
+  ],
+  "value": "bridge flat",
+  "col": [
+   185,
+   185,
+   180
+  ],
+  "note": "Foot and cycle bridge over the lock at the basin: light steel railing with horizontal rails, stone piers at the lock, small waterfalls below.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "lamp",
+  "at": [
+   512,
+   -475
+  ],
+  "value": "post_modern",
+  "h": 4,
+  "n": 2,
+  "col": [
+   130,
+   140,
+   145
+  ],
+  "note": "Grey post with an upturned glass cone and flat hat, about 4 m.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "art",
+  "at": [
+   613,
+   -639
+  ],
+  "value": "butterflies on poles",
+  "n": 12,
+  "cols": [
+   [
+    225,
+    205,
+    50
+   ],
+   [
+    225,
+    120,
+    190
+   ],
+   [
+    70,
+    160,
+    225
+   ],
+   [
+    240,
+    240,
+    235
+   ],
+   [
+    230,
+    150,
+    40
+   ]
+  ],
+  "h": 5,
+  "note": "Big painted metal butterflies on thin grey poles standing in the pond, 2 to 5 m above the water; yellow, pink, light blue, white, orange, all with black veins.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "art",
+  "at": [
+   565,
+   -498
+  ],
+  "value": "wild swans",
+  "col": [
+   70,
+   105,
+   90
+  ],
+  "note": "Green bronze group of flying swans carrying a girl, on a pedestal.",
+  "source": "https://www.visitodense.com/tourist/what-do/find-fairy-tale-sculptures-odense",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "at": [
+   605,
+   -677
+  ],
+  "value": "playground",
+  "cols": [
+   [
+    75,
+    110,
+    80
+   ],
+   [
+    70,
+    150,
+    110
+   ],
+   [
+    235,
+    205,
+    50
+   ]
+  ],
+  "floor": [
+   222,
+   205,
+   170
+  ],
+  "h": 5,
+  "note": "Pale sand floor. About 25 green lily-pad discs (0.4-1.6 m wide) as stepping stones, 3 giant green butterbur leaves on 4 m green poles as roofs, 2 leaf bowls on the ground, 2 yellow flower tables, black tree stump with steel slide, 4-leg green swing frame, tall green flower stems.",
+  "source": "https://www.visitodense.com/playground-munke-mose-gdk1020340",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "fence",
+  "at": [
+   596,
+   -670
+  ],
+  "value": "woven willow",
+  "col": [
+   95,
+   62,
+   45
+  ],
+  "h": 1.3,
+  "note": "Wavy fence of brown woven willow between round posts of uneven height, 0.8 to 2 m, round the playground.",
+  "source": "https://www.visitodense.com/playground-munke-mose-gdk1020340",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "paving",
+  "at": [
+   587,
+   -657
+  ],
+  "value": "cobble",
+  "col": [
+   150,
+   150,
+   152
+  ],
+  "note": "Water play at the pond: field stones set in the ground, rounded boulders, a shallow channel.",
+  "source": "https://www.visitodense.com/playground-munke-mose-gdk1020340",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "bench",
+  "at": [
+   584,
+   -651
+  ],
+  "value": "wood backrest",
+  "col": [
+   150,
+   135,
+   118
+  ],
+  "note": "Timber slats on dark posts, looking over the pond.",
+  "source": "https://www.visitodense.com/playground-munke-mose-gdk1020340",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "bin",
+  "at": [
+   583,
+   -653
+  ],
+  "value": "cylinder mesh steel",
+  "col": [
+   62,
+   66,
+   70
+  ],
+  "note": "Dark perforated steel cylinder, about 0.9 m.",
+  "source": "https://www.visitodense.com/playground-munke-mose-gdk1020340",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "paving",
+  "from": [
+   578,
+   -664
+  ],
+  "to": [
+   552,
+   -540
+  ],
+  "value": "gravel",
+  "col": [
+   205,
+   185,
+   170
+  ],
+  "note": "Main path west of the pond: light pinkish-beige gravel.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "paving",
+  "from": [
+   520,
+   -500
+  ],
+  "to": [
+   704,
+   -574
+  ],
+  "value": "asphalt",
+  "col": [
+   140,
+   142,
+   145
+  ],
+  "note": "Cycle path through the park, grey asphalt, gravel path running beside it further south.",
+  "source": "https://www.visitodense.com/tourist/what-do/playground-route-along-odense-river",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "at": [
+   706,
+   -602
+  ],
+  "value": "fitness area",
+  "col": [
+   195,
+   170,
+   135
+  ],
+  "equip": [
+   165,
+   168,
+   170
+  ],
+  "note": "Two round areas of wood chips with bent steel-tube training machines, edge flush with the grass; wide asphalt path and dark cylinder bin beside.",
+  "source": "https://www.visitodense.com/tourist/what-do/playground-route-along-odense-river",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "tree",
+  "at": [
+   520,
+   -570
+  ],
+  "value": "weeping",
+  "n": 3,
+  "h": 16,
+  "note": "Group of very large weeping willows at the steps, branches to the ground.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "tree",
+  "from": [
+   462,
+   -564
+  ],
+  "to": [
+   504,
+   -673
+  ],
+  "value": "round",
+  "h": 17,
+  "note": "Dense row of tall broadleaved trees (alder- and oak-like) along the west bank.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "tree",
+  "at": [
+   591,
+   -600
+  ],
+  "value": "round",
+  "h": 15,
+  "note": "Dense wood round the pond, with birch and willow at the water.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "plant",
+  "at": [
+   516,
+   -540
+  ],
+  "value": "shrubs",
+  "h": 1.2,
+  "note": "Shrubs and tall perennials between the steps and the stream.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Munke Mose",
+  "what": "other",
+  "at": [
+   497,
+   -610
+  ],
+  "value": "pedal boats",
+  "cols": [
+   [
+    200,
+    30,
+    40
+   ],
+   [
+    240,
+    240,
+    235
+   ]
+  ],
+  "note": "Red pedal boats, and white tour boats with red trim and a flat white roof, on the river in season.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "paving",
+  "from": [
+   741,
+   445
+  ],
+  "to": [
+   771,
+   314
+  ],
+  "value": "slab",
+  "col": [
+   120,
+   116,
+   114
+  ],
+  "edge": [
+   200,
+   192,
+   180
+  ],
+  "note": "Path past the west end of the castle: small dark grey pavers, with a wide band of pale granite slabs along the east edge.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "paving",
+  "from": [
+   804,
+   473
+  ],
+  "to": [
+   709,
+   305
+  ],
+  "value": "gravel",
+  "col": [
+   200,
+   188,
+   170
+  ],
+  "note": "Crossing path of pale compacted gravel, no kerb.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "other",
+  "at": [
+   716,
+   370
+  ],
+  "value": "lawn",
+  "col": [
+   95,
+   135,
+   45
+  ],
+  "note": "Very large open lawn in front of the castle with few old solitary trees; no flower beds.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "tree",
+  "at": [
+   700,
+   385
+  ],
+  "value": "round",
+  "h": 20,
+  "note": "Tall old tree rows at the sides, deep yellow in autumn.",
+  "source": "https://www.visitodense.com/odense-slot-castle-kings-park-gdk665051",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "tree",
+  "at": [
+   765,
+   330
+  ],
+  "value": "round",
+  "h": 20,
+  "note": "Old tree with very thick trunk and wide low branches at the path near the castle.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "tree",
+  "at": [
+   790,
+   330
+  ],
+  "value": "round",
+  "n": 3,
+  "h": 10,
+  "note": "Group of 3 younger trees in front of the castle.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "art",
+  "at": [
+   744,
+   451
+  ],
+  "value": "statue rider",
+  "col": [
+   85,
+   160,
+   135
+  ],
+  "base": [
+   190,
+   155,
+   140
+  ],
+  "h": 6,
+  "note": "Green bronze rider on a stepped pale red granite block about 3 m high, bronze plates on the sides. Low pale granite wall/edge round the space.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "art",
+  "at": [
+   797,
+   327
+  ],
+  "value": "statue standing king",
+  "col": [
+   80,
+   150,
+   130
+  ],
+  "h": 4.5,
+  "note": "Green bronze on a brownish stone pedestal with steps, in front of the castle door.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "other",
+  "at": [
+   785,
+   385
+  ],
+  "value": "play domes steel",
+  "n": 9,
+  "col": [
+   165,
+   160,
+   155
+  ],
+  "note": "9 to 10 half domes of brushed stainless steel, each about 0.8 m wide, in the lawn with worn soil between. Position only good to about 15 m.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kongens Have",
+  "what": "lamp",
+  "at": [
+   785,
+   360
+  ],
+  "value": "post_old",
+  "h": 4,
+  "col": [
+   95,
+   130,
+   125
+  ],
+  "note": "Slim green-grey post with a small lantern head, about 4 m.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "fence",
+  "from": [
+   740,
+   299
+  ],
+  "to": [
+   771,
+   306
+  ],
+  "value": "hedge clipped tall",
+  "h": 2.3,
+  "col": [
+   55,
+   75,
+   45
+  ],
+  "note": "Tall dark clipped hedges (yew and hornbeam) make garden rooms west of the castle.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "art",
+  "at": [
+   729,
+   267
+  ],
+  "value": "two wrestling figures",
+  "col": [
+   50,
+   75,
+   72
+  ],
+  "h": 3,
+  "note": "Dark green bronze couple on a round bronze plate and pale red granite base, on lawn.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "art",
+  "at": [
+   780,
+   253
+  ],
+  "value": "statue Danae",
+  "col": [
+   95,
+   140,
+   125
+  ],
+  "h": 2,
+  "note": "Green bronze kneeling woman on a low stone base beside the pond.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "other",
+  "at": [
+   774,
+   250
+  ],
+  "value": "water edge palisade",
+  "col": [
+   110,
+   90,
+   72
+  ],
+  "note": "Pond edge of short upright round logs, uneven tops, lawn down to it; small island with long grass.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "tree",
+  "at": [
+   768,
+   258
+  ],
+  "value": "round",
+  "h": 8,
+  "cols": [
+   [
+    235,
+    205,
+    210
+   ]
+  ],
+  "note": "Large old magnolia, white-pink flowers in April, by the pond.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "bench",
+  "at": [
+   742,
+   282
+  ],
+  "value": "white wood",
+  "col": [
+   240,
+   240,
+   238
+  ],
+  "note": "White painted timber bench with backrest, against the hedge.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Slotshaven",
+  "what": "plant",
+  "at": [
+   755,
+   283
+  ],
+  "value": "flower bed",
+  "cols": [
+   [
+    205,
+    215,
+    70
+   ],
+   [
+    235,
+    150,
+    40
+   ]
+  ],
+  "note": "Yellow-green perennials in front of clipped hedges, orange flowers in summer.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "from": [
+   1033,
+   127
+  ],
+  "to": [
+   1002,
+   202
+  ],
+  "value": "setts",
+  "col": [
+   186,
+   183,
+   180
+  ],
+  "note": "Wide curved walk between the pavilions: light grey granite setts laid in arcs.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "from": [
+   1103,
+   155
+  ],
+  "to": [
+   1051,
+   156
+  ],
+  "value": "gravel",
+  "col": [
+   210,
+   203,
+   191
+  ],
+  "note": "Inner garden paths: pale beige gravel with a thin edge of small setts or steel.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "from": [
+   1000,
+   114
+  ],
+  "to": [
+   991,
+   190
+  ],
+  "value": "setts",
+  "col": [
+   175,
+   173,
+   170
+  ],
+  "note": "Grey setts.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1034,
+   157
+  ],
+  "to": [
+   1053,
+   144
+  ],
+  "value": "hedge curved",
+  "h": 2.4,
+  "col": [
+   110,
+   135,
+   45
+  ],
+  "note": "Curved hornbeam-like hedge hugging the round pavilion, 2-3 m.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1049,
+   163
+  ],
+  "to": [
+   1071,
+   170
+  ],
+  "value": "hedge curved",
+  "h": 2.5,
+  "col": [
+   75,
+   100,
+   45
+  ],
+  "note": "Snake-shaped sunken gravel path between tall dark and light green hedges on a rusty steel edge.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1076,
+   172
+  ],
+  "to": [
+   1067,
+   183
+  ],
+  "value": "hedge curved",
+  "h": 2,
+  "col": [
+   110,
+   135,
+   45
+  ],
+  "note": "Hedge bow along the museum pavilions.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1082,
+   158
+  ],
+  "to": [
+   1074,
+   158
+  ],
+  "value": "hedge curved",
+  "h": 3,
+  "col": [
+   95,
+   130,
+   40
+  ],
+  "note": "Tall hedge bow round the mirror pool.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "other",
+  "at": [
+   1085,
+   162
+  ],
+  "value": "mirror pool round",
+  "col": [
+   120,
+   140,
+   145
+  ],
+  "size": [
+   6,
+   6
+  ],
+  "note": "Round still pool about 5-6 m wide with grey rim inside a round gravel space.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "other",
+  "at": [
+   1049,
+   181
+  ],
+  "value": "sunken garden",
+  "boardwalk": [
+   150,
+   145,
+   138
+  ],
+  "h": -5,
+  "note": "Deep oval garden one floor down: dark pool with stones, zigzag grey timber boardwalk, young oak and alder-like trees, ferns; curved concrete rim with frosted/clear glass railing on top.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1047,
+   167
+  ],
+  "to": [
+   1056,
+   189
+  ],
+  "value": "glass railing",
+  "h": 1.2,
+  "note": "Curved clear glass railing with steel top rail on a light concrete edge.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "seating",
+  "at": [
+   1040,
+   162
+  ],
+  "value": "cafe terrace",
+  "n": 6,
+  "col": [
+   245,
+   245,
+   243
+  ],
+  "note": "6 white square parasols with dark tables and chairs on a round paved spot.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "at": [
+   1071,
+   170
+  ],
+  "value": "bed grasses perennials",
+  "cols": [
+   [
+    225,
+    200,
+    130
+   ],
+   [
+    225,
+    160,
+    50
+   ],
+   [
+    235,
+    235,
+    230
+   ]
+  ],
+  "h": 0.9,
+  "note": "Oval bed: golden feather grass, yellow-orange and white perennials, dark seed heads.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "at": [
+   1026,
+   180
+  ],
+  "value": "bed grasses perennials",
+  "cols": [
+   [
+    205,
+    175,
+    115
+   ],
+   [
+    150,
+    130,
+    190
+   ]
+  ],
+  "h": 1,
+  "note": "Triangle bed by the walk: tall grasses, purple cranesbill, white flowers.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "at": [
+   1060,
+   150
+  ],
+  "value": "bed large leaves",
+  "h": 3,
+  "cols": [
+   [
+    110,
+    170,
+    50
+   ]
+  ],
+  "note": "\"Giants' garden\": plants with very large bright green leaves (up to 3 m) inside a hedge curl.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "tree",
+  "at": [
+   1025,
+   135
+  ],
+  "value": "round",
+  "h": 17,
+  "note": "Large old maple, leaning trunk fully clad in ivy, kept between path and pavilion.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "bollard",
+  "at": [
+   1030,
+   155
+  ],
+  "value": "light bollard black",
+  "h": 1,
+  "col": [
+   55,
+   55,
+   55
+  ],
+  "note": "Slim black cylinders with light slot at the top, about 1 m.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "other",
+  "from": [
+   1009,
+   122
+  ],
+  "to": [
+   1003,
+   195
+  ],
+  "value": "tram track in grass",
+  "col": [
+   115,
+   150,
+   55
+  ],
+  "note": "Light rail rails run in green grass/sedum strip with no fence; setts on both sides.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "art",
+  "at": [
+   1116,
+   67
+  ],
+  "value": "statue tin soldier",
+  "col": [
+   70,
+   74,
+   74
+  ],
+  "h": 2.2,
+  "note": "Dark bronze one-legged soldier with rifle on a small cart with 4 wheels.",
+  "source": "https://www.visitodense.com/tourist/what-do/find-fairy-tale-sculptures-odense",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "art",
+  "at": [
+   1224,
+   246
+  ],
+  "value": "statue three heads",
+  "col": [
+   95,
+   62,
+   35
+  ],
+  "h": 4,
+  "note": "Brown polished bronze figure group with large heads and a gilded spot, outside the hotel.",
+  "source": "https://www.visitodense.com/tourist/what-do/find-fairy-tale-sculptures-odense",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "paving",
+  "from": [
+   -1479,
+   -830
+  ],
+  "to": [
+   -1270,
+   -702
+  ],
+  "value": "asphalt",
+  "col": [
+   178,
+   180,
+   178
+  ],
+  "w": 3,
+  "note": "Main path: light grey asphalt about 3 m, white distance markings.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "paving",
+  "from": [
+   -1270,
+   -702
+  ],
+  "to": [
+   -1131,
+   -570
+  ],
+  "value": "asphalt",
+  "col": [
+   178,
+   180,
+   178
+  ],
+  "w": 3,
+  "note": "Same light grey asphalt.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "paving",
+  "from": [
+   -1452,
+   -810
+  ],
+  "to": [
+   -1336,
+   -796
+  ],
+  "value": "gravel",
+  "col": [
+   215,
+   198,
+   165
+  ],
+  "w": 2.5,
+  "note": "South path: sand-coloured compacted gravel, soft edge.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "paving",
+  "from": [
+   -1445,
+   -819
+  ],
+  "to": [
+   -1287,
+   -762
+  ],
+  "value": "asphalt",
+  "col": [
+   150,
+   105,
+   105
+  ],
+  "w": 1.8,
+  "note": "Running track of dark red asphalt winding over small hills, white numbers and arrows; red steps at one end.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1424,
+   -812
+  ],
+  "value": "rubber hill",
+  "col": [
+   140,
+   72,
+   80
+  ],
+  "size": [
+   35,
+   22
+  ],
+  "h": 2.5,
+  "note": "Large bean-shaped dark red rubber hill, about 35 x 22 m, 2-3 m high, with a line of pale stones over the top.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1427,
+   -840
+  ],
+  "value": "fitness sand",
+  "col": [
+   235,
+   228,
+   212
+  ],
+  "note": "White-sand area shaped like an 8 with grey steel pull-up bars, parallel bars and tall dark lamp posts; red path with white arrows through it.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "from": [
+   -1425,
+   -808
+  ],
+  "to": [
+   -1360,
+   -760
+  ],
+  "value": "boardwalk red grating",
+  "col": [
+   134,
+   79,
+   78
+  ],
+  "w": 2,
+  "note": "Zigzag walkway of rust-red perforated metal grating along the north edge of the big pond, low, no railing.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "bench",
+  "at": [
+   -1400,
+   -772
+  ],
+  "value": "white timber beam",
+  "col": [
+   190,
+   188,
+   180
+  ],
+  "note": "Heavy pale grey timber beam about 4 m, no back, on the red walkway.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "seating",
+  "at": [
+   -1382,
+   -753
+  ],
+  "value": "wood steps",
+  "col": [
+   175,
+   165,
+   150
+  ],
+  "note": "Wide pale timber steps/deck down to the pond.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1390,
+   -778
+  ],
+  "value": "pond rainwater",
+  "col": [
+   60,
+   110,
+   125
+  ],
+  "note": "Big pond about 75 x 40 m, blue-green clear water, natural edge with grasses, yellow and white meadow flowers and pink-red planted slopes.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1312,
+   -740
+  ],
+  "value": "pond rainwater",
+  "col": [
+   140,
+   165,
+   170
+  ],
+  "note": "Second pond, two linked basins, stony shallow in the middle.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "from": [
+   -1307,
+   -708
+  ],
+  "to": [
+   -1310,
+   -717
+  ],
+  "value": "viewing deck",
+  "col": [
+   160,
+   150,
+   138
+  ],
+  "rail": [
+   170,
+   172,
+   172
+  ],
+  "note": "Timber deck on posts over the pond with galvanised steel railing and a bench box in the middle; orange life ring.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1289,
+   -697
+  ],
+  "value": "playground swings",
+  "col": [
+   200,
+   35,
+   40
+  ],
+  "h": 5,
+  "floor": [
+   230,
+   214,
+   187
+  ],
+  "note": "Swing set of 3 bright red square posts of uneven height (3.5-5 m) with a steel bar, pale sand floor.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "bench",
+  "at": [
+   -1280,
+   -701
+  ],
+  "value": "wood backrest",
+  "col": [
+   140,
+   112,
+   88
+  ],
+  "note": "Timber slat bench with backrest and a dark bin beside the grey path.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "other",
+  "at": [
+   -1286,
+   -755
+  ],
+  "value": "slide",
+  "note": "Steel slide built into the slope by the south path.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "plant",
+  "at": [
+   -1380,
+   -800
+  ],
+  "value": "meadow",
+  "cols": [
+   [
+    225,
+    200,
+    50
+   ],
+   [
+    240,
+    240,
+    230
+   ]
+  ],
+  "h": 0.7,
+  "note": "Flower meadow on all slopes: yellow and white wild flowers, tall grass, no clipped lawn except near the path to the north.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "bollard",
+  "at": [
+   -1335,
+   -713
+  ],
+  "value": "light bollard black",
+  "n": 12,
+  "h": 1,
+  "col": [
+   40,
+   42,
+   42
+  ],
+  "note": "Square black light bollards about 1 m along all paths.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "tree",
+  "from": [
+   -1198,
+   -721
+  ],
+  "to": [
+   -1418,
+   -873
+  ],
+  "value": "round",
+  "h": 12,
+  "note": "Dense belt of trees and bushes along the railway.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "tree",
+  "at": [
+   -1360,
+   -722
+  ],
+  "value": "weeping",
+  "n": 10,
+  "h": 17,
+  "note": "Old birches and dark pines kept along the houses to the north.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Pulsparken",
+  "what": "tree",
+  "at": [
+   -1235,
+   -690
+  ],
+  "value": "round",
+  "n": 4,
+  "h": 18,
+  "note": "3-4 large old multi-stem trees with vase-shaped crowns at the east end.",
+  "date": "2022",
+  "source": "https://landezine-award.com/pulsparken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Ansgar Anlæg",
+  "what": "other",
+  "at": [
+   124,
+   -822
+  ],
+  "value": "playground",
+  "col": [
+   225,
+   191,
+   152
+  ],
+  "equip": [
+   150,
+   152,
+   152
+  ],
+  "note": "Yellow-beige sand floor, galvanised steel posts with a black rope balance course, low swings with black posts, trampolines, hammocks; picnic tables and petanque courts nearby.",
+  "source": "https://www.visitodense.com/playground-in-ansgar-anlaeg-gdk1142835",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Ansgar Anlæg",
+  "what": "fence",
+  "from": [
+   62,
+   -884
+  ],
+  "to": [
+   192,
+   -672
+  ],
+  "value": "wall granite with hedge",
+  "h": 2,
+  "col": [
+   130,
+   122,
+   112
+  ],
+  "hedge": [
+   110,
+   68,
+   48
+  ],
+  "note": "Cemetery boundary beside the park path: wall of large rough grey granite blocks about 1 m, clipped beech hedge on top (brown leaves in winter).",
+  "source": "https://www.visitodense.com/playground-in-ansgar-anlaeg-gdk1142835",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Ansgar Anlæg",
+  "what": "paving",
+  "from": [
+   69,
+   -862
+  ],
+  "to": [
+   192,
+   -672
+  ],
+  "value": "asphalt",
+  "col": [
+   205,
+   174,
+   145
+  ],
+  "note": "Path beside the playground, pale grey-beige.",
+  "source": "https://www.visitodense.com/playground-in-ansgar-anlaeg-gdk1142835",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Ansgar Anlæg",
+  "what": "tree",
+  "at": [
+   118,
+   -840
+  ],
+  "value": "round",
+  "h": 18,
+  "note": "Large old broad solitary trees; dark conifers behind the cemetery wall.",
+  "source": "https://www.visitodense.com/playground-in-ansgar-anlaeg-gdk1142835",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Nonnebakken",
+  "what": "other",
+  "at": [
+   970,
+   -454
+  ],
+  "value": "playground rope net",
+  "cols": [
+   [
+    165,
+    160,
+    150
+   ],
+   [
+    185,
+    70,
+    50
+   ],
+   [
+    35,
+    60,
+    110
+   ]
+  ],
+  "floor": [
+   215,
+   190,
+   155
+  ],
+  "h": 4,
+  "note": "Two crossing grey steel arches about 4 m high with a red-orange rope net and red discs; sand floor; blue boards round the ball court behind.",
+  "source": "https://www.visitodense.com/tourist/what-do/playground-route-along-odense-river",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Nonnebakken",
+  "what": "fence",
+  "at": [
+   987,
+   -463
+  ],
+  "value": "ball court boards",
+  "col": [
+   35,
+   55,
+   105
+  ],
+  "h": 1.1,
+  "note": "Blue board walls round the asphalt ball court, higher curved part at the goal.",
+  "source": "https://www.visitodense.com/tourist/what-do/playground-route-along-odense-river",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Nonnebakken",
+  "what": "tree",
+  "at": [
+   962,
+   -452
+  ],
+  "value": "narrow",
+  "n": 4,
+  "h": 14,
+  "note": "White-stemmed birches between playground and street.",
+  "source": "https://www.visitodense.com/tourist/what-do/playground-route-along-odense-river",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Næsbyhoved Skov",
+  "what": "tree",
+  "at": [
+   -62,
+   1820
+  ],
+  "value": "round",
+  "h": 24,
+  "note": "Beech wood on a hill about 18 m above the old lake; about 15 ha.",
+  "source": "https://www.visitodense.com/naesbyhoved-skov-forest-gdk1087653",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Næsbyhoved Skov",
+  "what": "other",
+  "at": [
+   -62,
+   1820
+  ],
+  "value": "castle mound",
+  "note": "Castle hill with deep dry moats in the wood.",
+  "source": "https://www.visitodense.com/naesbyhoved-skov-forest-gdk1087653",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Næsbyhoved Skov",
+  "what": "paving",
+  "at": [
+   215,
+   1690
+  ],
+  "value": "gravel",
+  "col": [
+   190,
+   185,
+   182
+  ],
+  "note": "Forecourt of the restaurant: pale grey gravel, clipped box balls, concrete flower bowls.",
+  "source": "https://www.visitodense.com/restaurant-naesbyhoved-skov-gdk1132094",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Kanalvej",
+  "what": "other",
+  "from": [
+   330,
+   1720
+  ],
+  "to": [
+   300,
+   1900
+  ],
+  "value": "water edge stone slope",
+  "col": [
+   165,
+   140,
+   120
+  ],
+  "note": "Canal bank below the houses: sloping stone paving with a low edge, bushes above it, then the row of villas and the wood.",
+  "source": "https://www.visitodense.com/naesbyhoved-skov-forest-gdk1087653",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "from": [
+   595,
+   459
+  ],
+  "to": [
+   651,
+   693
+  ],
+  "value": "bridge cable-stayed concrete",
+  "col": [
+   165,
+   163,
+   158
+  ],
+  "length": 135,
+  "note": "S-curved foot and cycle bridge, 135 m over 15 tracks, smooth grey concrete box with rounded underside on round columns; south end splits into a big loop ramp for cycles and a straight stair.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "at": [
+   572,
+   497
+  ],
+  "value": "pylon steel",
+  "h": 40,
+  "col": [
+   190,
+   198,
+   205
+  ],
+  "note": "Needle pylon 40 m of mirror-polished stainless steel, tapering to a point, at the south end; 2 pairs of thin stay cables to the bridge and 2 back stays.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "fence",
+  "from": [
+   595,
+   459
+  ],
+  "to": [
+   651,
+   693
+  ],
+  "value": "railing steel flats",
+  "h": 1.3,
+  "col": [
+   85,
+   90,
+   94
+  ],
+  "note": "Dark grey vertical steel flats, leaning and turning outwards, broad bright steel handrail with small warm light points about every 2 m.",
+  "source": "https://www.archdaily.com/795094/byens-bro-foot-and-cycle-bridge-gottlieb-paludan-architects",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "paving",
+  "from": [
+   595,
+   459
+  ],
+  "to": [
+   651,
+   693
+  ],
+  "value": "coated deck",
+  "col": [
+   224,
+   220,
+   211
+  ],
+  "cycle": [
+   200,
+   198,
+   192
+  ],
+  "strip": [
+   144,
+   146,
+   146
+  ],
+  "note": "Deck in two halves: warm beige-white walking half, light grey cycle half with white dashed centre line and cycle symbols, darker grey strip between.",
+  "source": "https://www.archdaily.com/795094/byens-bro-foot-and-cycle-bridge-gottlieb-paludan-architects",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "at": [
+   570,
+   487
+  ],
+  "value": "lift tower",
+  "h": 8,
+  "col": [
+   70,
+   64,
+   62
+  ],
+  "note": "Round dark bronze-grey metal cylinder about 8 m high beside the south stair.",
+  "source": "https://www.archdaily.com/795094/byens-bro-foot-and-cycle-bridge-gottlieb-paludan-architects",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "at": [
+   554,
+   553
+  ],
+  "value": "lift and stair to platform",
+  "col": [
+   75,
+   72,
+   72
+  ],
+  "note": "Square dark lift tower rising about 3 m over the bridge deck, with stair down to the platform.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "at": [
+   554,
+   570
+  ],
+  "value": "lift and stair to platform",
+  "col": [
+   75,
+   72,
+   72
+  ],
+  "note": "Square dark lift tower rising about 3 m over the bridge deck, with stair down to the platform.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Byens Bro",
+  "what": "other",
+  "at": [
+   553,
+   591
+  ],
+  "value": "lift and stair to platform",
+  "col": [
+   75,
+   72,
+   72
+  ],
+  "note": "Square dark lift tower rising about 3 m over the bridge deck, with stair down to the platform.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Elisabeth Klixbülls Plads",
+  "what": "paving",
+  "at": [
+   585,
+   460
+  ],
+  "value": "brick",
+  "steps": 4,
+  "note": "Plaza inside the ramp loop: brick/clinker paving, long curved low steps, round tree holes, bicycle racks in rows under the ramp.",
+  "source": "https://www.archdaily.com/795094/byens-bro-foot-and-cycle-bridge-gottlieb-paludan-architects",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Elisabeth Klixbülls Plads",
+  "what": "rack",
+  "at": [
+   590,
+   478
+  ],
+  "value": "rows",
+  "note": "Several rows of bicycle racks inside the loop of the ramp.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Elisabeth Klixbülls Plads",
+  "what": "lamp",
+  "at": [
+   575,
+   465
+  ],
+  "value": "post_modern",
+  "h": 9,
+  "col": [
+   50,
+   50,
+   52
+  ],
+  "note": "Tall dark posts with 3-4 spotlights at the top.",
+  "source": "https://www.archdaily.com/795094/byens-bro-foot-and-cycle-bridge-gottlieb-paludan-architects",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Frederiksbroen",
+  "what": "other",
+  "from": [
+   1431,
+   22
+  ],
+  "to": [
+   1417,
+   32
+  ],
+  "value": "bridge cast iron arch",
+  "col": [
+   38,
+   38,
+   42
+  ],
+  "abut": [
+   150,
+   145,
+   135
+  ],
+  "note": "One flat arch of black cast iron, side faces filled with openwork rings and scrolls getting smaller towards the middle; grey granite abutments; asphalt roadway with narrow pavements.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Frederiksbroen",
+  "what": "fence",
+  "from": [
+   1431,
+   22
+  ],
+  "to": [
+   1417,
+   32
+  ],
+  "value": "railing cast iron",
+  "h": 1.1,
+  "col": [
+   35,
+   35,
+   40
+  ],
+  "note": "Black cast-iron railing, posts about 1.5 m apart, band of ornament at top; heavy round bollard-like end posts.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Odins Bro",
+  "what": "other",
+  "at": [
+   359,
+   2845
+  ],
+  "value": "bridge double swing",
+  "w": 28,
+  "span": 100,
+  "col": [
+   205,
+   208,
+   210
+  ],
+  "note": "Ring-road swing bridge over the canal, 28 m wide, four lanes and a two-way cycle track, two turning spans of almost 100 m, each with a pale grey triangular steel frame and slanting stays above the deck. Position is the control building next to it.",
+  "source": "https://odensehavn.dk/en/odins-bridge/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Q-Park Odense City (Thomas B. Thriges Gade / Odeon)",
+  "what": "other",
+  "at": [
+   1085,
+   498
+  ],
+  "value": "parking entrance ramp",
+  "maxheight": 2.2,
+  "note": "Entrance Nord, from Thomas B. Thriges Gade. Ramp down to a continuous car park under the street; clear height 2.20 m.",
+  "source": "https://hotelodeon.dk/en/vision/transport",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Q-Park Odense City (Thomas B. Thriges Gade / Odeon)",
+  "what": "other",
+  "at": [
+   1153,
+   393
+  ],
+  "value": "parking entrance ramp",
+  "maxheight": 2.2,
+  "note": "Entrance Øst, from Hans Mules Gade. Ramp down to a continuous car park under the street; clear height 2.20 m.",
+  "source": "https://hotelodeon.dk/en/vision/transport",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Q-Park Odense City (Thomas B. Thriges Gade / Odeon)",
+  "what": "other",
+  "at": [
+   971,
+   339
+  ],
+  "value": "parking entrance ramp",
+  "maxheight": 2.2,
+  "note": "Entrance Vest, from Nørregade. Ramp down to a continuous car park under the street; clear height 2.20 m.",
+  "source": "https://hotelodeon.dk/en/vision/transport",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Q-Park Odense City (Thomas B. Thriges Gade / Odeon)",
+  "what": "other",
+  "at": [
+   1101,
+   -49
+  ],
+  "value": "parking entrance ramp",
+  "maxheight": 2.2,
+  "note": "Entrance Syd, from Albanigade. Ramp down to a continuous car park under the street; clear height 2.20 m.",
+  "source": "https://hotelodeon.dk/en/vision/transport",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Q-Park Odense City (Thomas B. Thriges Gade / Odeon)",
+  "what": "other",
+  "from": [
+   1078,
+   -33
+  ],
+  "to": [
+   1073,
+   423
+  ],
+  "value": "parking underground",
+  "capacity": 1007,
+  "col": [
+   225,
+   222,
+   215
+  ],
+  "accent": [
+   240,
+   190,
+   0
+  ],
+  "note": "1007 spaces (older sources 990), one level under the street, two levels under Odeon. White round columns with mushroom heads, bare concrete beams, pale shiny floor, yellow painted zones at stairs and entrances.",
+  "source": "https://sg-as.com/references/car-park-thomas-b-thriges-gade-and-odeon",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Filosofgangen",
+  "what": "other",
+  "at": [
+   504,
+   -367
+  ],
+  "value": "parking multi-storey entrance",
+  "capacity": 218,
+  "maxheight": 2.0,
+  "note": "Q-Park Filosoffen: 218 spaces, clear height 2.0 m. Entrance position from OSM.",
+  "source": "https://www.q-park.dk/en-gb/parking/odense/filosoffen/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Grønnegade",
+  "what": "other",
+  "at": [
+   389,
+   19
+  ],
+  "value": "parking underground entrance",
+  "capacity": 116,
+  "maxheight": 2.1,
+  "note": "Q-Park Grønnegade: 116 spaces, clear height 2.1 m. Entrance position from OSM.",
+  "source": "https://www.q-park.dk/en-gb/parking/odense/grønnegade/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterbakken",
+  "what": "other",
+  "at": [
+   972,
+   -286
+  ],
+  "value": "parking underground entrance",
+  "capacity": 83,
+  "maxheight": 1.95,
+  "note": "Q-Park Klosterbakken: 83 spaces, clear height 1.95 m. Entrance position from OSM.",
+  "source": "https://www.q-park.dk/en-gb/parking/odense/klosterbakken/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "street": "Store Gråbrødrestræde",
+  "what": "other",
+  "at": [
+   669,
+   183
+  ],
+  "value": "parking underground entrance",
+  "capacity": 165,
+  "maxheight": 1.8,
+  "note": "Q-Park Slotscentret: 165 spaces, clear height 1.8 m. Entrance position from OSM.",
+  "source": "https://www.q-park.dk/en-gb/parking/odense/slotscentret/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "street": "Østre Stationsvej",
+  "what": "other",
+  "at": [
+   863,
+   640
+  ],
+  "value": "parking multi-storey entrance",
+  "capacity": 265,
+  "maxheight": 2.0,
+  "note": "Q-Park Odense-Banegård-Center: 265 spaces, clear height 2.0 m. Entrance position from OSM.",
+  "source": "https://www.q-park.dk/en-gb/parking/odense/odense-banegård-center/",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ }
+]

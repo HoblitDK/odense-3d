@@ -1,0 +1,215 @@
+[
+ {
+  "adr": [
+   "Nørregade 36A",
+   "Nørregade 36B",
+   "Nørregade 36C",
+   "Nørregade 36D",
+   "Nørregade 36E",
+   "Nørregade 36F",
+   "Nørregade 36G",
+   "Nørregade 36H",
+   "Nørregade 36K"
+  ],
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   238
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   165,
+   82,
+   60
+  ],
+  "win": [
+   235,
+   232,
+   205
+  ],
+  "light": [
+   170,
+   175,
+   178
+  ],
+  "quoin": 1,
+  "kvist": 1,
+  "front": "Odense Slot, main wing to the park: white plaster, grey corner stones and window trim, middle part with white pediment edged in green copper, grey-blue double door, few small dormers, white chimneys. Side wing to the east is red brick with stepped gable.",
+  "source": "https://www.visitodense.com/kongens-have-kings-garden-odense-gdk736107",
+  "by": "VisitOdense",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Bangs Boder 5",
+   "Bangs Boder 23",
+   "Bangs Boder 25",
+   "Hans Jensens Stræde 43",
+   "H.C. Andersen Haven 1"
+  ],
+  "wall": "wood",
+  "wc": [
+   165,
+   110,
+   70
+  ],
+  "roof": "flat",
+  "rc": [
+   111,
+   79,
+   55
+  ],
+  "front": "H.C. Andersens Hus: linked round pavilions, tilted disc roofs covered in red-brown sedum with a pale zinc rim; walls of glass behind crossed light-brown timber posts.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "by": "Rasmus Hjortshøj",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "H.C. Andersen Haven 3",
+   "H.C. Andersen Haven 5"
+  ],
+  "wall": "wood",
+  "wc": [
+   175,
+   118,
+   72
+  ],
+  "roof": "flat",
+  "rc": [
+   120,
+   105,
+   62
+  ],
+  "front": "Round cafe pavilion, sedum roof (green-brown) with zinc rim, glass with crossed timber lattice.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "by": "Rasmus Hjortshøj",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "osm": 100912343155,
+  "wall": "wood",
+  "wc": [
+   170,
+   115,
+   70
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rc": [
+   115,
+   100,
+   62
+  ],
+  "front": "Large round two-storey pavilion: ring roof of sedum with glass upper band, timber lattice front, climbing plants on a frame at ground level.",
+  "source": "https://landezine-award.com/h-c-andersens-garden-by-masu-planning/",
+  "by": "Rasmus Hjortshøj",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Klosterbakken 2",
+   "Dronning Christines Plads 3"
+  ],
+  "wall": "brick",
+  "wc": [
+   160,
+   80,
+   58
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   185,
+   90,
+   62
+  ],
+  "win": [
+   60,
+   55,
+   52
+  ],
+  "front": "Sankt Knuds Kloster towards Klosterhaven: old red brick, small round-arched windows in pairs, gable with three round-arched blind windows. The wing nearest the cathedral is orange-red plaster with grey windows and a street gable.",
+  "source": "https://www.visitodense.com/munke-mose-park-gdk736110",
+  "by": "Rebecca Zetterlund",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Nordatlantisk Promenade 1",
+   "Nordatlantisk Promenade 3"
+  ],
+  "wall": "cladding",
+  "wc": [
+   62,
+   62,
+   66
+  ],
+  "win": [
+   40,
+   42,
+   45
+  ],
+  "front": "Nordatlantisk Hus: dark grey standing-seam metal on walls, slanted roof edge, ground floor all glass, white sign letters.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "by": "Johan Joensen",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Kottesgade 6",
+   "Kottesgade 8"
+  ],
+  "wall": "cladding",
+  "wc": [
+   205,
+   210,
+   205
+  ],
+  "roof": "flat",
+  "rc": [
+   70,
+   72,
+   76
+  ],
+  "front": "HF & VUC Fyn: front of small rectangles in white, pale green and dark grey mixed like pixels; slanted rooflights standing up on the roof.",
+  "source": "https://www.visitodense.com/byens-bro-city-bridge-gdk1083491",
+  "by": "Benjamin Dalby",
+  "lic": "all rights reserved, looked at only",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Kanalvej 52"
+  ],
+  "wall": "plaster",
+  "wc": [
+   238,
+   238,
+   235
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   120,
+   62,
+   52
+  ],
+  "kvist": 1,
+  "front": "Restaurant Næsbyhoved Skov: long low white house, dark grey plinth, row of large windows, dark timber gable and small dormers, flat canopy over brick steps and red-brown doors; flat-roofed extension.",
+  "source": "https://www.visitodense.com/restaurant-naesbyhoved-skov-gdk1132094",
+  "by": "Restaurant Næsbyhoved Skov",
+  "lic": "all rights reserved, looked at only",
+  "conf": "high"
+ }
+]

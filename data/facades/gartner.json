@@ -1,0 +1,2703 @@
+[
+ {
+  "adr": "Gartnerbyen 2",
+  "wall": "brick",
+  "wc": [
+   206,
+   184,
+   152
+  ],
+  "floors": 7,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   88,
+   76,
+   54
+  ],
+  "front": "pale sand brick piers; brown brick [128,104,90] in the window bays between floors and in the balcony recesses; corner balconies on every floor: concrete slab, clear glass rail, bronze/gold metal posts and screens; recessed entrance; solar panels on roof",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": "Gartnerbyen 4",
+  "wall": "brick",
+  "wc": [
+   206,
+   184,
+   152
+  ],
+  "floors": 6,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   88,
+   76,
+   54
+  ],
+  "front": "pale sand brick piers; brown brick [128,104,90] in the window bays between floors and in the balcony recesses; corner balconies on every floor: concrete slab, clear glass rail, bronze/gold metal posts and screens; recessed entrance; solar panels on roof",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": "Gartnerbyen 6",
+  "wall": "brick",
+  "wc": [
+   206,
+   184,
+   152
+  ],
+  "floors": 6,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   88,
+   76,
+   54
+  ],
+  "front": "pale sand brick piers; brown brick [128,104,90] in the window bays between floors and in the balcony recesses; corner balconies on every floor: concrete slab, clear glass rail, bronze/gold metal posts and screens; recessed entrance; solar panels on roof",
+  "source": "https://skjode.dk/gartnerbyen-89-boliger-byggefelt-2-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 22",
+   "Gartnerbyen 24",
+   "Gartnerbyen 24B",
+   "Gartnerbyen 24C",
+   "Gartnerbyen 24D"
+  ],
+  "wall": "cladding",
+  "wc": [
+   66,
+   69,
+   74
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "long former GASA office: dark grey slate-like boards; both ends framed in rusty steel with vertical oak-coloured wood; rusty-steel (corten) canopy over the west entrance; tall rusty/glass stair slot; no balconies; irregular narrow and wide windows",
+  "source": "https://skjode.dk/gartnerbyen-132-studieboliger-byggefelt-2-7/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Duftrankevej 15",
+   "Duftrankevej 17"
+  ],
+  "wall": "brick",
+  "wc": [
+   222,
+   214,
+   202
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "white-grey brick; balconies dark brown/black perforated metal; pattern of set-back bricks; box balconies with perforated metal sides; recessed entrance with light cladding; mail boxes at the door; large roof plant box",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   58,
+   50,
+   46
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 23",
+   "Duftrankevej 25"
+  ],
+  "wall": "brick",
+  "wc": [
+   140,
+   110,
+   92
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "brown brick; balconies khaki/champagne [182,172,138] perforated metal; pattern of set-back bricks; box balconies with perforated metal sides; recessed entrance with light cladding; mail boxes at the door; large roof plant box",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   182,
+   172,
+   138
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 11",
+   "Duftrankevej 13"
+  ],
+  "wall": "brick",
+  "wc": [
+   140,
+   110,
+   92
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "brown brick; balconies khaki/champagne [182,172,138] perforated metal; pattern of set-back bricks; box balconies with perforated metal sides; recessed entrance with light cladding; mail boxes at the door; large roof plant box",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 2,
+  "railc": [
+   182,
+   172,
+   138
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 19",
+   "Duftrankevej 21"
+  ],
+  "wall": "brick",
+  "wc": [
+   88,
+   80,
+   80
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "black-brown brick; balconies black perforated metal; pattern of set-back bricks; box balconies with perforated metal sides; recessed entrance with light cladding; mail boxes at the door; large roof plant box",
+  "source": "https://skjode.dk/gartnerbyen-108-boliger-byggefelt-2-9/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 2,
+  "railc": [
+   40,
+   40,
+   42
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 38",
+   "Gartnerbyen 40"
+  ],
+  "wall": "brick",
+  "wc": [
+   164,
+   92,
+   68
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   74,
+   62,
+   48
+  ],
+  "front": "red-brown brick; black balconies with glass rail; black boxed entrances with wood inside; solar panels on roof",
+  "source": "https://skjode.dk/gartnerbyen-102-boliger-byggefelt-2-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 31",
+   "Duftrankevej 33"
+  ],
+  "wall": "brick",
+  "wc": [
+   164,
+   92,
+   68
+  ],
+  "floors": 5,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   74,
+   62,
+   48
+  ],
+  "front": "red-brown brick with gable ends; two flat-topped stair projections per side on the north-west; black clad bays and balconies with glass on the yard side; boxed entrance; skylights, black chimneys",
+  "source": "https://skjode.dk/gartnerbyen-102-boliger-byggefelt-2-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 30",
+   "Gartnerbyen 32"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   86,
+   66
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   74,
+   62,
+   48
+  ],
+  "front": "red-brown brick with long front of black metal bays and black glass-railed balconies between them, slatted wood screens; two big solar fields on roof",
+  "source": "https://skjode.dk/gartnerbyen-102-boliger-byggefelt-2-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 81",
+   "Duftrankevej 83",
+   "Duftrankevej 85",
+   "Duftrankevej 87"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   84,
+   58
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   62,
+   56,
+   52
+  ],
+  "front": "orange-red brick, same stone on all three, relief pattern on the ground floor; balconies with gold/ochre [190,140,62] perforated metal sides and glass front; recessed entrances in light cladding; gold plant boxes on roof",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   190,
+   140,
+   62
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 71",
+   "Duftrankevej 73"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   84,
+   58
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   62,
+   56,
+   52
+  ],
+  "front": "orange-red brick, same stone on all three, relief pattern on the ground floor; balconies with gold/ochre [190,140,62] perforated metal sides and glass front; recessed entrances in light cladding; gold plant boxes on roof",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   190,
+   140,
+   62
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 91",
+   "Duftrankevej 93"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   84,
+   58
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   62,
+   56,
+   52
+  ],
+  "front": "orange-red brick, same stone on all three, relief pattern on the ground floor; balconies with gold/ochre [190,140,62] perforated metal sides and glass front; recessed entrances in light cladding; gold plant boxes on roof",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   190,
+   140,
+   62
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 51",
+   "Duftrankevej 53",
+   "Duftrankevej 55"
+  ],
+  "wall": "brick",
+  "wc": [
+   212,
+   188,
+   150
+  ],
+  "floors": 5,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   98,
+   108,
+   118
+  ],
+  "win": [
+   60,
+   62,
+   64
+  ],
+  "front": "yellow-sand brick, relief fields; west side plain with three flat-topped stair projections; yard side: dark grey metal bays, balconies with glass rail, pale wood partition walls; dark wall on street with boxed entrances; grey-blue roof tiles",
+  "source": "https://skjode.dk/gartnerbyen-102-lejligheder-byggefelt-2-4/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 41",
+   "Duftrankevej 43"
+  ],
+  "wall": "brick",
+  "wc": [
+   206,
+   194,
+   176
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "light grey-beige brick, stepped: 5 floors in the east part, 4 in the west part; dark grey bands between windows; glass balconies; canopies over two doors; solar panels",
+  "source": "https://skjode.dk/gartnerbyen-102-lejligheder-byggefelt-2-4/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": "Duftrankevej 61",
+  "wall": "brick",
+  "wc": [
+   96,
+   88,
+   84
+  ],
+  "floors": 5,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   98,
+   108,
+   118
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "dark grey-brown brick; dark metal bays, glass-railed balconies, one wood partition wall through all floors; solar field on roof",
+  "source": "https://skjode.dk/gartnerbyen-102-lejligheder-byggefelt-2-4/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 60",
+   "Gartnerbyen 62",
+   "Gartnerbyen 64"
+  ],
+  "floors": 4,
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   164
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   56,
+   54,
+   50
+  ],
+  "front": "pale yellow brick; black balconies with glass, one black clad bay in the middle of the park side; black garden sheds; black tile roof with two solar fields and box chimneys",
+  "source": "https://skjode.dk/gartnerbyen-146-boliger-byggefelt-2-5/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 70",
+   "Gartnerbyen 72"
+  ],
+  "floors": 5,
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   164
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   56,
+   54,
+   50
+  ],
+  "front": "pale yellow brick; white and mustard-yellow metal balcony boxes on the yard side; plain side with two stair projections; black tile roof with solar field",
+  "source": "https://skjode.dk/gartnerbyen-146-boliger-byggefelt-2-5/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   196,
+   158,
+   62
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 80",
+   "Gartnerbyen 82",
+   "Gartnerbyen 84",
+   "Gartnerbyen 86"
+  ],
+  "floors": 5,
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   164
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   56,
+   54,
+   50
+  ],
+  "front": "pale yellow brick; white clad bays and mustard-yellow balcony sides, glass rails; black tile roof with two long solar fields",
+  "source": "https://skjode.dk/gartnerbyen-146-boliger-byggefelt-2-5/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "medium",
+  "rail": 2,
+  "railc": [
+   196,
+   158,
+   62
+  ]
+ },
+ {
+  "adr": [
+   "Lavsenvænget 11",
+   "Lavsenvænget 13",
+   "Lavsenvænget 15"
+  ],
+  "wall": "cladding",
+  "wc": [
+   84,
+   88,
+   94
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Akaciehaven: dark grey slate shingles on gables and bays; honey-coloured vertical wood [178,116,66] behind the balconies; long balconies with black bar railings; low-pitch roof with wide eaves; no brick",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 4",
+   "Duftrankevej 6",
+   "Duftrankevej 8"
+  ],
+  "wall": "cladding",
+  "wc": [
+   84,
+   88,
+   94
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Akaciehaven: dark grey slate shingles on gables and bays; honey-coloured vertical wood [178,116,66] behind the balconies; long balconies with black bar railings; low-pitch roof with wide eaves; no brick",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Guldrankevej 2",
+   "Guldrankevej 4",
+   "Guldrankevej 6"
+  ],
+  "wall": "cladding",
+  "wc": [
+   84,
+   88,
+   94
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Akaciehaven: dark grey slate shingles on gables and bays; honey-coloured vertical wood [178,116,66] behind the balconies; long balconies with black bar railings; low-pitch roof with wide eaves; no brick",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Guldrankevej 8",
+   "Guldrankevej 10",
+   "Guldrankevej 12"
+  ],
+  "wall": "cladding",
+  "wc": [
+   84,
+   88,
+   94
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   52,
+   55,
+   60
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Akaciehaven: dark grey slate shingles on gables and bays; honey-coloured vertical wood [178,116,66] behind the balconies; long balconies with black bar railings; low-pitch roof with wide eaves; no brick",
+  "source": "https://skjode.dk/gartnerbyen-96-lejeboliger-byggefelt-2-2/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": "Guldrankevej 1",
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   154
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "pale yellow brick; corner balconies with dark blue/black fronts and clear glass, glass canopy over the top one; dark glazed stair part",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   40,
+   46,
+   58
+  ]
+ },
+ {
+  "adr": "Guldrankevej 11",
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   154
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "pale yellow brick; corner balconies with dark blue/black fronts and clear glass, glass canopy over the top one; dark glazed stair part",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   40,
+   46,
+   58
+  ]
+ },
+ {
+  "adr": "Guldrankevej 21",
+  "wall": "brick",
+  "wc": [
+   214,
+   194,
+   154
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "pale yellow brick; corner balconies with dark blue/black fronts and clear glass, glass canopy over the top one; dark glazed stair part",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   40,
+   46,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 80",
+   "Duftrankevej 82",
+   "Duftrankevej 84",
+   "Duftrankevej 86",
+   "Duftrankevej 88",
+   "Duftrankevej 90",
+   "Duftrankevej 92",
+   "Duftrankevej 94",
+   "Duftrankevej 96",
+   "Duftrankevej 98",
+   "Duftrankevej 100"
+  ],
+  "wall": "brick",
+  "wc": [
+   214,
+   202,
+   184
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   58,
+   56
+  ],
+  "front": "11 terraced houses: pale grey-white brick, fields round the windows alternate dark brown-black brick and raised pale brick; glass door canopies; dark green board fences [36,66,58] between paved front yards; dark green sheds with green roof at the back; beech hedges",
+  "source": "https://skjode.dk/gartnerbyen-36-ejerboliger-byggefelt-2-1/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Guldrankevej 54",
+   "Guldrankevej 56",
+   "Guldrankevej 58",
+   "Guldrankevej 60",
+   "Guldrankevej 62",
+   "Guldrankevej 64",
+   "Guldrankevej 66",
+   "Guldrankevej 68",
+   "Guldrankevej 70",
+   "Guldrankevej 72",
+   "Guldrankevej 74",
+   "Guldrankevej 76",
+   "Guldrankevej 78",
+   "Guldrankevej 80",
+   "Guldrankevej 82",
+   "Guldrankevej 84",
+   "Guldrankevej 86",
+   "Guldrankevej 88",
+   "Guldrankevej 90",
+   "Guldrankevej 92",
+   "Guldrankevej 94",
+   "Guldrankevej 96",
+   "Guldrankevej 98",
+   "Guldrankevej 100",
+   "Guldrankevej 102",
+   "Guldrankevej 104",
+   "Guldrankevej 106",
+   "Guldrankevej 108",
+   "Guldrankevej 110",
+   "Guldrankevej 112",
+   "Guldrankevej 114",
+   "Guldrankevej 116"
+  ],
+  "wall": "brick",
+  "wc": [
+   220,
+   196,
+   174
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "front": "long stepped row of terraced houses, brick tone changes from house to house between cream and pale rose; brown/grey sheds and one car space in front of each",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    226,
+    212,
+    186
+   ],
+   [
+    220,
+    196,
+    174
+   ],
+   [
+    214,
+    184,
+    164
+   ]
+  ]
+ },
+ {
+  "adr": [
+   "Guldrankevej 120",
+   "Guldrankevej 122",
+   "Guldrankevej 124",
+   "Guldrankevej 126",
+   "Guldrankevej 128",
+   "Guldrankevej 130",
+   "Guldrankevej 132",
+   "Guldrankevej 134",
+   "Guldrankevej 136",
+   "Guldrankevej 138",
+   "Guldrankevej 140",
+   "Guldrankevej 142",
+   "Guldrankevej 144",
+   "Guldrankevej 146",
+   "Guldrankevej 148",
+   "Guldrankevej 150",
+   "Guldrankevej 152",
+   "Guldrankevej 154"
+  ],
+  "wall": "brick",
+  "wc": [
+   220,
+   196,
+   174
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "front": "long stepped row of terraced houses, brick tone changes from house to house between cream and pale rose; brown/grey sheds and one car space in front of each",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    226,
+    212,
+    186
+   ],
+   [
+    220,
+    196,
+    174
+   ],
+   [
+    214,
+    184,
+    164
+   ]
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 102A",
+   "Duftrankevej 102B",
+   "Duftrankevej 104A",
+   "Duftrankevej 104B",
+   "Duftrankevej 106A",
+   "Duftrankevej 106B",
+   "Duftrankevej 108A",
+   "Duftrankevej 108B",
+   "Duftrankevej 108C"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   144,
+   118
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "row of 9 houses, three brick tones change from house to house: light grey-sand [204,190,172], brown [160,124,98], dark grey-brown [92,84,82]; no gabled roof; gardens with sheds between the rows",
+  "source": "https://skjode.dk/gartnerbyen-27-townhoses-byggefelt-1-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    204,
+    190,
+    172
+   ],
+   [
+    160,
+    124,
+    98
+   ],
+   [
+    92,
+    84,
+    82
+   ]
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 110A",
+   "Duftrankevej 110B",
+   "Duftrankevej 112A",
+   "Duftrankevej 112B",
+   "Duftrankevej 114A",
+   "Duftrankevej 114B",
+   "Duftrankevej 116A",
+   "Duftrankevej 116B",
+   "Duftrankevej 116C"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   144,
+   118
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "row of 9 houses, three brick tones change from house to house: light grey-sand [204,190,172], brown [160,124,98], dark grey-brown [92,84,82]; no gabled roof; gardens with sheds between the rows",
+  "source": "https://skjode.dk/gartnerbyen-27-townhoses-byggefelt-1-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    204,
+    190,
+    172
+   ],
+   [
+    160,
+    124,
+    98
+   ],
+   [
+    92,
+    84,
+    82
+   ]
+  ]
+ },
+ {
+  "adr": [
+   "Guldrankevej 71",
+   "Guldrankevej 73",
+   "Guldrankevej 75",
+   "Guldrankevej 77",
+   "Guldrankevej 79",
+   "Guldrankevej 81",
+   "Guldrankevej 83",
+   "Guldrankevej 85",
+   "Guldrankevej 87"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   144,
+   118
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "row of 9 houses, three brick tones change from house to house: light grey-sand [204,190,172], brown [160,124,98], dark grey-brown [92,84,82]; no gabled roof; gardens with sheds between the rows",
+  "source": "https://skjode.dk/gartnerbyen-27-townhoses-byggefelt-1-6/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    204,
+    190,
+    172
+   ],
+   [
+    160,
+    124,
+    98
+   ],
+   [
+    92,
+    84,
+    82
+   ]
+  ]
+ },
+ {
+  "adr": [
+   "Hibiscusvej 100",
+   "Hibiscusvej 102",
+   "Hibiscusvej 104",
+   "Hibiscusvej 106",
+   "Hibiscusvej 108",
+   "Hibiscusvej 110",
+   "Hibiscusvej 112",
+   "Hibiscusvej 114",
+   "Hibiscusvej 116"
+  ],
+  "wall": "brick",
+  "wc": [
+   160,
+   130,
+   108
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouse-bygning-12/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Hibiscusvej 70",
+   "Hibiscusvej 72",
+   "Hibiscusvej 74",
+   "Hibiscusvej 76",
+   "Hibiscusvej 78",
+   "Hibiscusvej 80",
+   "Hibiscusvej 82",
+   "Hibiscusvej 84",
+   "Hibiscusvej 86",
+   "Hibiscusvej 88",
+   "Hibiscusvej 90",
+   "Hibiscusvej 92",
+   "Hibiscusvej 94",
+   "Hibiscusvej 96",
+   "Hibiscusvej 98"
+  ],
+  "wall": "brick",
+  "wc": [
+   160,
+   130,
+   108
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouse-bygning-12/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 136",
+   "Duftrankevej 138",
+   "Duftrankevej 140",
+   "Duftrankevej 142",
+   "Duftrankevej 144",
+   "Duftrankevej 146",
+   "Duftrankevej 148",
+   "Duftrankevej 150",
+   "Duftrankevej 152",
+   "Duftrankevej 154",
+   "Duftrankevej 156",
+   "Duftrankevej 158"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   122,
+   104
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouses-bygning-3456/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 160",
+   "Duftrankevej 162",
+   "Duftrankevej 164",
+   "Duftrankevej 166",
+   "Duftrankevej 168",
+   "Duftrankevej 170",
+   "Duftrankevej 172",
+   "Duftrankevej 174",
+   "Duftrankevej 176",
+   "Duftrankevej 178",
+   "Duftrankevej 180",
+   "Duftrankevej 182"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   122,
+   104
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouses-bygning-3456/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 184",
+   "Duftrankevej 186",
+   "Duftrankevej 188",
+   "Duftrankevej 190",
+   "Duftrankevej 192",
+   "Duftrankevej 194",
+   "Duftrankevej 196",
+   "Duftrankevej 198",
+   "Duftrankevej 200",
+   "Duftrankevej 202",
+   "Duftrankevej 204",
+   "Duftrankevej 206"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   122,
+   104
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouses-bygning-3456/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 210",
+   "Duftrankevej 212",
+   "Duftrankevej 214",
+   "Duftrankevej 216",
+   "Duftrankevej 218",
+   "Duftrankevej 220",
+   "Duftrankevej 222",
+   "Duftrankevej 224",
+   "Duftrankevej 226",
+   "Duftrankevej 228",
+   "Duftrankevej 230",
+   "Duftrankevej 232",
+   "Duftrankevej 234",
+   "Duftrankevej 236",
+   "Duftrankevej 238"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   122,
+   104
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouses-bygning-3456/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 240",
+   "Duftrankevej 242",
+   "Duftrankevej 244",
+   "Duftrankevej 246",
+   "Duftrankevej 248",
+   "Duftrankevej 250",
+   "Duftrankevej 252",
+   "Duftrankevej 254",
+   "Duftrankevej 256",
+   "Duftrankevej 258",
+   "Duftrankevej 260",
+   "Duftrankevej 262",
+   "Duftrankevej 264",
+   "Duftrankevej 266",
+   "Duftrankevej 268"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   122,
+   104
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   70,
+   74,
+   80
+  ],
+  "front": "houses change brick from one to the next: sand [212,192,166], brown [150,114,90], black-grey [80,76,78]; top two floors set back behind a roof terrace on the garden side with black bar railing and dark partition walls; blue-grey metal panels between the upper windows; glass doors and black wall lamps on the ground floor",
+  "source": "https://skjode.dk/gartnerbyen-townhouses-bygning-3456/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    212,
+    192,
+    166
+   ],
+   [
+    150,
+    114,
+    90
+   ],
+   [
+    80,
+    76,
+    78
+   ]
+  ],
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Hibiscusvej 2",
+   "Hibiscusvej 4",
+   "Hibiscusvej 6",
+   "Hibiscusvej 8",
+   "Hibiscusvej 10",
+   "Hibiscusvej 12",
+   "Hibiscusvej 14",
+   "Hibiscusvej 16",
+   "Hibiscusvej 18",
+   "Hibiscusvej 22",
+   "Hibiscusvej 24",
+   "Hibiscusvej 26",
+   "Hibiscusvej 28",
+   "Hibiscusvej 30",
+   "Hibiscusvej 32",
+   "Hibiscusvej 34",
+   "Hibiscusvej 36",
+   "Hibiscusvej 38",
+   "Hibiscusvej 40",
+   "Hibiscusvej 42",
+   "Hibiscusvej 44",
+   "Hibiscusvej 46",
+   "Hibiscusvej 50",
+   "Hibiscusvej 52",
+   "Hibiscusvej 54",
+   "Hibiscusvej 56",
+   "Hibiscusvej 58",
+   "Hibiscusvej 60",
+   "Hibiscusvej 62",
+   "Hibiscusvej 64",
+   "Hibiscusvej 66"
+  ],
+  "wall": "concrete",
+  "wc": [
+   158,
+   160,
+   162
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   236,
+   236,
+   234
+  ],
+  "front": "grey concrete panels with brown-grey perforated panels, white windows with French-balcony bars; stair parts, ends and part of ground floor in light grey-beige brick [178,166,152]; railway side: open access galleries with glass rails, glazed lift tower in white concrete",
+  "source": "https://skjode.dk/gartnerbyen-88-almene-familieboliger/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 108",
+   "Gartnerbyen 110",
+   "Gartnerbyen 112",
+   "Gartnerbyen 114",
+   "Gartnerbyen 116"
+  ],
+  "wall": "brick",
+  "wc": [
+   116,
+   84,
+   72
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   236,
+   236,
+   232
+  ],
+  "front": "four brick tones change along the house: red-brown [124,80,66], light grey [200,190,182], black-brown [70,62,62], pale yellow [222,200,140]; white metal box balconies with bar front; white windows; sedum roof with white rooftop room and glasshouse, solar panels",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    124,
+    80,
+    66
+   ],
+   [
+    200,
+    190,
+    182
+   ],
+   [
+    70,
+    62,
+    62
+   ],
+   [
+    222,
+    200,
+    140
+   ]
+  ],
+  "rail": 2,
+  "railc": [
+   226,
+   226,
+   222
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 100",
+   "Gartnerbyen 102",
+   "Gartnerbyen 104",
+   "Gartnerbyen 106"
+  ],
+  "wall": "brick",
+  "wc": [
+   104,
+   78,
+   68
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   236,
+   236,
+   232
+  ],
+  "front": "four brick tones change along the house: red-brown [124,80,66], light grey [200,190,182], black-brown [70,62,62], pale yellow [222,200,140]; white metal box balconies with bar front; white windows; west end pale yellow; solar panels on roof",
+  "source": "https://skjode.dk/gartnerbyen-126-boliger-i-seniorbofaellesskab-byggefelt-1-7/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "tones": [
+   [
+    124,
+    80,
+    66
+   ],
+   [
+    200,
+    190,
+    182
+   ],
+   [
+    70,
+    62,
+    62
+   ],
+   [
+    222,
+    200,
+    140
+   ]
+  ],
+  "rail": 2,
+  "railc": [
+   226,
+   226,
+   222
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 151",
+   "Duftrankevej 153",
+   "Duftrankevej 155",
+   "Duftrankevej 157"
+  ],
+  "wall": "brick",
+  "wc": [
+   88,
+   86,
+   88
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "dark grey brick; black metal box balconies; strips of black ribbed metal between windows; solar strip on roof",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   44,
+   45,
+   47
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 161",
+   "Duftrankevej 163"
+  ],
+  "wall": "brick",
+  "wc": [
+   130,
+   92,
+   76
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "mixed red-brown and dark brick; black metal box balconies; black ribbed metal between windows; at least 4 floors; glass door with large house number, slate chippings along the wall",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   44,
+   45,
+   47
+  ]
+ },
+ {
+  "adr": [
+   "Duftrankevej 165",
+   "Duftrankevej 167"
+  ],
+  "wall": "brick",
+  "wc": [
+   130,
+   92,
+   76
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "mixed red-brown and dark brick; black metal box balconies; black ribbed metal between windows; at least 4 floors; glass door with large house number, slate chippings along the wall",
+  "source": "https://skjode.dk/gartnerbyen-99-boliger-byggefelt-1-8/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 2,
+  "railc": [
+   44,
+   45,
+   47
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 53",
+   "Gartnerbyen 55",
+   "Gartnerbyen 57",
+   "Gartnerbyen 59",
+   "Gartnerbyen 61",
+   "Gartnerbyen 63",
+   "Gartnerbyen 65",
+   "Gartnerbyen 67",
+   "Gartnerbyen 69",
+   "Gartnerbyen 71",
+   "Gartnerbyen 73",
+   "Gartnerbyen 75",
+   "Gartnerbyen 77",
+   "Gartnerbyen 79",
+   "Gartnerbyen 81",
+   "Gartnerbyen 83",
+   "Gartnerbyen 85",
+   "Gartnerbyen 87",
+   "Gartnerbyen 89",
+   "Gartnerbyen 91",
+   "Gartnertorvet 11"
+  ],
+  "wall": "brick",
+  "wc": [
+   126,
+   82,
+   66
+  ],
+  "floors": 6,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "north wing: dark red-brown brick, black balconies, wood slats at the doors, yard side white concrete panels. South-west part (Gartnertorvet 11): cream brick [222,210,188], steep black gabled roof, then 5 floors flat roof with white and black bays and shops below. Railway wing: black metal and glass balconies, red-brown brick end",
+  "source": "https://skjode.dk/gartnerbyen-46-almene-familieboliger-byggefelt-1-4-oest/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 0,
+  "railc": [
+   52,
+   55,
+   58
+  ]
+ },
+ {
+  "adr": [
+   "Gartnerbyen 9",
+   "Gartnerbyen 11",
+   "Gartnerbyen 13",
+   "Gartnerbyen 15",
+   "Gartnerbyen 17",
+   "Gartnerbyen 19",
+   "Gartnerbyen 21",
+   "Gartnerbyen 21B",
+   "Gartnerbyen 23A",
+   "Gartnerbyen 23C",
+   "Gartnerbyen 23D",
+   "Gartnerbyen 23E",
+   "Gartnerbyen 25",
+   "Gartnerbyen 25B",
+   "Gartnertorvet 2",
+   "Gartnertorvet 4",
+   "Gartnertorvet 6",
+   "Gartnertorvet 8"
+  ],
+  "wall": "brick",
+  "wc": [
+   104,
+   84,
+   82
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   64,
+   62,
+   58
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "long wing: purple-brown brick in sections, steep dark roof with skylights; north-east end (Green House) white-cream brick [224,216,202] over black base; yard side black balconies; south wing to Middelfartvej cream brick, flat roof; 2nd-floor wooden terrace with glasshouse, roof terrace on top; 365discount shop on the square. 5 window rows over the base",
+  "source": "https://skjode.dk/gartnerbyen/",
+  "by": "H. Skjoede Knudsen",
+  "lic": "no free licence, only looked at",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Middelfartvej 57",
+   "Middelfartvej 59",
+   "Middelfartvej 61",
+   "Middelfartvej 63"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   150,
+   104
+  ],
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "yellow-brown brick; higher hipped end parts with 4 floors, middle 3 floors with grey dormers; white-framed stair windows; green balcony fronts on the end",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Middelfartvej 65",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick, brown-red tile roof with many grey dormers; pale stair strip; corner balconies",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Middelfartvej 67",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick, brown-red tile roof with grey dormers; pale stair strip; corner balconies",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 69",
+   "Middelfartvej 71",
+   "Middelfartvej 73",
+   "Middelfartvej 75"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   150,
+   104
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "yellow-brown brick; middle part one floor higher, grey dormers on the lower parts, white stair windows",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Stadionvej 60",
+   "Middelfartvej 77",
+   "Middelfartvej 79",
+   "Middelfartvej 81",
+   "Middelfartvej 83",
+   "Middelfartvej 85"
+  ],
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "front": "dark red brick, white windows, small black balconies, bright orange-red roof with skylights",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 55",
+   "Christmas Møllers Vej 2",
+   "Christmas Møllers Vej 2B"
+  ],
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick corner house; ground floor shop painted red, yellow and blue; grey dormers; orange-red roof",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 52",
+   "Middelfartvej 52A",
+   "Middelfartvej 52B",
+   "Middelfartvej 54",
+   "Middelfartvej 54A",
+   "Middelfartvej 54B",
+   "Roesskovsvej 1C"
+  ],
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick corner house, white balconies at the back, grey dormers, chimneys",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 56",
+   "Middelfartvej 58",
+   "Middelfartvej 60",
+   "Middelfartvej 62"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   150,
+   104
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "yellow-brown brick, white windows; middle part higher; grey dormers on both ends",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 64",
+   "Middelfartvej 66",
+   "Middelfartvej 68",
+   "Middelfartvej 70",
+   "Middelfartvej 72"
+  ],
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick, white dormers, balconies on the south side",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 74",
+   "Middelfartvej 76",
+   "Middelfartvej 78",
+   "Middelfartvej 80"
+  ],
+  "wall": "brick",
+  "wc": [
+   176,
+   150,
+   104
+  ],
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "yellow-brown brick, hipped ends, grey dormers",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Christmas Møllers Vej 1",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick villa block with steep pyramid roof, dormers",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Christmas Møllers Vej 3",
+   "Christmas Møllers Vej 5"
+  ],
+  "wall": "brick",
+  "wc": [
+   190,
+   164,
+   112
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rc": [
+   120,
+   118,
+   112
+  ],
+  "front": "yellow brick flats, 3 floors, balconies, low grey roof",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Christmas Møllers Vej 7",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "floors": 3,
+  "roof": "half-hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "front": "red brick, gable to the street, white windows, pale stair strip",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Christmas Møllers Vej 9",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "kvist": true,
+  "front": "red brick, 2 floors over basement, two grey box dormers",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": "Christmas Møllers Vej 11",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   60
+  ],
+  "floors": 3,
+  "roof": "half-hipped",
+  "rm": "tile",
+  "rc": [
+   190,
+   92,
+   66
+  ],
+  "front": "red brick, gable to the street, white windows",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Christmas Møllers Vej 4",
+   "Christmas Møllers Vej 6"
+  ],
+  "wall": "plaster",
+  "wc": [
+   228,
+   228,
+   226
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "front": "white car workshop with round corner tower and rows of glazed garage doors; higher hall with low pitched dark roof at the east end",
+  "source": "https://www.gartnerbyen-odense.dk/",
+  "by": "Gartnerbyen Odense / Floras Have (aerial)",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Roesskovsvej 22A",
+   "Roesskovsvej 22B",
+   "Roesskovsvej 22C",
+   "Roesskovsvej 22D",
+   "Roesskovsvej 22E"
+  ],
+  "wall": "brick",
+  "wc": [
+   170,
+   82,
+   60
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Christians Park: orange-red brick with raised courses, tall black windows, black bar balconies; grey set-back top floor on part of the roof, solar panels",
+  "source": "https://juulfrost.dk/en/project/christians-park",
+  "by": "Juul Frost Arkitekter",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Roesskovsvej 20A",
+   "Roesskovsvej 20B",
+   "Roesskovsvej 20C",
+   "Roesskovsvej 20D",
+   "Roesskovsvej 20E"
+  ],
+  "wall": "brick",
+  "wc": [
+   170,
+   82,
+   60
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Christians Park: orange-red brick with raised courses, tall black windows, black bar balconies; grey set-back top floor on part of the roof, solar panels",
+  "source": "https://juulfrost.dk/en/project/christians-park",
+  "by": "Juul Frost Arkitekter",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Roesskovsvej 26A",
+   "Roesskovsvej 26B",
+   "Roesskovsvej 26C",
+   "Roesskovsvej 26D",
+   "Roesskovsvej 26E"
+  ],
+  "wall": "brick",
+  "wc": [
+   170,
+   82,
+   60
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Christians Park: orange-red brick with raised courses, tall black windows, black bar balconies; grey set-back top floor on part of the roof, solar panels",
+  "source": "https://juulfrost.dk/en/project/christians-park",
+  "by": "Juul Frost Arkitekter",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": [
+   "Roesskovsvej 24A",
+   "Roesskovsvej 24B",
+   "Roesskovsvej 24C",
+   "Roesskovsvej 24D",
+   "Roesskovsvej 24E"
+  ],
+  "wall": "brick",
+  "wc": [
+   170,
+   82,
+   60
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   62,
+   64,
+   68
+  ],
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "Christians Park: orange-red brick with raised courses, tall black windows, black bar balconies; grey set-back top floor on part of the roof, solar panels",
+  "source": "https://juulfrost.dk/en/project/christians-park",
+  "by": "Juul Frost Arkitekter",
+  "lic": "no free licence, only looked at",
+  "conf": "high",
+  "rail": 1,
+  "railc": [
+   40,
+   42,
+   44
+  ]
+ },
+ {
+  "adr": "Israels Plads 3",
+  "wall": "cladding",
+  "wc": [
+   150,
+   186,
+   180
+  ],
+  "front": "sea-green printed glass with large letters over the upper floor, dark slate end wall, low concrete ground floor set back; pale slab square with flagpoles",
+  "source": "https://stadiumdb.com/stadiums/den/odense_stadion",
+  "by": "stadiumdb.com",
+  "lic": "no free licence, only looked at",
+  "conf": "medium"
+ }
+]
