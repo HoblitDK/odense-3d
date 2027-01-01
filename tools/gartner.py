@@ -149,6 +149,7 @@ def unit(v): return v/max(np.linalg.norm(v),1e-9)
 def site(osm,ways,L,table):
     """paved and planted surfaces plus a list of objects. Everything here that is not in OSM is ESTIMATED"""
     U=lambda a:unary_union([p for p in a if not p.is_empty]) if a else Polygon()
+    if not AREA.intersects(B_BOX): return {'surf':[],'obj':[],'H':{}}
     H=houses(osm,ways,table);S=[];O=[];busy=Busy();R=random.Random(11)
     lp=U([shapely.geometry.shape(f['geometry']).buffer(0) for f in json.load(open(raw('lp_gartnerbyen.json'),encoding='utf8'))['features']]);lp=shapely.affinity.translate(lp,-OE,-ON).buffer(1.5)
     near=[w for w in ways if w['l'].intersects(B_BOX)];way=U([w['l'].buffer(w['w']/2+.12,cap_style='flat') for w in near if w['h']!='steps'])
