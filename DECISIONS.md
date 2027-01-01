@@ -106,3 +106,4 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Cars, buses, trams and traffic are made in code (`web/js/vehicles.js`, `traffic.js`). Shapes and the colour mix are ESTIMATED; cars do not obey signals yet.
 - People are 15 skinned models with motion capture from the Microsoft Rocketbox library (MIT licence, text in `web/folk/LICENSE.txt`), recoloured per person; bikes, prams, dogs and bags are made in code.
 - Order of areas for the measured walls, decided by the owner: test street, station and harbour, Gartnerbyen, south-west, Bolbro and stadium, old town and centre.
+- Versions are numbered from 1.0 (online 1 January 2027, 22:52). Each published version goes up by 0.1, is shown on the start screen and is listed in CHANGELOG.md.
