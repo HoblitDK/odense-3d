@@ -16,6 +16,7 @@ def objects(osm):
             if k: have.setdefault(k,[]).append(Point(o['p']))
     idx={k:STRtree(v) for k,v in have.items()};near={'lamp':9,'bench':4,'bin':4,'rack':6,'bollard':1.2,'tree':4,'seating':7,'art':12,'playground':16};used={}
     T={'lamp':{'highway':'street_lamp'},'bench':{'amenity':'bench'},'bin':{'amenity':'waste_basket'},'bollard':{'barrier':'bollard'},'tree':{'natural':'tree'},'seating':{'leisure':'outdoor_seating'},'rack':{'amenity':'bicycle_parking'},'art':{'tourism':'artwork','artwork_type':'statue'},'playground':{'leisure':'playground'}}
+    all_=[LineString(o['g']) for o in osm if 'g' in o and o['t'].get('highway') and len(o['g'])>1];at_=STRtree(all_)
     ways=[o for o in osm if 'g' in o and o['t'].get('highway') and o['t'].get('name')];cnt={}
     def node(k,p,t):
         nonlocal n
@@ -37,7 +38,10 @@ def objects(osm):
             elif at:
                 node(k,at,t)
         elif k in('fence',) and a and b:
-            n+=1;g=np.array([a,b],float);out.append({'id':-2*10**6-n,'type':'way','t':{'barrier':'hedge' if 'hedge' in v else 'wall' if 'wall' in v else 'fence'},'g':g,'nd':[(-n,0),(-n,1)]});cnt[k]=cnt.get(k,0)+1
+            l=LineString([a,b]);l=l.difference(unary_union([all_[i].buffer(2.1) for i in at_.query(l.buffer(3),predicate='intersects')])) # open where a path passes
+            for l in getattr(l,'geoms',[l]):
+                if l.is_empty or l.length<1.5: continue
+                n+=1;out.append({'id':-2*10**6-n,'type':'way','t':{'barrier':'hedge' if 'hedge' in v else 'wall' if 'wall' in v else 'fence'},'g':np.array(l.coords),'nd':[(-n,0),(-n,1)]});cnt[k]=cnt.get(k,0)+1
         elif k=='paving' and a and b:
             s=next((SURF[q] for q in SURF if q in v),None);l=LineString([a,b])
             for w in ways if s else ():

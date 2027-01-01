@@ -77,14 +77,14 @@ def domes(k,R):
         q=np.array([785+(i%3)*2.1-2+R.uniform(-.4,.4),385+(i//3)*2.1+R.uniform(-.4,.4)]);M=k.M(q)
         if M is not None and k.P.free(q,.7): dome(M,'steel',q,.42,.42,0,.42,k.z(q),(196,196,192),12,4);k.P.solid.append(Point(q).buffer(.4))
 def puls(k,R):
-    c=np.array([-1424,-812.]);M=k.M(c);RED=(168,84,88)
+    c=np.array([-1424,-812.]);M=k.M(c);RED=(236,176,184)
     if M is None: return
     if k.P.free(c,1): dome(M,'rubber',c,17,10.5,.5,2.5,0,RED,30,7,lambda q:k.z(q));k.P.solid.append(shapely.affinity.rotate(shapely.affinity.scale(Point(c).buffer(1),15,9),math.degrees(.5)))
     L=[(-1425,-808),(-1411,-792),(-1402,-796),(-1392,-779),(-1382,-781),(-1372,-764),(-1360,-760)]
     for a,b in zip(L,L[1:]):
         a,b=np.array(a,float),np.array(b,float);d=unit(b-a);n=np.array([-d[1],d[0]]);m=(a+b)/2;Q=k.M(m)
         if Q is not None: z=max(k.z(a),k.z(b),k.z(m));bx(Q,'metal',m,d,n,np.linalg.norm(b-a)+1.2,2.,z+.12,z+.22,(158,88,84),True)
-    q=np.array([-1289,-697.]);Q=k.M(q)
+    q=next((np.array(v,float) for v in((-1289,-709),(-1300,-700),(-1278,-709),(-1289,-685)) if k.P.free(np.array(v,float),3.2)),np.array([-1289,-709.]));Q=k.M(q)
     if Q is not None:
         z=k.z(q);X=np.array([1.,0]);Y=np.array([0,1.]);H=(3.5,5.,4.2)
         for i,h in enumerate(H): bx(Q,'metal',q+X*(i*3-3),X,Y,.22,.22,z-.3,z+h,(206,40,44));k.P.solid.append(Point(q+X*(i*3-3)).buffer(.25))
@@ -118,7 +118,7 @@ def beds(k,R):
     for e in items():
         if e['what']=='plant' and 'bed' in str(e.get('value')) and e.get('at') and 'Eventyr' not in e.get('street',''):
             q=np.array(e['at'],float)
-            if inside(*q,4) and k.P.free(q,1.8): bed(k,q,2.8,1.4,k.P.near_ang(q)[0],R)
+            if inside(*q,4) and k.P.free(q,1.8) and not k.paths(Point(q).buffer(3.5),.4).intersects(Point(q).buffer(2.9)): bed(k,q,2.8,1.4,k.P.near_ang(q)[0],R)
 def extra(P,near,far):
     k=Kit(P,near,far);R=random.Random(5)
     butterflies(k,R);lilies(k,R);island(k,R);paperboat(k);domes(k,R);puls(k,R);carparks(k);posts(k);beds(k,R);print('seen in parks',k.n)
