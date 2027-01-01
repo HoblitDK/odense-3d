@@ -8,7 +8,9 @@ CENTRE=box(30,-780,1300,1860)                       # centre, station, harbour
 WEST=box(-1910,-780,30,890)                         # stadium, Bolbro, Gartnerbyen
 SOUTH=box(-2460,-2100,440,-780)                     # south-west: hospital, cemetery
 FULL=unary_union([FIRST,CENTRE,WEST,SOUTH])
-DONE=[FIRST,CENTRE]                                 # sections built so far
+DONE=[FULL]                                         # everything is built; list fewer sections for a quick test
+import os
+if os.environ.get("ODM_AREA"): DONE=[box(*map(float,os.environ["ODM_AREA"].split(",")))]   # quick test build: ODM_AREA="x0,n0,x1,n1"
 def tiles():
     """every square a built section touches, so the sections meet edge to edge with no gap between them (the owner asked for this)"""
     a=unary_union(DONE);o=[]

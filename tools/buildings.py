@@ -392,6 +392,7 @@ class Builder:
         return r
     def build(s,b,M,hero):
         """M: Mesh of the tile; hero: real openings, otherwise shader windows"""
+        if b.id in landmarks.SKIPB: return
         if b.id in landmarks.CUSTOM: landmarks.CUSTOM[b.id](s,b,M,hero);return
         if gartner.build(s,b,M,hero): return
         if b.gart and hero: b.gb=[]

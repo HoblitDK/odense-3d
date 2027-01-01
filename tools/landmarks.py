@@ -103,3 +103,17 @@ def override(b,parent):
     if t.get('building') in('church','cathedral') and 'Domkirke' in str(t.get('name'))+str(t.get('alt_name'))+str(t.get('official_name')) or pid==CATH:
         if parent is None or t.get('building:material')!='copper' and b.t.get('building:material')!='copper': b.wm='brick';b.wc=(168,96,70)
         b.style='b1900'
+
+# ---------- landmark modules: every tools/lm_*.py is found by itself ----------
+# CUSTOM = {osm id: function(s,b,M,hero)}   replaces a building (hero: near copy with real openings, else the far copy)
+# OPEN   = {osm ids one can ride under or through: left out of the class map}   SKIP = {osm ids not built at all}
+# surf(osm)        -> [(material, polygon)]  ground surfaces put on top of the mapped ones
+# terrain()        -> changes common._H (the height grid) before anything is built
+# extra(P,near,far)   props.Props after its own run; near/far: dict (i,j)->Mesh, near is seen to 260 m, far also in the distant copy
+MODS=[];OPEN=set();SKIPB=set()
+def load_mods():
+    import glob,importlib
+    if MODS: return MODS
+    for f in sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))):
+        m=importlib.import_module(os.path.basename(f)[:-3]);MODS.append(m);CUSTOM.update(getattr(m,'CUSTOM',{}));OPEN.update(getattr(m,'OPEN',()));SKIPB.update(getattr(m,'SKIP',()))
+    return MODS

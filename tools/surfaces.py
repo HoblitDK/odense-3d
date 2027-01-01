@@ -13,6 +13,10 @@ def _gfix():
         H[j0:jm,i0+k]=H[j0:jm,i0]
         if k<20: H[jm:j1,i0+k]=H[jm:j1,i0]
 _gfix()
+def _mods():
+    import landmarks
+    for m in landmarks.load_mods():
+        if hasattr(m,'terrain'): m.terrain()
 CORE=Polygon([(330,-330),(330,120),(560,330),(900,420),(1260,420),(1260,-60),(1215,-190),(1060,-330),(640,-360)]) # paved old town
 W={'motorway':11,'secondary':8.5,'tertiary':7,'residential':6.2,'unclassified':6.2,'living_street':5.2,'service':4,'secondary_link':4.5,'tertiary_link':4.5,'pedestrian':5,'cycleway':2.6,'footway':2.2,'path':1.8,'track':3,'bridleway':2}
 DRIVE={'motorway','secondary','tertiary','residential','unclassified','living_street','service','secondary_link','tertiary_link'}
@@ -27,8 +31,8 @@ def width(t):
     return W.get(h,2)
 class Ground:
     def __init__(g,osm):
-        import pickle
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'))]
+        import pickle,glob;_mods()
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
@@ -90,6 +94,8 @@ class Ground:
                 if 'bridge' in t: bridges.append(l.buffer(2.8,cap_style='flat'))
         import gartner;from buildings import GARTNER;g.gsite=gartner.site(g.osm,g.ways,L,GARTNER)
         for m,p in g.gsite['surf']: put(m,p)
+        import landmarks
+        g.top=[(m,p) for q in landmarks.MODS if hasattr(q,'surf') for m,p in q.surf(g.osm)]
         U=lambda a: unary_union([p for p in a if not p.is_empty]).intersection(EXT) if a else Polygon()
         g.rails=L['rail'];water=U(L['water']);road=U(L['road']);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
@@ -118,6 +124,7 @@ class Ground:
             if not q.is_empty: out.append([mat,lift,q]);taken=unary_union([taken,p])
         M={k:U(v) for k,v in L['mat'].items()}
         taken=bw
+        for m,p in g.top: take('asphalt2' if m=='asphalt' else m,p.intersection(EXT).difference(road_all),.1)
         for k in [k for k in M if k.endswith('_road')]: take(k[:-5],M[k].intersection(road),0)
         take('asphalt',road,0);take('asphalt2',serv.difference(CORE) if 0 else serv,.1)
         take('cycle',cyc,.07);take('slab',walk,.1);take('asphalt2',park,.1)

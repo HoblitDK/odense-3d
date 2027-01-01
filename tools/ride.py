@@ -48,7 +48,9 @@ def classmap(g,bd,solid=(),lines=()):
     for m,l,p in g.out[::-1]: draw(p,CL.get(m,0)+(0 if l<.03 else 64 if l<.085 else 128))
     a=np.array(im);lift=a&192;im=Image.fromarray(a&15);d=ImageDraw.Draw(im)
     draw(g.water.difference(g.deckU),8)
+    import landmarks
     for b in bd.bs:
+        if b.id in landmarks.OPEN or b.id in landmarks.SKIPB: continue
         if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
     # the pixel grid makes walls up to 0.5 m thicker: reopen real gaps beside and between houses where a path runs, keeping 0.25 m from the drawn wall
     a=np.array(im);B=[b.p for b in bd.bs];T=STRtree(B);im.paste(0,(0,0,W_,H_))

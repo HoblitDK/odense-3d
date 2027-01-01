@@ -45,7 +45,7 @@ function light(full){const h=E.h,el=Math.sin((h-5.2)/15.6*Math.PI)*52*Math.PI/18
   R.toneMappingExposure=.86+.5*night+.1*ov;if(full){const g=skyU.gain.value;const t=pm.fromScene(envS,0,1,5000);if(envT)envT.dispose();envT=t;S.environment=t.texture;S.environmentIntensity=1.15+.1*night;skyU.gain.value=g}}
 // ---------- world ----------
 const crowds=[];const W=new World(S);let bike,life,riders,pilot=null,mode=0,auto=false,ready=false,stat=(t,p)=>{$('#stat').textContent=t;$('#prog i').style.width=p*100+'%'};const snd=new Audio;
-const PL={a:{t:'Domkirken',p:[948,112],a:0},b:{t:'Gartnerbyen',p:[-880,62],a:0},hca:{t:'H.C. Andersens Hus',p:[1012,-170],a:0},rt:{t:'Rådhuset, Flakhaven',p:[930,55],a:0},tr:{t:'Trekløveren',p:[-1090,30],a:0},br:{t:'Broen over banen',p:[-900,285],a:0}};
+const PL={a:{t:'Domkirken',p:[948,112],a:0},b:{t:'Gartnerbyen',p:[-880,62],a:0},hca:{t:'H.C. Andersens Hus',p:[1012,-170],a:0},rt:{t:'Rådhuset, Flakhaven',p:[930,55],a:0},tr:{t:'Trekløveren',p:[-1090,30],a:0},br:{t:'Broen over banen',p:[-900,285],a:0},st:{t:'Banegården',p:[770,-452],h:1.9,snap:false},hv:{t:'Havnen',p:[560,-1130],h:2.3,snap:false},sd:{t:'Stadion',p:[-1395,-130],h:3.3,snap:false},kg:{t:'Assistens Kirkegård',p:[-250,800],h:-1.2,snap:false},ou:{t:'Hospitalet (OUH)',p:[-330,1190],h:-1.7,snap:false}};
 const V={};let roofsAt=0;
 // how each way of travelling is filmed: distance, height, eye (forward, up, left), look down
 const CM={bike:{n:'Cykel',d:[4.3,11],h:[2.15,6.5],at:1.25,ah:2.2},walk:{n:'Til fods',d:[3.1,8],h:[1.95,5],at:1.35,ah:1.6,eye:[.1,1.66,0],pi:-.05},car:{n:'Bil',d:[6.6,15],h:[2.5,7],at:1.2,ah:3.5,eye:[-.02,1.22,.38],pi:-.06},heli:{n:'Helikopter',d:[14,32],h:[4.6,11],at:2.2,ah:6,eye:[.75,1.95,.36],pi:-.16}},km=()=>CM[bike.kind||'bike'];
