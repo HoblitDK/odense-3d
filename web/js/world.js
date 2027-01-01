@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {M,U,tex,patchMat} from './materials.js';
 import * as Md from './models.js';
-export const gz=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+export const gz=async(u,n=3)=>{let r;try{r=await fetch(u)}catch(e){if(n){await new Promise(a=>setTimeout(a,400));return gz(u,n-1)}throw e}if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+const plant=m=>patchMat(m,{plant:1,frag:f=>f.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')});
 export class World{
   constructor(scene){this.s=scene;this.tiles=new Map();this.chunks=[];this.lamps=[];this.tmp=new THREE.Object3D()}
   async meta(){const g=async(u,t)=>{const r=await fetch('data/'+u);if(!r.ok)throw Error(u+' '+r.status);return r[t]()};
@@ -33,7 +34,7 @@ export class World{
     const d=this.tmp,c=new THREE.Color();for(const k in ch){const L=ch[k];let x=0,z=0;for(const p of L){x+=p[0]/L.length;z+=p[2]/L.length}
       const G=new THREE.Group();for(const[geo,mat,tint]of geos){const m=new THREE.InstancedMesh(geo,mat,L.length);L.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.rotation.set(0,p[3]+(o.rot||0),0);const s=o.ns?1:p[4];d.scale.set(s,s*(o.vy?o.vy(p):1),s);d.updateMatrix();m.setMatrixAt(i,d.matrix);if(tint)m.setColorAt(i,tint(p,c,i))});m.castShadow=o.cast!==false;m.receiveShadow=true;m.computeBoundingSphere();G.add(m)}
       this.s.add(G);this.chunks.push({o:G,x,z,far,near:o.near??-1e9})}}
-  props(){const P=this.w.props,v=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.15}),g=k=>k&&k;this.vm=v;
+  props(){const P=this.w.props;for(const k in P)if(k!='cover')for(const p of P[k]){const y=this.gy(p[0],p[2]);if(Math.abs(y-p[1])<.25)p[1]=y}const v=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.15}),g=k=>k&&k;this.vm=v;
     const by=(k,far,o)=>{const L=P[k]||[];const V=Md.props[k];V.forEach((geo,i)=>{if(geo){const q=L.filter(p=>p[5]%V.length==i);if(q.length)this.inst(q,[[geo,v]],far,o)}})};
     by('bench',170,{rot:Math.PI/2});for(const k of['bin','rack','picnic','bollard','table','busstop','play','signal','fountain'])by(k,k=='rack'||k=='bollard'||k=='table'?130:210);by('parasol',230);by('lamp',330);
     // statues: bronze figure on a plinth
@@ -51,8 +52,11 @@ export class World{
       const tint=(p,c,i)=>{const r=((p[0]*13.7+p[2]*7.1)%1+1)%1;return c.setRGB(.86+.3*r,.92+.16*r,.8+.2*r)};
       L.forEach((p,i)=>p.i=i);const a=L.filter(p=>p.i%2),b=L.filter(p=>!(p.i%2)),vy=p=>.9+(((p[0]*3.1)%1+1)%1)*.25;
       this.inst(a,[[A.leaf,n,tint],[A.trunk,bm]],near,{vy});this.inst(b,[[A2.leaf,n,tint],[A2.trunk,bm]],near,{vy});this.inst(L,[[B.leaf,n,tint],[B.trunk,bm]],1400,{near,vy})}
-    for(let k=0;k<3;k++){const t=tex(`leaf${k}.png`,true,false),m=new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.4,side:2,roughness:1});this.inst((P.bush||[]).filter(p=>p[5]==k),[[Md.bush(k),m]],260)}
-    this.inst(P.grassy||[],[[Md.grassy(),new THREE.MeshStandardMaterial({map:tex('grassy.png',true,false),vertexColors:true,alphaTest:.35,side:2,roughness:1}),(p,c)=>c.setHex([0xffffff,0xe8dca8,0xc9b2d0][p[5]])]],75,{cast:false});
+    for(let k=0;k<3;k++){const t=tex(`leaf${k}.png`,true,false),m=plant(new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.4,side:2,roughness:1}));this.inst((P.bush||[]).filter(p=>p[5]==k),[[Md.bush(k),m]],260)}
+    this.inst(P.grassy||[],[[Md.grassy(),plant(new THREE.MeshStandardMaterial({map:tex('grassy.png',true,false),vertexColors:true,alphaTest:.35,side:2,roughness:1})),(p,c)=>c.setHex([0xffffff,0xe8dca8,0xc9b2d0][p[5]])]],75,{cast:false});
+    [0xd9607e,0xf0d9dc,0x8a1f3c,0xe8b04a].forEach((c,i)=>this.inst((P.holly||[]).filter(p=>p[5]==i),[[Md.holly(c),v]],60));this.inst(P.pot||[],[[Md.pot(),v]],70);this.inst(P.bed||[],[[Md.bed(),v]],120);
+    {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#4b4d4f';x.beginPath();x.arc(64,64,63,0,7);x.fill();x.fillStyle='#2c2e30';for(let i=0;i<9;i++)for(let j=0;j<9;j++)if(Math.hypot(i-4,j-4)<4.3)x.fillRect(12+i*12,12+j*12,7,7);x.strokeStyle='#2a2b2d';x.lineWidth=4;x.beginPath();x.arc(64,64,57,0,7);x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;this.inst(P.cover||[],[[new THREE.CircleGeometry(.32,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.5,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})]],90,{cast:false})}
+    this.grassInit();
     // parked cars
     const cm=this.carPaint=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.38,metalness:.35,clearcoat:.8,clearcoatRoughness:.06}),dm=this.carDet=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.2});this.cars=[0,1,2].map(Md.car);
     this.cc=[0xe9ebec,0xe9ebec,0x17191b,0x17191b,0x6d7378,0x8d9499,0xb9bec1,0x23395c,0x7c1a1e,0x2e4a3d,0x3e4449,0x51718f];
@@ -61,6 +65,11 @@ export class World{
     const lk=Md.fork();lk.translate(.4,0,0);const w1=Md.wheel().translate(-.52,Md.WR,0),w2=Md.wheel().translate(.58,Md.WR,0);this.bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.45});
     this.inst(P.pbike||[],[[Md.merge([Md.bikeDet(),lk,w1,w2]),this.bm],[Md.frame(),this.bm,(p,c)=>c.setHex([0x1b1d1f,0x2c5a7a,0x7a2420,0x3f5b46,0xc9c9c4,0x8a6a2e][p[5]])]],85);
     this.signs()}
+  grassInit(){const g=[];for(let i=0;i<3;i++){const q=new THREE.PlaneGeometry(.42,.085).translate(0,.03,0).rotateY(i*1.05);q.deleteAttribute('uv');q.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,0,.3,1,.3],2));const n=q.attributes.normal;for(let k=0;k<4;k++)n.setXYZ(k,0,1,0);g.push(Md.col(q,0xffffff))}
+    const t=tex('grassy.png',true,false),m=plant(new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.3,side:2,roughness:1}));m.color.setRGB(.62,.66,.36);this.gN=9000;const I=this.gr=new THREE.InstancedMesh(Md.merge(g),m,this.gN);I.frustumCulled=false;I.receiveShadow=true;I.count=0;this.gp=[1e9,0];for(let i=0;i<this.gN;i++)I.setColorAt(i,new THREE.Color(1,1,1));this.s.add(I)}
+  grass(x,z,fx,fz){if(!this.gr)return;const X=x+fx*7,Z=z+fz*7;if(Math.hypot(X-this.gp[0],Z-this.gp[1])<1.5)return;this.gp=[X,Z];const S=.25,R=12.5,d=this.tmp,c=new THREE.Color();let n=0;const i0=Math.ceil((X-R)/S),i1=Math.floor((X+R)/S),j0=Math.ceil((Z-R)/S),j1=Math.floor((Z+R)/S);
+    for(let i=i0;i<=i1&&n<this.gN;i++)for(let j=j0;j<=j1&&n<this.gN;j++){let h=Math.sin(i*127.1+j*311.7)*43758.5453;h-=Math.floor(h);let k=Math.sin(i*269.5+j*183.3)*28001.83;k-=Math.floor(k);const px=(i+h-.5)*S,pz=(j+k-.5)*S,D=Math.hypot(px-X,pz-Z);if(D>R||this.c(px,pz)||this.c(px+.2,pz)||this.c(px-.2,pz)||this.c(px,pz+.2)||this.c(px,pz-.2))continue;const s=(.55+.7*k)*Math.min(1,(R-D)/3.5);d.position.set(px,this.ht(px,pz)+.085,pz);d.rotation.set(0,h*6.28,0);d.scale.set(s,s,s);d.updateMatrix();this.gr.setMatrixAt(n,d.matrix);this.gr.setColorAt(n,c.setRGB(.8+.4*h,.85+.25*k,.7+.3*h));n++}
+    this.gr.count=n;this.gr.instanceMatrix.needsUpdate=true;this.gr.instanceColor.needsUpdate=true}
   signs(){const P=this.w.props,g2=(fn,w=256,h=256)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
     const yieldT=g2(x=>{x.fillStyle='#c8202c';x.beginPath();x.moveTo(6,20);x.lineTo(250,20);x.lineTo(128,236);x.fill();x.fillStyle='#f6d51f';x.beginPath();x.moveTo(50,46);x.lineTo(206,46);x.lineTo(128,184);x.fill()}),crossT=g2(x=>{x.fillStyle='#fff';x.fillRect(4,4,248,248);x.fillStyle='#1660a8';x.fillRect(12,12,232,232);x.fillStyle='#fff';x.beginPath();x.moveTo(128,34);x.lineTo(220,210);x.lineTo(36,210);x.fill();x.fillStyle='#111';x.beginPath();x.arc(130,84,11,0,7);x.fill();x.lineWidth=13;x.strokeStyle='#111';x.beginPath();x.moveTo(130,98);x.lineTo(126,140);x.lineTo(104,184);x.moveTo(126,140);x.lineTo(150,184);x.moveTo(130,108);x.lineTo(106,128);x.moveTo(130,108);x.lineTo(154,126);x.stroke();for(let i=0;i<5;i++)x.fillRect(56+i*32,190,18,12)});
     const pole=Md.merge([Md.cyl(.03,.03,2.9,0,1.45,0,0x8d9395),Md.box(.02,.62,.62,-.005,2.55,0,0x7b8183)]),pole2=Md.cyl(.03,.03,2.9,0,1.45,0,0x8d9395);

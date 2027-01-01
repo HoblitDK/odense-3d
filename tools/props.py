@@ -38,7 +38,7 @@ class Props:
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
     def run(s,tiles):
-        s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles)
+        s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small()
     def tree(s,p,t=None,sc=None,small=False):
         t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
@@ -297,6 +297,27 @@ class Props:
                 e=b.p.buffer(.8,join_style='mitre').exterior
                 for p,d,_ in along(e,1.3): # low planting along facades
                     if s.free(p,.45) and s.ok_green(p) and R.random()<.55: s.put('grassy',p,R.random()*6,R.uniform(.7,1.2),R.randrange(3))
+    def small(s):
+        """flowers and pots by old houses, raised beds and bike racks by new ones, manhole covers. ESTIMATED"""
+        for b in s.bld.bs:
+            if b.style in('old','timber') and b.core and A_BOX.buffer(80).contains(Point(b.c)):
+                for p,d,_ in along(b.p.buffer(.24,join_style='mitre').exterior,1.5,.7):
+                    if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
+            if b.gart and b.L>=3:
+                o=b.p.buffer(3.2,join_style='mitre').exterior;n=0
+                for p,d,_ in along(o,9,4):
+                    if n<5 and all(s.free(p+d*k*.65,.5) for k in(-3,0,3)):
+                        n+=1
+                        if n%2:
+                            for k in range(-3,4):
+                                q=p+d*k*.65;al=math.atan2(d[1],d[0]);s.put('rack',q,al+math.pi/2)
+                                if R.random()<.6: s.put('pbike',q,al+math.pi/2+R.uniform(-.1,.1),v=R.randrange(6),solid=.3)
+                        elif s.ok_green(p): s.put('bed',p,math.atan2(d[1],d[0]),solid=.9)
+        for w in s.g.ways:
+            if w['h'] in('residential','tertiary','secondary','unclassified','living_street','primary') and not w['t'].get('bridge'):
+                for p,d,_ in along(w['l'],38,11): 
+                    q=p+np.array([-d[1],d[0]])*R.uniform(-1.6,1.6)
+                    if s.dr.contains(Point(q)): s.put('cover',q,R.random()*6,v=0,lift=.012)
     def ok_green(s,q):
         if not hasattr(s,'gr'): s.gr=unary_union([p for m,l,p in s.g.out if m in('grass','soil')]).intersection(B_BOX.buffer(50));shapely.prepare(s.gr)
         return s.gr.contains(Point(q))

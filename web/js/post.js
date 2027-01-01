@@ -6,7 +6,7 @@ export class Post{
   constructor(R){this.R=R;this.on=true;const g=new THREE.PlaneGeometry(2,2);this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.sc=new THREE.Scene();this.q=new THREE.Mesh(g,null);this.q.frustumCulled=false;this.sc.add(this.q);
     const m=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});const t=()=>({value:null});
     this.ao=m(`varying vec2 v;uniform highp sampler2D tZ;uniform mat4 P,I;uniform vec2 px;uniform float fr;
-      vec3 pos(vec2 u){float z=texture2D(tZ,u).r;vec4 p=I*vec4(vec3(u,z)*2.-1.,1.);return p.xyz/p.w;}
+      vec3 pos(vec2 u){float z=textureLod(tZ,u,0.).r;vec4 p=I*vec4(vec3(u,z)*2.-1.,1.);return p.xyz/p.w;}
       void main(){float z0=texture2D(tZ,v).r;vec3 p=pos(v);if(z0>.999999||-p.z>140.){gl_FragColor=vec4(1.,-p.z,0.,1.);return;}
         vec2 e=px;vec3 r=pos(v+vec2(e.x,0.))-p,l=p-pos(v-vec2(e.x,0.)),u=pos(v+vec2(0.,e.y))-p,d=p-pos(v-vec2(0.,e.y));vec3 dx=abs(r.z)<abs(l.z)?r:l,dy=abs(u.z)<abs(d.z)?u:d;vec3 n=normalize(cross(dx,dy));
         float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;float oc=0.;const int N=12;
@@ -14,7 +14,7 @@ export class Post{
           for(int i=0;i<N;i++){float f=(float(i)+.5)/float(N),t=a+float(i)*2.39996+float(s);vec2 uv=v+vec2(cos(t),sin(t))*vec2(px.x/px.y,1.)*sr*sqrt(f);vec3 q=pos(uv)-p;float L=length(q);o+=max(dot(q/max(L,1e-3),n)-.09,0.)*smoothstep(R*1.6,R*.3,L);}
           oc+=o/float(N)*(s==0?1.5:1.35);}
         gl_FragColor=vec4(clamp(1.-oc,0.,1.),-p.z,0.,1.);}`,{tZ:t(),P:{value:new THREE.Matrix4},I:{value:new THREE.Matrix4},px:{value:new THREE.Vector2},fr:{value:0}});
-    this.bl=m(`varying vec2 v;uniform sampler2D t;uniform vec2 d;void main(){vec2 c=texture2D(t,v).rg;float s=c.r,w=1.;for(int i=1;i<4;i++)for(int k=-1;k<2;k+=2){vec2 q=texture2D(t,v+d*float(i*k)).rg;float g=exp(-abs(q.g-c.g)*6./(1.+c.g*.12));s+=q.r*g;w+=g;}gl_FragColor=vec4(s/w,c.g,0.,1.);}`,{t:t(),d:{value:new THREE.Vector2}});
+    this.bl=m(`varying vec2 v;uniform sampler2D t;uniform vec2 d;void main(){vec2 c=texture2D(t,v).rg;float s=c.r,w=1.;for(int i=1;i<4;i++)for(int k=-1;k<2;k+=2){vec2 q=textureLod(t,v+d*float(i*k),0.).rg;float g=exp(-abs(q.g-c.g)*6./(1.+c.g*.12));s+=q.r*g;w+=g;}gl_FragColor=vec4(s/w,c.g,0.,1.);}`,{t:t(),d:{value:new THREE.Vector2}});
     this.dn=m(`varying vec2 v;uniform sampler2D t;uniform vec2 px;uniform float th;void main(){vec3 c=vec3(0.);for(int i=-1;i<2;i+=2)for(int j=-1;j<2;j+=2)c+=min(texture2D(t,v+px*vec2(i,j)).rgb,vec3(12.));c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th*2.+.01,l+step(th,-.5)),1.);}`,{t:t(),px:{value:new THREE.Vector2},th:{value:1}});
     this.up=m(`varying vec2 v;uniform sampler2D t,b;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)c+=texture2D(t,v+px*vec2(i,j)*1.3).rgb*(i==0?2.:1.)*(j==0?2.:1.);gl_FragColor=vec4(c/16.*.72+texture2D(b,v).rgb*.5,1.);}`,{t:t(),b:t(),px:{value:new THREE.Vector2}});
     this.out=m(`varying vec2 v;uniform sampler2D t,tA,tB;uniform float ao,bloom,ex,night,time,wet;

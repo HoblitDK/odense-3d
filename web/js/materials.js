@@ -34,7 +34,7 @@ function patch(m,o={}){
        room=mix(vec3(.46,.44,.40),vec3(.30,.27,.23),fract(r*3.1));room=mix(room,.12+.55*vec3(h21(gi+1.),h21(gi+2.)*.9,h21(gi+3.)*.8),bx);room*=1.-.5*step(gf.y,.06)*step(b.y,1.9);room*=.6+.4*smoothstep(-.4,2.4,b.y);}
       vec3 ct=mix(vec3(.62,.6,.56),vec3(.5,.45,.38),fract(r*13.));float cv=(shop||fract(r*3.7)<.35)?0.:cur;
       float on=step(fract(r*5.13+.17),shop?.85:uLit);vec3 lc=mix(vec3(1.,.66,.34),vec3(1.,.86,.66),fract(r*11.));
-      diffuseColor.rgb=mix(room*.22,ct*.45*(.8+.2*sin(vQ.x*90.)),cv*.9);
+      diffuseColor.rgb=mix(room*.42,ct*.7*(.8+.2*sin(vQ.x*90.)),cv*.9);
       wem=on*uNight*lc*(mix(room*(shop?1.5:2.1),ct*.75,cv));}`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
     if(o.rain)s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       {float pud=smoothstep(.52,.66,vn(vW.xz*.35)*.7+vn(vW.xz*1.7)*.3)*step(.9,vWN.y);float w=uWet*(.55+.45*pud);roughnessFactor=mix(roughnessFactor,mix(.38,.05,pud),w*${o.rain.toFixed(2)});diffuseColor.rgb*=1.-.42*w;}`);
@@ -58,7 +58,7 @@ export function make(){
    frame:std(null,0,{r:.55})});
   M.railglass=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.1,transparent:true,opacity:.34,side:2});
   for(const k of['brick','plaster','concrete','wood','cladding']){const b=M[k],m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:b.roughness,map:b.map,normalMap:b.normalMap});M[k+'_w']=patch(m,{wall:1,win:1})}
-  M.glass=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.07,metalness:0,envMapIntensity:1.25}),{inst:1});
+  M.glass=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.12,envMapIntensity:1.5}),{inst:1});
   M.fabric.side=2;
   // water
   const w=new THREE.MeshStandardMaterial({color:0x2c3a30,roughness:.09,metalness:0,envMapIntensity:1.2});

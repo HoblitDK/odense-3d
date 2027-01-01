@@ -81,6 +81,7 @@ let frz=false;function frame(t){requestAnimationFrame(frame);const dt=Math.min(.
 function tick(dt){U.time.value+=dt;fr++;sim(dt);life?.update(dt,bike,dens);riders?.pose(0,bike,mode==1);riders?.flush();camera(dt);if(fr%12==1){W.update(cam.position.x,cam.position.z);street()}shadow();
   if(Math.abs(E.rt-E.rain)>.002){const o=Math.round(E.rain*5);E.rain+=Math.sign(E.rt-E.rain)*Math.min(dt*.35,Math.abs(E.rt-E.rain));light(Math.round(E.rain*5)!=o||Math.abs(E.rt-E.rain)<.01)}U.wet.value+=((E.rain>.2?1:0)-U.wet.value)*Math.min(1,dt*(E.rain>.2?.3:.06));rain.visible=E.rain>.05;rainM.uniforms.o.value=E.rain;rainM.uniforms.c.value.copy(cam.position);
   if(U.night.value>.05&&fr%15==2){const L=W.lamps.map(l=>[Math.hypot(l[0]-bike.x-Math.cos(bike.a)*9,l[2]-bike.z+Math.sin(bike.a)*9),l]).filter(a=>a[0]<70).sort((a,b)=>a[0]-b[0]);pts.forEach((p,i)=>{const l=L[i];if(l){p.position.set(l[1][0],l[1][1]-.25,l[1][2]);p.intensity=U.night.value*15}else p.intensity=0})}
+  W.grass(cam.position.x,cam.position.z,Math.cos(bike.a+look[0]),-Math.sin(bike.a+look[0]));
   {const c=Math.cos(bike.a+bike.st),s=Math.sin(bike.a+bike.st);head.position.set(bike.x+c*.7,bike.y+.9,bike.z-s*.7);head.target.position.set(bike.x+c*9,bike.y-.3,bike.z-s*9)}
   if(fr%3==0){drawMap();$('#kmh').textContent=Math.round(Math.abs(bike.v)*3.6)}
   if(fr%6==0&&life&&snd.c){let T=99,C=99,tv=0;for(const r of life.tr)for(const u of r.u){const d=Math.hypot(u.x-bike.x,u.z-bike.z);if(d<T){T=d;tv=Math.min(1,r.v/8)}}for(const c of life.cars)if(c.on)C=Math.min(C,Math.hypot(c.x-bike.x,c.z-bike.z));snd.update(dt*6,bike,{cls:W.c(bike.x,bike.z),wet:U.wet.value,rain:E.rain,night:U.night.value,tram:T,car:C,tv})}
@@ -97,5 +98,5 @@ function go(k){if(k)toStart(k);$('#start').classList.add('off');$('#hud').hidden
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 window.G={post,S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:post.calls,tris:post.tris,geo:R.info.memory.geometries,pr}),
  view(x,y,z,tx,ty,tz){ // fixed camera for screenshots
-  U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.update(x,z);const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);draw()}};
+  U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.update(x,z);{const l=Math.hypot(tx-x,tz-z)||1;W.grass(x,z,(tx-x)/l,(tz-z)/l)}const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);draw()}};
 boot();

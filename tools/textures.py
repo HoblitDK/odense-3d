@@ -48,7 +48,23 @@ def leaves(n,cnt,size,base,var,bg=None,seed=1,shape=.5):
     return im.resize((n,n),Image.LANCZOS)
 from math import cos as math_c,sin as math_s
 hd=leaves(512,9000,9,(74,104,44),8,(22,34,14,255),2);hd.convert('RGB').save(OUT+'hedge.jpg',quality=85);g=np.asarray(hd.convert('L'),np.float64)/255;save(nrm(np.asarray(Image.fromarray((g*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)),float)/255,6),'hedge_n')
-for k,(b,cnt,sz,sh) in enumerate([((98,132,50),900,13,.55),((74,112,46),1000,15,.7),((126,150,72),1100,9,.45),((52,82,50),1800,11,.14)]): leaves(512,cnt,sz,b,9,None,10+k,sh).save(OUT+f'leaf{k}.png')
+def sprig(k,base,ln,wd,n=512):
+    """a loose spray of twigs with single leaves and gaps between them"""
+    from PIL import ImageDraw
+    r=np.random.default_rng(40+k);N=n*2;im=Image.new('RGBA',(N,N),(*[int(v*.8) for v in base],0));d=ImageDraw.Draw(im);L=[]
+    for t in range(15):
+        a=r.uniform(0,6.283);R=N*r.uniform(.30,.47);p=np.array([N/2,N/2])+r.normal(size=2)*N*.05;st=14;bend=r.normal()*.05
+        for q in range(st):
+            a+=bend+r.normal()*.06;p2=p+np.array([math_c(a),math_s(a)])*R/st;d.line([*p,*p2],fill=(88,74,54,255),width=5 if q<6 else 3);p=p2
+            for sd in(-1,1):
+                if r.random()<.86: L.append((p.copy(),a+sd*r.uniform(.5,1.2),ln*r.uniform(.7,1.2),q/st))
+    r.shuffle(L)
+    for p,a,l,q in L:
+        u=np.array([math_c(a),math_s(a)]);v=np.array([-u[1],u[0]]);b=.62+.5*r.random();c=tuple(int(min(255,x*b*(1+.12*r.normal()))) for x in base);w=l*wd
+        P=[p,p+u*l*.3+v*w*.5,p+u*l*.62+v*w*.42,p+u*l,p+u*l*.62-v*w*.42,p+u*l*.3-v*w*.5]
+        d.polygon([tuple(x) for x in P],fill=(*c,255));d.polygon([tuple(x) for x in(P[0],P[1],P[2],P[3])],fill=(*[int(x*.84) for x in c],255))
+    im=im.resize((n,n),Image.LANCZOS);a=np.asarray(im).astype(np.float32);al=a[...,3:]/255;bg=np.array(base)*.75;a[...,:3]=np.where(al>.02,a[...,:3],bg);return Image.fromarray(a.clip(0,255).astype('uint8'),'RGBA')
+for k,(b,ln,wd) in enumerate([((108,130,62),74,.62),((92,116,58),88,.72),((132,146,84),58,.55),((66,92,60),66,.16)]): sprig(k,b,ln,wd).save(OUT+f'leaf{k}.png')
 g=Image.new('RGBA',(256,256),(0,0,0,0));from PIL import ImageDraw
 d=ImageDraw.Draw(g)
 for k in range(260):
