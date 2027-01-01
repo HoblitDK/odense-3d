@@ -53,18 +53,34 @@ def load(osm,ground):
             q=q.simplify(.06)
             if q.area<5 or q.geom_type!='Polygon': continue
             b=B();b.id=o['id'];b.sid=o['id']%1000000;b.k=k;b.t=t;b.p=shapely.geometry.polygon.orient(q,1);b.f={}
-            b.name=t.get('name');b.part='building:part' in t
+            b.name=t.get('name');b.part='building:part' in t;b.geo=o.get('geo',0)
             (parts if b.part else out).append(b)
             if not b.part:
                 best=0
                 for i in tr.query(q):
                     a=fp[i].intersection(q).area
                     if a>best: best=a;b.f=fd[i] if a>.3*min(q.area,fp[i].area) and (q.area<3*fp[i].area or not CORE_P.contains(q.centroid)) else b.f # a shed's record says nothing about a whole block
+    if any(b.geo for b in out): # measured houses: a low annex and its high main house become two
+        import roofs,copy;M=[b for b in out if b.geo and b.id not in landmarks.CUSTOM and b.id not in landmarks.SKIPB];roofs.pre([b.p for b in M]);ids={id(b) for b in M};new=[]
+        for b in out:
+            for k,q in enumerate(roofs.groups(b.p) if id(b) in ids else [b.p]):
+                e=copy.copy(b) if k else b;e.p=q
+                if k: e.id=b.id+k*10**13;e.geo=2;e.main=b;e.base=b.id
+                new.append(e)
+        out=new
     AD=[o['p'] for o in osm if o['type']=='node' and 'addr:housenumber' in o['t'] and 'p' in o];at=STRtree([Point(q) for q in AD]);new=[];reg=register(D);pc=[k.p.representative_point() for k in parts];ptree=STRtree(pc) if pc else None
     SW=[w for w in ground.ways if w['t'].get('name') and w['h'] in('pedestrian','residential','unclassified','living_street','secondary','tertiary','service','footway') and w['t'].get('indoor')!='yes'] if ground else [];st=STRtree([w['l'] for w in SW]) if SW else None
     ADR=[(o['t'].get('addr:street',''),o['t']['addr:housenumber']) for o in osm if o['type']=='node' and 'addr:housenumber' in o['t'] and 'p' in o];msz=main_streets(ground) if ground else Polygon()
     for b in out:
         y=num(b.f.get('Opførelsesår'));c=b.p.centroid;b.unit=None;b.rest=False
+        if b.geo: # already one real house: only find its street front
+            if st is not None and CORE_P.contains(c) and b.p.area>28 and b.t.get('building')!='shed' and (b.p.intersects(msz) or OLDQ.buffer(95).contains(c)):
+                b.unit=front(b.p,SW,st,AD,ADR,at)
+                if b.unit:
+                    d=reg.get(b.unit['adr'])
+                    if d: b.f=d
+                elif b.geo==2: b.rest=True
+            new.append(b);continue
         if st is not None and CORE_P.contains(c) and b.p.area>110 and b.t.get('building') in('yes','apartments','retail','commercial','house','residential','terrace','office') and not b.name and not(ptree is not None and len(ptree.query(b.p,predicate='contains'))) and (b.p.intersects(msz) or OLDQ.buffer(95).contains(c)) and b.id not in landmarks.KEEP:
             U,R=rowsplit(b.p,SW,st,AD,ADR,at,msz)
             if len(U)>1 or U and R:
@@ -100,9 +116,17 @@ def load(osm,ground):
         if b not in kn and kn:
             c=b.p.centroid;ii=sorted(kt.query(c.buffer(90)),key=lambda i:kn[i].p.centroid.distance(c))[:3]
             if len(ii): b.ny=float(np.median([num(kn[i].f['Opførelsesår']) for i in ii]))
-    facts.attach(out,osm)
+    import roofs;facts.attach(out,osm)
+    for b in out: b.mh=roofs.low(b) if b.geo else 0
+    for b in out: # parts of one house share the picture facts
+        m=getattr(b,'main',None)
+        if m is not None and not b.fact and b.mh>2.6: b.fact=m.fact
     homes.sort(out,osm,CORE_P)
-    for b in out: attrs(b,ground)
+    M=lambda b:getattr(b,'geo',0) and not b.parts and b.id not in landmarks.CUSTOM and b.id not in landmarks.SKIPB
+    if any(getattr(b,'geo',0) for b in out): roofs.pre([b.p for b in out if M(b)])
+    for b in out:
+        attrs(b,ground)
+        if M(b) and not b.gart and not b.sacral: b.ok=roofs.apply(b,obb,split)
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
     return out
@@ -113,6 +137,25 @@ def register(D):
         if d.get('Bygningsnummer')!='1' or any(w in (d.get('Anvendelse') or '') for w in('Udhus','Garage','Carport')) or (num(d.get('Opførelsesår')) or 0)<1500: continue
         o[re.sub(r'\s','',re.sub(r'\s*,.*','',d.get('Adresse','')).upper())]=d
     return o
+def front(p,W,wt,AD,ADR,at):
+    """street front of one house: direction, outward normal, street, width and address; None for a back building"""
+    p=shapely.geometry.polygon.orient(p.simplify(.3),1);c=np.array(p.exterior.coords);best=None
+    for a,b in zip(c,c[1:]):
+        L=np.linalg.norm(b-a)
+        if L<3: continue
+        d=(b-a)/L;n=np.array([d[1],-d[0]]);m=(a+b)/2
+        for i in wt.query(Point(m+n*6).buffer(9+L*.2)):
+            l=W[i]['l'];ds=l.distance(Point(m))
+            if ds>14: continue
+            k=l.project(Point(m));q=np.array(l.interpolate(max(0,k-1)).coords[0]);q2=np.array(l.interpolate(min(l.length,k+1)).coords[0]);u=unit(q2-q);f=(q+q2)/2-m
+            if abs(u@d)<.8 or f@n<.5 or LineString([m+n*.6,m+n*max(.8,f@n)]).intersection(p).length>.5: continue
+            nm=W[i]['t']['name'];s=ds-(6 if nm in MAIN else 0)-min(L,20)*.4
+            if best is None or s<best[0]: best=(s,nm,d,n,a,L)
+    if not best: return None
+    _,nm,d,n,a,L=best;x=(c-a)@d;w=float(np.ptp(x));t=[]
+    for i in at.query(p.buffer(3),predicate='intersects'):
+        if ADR[i][0]==nm: t.append((p.distance(Point(AD[i])),ADR[i]))
+    return dict(d=d,n=n,main=nm in MAIN,street=nm,w=w,adr=re.sub(r'\s','',''.join(min(t)[1])).upper() if t else '')
 def rowsplit(p,W,wt,AD,ADR,at,msz):
     """merged town blocks -> street houses. Fronts come from the block outline along named streets, house limits lie halfway
     between address points; where a front stays wider than a normal plot it is divided evenly (ESTIMATED). Returns (houses, back buildings)"""
@@ -171,14 +214,14 @@ def main_streets(g):
 TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5','VESTERGADE59'}
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
 def attrs(b,ground,parent=None):
-    t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y);fa=getattr(b,'fact',None) or {}
+    t,f,r=b.t,b.f,rng(getattr(b,'base',b.id));a=b.p.area;tall=getattr(b,'mh',0)>3.7;c=b.p.centroid;b.c=(c.x,c.y);fa=getattr(b,'fact',None) or {}
     if getattr(b,'ty',None) and (any(fa.get(k) for k in('dent','ped','quoin','rust')) or (fa.get('floors') or 0)>(1 if b.ty in('industry','hall','market') else 3)): b.ty=None # the picture shows a town house, not one of the suburban types
     b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and t.get('building') not in('shed','garage','garages','carport','greenhouse','roof') or b.p.intersects(main_streets(ground)) and a>25
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
     if b.zhi-b.z>1.5: b.z=float(np.percentile(z,25))
     if b.gart: b.z=float(np.median(z) if b.zhi-b.z<1.5 else 14.15)+.1 # floor level with the paving outside; the two blocks by the raised square have their first floor level with it
-    u=getattr(b,'unit',None);rest=getattr(b,'rest',False);y=num(f.get('Opførelsesår'));y=None if y and y<1500 else y;rq=rng(b.id+77);wall=f.get('Ydervæg','') or '';roof=f.get('Tagdækning','') or '';kind=t.get('building','yes')
+    u=getattr(b,'unit',None);rest=getattr(b,'rest',False);y=num(f.get('Opførelsesår'));y=None if y and y<1500 else y;rq=rng(getattr(b,'base',b.id)+77);wall=f.get('Ydervæg','') or '';roof=f.get('Tagdækning','') or '';kind=t.get('building','yes')
     if parent is not None and kind=='yes': kind=parent.t.get('building','yes')
     core=CORE_P.contains(c);b.year=y
     if b.gart: y=2021
@@ -200,7 +243,8 @@ def attrs(b,ground,parent=None):
     if fa.get('year') and not b.gart: y=b.year=fa['year'];b.est=False
     oldrow=(oldq or u and not u['main']) and b.year is None and not small_(a,kind)
     if oldrow and y<1850 and (rq.random()<.45 or u and u['adr'] in TIMBER) or u and u['adr'] in TIMBER: wall='Bindingsværk' # ESTIMATED which houses show their timber frame; a few have timber outbuildings in the register
-    small=a<45 and not u or kind in('shed','garage','carport','greenhouse','allotment_house','roof')
+    if tall and kind in('shed','garage','hut'): kind='yes'
+    small=a<45 and not u and not tall or kind in('shed','garage','carport','greenhouse','allotment_house','roof')
     if y>=1932 and not fa.get('year') and any(fa.get(k) for k in('dent','ped','quoin','rust')): y=1900 # ornament seen in the picture
     if fa.get('wall')=='timber': wall='Bindingsværk'
     elif fa.get('wall'): wall=''
@@ -355,6 +399,7 @@ def bend(P,a,d):
     return [a+(d-a)*k for k in sorted(t) if abs(sorted(p[0]*(a+(d-a)*k)[0]+p[1]*(a+(d-a)*k)[1]+p[2] for p in P)[0]-sorted(p[0]*(a+(d-a)*k)[0]+p[1]*(a+(d-a)*k)[1]+p[2] for p in P)[1])<.01]
 def roof_pieces(b,street):
     p=b.p
+    if getattr(b,'meas',None): return b.meas
     if getattr(b,'unit',None) and b.rs=='gabled': return [(p,planes_for(p,'gabled',min(b.rise,7.5) if b.rise else None,b.pitch,b.unit['d']))]
     if b.rs in('flat','skillion','pyramidal','dome','onion') or b.part: 
         ax=None;o=obb(p)
@@ -393,6 +438,23 @@ def roof_pieces(b,street):
         ext=max(polys(ext),key=lambda g:g.area);out.append((ext,P))
     return out
 # ---------- main builder ----------
+def steps(M,b,pcs,E):
+    """wall faces between roof parts of different height"""
+    for i,(q,P) in enumerate(pcs):
+        c=np.array(shapely.geometry.polygon.orient(q,1).exterior.coords)
+        for j,(r,Q) in enumerate(pcs):
+            if j==i or q.distance(r)>.05: continue
+            for a,d in zip(c,c[1:]):
+                L=float(np.linalg.norm(d-a))
+                if L<.2: continue
+                u=(d-a)/L;l=LineString([a,d]).intersection(r.buffer(.06))
+                for g in (getattr(l,'geoms',[l]) if not l.is_empty else []):
+                    if g.geom_type!='LineString' or g.length<.3: continue
+                    x=sorted(float((np.array(v)-a)@u) for v in g.coords);X=[x[0]]+[float((v-a)@u) for v in bend(P,a+u*x[0],a+u*x[-1])+bend(Q,a+u*x[0],a+u*x[-1])]+[x[-1]];X=sorted(X)
+                    for s,t in zip(X,X[1:]):
+                        e,f=a+u*s,a+u*t;h0,h1=hp(P,e),hp(P,f);k0,k1=hp(Q,e),hp(Q,f)
+                        if max(h0-k0,h1-k1)<.12: continue
+                        k0,k1=min(k0,h0),min(k1,h1);M.quad(b.wm,(*e,E+k0),(*f,E+k1),(*f,E+h1),(*e,E+h0),b.wc,[(s,E+k0),(t,E+k1),(t,E+h1),(s,E+h0)])
 class Builder:
     def __init__(s,osm,ground):
         s.bs=load(osm,ground);s.tree=STRtree([b.p for b in s.bs]);s.win=[];s.signs=[];s.g=ground
@@ -416,6 +478,21 @@ class Builder:
             if s.bs[i].p.distance(Point(q))<8: s.shopof.setdefault(id(s.bs[i]),[]).append((q,t))
     def neighbour(s,b,p):
         return [s.bs[i] for i in s.tree.query(Point(p),predicate='within') if s.bs[i] is not b and s.bs[i] is not getattr(b,'parent',None)]
+    def runs(s,b,a,c):
+        """wall a-c cut where neighbours begin and end"""
+        L=float(np.linalg.norm(c-a))
+        if L<3.2: return [(a,c)]
+        d=(c-a)/L;n=np.array([d[1],-d[0]]);k=max(4,round(L/.6));f=[bool(s.neighbour(b,a+d*L*(i+.5)/k+n*.35)) for i in range(k)];o=[];i=0
+        while i<k:
+            j=i
+            while j<k and f[j]==f[i]: j+=1
+            o.append([i,j,f[i]]);i=j
+        r=[] # very short stretches join the one before
+        for q in o:
+            if r and ((q[1]-q[0])*L/k<1.1 or q[2]==r[-1][2]): r[-1][1]=q[1]
+            else: r.append(q)
+        if len(r)>1 and (r[0][1]-r[0][0])*L/k<1.1: r[1][0]=0;r=r[1:]
+        return [(a+d*L*i/k,a+d*L*j/k if j<k else c) for i,j,_ in r]
     def plan(s,b):
         if getattr(b,'ty',None): homes.plan(s,b)
     def street(s,p,n,maxd=16):
@@ -457,7 +534,9 @@ class Builder:
     def one(s,b,M,hero):
         r=rng(b.id+b.p.area.__int__());p=b.p;z0=min(b.z,getattr(b,'zlo',b.z))-.4 if b.minh==0 else b.z+b.minh;E=b.z+b.eave;s.plan(b)
         xy=np.array(p.exterior.coords);edges=[]
-        for a,c in zip(xy,xy[1:]):
+        C=list(zip(xy,xy[1:]))
+        if getattr(b,'geo',0): C=[k for a,c in C for k in s.runs(b,a,c)] # a wall is blank only where a neighbour really stands
+        for a,c in C:
             L=np.linalg.norm(c-a)
             if L<.05: continue
             d=(c-a)/L;n=np.array([d[1],-d[0]]);m=(a+c)/2;nb=[k for o in((.2,.5,.8) if L>6 else (.5,)) for k in s.neighbour(b,a+d*L*o+n*.35)];e=dict(a=a,b=c,d=d,n=n,L=L,nb=nb,st=99)
@@ -467,7 +546,7 @@ class Builder:
         street=fr['d'] if fr and fr['st']<16 else None
         pcs=roof_pieces(b,street)
         oth=[s.bs[i].p for i in s.tree.query(p.buffer(1)) if s.bs[i] is not b and s.bs[i] is not getattr(b,'parent',None)]
-        flat=b.rs=='flat' ;ov=0 if flat or b.part and b.minh>0 else .28 if b.rs!='multi' else .1
+        flat=b.rs=='flat' ;ov=0 if flat or b.part and b.minh>0 else .07 if getattr(b,'meas',None) else .28 if b.rs!='multi' else .1 # measured outlines are the edge of the roof
         s.roof(b,M,pcs,E,ov,oth,flat,hero,r)
         H=lambda x:max([max(0,hp(P,x)) for q,P in pcs if q.distance(Point(x))<.12] or [0])
         for i,e in enumerate(edges): s.wall(b,M,e,i,z0,E,H,pcs,hero,r,flat)
@@ -499,6 +578,7 @@ class Builder:
                         sx,sy,h=(4,2.6,2.3) if k==0 and b.L>2 else (r.uniform(.8,2.4),r.uniform(.7,1.6),r.uniform(.5,1.2))
                         if b.p.contains(Point(q).buffer(max(sx,sy)/2+.6)): bx(M,'cladding',q,o[1],o[2],sx,sy,E,E+h,(150,154,156));break
             return
+        if getattr(b,'meas',None) and len(pcs)>1: steps(M,b,pcs,E)
         for q,P in pcs:
             R=q
             if ov:
@@ -518,6 +598,7 @@ class Builder:
                     v,f=tri(k);h=a*v[:,0]+bb*v[:,1]+c;sl=math.hypot(a,bb)
                     d=np.array([-a,-bb])/sl if sl>1e-6 else np.array([0,1.]);t=np.array([d[1],-d[0]]);uv=np.c_[v@t,-(v@d)*math.sqrt(1+sl*sl)]
                     mat=b.rm if sl<3 else b.wm
+                    if sl<.1 and getattr(b,'meas',None) and mat in('tile','slate'): M.add('felt',np.c_[v,E+h],f,np.round(v*4)/4,(98,98,100));continue
                     M.add(mat,np.c_[v,E+h],f,uv if not getattr(b,'ty',None) else np.round(uv*(4 if mat=='felt' else 32))/(4 if mat=='felt' else 32),b.rc)
                     if hero and mat=='tile' and sl>.3 and k.area>12: s.patches(M,k,a,bb,c,E,d,t,b,r)
                     if ov and hero: M.add('frame',np.c_[v,E+h-.14],f[:,::-1],v if not getattr(b,'ty',None) else v*0,(225,220,210))
@@ -616,7 +697,12 @@ class Builder:
                     for j in range(i):
                         A,Bq,C=[P[i][k]-P[j][k] for k in range(3)];f0=A*a[0]+Bq*a[1]+C;f1=A*d[0]+Bq*d[1]
                         if abs(f1)>1e-9 and .02<-f0/f1<L-.02: ts.add(-f0/f1)
-            if b.rs=='multi' or getattr(b,'ty',None) and len(pcs)>1: ts|={float(x) for q,_ in pcs for v in np.array(q.exterior.coords) for x in [(v-a)@d] if abs((v-a)@n)<.1 and .02<x<L-.02}
+            if getattr(b,'meas',None) and len(pcs)>1: # pieces of different height: upright steps in the wall
+                for q,_ in pcs:
+                    for v in np.array(q.exterior.coords):
+                        x=float((v-a)@d)
+                        if abs((v-a)@n)<.15: ts|={k for k in(x-.03,x+.03) if .02<k<L-.02}
+            elif b.rs=='multi' or getattr(b,'ty',None) and len(pcs)>1: ts|={float(x) for q,_ in pcs for v in np.array(q.exterior.coords) for x in [(v-a)@d] if abs((v-a)@n)<.1 and .02<x<L-.02}
             ts=sorted(ts);hs=[H(a+d*min(max(t,.03),L-.03)) for t in ts];hs=[h if h>.05 else 0 for h in hs]
             e['eav']=max(hs)<=.15
             if max(hs)>.15:
@@ -627,6 +713,13 @@ class Builder:
                 gh=max(hs)
                 if getattr(b,'ty',None):
                     if hero and not e['nb'] and b.style!='shed': homes.gable(s,b,M,e,E,ts,hs)
+                elif hero and getattr(b,'meas',None) and not e['nb'] and gh>2.6 and L>2.4 and not b.sacral and b.style!='shed': # upper floors in the high part of the wall
+                    nx=max(1,round(L/2.7));fh=max(2.5,min(3.4,b.fh));z=.75
+                    while z+1.5<gh and z<40:
+                        for i in range(nx):
+                            x=L*(i+.5)/nx
+                            if min(np.interp(x-.62,ts,hs),np.interp(x+.62,ts,hs))>z+1.5: s.addwin(a+d*x+n*.02,E+z,n,1.0,1.35,PANED if b.style in('old','timber') else DANNE if b.style=='b1900' else SQUARE,(244,242,236));bx(M,'granite',a+d*x+n*.04,d,n,1.2,.14,E+z-.08,E+z-.01,(200,196,188))
+                        z+=fh
                 elif hero and not e['nb'] and gh>3 and b.minh==0 and not b.sacral and not getattr(b,'raad',False) and b.style not in('shed',):
                     tm=ts[hs.index(gh)];k=1 if gh<4.5 else 2
                     for x in([tm] if k==1 else [tm-1.1,tm+1.1]):

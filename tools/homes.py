@@ -71,10 +71,11 @@ def sort(bs,osm,core):
         lu=min(((L[i][0].area,L[i][1]) for i in lt.query(c,predicate='within')),default=(0,''))[1] if lt is not None else '';b.o=o;b.lu=lu
         Ln,W=o[3],o[4];y=num(f.get('Opførelsesår'));y=None if y and y<1500 else y;lv=num(t.get('building:levels')) or num(f.get('Antal etager'));b.yy=y or num(t.get('start_date'));w1='udhus' in use or 'garage' in use or 'carport' in use
         dwell=k in('detached','house','semidetached_house','bungalow','residential','terrace','apartments','dormitory') or 'hus' in use and not w1 or 'bolig' in use
+        tall=getattr(b,'mh',0)>3.7
         if k=='greenhouse': ty='green'
         elif k=='allotment_house' or lu=='allotments': ty='allot' if a>16 else 'shed'
-        elif k in('garage','garages') or 'garage' in use and a<70: ty='garage'
-        elif k in('shed','hut') or a<46 and b.na==0 or a<24 or w1 and a<60: ty='garage' if 15<a<46 and Ln<9 and W>2.7 and (b.id%3 or 'garage' in use) else 'shed'
+        elif (k in('garage','garages') or 'garage' in use and a<70) and not tall: ty='garage'
+        elif (k in('shed','hut') or a<46 and b.na==0 or a<24 or w1 and a<60) and not tall: ty='garage' if 15<a<46 and Ln<9 and W>2.7 and (b.id%3 or 'garage' in use) else 'shed'
         elif k in('stable','barn','farm','farm_auxiliary','cowshed'): ty='farm'
         elif k in('retail','supermarket') or 'detailhandel' in use or st is not None and a>350 and len(st.query(b.p,predicate='intersects')): ty='market' if a>260 else 'town'
         elif k in('industrial','warehouse','hangar','transportation') or any(w in use for w in('lager','værksted','industri','forsyning')): ty='industry'
@@ -85,7 +86,7 @@ def sort(bs,osm,core):
         elif lu in('commercial','retail') and not dwell: ty='office' if W<19 or a<700 else 'market' if lu=='retail' else 'industry'
         elif 'række' in use or k=='terrace': ty='row'
         elif k=='apartments' or 'etagebolig' in use or k=='dormitory': ty='block' if a>150 or b.na>3 or (lv or 0)>2 else 'home'
-        elif a<330 and k in('detached','house','semidetached_house','bungalow') or a<270 and b.na<=2 and W<15: ty='home' if b.na or a>62 or dwell else 'shed'
+        elif a<330 and k in('detached','house','semidetached_house','bungalow') or a<270 and b.na<=2 and W<15: ty='home' if b.na or a>62 or dwell or tall else 'shed'
         elif W>20 and b.na<=4: ty='office' if (lv or 2)>1 and a<2500 else 'industry'
         elif b.na>=3 and W<9.6 and Ln/W>2 and (lv or 1)<3: ty='row'
         elif b.na>=4 or lu=='residential' or dwell: ty='block' if W<19 else 'office'

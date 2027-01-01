@@ -5,6 +5,7 @@ from meshio import tri
 GREEN=(112,128,74);OAK=(176,124,84);STEEL=(120,126,128)
 MUSEUM=912530995;BIRTH=822368659;CHILD=161173752
 RAAD_OLD={380725476,381204087,380725472,380725474}   # the 1883 wing of City Hall, facing Flakhaven
+NAMED={BIRTH,CHILD,87551335,124203875}|RAAD_OLD # keep their own outline when the measured ones are put in
 KEEP={12383197,12383198,148202529}   # large modern buildings that stay whole when blocks are split into houses
 def bx(M,mat,c,ax,ay,sx,sy,z0,z1,col,bottom=False):
     """Mesh.box for any axis order: a left-handed pair (wall direction, outward normal) would turn the faces inside out"""
@@ -66,6 +67,9 @@ def museum(s,b,M,hero):
     for k,h in zip(sorted(b.parts,key=lambda k:-k.p.area),H): pavilion(s,M,k.p,G,h,hero,k.id%997)
     for q in polys(b.p.difference(U.buffer(.2)).buffer(-.4).buffer(.4)):
         if q.area>15: pavilion(s,M,Polygon(q.exterior),G,4.1,hero,7,False)
+def round_(s,b,M,hero):
+    """round pavilions of the museum that only the measured outlines have"""
+    import outlines;pavilion(s,M,b.p,b.z+.1,min(7.6,max(3.6,outlines.height(b.p))),hero,b.id%997)
 CATH=124203862
 def cathedral(s,b,M,hero):
     """the map's measured parts plus west portal, lancets, string courses and clock (details estimated)"""

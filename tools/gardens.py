@@ -225,7 +225,7 @@ class Gardens:
             if r.random()<.4: P.put('bush',a+bk*2.6+d*(w/2+.6),0,r.uniform(.5,.9),r.randrange(3))
         # shed, flag pole, trees
         A=np.array(plot.exterior.coords);far=sorted(A,key=lambda q:(q-c0)@n)[:5]
-        if ty not in('allot','row') and not any(k.ty in('shed','green') for k in mine) and r.random()<.5:
+        if ty not in('allot','row') and not getattr(b,'geo',0) and not any(k.ty in('shed','green') for k in mine) and r.random()<.5: # no measured outlines: an ESTIMATED shed
             for q in far:
                 q=q+unit(np.array(plot.centroid.coords[0])-q)*3.1;R=Polygon([q+d*i*1.6+n*j*1.25 for i,j in((-1,-1),(1,-1),(1,1),(-1,1))])
                 if inner.contains(R) and s.nobld(R,2.5) and s.clear(R):

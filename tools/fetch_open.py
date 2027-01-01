@@ -16,8 +16,9 @@ OUT = os.path.join(ROOT, 'data', 'raw', 'open')
 API = 'https://api.datafordeler.dk/FileDownloads/'
 KOMMUNE = '0461'   # Odense
 SPARE = 40e9       # always leave this much free on the disk
-WANT = ['Bygning', 'Vejkant', 'Trae', 'Traegruppe', 'Mast', 'Helle', 'Hegn', 'Hoejspaendingsledning', 'Soe', 'Vandloebskant',
-        'Parkering', 'Traegruppe', 'Skraent', 'Bygvaerk', 'Vejmidte', 'Broe']
+WANT = ['Bygning', 'Vejkant', 'Trae', 'Traegruppe', 'Mast', 'Helle', 'Hegn', 'Hoejspaendingsledning', 'Soe', 'Vandloebskant', 'Parkering', 'Skraent', 'Bygvaerk',
+        'Vejmidte', 'Chikane', 'StatueSten', 'Skorsten', 'TekniskAnlaegPunkt', 'TekniskAnlaegFlade', 'AnlaegDiverse', 'Plads', 'Trafikhegn', 'Telemast', 'Broenddaeksel',
+        'Nedloebsrist', 'Dige', 'Jernbane', 'Bassin', 'Sportsbane', 'Fotoindex', 'Skov', 'KratBevoksning', 'BadeBaadebro', 'Systemlinje']
 
 
 def key():
@@ -99,9 +100,11 @@ def main(what):
             if os.path.exists(os.path.join(OUT, e + '.zip')):
                 continue
             try:
-                save(call('GetFile', 'v2.0', k, 600, Register='GEODKV', LatestTotalForEntity=e, Type='Current', Format='GPKG', MunicipalityCode=KOMMUNE), e + '.zip')
+                save(call('GetFile', 'v1.0', k, 600, Register='GEODKV', LatestTotalForEntity=e, Type='Current', Format='GPKG', MunicipalityCode=KOMMUNE, Version=4), e + '.zip')
             except RuntimeError as x:
                 print(e, str(x)[:200])
+    elif what == 'raster':
+        raster(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != 'dry' else 'DHM')
     elif what == 'points':
         u = utm(); ds = os.environ.get('ODM_POINTS', 'punktsky')
         for n in range(u['miny'] // 1000, u['maxy'] // 1000 + 1):
@@ -114,6 +117,30 @@ def main(what):
                               register='dhm', version=1, datasetname=ds), f)
                 except RuntimeError as x:
                     print(f, str(x)[:200])
+
+
+def rasters(k, **q):
+    F = []; n = 1
+    while True:
+        d = json.load(call('GetAvailableRasterFileDownloads', 'v1.0', k, PageNumber=n, **q)); F += d['availableFileDownloads']
+        if n >= d['paginationMetadata']['totalPages']:
+            return F
+        n += 1
+
+
+def raster(dataset, register='DHM'):
+    """Newest delivery of every 1 km square that touches the area."""
+    k = key(); u = utm(); F = rasters(k, Register=register, DataSetName=dataset, MinX=u['minx'], MinY=u['miny'], MaxX=u['maxx'], MaxY=u['maxy'])
+    new = {}
+    for f in F:
+        if f['fileName'] not in new or f['dataDeliveryNumber'] > new[f['fileName']]['dataDeliveryNumber']: new[f['fileName']] = f
+    print(dataset, len(new), 'files', round(sum(f['fileSizeInBytes'] for f in new.values()) / 1e6), 'MB', sorted({(f['dataDeliveryNumber'], f['generationTime'][:10]) for f in new.values()}), flush=True)
+    if 'dry' in sys.argv: print([(f['fileName'], round(f['fileSizeInBytes']/1e6)) for f in list(new.values())[:4]]); return
+    for f in new.values():
+        n = dataset + '_' + f['fileName']
+        if not os.path.exists(os.path.join(OUT, n)):
+            try: save(call('GetRasterFile', 'v1.0', k, 900, Id=f['id']), n)
+            except RuntimeError as x: print(n, str(x)[:200])
 
 
 if __name__ == '__main__':

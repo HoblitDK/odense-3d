@@ -9,7 +9,7 @@ from meshio import Mesh,write_glb
 OUT=os.path.join(ROOT,'web','data')
 COL={'glass':(.25,.32,.36),'frame':(1,1,1)}
 def setup():
-    import yards,street;osm=load_osm();osm=osm+yards.objects(osm);osm=osm+street.objects(osm);g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
+    import yards,street,outlines;osm=outlines.apply(load_osm());osm=osm+yards.objects(osm);osm=osm+street.objects(osm);g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
     for l in bd.passages: # a gateway is only open in the detailed model
         for i in bd.tree.query(l,predicate='intersects'): bd.bs[i].gate=True
     return osm,g,bd
