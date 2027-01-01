@@ -2,7 +2,7 @@
 import sys,os,gzip,time,json,collections,pickle,concurrent.futures as cf,traceback
 import numpy as np
 from common import *
-import surfaces,buildings,props,ride
+import surfaces,buildings,props,ride,lod
 from surfaces import Ground,tkey,cells
 from buildings import Builder,protos
 from meshio import Mesh,write_glb
@@ -49,16 +49,17 @@ def main():
     route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
     keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
     ex=cf.ProcessPoolExecutor(n);RL=[(w['l'],list(w['l'].coords)) for w in g.ride];tb=lambda k:box(X0+k[0]*TILE-60,N0+k[1]*TILE-60,X0+(k[0]+1)*TILE+60,N0+(k[1]+1)*TILE+60);fut=[ex.submit(work,([k],route,[c for l,c in RL if l.intersects(tb(k))])) for k in keys]
-    gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground')
+    gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground');gl=lod.ground(g,keys);log('coarse ground')
     P=props.Props(osm,g,bd);P.run(gt);log('props '+str({k:len(v) for k,v in P.I.items()}))
-    wins={};signs=[];tiles={};errs=0;size=0;trs=[0,0,0,0]
+    wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
     for f in fut:
         for k,(H,F,G,w,s,e) in f.result().items():
             for i,tb in e[:2]: print('ERR',i,tb[-400:])
             errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp);size+=os.path.getsize(f'{OUT}/tiles/{fn}')
+            a,b=lod.write(f'{OUT}/tiles/{k[0]}_{k[1]}.lod.glz',[gl[k].merged(),F,G]);ls[0]+=a;ls[1]+=b
             for q,m in enumerate(grp.values()): trs[q]+=sum(len(v[1]) for v in m.values())
             wins[k]=w;signs+=s;tiles[f'{k[0]}_{k[1]}']={'hero':bool(H)}
-    log(f'tiles {size/1e6:.1f} MB, errors {errs}, tris ground/hero/far/base {trs}')
+    log(f'tiles {size/1e6:.1f} MB, errors {errs}, tris ground/hero/far/base {trs}; distant copies {ls[0]/1e6:.1f} MB, {ls[1]} tris')
     off=0;A=[]
     for k in tiles:
         i,j=map(int,k.split('_'));w=wins[i,j];tiles[k]['w']=[off,len(w)];off+=len(w)

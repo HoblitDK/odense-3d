@@ -4,3 +4,4 @@ __pycache__/
 web/data/
 work/
 data/ground_cache.pkl
+build.log
