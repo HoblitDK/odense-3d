@@ -1,0 +1,135 @@
+"""Riding lines: gateways through buildings, the class map, and way lines moved clear of walls and water."""
+import heapq,collections,numpy as np,shapely
+from common import *
+from surfaces import W,DRIVE,width,SURF
+from scipy.ndimage import distance_transform_edt
+S=2;W_,H_=(X1-X0)*S,(N1-N0)*S
+CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0}
+WANT,MIN=1.15,.5     # clearance in metres: what a line should have, and what a bicycle just gets through
+SKIP=('steps','corridor')
+def gateways(osm,g,inside):
+    """OSM puts passages through a house on layer -1. Short ones that join two streets are at ground level: add them to the ways. Returns lines and a log."""
+    nodes={n for w in g.ways if w['h'] not in SKIP for n in w['nd']};have={w['id'] for w in g.ways};out=[];log=[]
+    for o in osm:
+        t=o['t'];h=t.get('highway')
+        if 'g' not in o or h not in W or h in SKIP or o['id'] in have or 'tunnel' not in t: continue
+        l=LineString(o['g'])
+        if not box(X0+2,N0+2,X1-2,N1-2).contains(l): continue
+        why='private or indoor' if t.get('indoor')=='yes' or t.get('access') in('private','no') or t.get('foot')=='no' else f'underground, {l.length:.0f} m' if l.length>24 or t.get('tunnel')=='culvert' else 'an underpass, not through a house' if not inside(l) else 'leads only into a basement' if not(o['nd'][0] in nodes and o['nd'][-1] in nodes) else None
+        if why: log.append(f'not ridden: way {o["id"]} ({h}) at {l.centroid.x:.0f},{l.centroid.y:.0f}: {why}');continue
+        g.ways.append({'id':o['id'],'h':h,'w':min(width(t),3.2),'l':l,'t':{k:v for k,v in t.items() if k not in('layer','tunnel')},'br':False,'nd':o['nd'],'mat':SURF.get(t.get('surface'),'asphalt'),'gate':1});out.append(l)
+    if out: # paving under the gateway
+        u=unary_union([l.buffer(1.6,cap_style='flat') for l in out]);add=[]
+        for q in g.out:
+            if q[0] in('grass','soil') and q[2].intersects(u): add.append(q[2].intersection(u));q[2]=q[2].difference(u)
+        if add: g.out.append(['slab',.1,unary_union(add)])
+    return out,log
+def openings(lines):
+    """a gateway has to cut the wall on both sides, also when its line ends exactly at the wall"""
+    r=[]
+    for l in lines:
+        c=np.array(l.coords);f=lambda v:v/max(np.linalg.norm(v),1e-6);c[0]-=f(c[1]-c[0])*.9;c[-1]+=f(c[-1]-c[-2])*.9;r.append(LineString(c))
+    return r
+def classmap(g,bd,solid=(),lines=()):
+    """0.5 m class map; 8 water, 9 building, 12 other solid things"""
+    from PIL import Image,ImageDraw
+    im=Image.new('L',(W_,H_),0);d=ImageDraw.Draw(im)
+    def draw(p,v):
+        for q in polys(p):
+            f=lambda r:[((x-X0)*S,(N1-n)*S) for x,n in np.asarray(r.coords)[:,:2]]
+            if q.interiors: # mask for holes
+                a,b,c,e=q.bounds;bx=(max(0,int((a-X0)*S)-1),max(0,int((N1-e)*S)-1),min(W_,int((c-X0)*S)+2),min(H_,int((N1-b)*S)+2))
+                if bx[2]<=bx[0] or bx[3]<=bx[1]: continue
+                m=Image.new('L',(bx[2]-bx[0],bx[3]-bx[1]),0);md=ImageDraw.Draw(m);sh=lambda r:[(x-bx[0],y-bx[1]) for x,y in f(r)];md.polygon(sh(q.exterior),fill=255)
+                for r in q.interiors: md.polygon(sh(r),fill=0)
+                im.paste(v,bx,m)
+            else: d.polygon(f(q.exterior),fill=v)
+    for m,l,p in g.out[::-1]: draw(p,CL.get(m,0))
+    draw(g.water.difference(g.deckU),8)
+    for b in bd.bs:
+        if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
+    # the pixel grid makes walls up to 0.5 m thicker: reopen real gaps beside and between houses where a path runs, keeping 0.25 m from the drawn wall
+    a=np.array(im);B=[b.p for b in bd.bs];T=STRtree(B);im.paste(0,(0,0,W_,H_))
+    for l in [w['l'] for w in g.ways if w['h'] not in SKIP]+list(lines):
+        for q in polys(l.buffer(.8)):
+            i=T.query(q.buffer(.5),predicate='intersects')
+            if len(i): draw(q.difference(unary_union([B[k] for k in i]).buffer(.25)),1)
+    a[(np.array(im)==1)&(a==9)]=4;im=Image.fromarray(a);d=ImageDraw.Draw(im)
+    for l in bd.passages: draw(l.buffer(1.7),4)
+    for p in solid: draw(p,12)
+    return im
+NB=[(a,b,(a*a+b*b)**.5/S) for a in(-1,0,1) for b in(-1,0,1) if a or b]
+class Clear:
+    def __init__(s,cm): s.d=distance_transform_edt(~np.isin(cm,(8,9,12)))/S
+    def ij(s,p): return int((N1-p[1])*S),int((p[0]-X0)*S)
+    def xy(s,i,j): return X0+(j+.5)/S,N1-(i+.5)/S
+    def at(s,p):
+        i,j=s.ij(p);return s.d[i,j] if 0<=i<H_ and 0<=j<W_ else 9.
+    def seg(s,a,b):
+        n=max(1,int(math.dist(a,b)*3));return min(s.at((a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n)) for k in range(n+1))
+    def near(s,p,r=3.5):
+        """closest spot with room for a bicycle"""
+        i,j=s.ij(p);R=int(r*S);best=None
+        for a in range(max(0,i-R),min(H_,i+R+1)):
+            for b in range(max(0,j-R),min(W_,j+R+1)):
+                d=s.d[a,b];q=s.xy(a,b);e=math.dist(q,p)
+                if d>=MIN and e<=r:
+                    c=e+2.5*max(0,WANT-d)
+                    if best is None or c<best[0]: best=(c,q)
+        return best and best[1]
+    def path(s,a,b,line,r):
+        """cheapest way from a to b inside a corridor around the source line"""
+        x0,y0,x1,y1=line.buffer(r).bounds;i0,j0=s.ij((x0,y1));i1,j1=s.ij((x1,y0));i0,j0=max(i0,0),max(j0,0);i1,j1=min(i1,H_-1),min(j1,W_-1);I,J=np.mgrid[i0:i1+1,j0:j1+1];D=shapely.distance(line,shapely.points(X0+(J+.5)/S,N1-(I+.5)/S));d=s.d[i0:i1+1,j0:j1+1]
+        C=np.where((D<=r)&(d>=MIN),1+5*np.clip(WANT+.25-d,0,1)+.12*D,np.inf);f=lambda p:(min(max(s.ij(p)[0]-i0,0),C.shape[0]-1),min(max(s.ij(p)[1]-j0,0),C.shape[1]-1));A,B=f(a),f(b);C[A]=min(C[A],3);C[B]=min(C[B],3)
+        G={A:0};P={};h=[(0,A)]
+        while h:
+            g,u=heapq.heappop(h)
+            if u==B: break
+            if g>G[u]: continue
+            for di,dj,w in NB:
+                v=(u[0]+di,u[1]+dj)
+                if 0<=v[0]<C.shape[0] and 0<=v[1]<C.shape[1] and C[v]<1e9:
+                    c=g+w*C[v]
+                    if c<G.get(v,1e18): G[v]=c;P[v]=u;heapq.heappush(h,(c,v))
+        if B not in G: return None
+        q=[B]
+        while q[-1]!=A: q.append(P[q[-1]])
+        q=[s.xy(i+i0,j+j0) for i,j in q[::-1]];q[0],q[-1]=tuple(a),tuple(b);o=[q[0]];k=0  # straighten where there is room
+        while k<len(q)-1:
+            m=k+1;lim=min(s.at(q[k]),WANT)
+            for n in range(len(q)-1,k,-1):
+                if s.seg(q[k],q[n])>=min(WANT-.1,min(s.at(c) for c in q[k:n+1])): m=n;break
+            o.append(q[m]);k=m
+        return o
+def lines(g,bd,cm):
+    """ridden ways with their lines moved clear of obstacles. Returns ways (nd, c) and a log"""
+    K=Clear(cm);use=collections.Counter(n for w in g.ways if w['h'] not in SKIP for n in set(w['nd']));mv={};out=[];log=[];new=0;nsh=0
+    inb=lambda p:abs(p[0])<X1-3 and abs(p[1])<N1-3
+    for w in g.ways:
+        if w['h'] in SKIP: continue
+        for k,(n,c) in enumerate(zip(w['nd'],w['l'].coords)):
+            if n not in mv and (use[n]>1 or k in(0,len(w['nd'])-1)): mv[n]=tuple(c) if not inb(c) or K.at(c)>=WANT else K.near(c) or tuple(c)
+    for w in g.ways:
+        if w['h'] in SKIP: continue
+        C=[tuple(c) for c in w['l'].coords];nd=w['nd'];anc=[i for i,n in enumerate(nd) if n in mv or K.at(C[i])>=WANT or not inb(C[i])];N=[nd[anc[0]]];Q=[mv.get(nd[anc[0]],C[anc[0]])];parts=[]
+        for a,b in zip(anc,anc[1:]):
+            p,q=mv.get(nd[a],C[a]),mv.get(nd[b],C[b]);sub=[p,*C[a+1:b],q];m=min(K.seg(u,v) for u,v in zip(sub,sub[1:])) if inb(p) and inb(q) else 9
+            if m<WANT-.15:
+                src=LineString(C[a:b+1]) if C[a:b+1][0]!=C[a:b+1][-1] else LineString(sub);r=None;mr=0
+                for e in(2.5,5,8): # widen the corridor only when there is no room closer to the source line
+                    k=K.path(p,q,src,e);mk=min(K.seg(u,v) for u,v in zip(k,k[1:])) if k else 0
+                    if mk>mr+.2: r,mr=k,mk
+                    if mr>=.75: break
+                if r is None:
+                    if m<MIN: # really blocked: end the way here
+                        c=LineString(sub).centroid;B=[x for x in (bd.bs[i] for i in bd.tree.query(LineString(sub),predicate='intersects'))];log.append(f'blocked: way {w["id"]} ({w["h"]}) at {c.x:.0f},{c.y:.0f}: '+(f'building {B[0].id}' if B else 'no room'))
+                        parts.append((N,Q));N=[nd[b]];Q=[q];continue
+                else:
+                    if mr>m: sub=r;nsh+=1
+            for c in sub[1:-1]: new+=1;N.append(('x',new));Q.append(c)
+            N.append(nd[b]);Q.append(q)
+        parts.append((N,Q))
+        for N,Q in parts:
+            if len(N)>1: out.append({**w,'nd':N,'l':LineString(Q)})
+    log.append(f'riding lines: {sum(1 for w in g.ways if w["h"] not in SKIP)} ways, {sum(1 for w in g.ways if w["h"] not in SKIP for n,c in zip(w["nd"],w["l"].coords) if n in mv and math.dist(mv[n],c)>.05)} nodes moved, {nsh} stretches moved')
+    return out,log

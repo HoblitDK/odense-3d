@@ -1,0 +1,41 @@
+  5.0s not ridden: way 9876873 (cycleway) at -542,-502: an underpass, not through a house
+  5.0s not ridden: way 25145415 (cycleway) at -592,222: underground, 36 m
+  5.0s not ridden: way 35912993 (footway) at 883,478: leads only into a basement
+  5.0s not ridden: way 144945095 (service) at 675,192: underground, 30 m
+  5.0s not ridden: way 704410587 (footway) at 634,-261: underground, 85 m
+  5.0s not ridden: way 762019639 (service) at 1025,197: private or indoor
+  5.0s not ridden: way 762019640 (service) at 995,331: underground, 50 m
+  5.0s not ridden: way 762023631 (service) at 1123,429: underground, 150 m
+  5.0s not ridden: way 804447956 (unclassified) at 1394,-161: an underpass, not through a house
+  5.0s not ridden: way 857378526 (footway) at 1241,98: underground, 58 m
+  5.0s not ridden: way 858056165 (cycleway) at -373,495: underground, 40 m
+  5.0s not ridden: way 944756679 (footway) at -771,-91: underground, 165 m
+  5.0s not ridden: way 944756681 (footway) at -733,-22: leads only into a basement
+  5.0s not ridden: way 944756682 (footway) at -737,-31: leads only into a basement
+  5.0s not ridden: way 944756684 (footway) at -747,-50: leads only into a basement
+  5.0s not ridden: way 944756686 (footway) at -750,-55: leads only into a basement
+  5.0s not ridden: way 944756688 (footway) at -753,-60: leads only into a basement
+  5.0s not ridden: way 944756690 (footway) at -755,-65: leads only into a basement
+  5.0s not ridden: way 944756692 (footway) at -760,-73: leads only into a basement
+  5.0s not ridden: way 944756694 (footway) at -775,-102: leads only into a basement
+  5.0s not ridden: way 944756699 (footway) at -803,-154: leads only into a basement
+  5.0s not ridden: way 959757948 (service) at 1087,-48: an underpass, not through a house
+  5.0s not ridden: way 1011505324 (service) at 1079,464: private or indoor
+  5.0s not ridden: way 1011505325 (service) at 1075,425: leads only into a basement
+  5.0s not ridden: way 1011505326 (service) at 1084,464: private or indoor
+  5.0s not ridden: way 1011505327 (service) at 1093,-42: an underpass, not through a house
+  5.0s not ridden: way 1071722701 (service) at 1047,-25: underground, 45 m
+  5.0s not ridden: way 1071722702 (service) at 1023,-38: leads only into a basement
+  5.0s not ridden: way 1118058498 (service) at 1081,-35: an underpass, not through a house
+  5.0s not ridden: way 1118058500 (footway) at 997,181: an underpass, not through a house
+  5.0s not ridden: way 1205560941 (path) at 738,496: an underpass, not through a house
+  5.0s not ridden: way 1205560942 (path) at 741,497: an underpass, not through a house
+  5.0s not ridden: way 1500065559 (service) at 1395,-162: an underpass, not through a house
+  5.0s riding lines: 2319 ways, 122 nodes moved, 89 stretches moved
+  5.0s route 3236 m
+ground mesh 23.3 s
+ 28.3s ground
+ 69.4s props {'tree': 2897, 'bush': 966, 'busstop': 35, 'rack': 1065, 'pbike': 710, 'bin': 169, 'statue': 62, 'play': 25, 'fountain': 5, 'bench': 177, 'lamp': 1837, 'picnic': 26, 'table': 242, 'parasol': 152, 'signal': 119, 'sign': 139, 'cyc': 243, 'car': 1584, 'grassy': 2761, 'holly': 260, 'pot': 78, 'bed': 33, 'cover': 989}
+ 73.4s tiles 41.5 MB, errors 0, tris ground/hero/far/base [737075, 2158329, 86252, 140544]
+ 73.5s windows 62310
+ 76.9s done

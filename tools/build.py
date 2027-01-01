@@ -2,14 +2,18 @@
 import sys,os,gzip,time,json,collections,pickle,concurrent.futures as cf,traceback
 import numpy as np
 from common import *
-import surfaces,buildings,props
+import surfaces,buildings,props,ride
 from surfaces import Ground,tkey,cells
 from buildings import Builder,protos
 from meshio import Mesh,write_glb
 OUT=os.path.join(ROOT,'web','data');NI,NJ=int(-(-(X1-X0)//TILE)),int(-(-(N1-N0)//TILE))
 COL={'glass':(.25,.32,.36),'frame':(1,1,1)}
+surfaces.raw=lambda p:os.path.join(ROOT,'data',p) if p=='ground_cache.pkl' else raw(p)   # the cache belongs to this copy of the project, data/raw may be shared
 def setup():
-    osm=load_osm();g=Ground(osm);return osm,g,Builder(osm,g)
+    osm=load_osm();g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
+    for l in bd.passages: # a gateway is only open in the detailed model
+        for i in bd.tree.query(l,predicate='intersects'): bd.bs[i].gate=True
+    return osm,g,bd
 _s=None
 def work(args):
     """build all buildings in some tiles; returns merged meshes"""
@@ -22,7 +26,7 @@ def work(args):
         H,F,G=Mesh(),Mesh(),Mesh();bd.win=[];bd.signs=[];errs=[]
         for b in bd.bs:
             if tkey(b.c)!=k: continue
-            hero=b.hero or b.p.intersects(rt)
+            hero=b.hero or getattr(b,'gate',False) or b.p.intersects(rt)
             try:
                 if hero: bd.build(b,H,True)
                 w,s=bd.win,bd.signs;bd.win,bd.signs=[],[];bd.build(b,F if hero else G,False);bd.win,bd.signs=w,s
@@ -31,10 +35,16 @@ def work(args):
         out[k]=(H.merged(),F.merged(),G.merged(),bd.win,bd.signs,errs)
     return out
 def main():
-    t0=time.time();os.makedirs(OUT+'/tiles',exist_ok=True);osm,g,bd=setup();pts,ways,near,path=props.graph(g);log=lambda m:print(f'{time.time()-t0:5.1f}s {m}',flush=True)
+    t0=time.time();os.makedirs(OUT+'/tiles',exist_ok=True);osm,g,bd=setup();log=lambda m:print(f'{time.time()-t0:5.1f}s {m}',flush=True)
+    g.ride,rl=ride.lines(g,bd,np.array(ride.classmap(g,bd)));pts,ways,near,path=props.graph(g)
+    for m in bd.glog+rl: log(m)
     STOPS=[(-880,-60),(-705,-60),(960,100),(1040,180),(975,-95)]
     rt=[]
-    for a,b in zip(STOPS,STOPS[1:]): rt+=path(near(a),near(b))[(1 if rt else 0):]
+    for a,b in zip(STOPS,STOPS[1:]): rt+=path(near(a),near(b),{frozenset(e) for e in zip(rt,rt[1:])})[(1 if rt else 0):]   # leave a stop by another street than the one that led there
+    k=1
+    while 0<k<len(rt)-1: # a stop at the end of a side street gives a U-turn on the spot: skip that spur
+        if rt[k-1]==rt[k+1]: del rt[k:k+2];k=max(1,k-1)
+        else: k+=1
     route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
     keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
     ex=cf.ProcessPoolExecutor(n);fut=[ex.submit(work,([k],route)) for k in keys]
@@ -57,24 +67,7 @@ def main():
     # height grid, 2 m, cm
     xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hq=np.round(hz*100).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
     # class map 0.5 m
-    from PIL import Image,ImageDraw
-    S=2;W_,H_=(X1-X0)*S,(N1-N0)*S;im=Image.new('L',(W_,H_),0);d=ImageDraw.Draw(im);CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0}
-    def draw(p,v):
-        for q in polys(p):
-            f=lambda r:[((x-X0)*S,(N1-n)*S) for x,n in np.asarray(r.coords)[:,:2]]
-            if q.interiors: # mask for holes
-                a,b,c,e=q.bounds;bx=(max(0,int((a-X0)*S)-1),max(0,int((N1-e)*S)-1),min(W_,int((c-X0)*S)+2),min(H_,int((N1-b)*S)+2))
-                if bx[2]<=bx[0] or bx[3]<=bx[1]: continue
-                m=Image.new('L',(bx[2]-bx[0],bx[3]-bx[1]),0);md=ImageDraw.Draw(m);sh=lambda r:[(x-bx[0],y-bx[1]) for x,y in f(r)];md.polygon(sh(q.exterior),fill=255)
-                for r in q.interiors: md.polygon(sh(r),fill=0)
-                im.paste(v,bx,m)
-            else: d.polygon(f(q.exterior),fill=v)
-    for m,l,p in g.out[::-1]: draw(p,CL.get(m,0))
-    draw(g.water.difference(g.deckU),8)
-    for b in bd.bs:
-        if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
-    for l in bd.passages: draw(l.buffer(1.7),4)
-    for p in P.solid: draw(p,12)
+    im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride])
     im.save(OUT+'/class.png',optimize=True)
     used=[t for _,t in bd.shops]
     json.dump({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,

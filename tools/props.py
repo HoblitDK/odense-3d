@@ -16,7 +16,7 @@ class Props:
     def __init__(s,osm,ground,bld):
         s.g=ground;s.I={};s.osm=osm;B=[b.p for b in bld.bs];s.bt=STRtree(B);s.B=B;s.bld=bld;s.road=unary_union([p for m,l,p in ground.out if l in(0,.07) or m=='asphalt2' and 0] );shapely.prepare(s.road)
         s.dr=unary_union([p for m,l,p in ground.out if l==0]);shapely.prepare(s.dr);s.water=ground.water.buffer(.5).difference(ground.deckU);shapely.prepare(s.water)
-        s.rb=unary_union([l.buffer(2.1) for l,k,t in ground.rails if 'tunnel' not in t]);shapely.prepare(s.rb);s.solid=[];s.occ={}
+        s.rb=unary_union([l.buffer(2.1) for l,k,t in ground.rails if 'tunnel' not in t]);shapely.prepare(s.rb);s.solid=[];s.occ={};s.wl=[w['l'] for w in ground.ride];s.wt=STRtree(s.wl)
     def free(s,p,r=.4,road=True,water=True):
         P=Point(p)
         if not(X0+2<p[0]<X1-2 and N0+2<p[1]<N1-2): return False
@@ -27,11 +27,17 @@ class Props:
     def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None):
         """ang: heading of local +x axis, math angle in (x,n)"""
         if solid or k=='rack':
-            if not hasattr(s,'wt'): s.wl=[w['l'] for w in s.g.ways if w['h']!='steps'];s.wt=STRtree(s.wl)
-            m=.62+(solid or .4)
-            if any(s.wl[i].distance(Point(p))<m for i in s.wt.query(Point(p).buffer(m))): # never block a street or path
-                if k in('tree','lamp','statue','fountain'): solid=0
-                else: return False
+            m=.85+(solid or .4)
+            for _ in range(3): # never block a street or path: trees, lamps and statues move aside, other things are left out
+                near=[(s.wl[i].distance(Point(p)),i) for i in s.wt.query(Point(p).buffer(m),predicate='intersects')]
+                if not near: break
+                if k not in('tree','lamp','statue','fountain'): return False
+                l=s.wl[min(near)[1]];u=l.project(Point(p));q=np.array(l.interpolate(u).coords[0]);o=np.array(p,float)-q;e=np.linalg.norm(o)
+                if e<.05: w=np.array(l.interpolate(min(u+.5,l.length)).coords[0])-np.array(l.interpolate(max(u-.5,0)).coords[0]);o=np.array([-w[1],w[0]]);e=np.linalg.norm(o) or 1
+                p=tuple(q+o/e*(m+.03))
+            else:
+                if any(s.wl[i].distance(Point(p))<m for i in s.wt.query(Point(p).buffer(m))): return False
+            if near==[] and len(s.bt.query(Point(p).buffer(max(solid*.5,.1)),predicate='intersects')): return False
         if sep:
             c=(int(p[0]//sep),int(p[1]//sep))
             for i in(-1,0,1):
@@ -218,7 +224,7 @@ class Props:
                 q=np.array(w['l'].interpolate(6 if e==0 else max(0,w['l'].length-6)).coords[0]);d=(q-c)/max(np.linalg.norm(q-c),1e-6)
                 for sg in(1,-1):
                     sp=q+np.array([-d[1],d[0]])*sg*(w['w']/2+.8)
-                    if s.free(sp,.2): 
+                    if s.free(sp,.2) and all(s.wl[i].distance(Point(sp))>=1 for i in s.wt.query(Point(sp).buffer(1))): 
                         seen.add(k);z=float(s.g.h(*sp,True)[0]);s.names.append([round(sp[0],2),round(z+.1,2),round(-sp[1],2),round(math.atan2(d[1],d[0])+math.pi/2,3),n]);s.solid.append(Point(sp).buffer(.06));break
     def strip(s,tiles,l,w,h,mat,col,lift=0,step=2.5,uv=1):
         c=np.array(shapely.segmentize(l,step).coords);s.solid.append(LineString(c).buffer(w/2,cap_style='flat'))
@@ -230,7 +236,7 @@ class Props:
             m.quad(mat,(*(a-n),za+h),(*(b-n),zb+h),(*(b+n),zb+h),(*(a+n),za+h),col)
             m.quad(mat,(*(a+n),za-.1),(*(a-n),za-.1),(*(a-n),za+h),(*(a+n),za+h),col);m.quad(mat,(*(b-n),zb-.1),(*(b+n),zb-.1),(*(b+n),zb+h),(*(b-n),zb+h),col)
     def hedges(s,tiles):
-        big=unary_union([w['l'].buffer(max(w['w']/2+.3,1.5)) for w in s.g.ways if w['h']!='steps'])
+        big=unary_union([w['l'].buffer(max(w['w']/2+.3,1.5)) for w in s.g.ways if w['h']!='steps']+[w['l'].buffer(1.45) for w in s.g.ride])
         for o in s.osm:
             b=o['t'].get('barrier')
             if b not in('hedge','fence','wall','retaining_wall') or 'g' not in o: continue
@@ -256,7 +262,7 @@ class Props:
                     if k in tiles: tiles[k].box('granite',p,d,(-d[1],d[0]),.4,w,z-.5,z+.12,(196,192,184))
     def parking(s,tiles):
         ps=[poly_of(o) for o in s.osm if o['t'].get('amenity')=='parking' and o['t'].get('parking','surface') in('surface','street_side','lane') and o['type']!='node' and 'building' not in o['t']]
-        aisle=unary_union([w['l'].buffer(w['w']/2-.3) for w in s.g.ways if w['h']=='service']);done=[]
+        aisle=unary_union([w['l'].buffer(w['w']/2-.3 if w['h']=='service' else 1.9 if w['h'] in DRIVE else 1.25) for w in s.g.ride]);shapely.prepare(aisle);done=[]
         for p in ps:
             if p is None: continue
             for q in polys(p):
@@ -272,7 +278,9 @@ class Props:
                         m=c+u*k+v*r;st=Polygon([m+u*a*1.2+v*b*2.45 for a,b in((-1,-1),(1,-1),(1,1),(-1,1))])
                         if q.buffer(.6).contains(st) and not aisle.intersects(st.buffer(-.3)) and s.free(m,1,False):
                             s.paintg(tiles,m-u*1.25-v*2.4,m-u*1.25+v*2.4)
-                            if R.random()<.55: s.put('car',m,math.atan2(v[1],v[0])+(math.pi if R.random()<.5 else 0),v=R.randrange(64),solid=1.05);s.solid.append(st.buffer(-.15))
+                            if R.random()<.55:
+                                a=math.atan2(v[1],v[0])+(math.pi if R.random()<.5 else 0);k_=R.randrange(64)
+                                if s.put('car',m,a,v=k_): s.solid.append(st.buffer(-.15))
     def paintg(s,tiles,a,b):
         k=tkey(a)
         if k not in tiles: return
@@ -280,9 +288,8 @@ class Props:
         for i in(0,1):
             p,q=a+(b-a)*i/2,a+(b-a)*(i+1)/2;C=[p-n,q-n,q+n,p+n];z=s.g.h([c[0] for c in C],[c[1] for c in C],True)+.125;tiles[k].quad('paint',*[(*c,zz) for c,zz in zip(C,z)],(225,225,220))
     def car(s,m,a,q,aisle):
-        if s.free(m,.9,False) and R.random()<.6 and not aisle.intersects(Point(m).buffer(.6)): 
-            u=np.array([math.cos(a),math.sin(a)]);v=np.array([-u[1],u[0]])
-            s.put('car',m,a,v=R.randrange(64));s.solid.append(Polygon([m+u*x*2.1+v*y*.85 for x,y in((-1,-1),(1,-1),(1,1),(-1,1))]))
+        u=np.array([math.cos(a),math.sin(a)]);v=np.array([-u[1],u[0]]);b=Polygon([m+u*x*2.1+v*y*.85 for x,y in((-1,-1),(1,-1),(1,1),(-1,1))])
+        if s.free(m,.9,False) and R.random()<.6 and not aisle.intersects(b.buffer(-.3)): s.put('car',m,a,v=R.randrange(64));s.solid.append(b)
     def gartner(s,tiles):
         """new planting in Gartnerbyen: street trees and courtyards, ESTIMATED from the local plan drawings"""
         w=[w for w in s.g.ways if w['t'].get('name')=='Gartnerbyen' and w['h'] in('residential','unclassified','living_street') and B_BOX.intersects(w['l'])]
@@ -330,8 +337,7 @@ class Props:
 def graph(g):
     """ride network for robot, traffic and route"""
     ids={};pts=[];adj={};ways=[]
-    for w in g.ways:
-        if w['h'] in('steps','corridor'): continue
+    for w in g.ride:
         idx=[]
         for nd,c in zip(w['nd'],w['l'].coords):
             if nd not in ids: ids[nd]=len(pts);pts.append(c)
@@ -342,13 +348,14 @@ def graph(g):
             d=math.dist(pts[a],pts[b])*f;adj.setdefault(a,[]).append((b,d));adj.setdefault(b,[]).append((a,d))
     def near(p): 
         main=comp(adj);return min(main,key=lambda i:math.dist(pts[i],p))
-    def path(a,b):
+    def path(a,b,used=()):
         D={a:0};P={};h=[(0,a)]
         while h:
             d,u=heapq.heappop(h)
             if u==b: break
             if d>D[u]: continue
             for v,c in adj[u]:
+                if used and frozenset((u,v)) in used: c*=5
                 if d+c<D.get(v,1e18): D[v]=d+c;P[v]=u;heapq.heappush(h,(d+c,v))
         r=[b]
         while r[-1]!=a: r.append(P[r[-1]])

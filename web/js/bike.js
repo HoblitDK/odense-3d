@@ -8,7 +8,8 @@ export class Bike{
   bad(x,z,r=.28){const w=this.w;return w.solid(x,z)||w.solid(x+r,z)||w.solid(x-r,z)||w.solid(x,z+r)||w.solid(x,z-r)}
   step(dt,i){ // i: {f:-1..1 throttle, s:-1..1 steer, b:brake, sp:sprint}; heading a: +x axis, z=-sin
     const top=i.sp?10.8:6.9,acc=i.f>0?(i.sp?2.4:1.7)*i.f*Math.max(0,1-this.v/top):0;let v=this.v+acc*dt;
-    const sl=Math.sin(this.pitch);v-=sl*3.2*dt;v-=(.10+.006*v*v)*Math.sign(v)*dt;if(i.b||i.f<0&&v>.1)v=Math.max(0,v-(i.b?6.5:4)*dt);else if(i.f<0)v=Math.max(-1.4,v-1.5*dt);if(i.f<=0&&!i.b&&Math.abs(v)<.06)v=0;if(v>13)v=13;
+    let sl=Math.sin(this.pitch)*3.2;if(i.f>0&&v<1.3)sl=Math.min(sl,acc*.72);v-=sl*dt; // steep ramps: get off and push
+    v-=(.10+.006*v*v)*Math.sign(v)*dt;if(i.b||i.f<0&&v>.1)v=Math.max(0,v-(i.b?6.5:4)*dt);else if(i.f<0)v=Math.max(-1.4,v-1.5*dt);if(i.f<=0&&!i.b&&Math.abs(v)<.06)v=0;if(v>13)v=13;
     const c=this.w.c(this.x,this.z);if(c==0||c==7){if(v>4.6)v-=3*dt}
     const ms=.62/(1+Math.abs(v)*.24),tgt=i.s*ms;this.st+=(tgt-this.st)*Math.min(1,dt*(6+2*Math.abs(tgt)<Math.abs(this.st)?9:6));
     const yr=v*Math.tan(this.st)/1.1;this.a+=yr*dt;const dx=Math.cos(this.a)*v*dt,dz=-Math.sin(this.a)*v*dt;let nx=this.x+dx,nz=this.z+dz;this.hit=Math.max(0,this.hit-dt);
@@ -20,11 +21,21 @@ export class Bike{
     const ca=Math.cos(this.a),sa=Math.sin(this.a),yf=this.w.gy(nx+ca*.58,nz-sa*.58),yr2=this.w.gy(nx-ca*.52,nz+sa*.52),y=(yf*.52+yr2*.58)/1.1,k=Math.min(1,dt*16);this.y+=(y-this.y)*k;this.pitch+=(Math.atan2(yf-yr2,1.1)-this.pitch)*k;
     const L=Math.atan(v*yr/9.81)*.85;this.lean+=(L-this.lean)*Math.min(1,dt*7);this.roll+=v*dt/Md.WR;const pd=i.f>0&&v>=0?1:0;this.cad+=((pd?Math.min(7.6,2.2+v*.78):0)-this.cad)*Math.min(1,dt*5);this.ped+=this.cad*dt}
 }
-// steering helper: follow a polyline
-export class Pilot{constructor(b,pts){this.b=b;this.p=pts;this.i=0;this.stuck=0;this.done=false;this.best=0}
-  nearest(){let m=1e9;this.p.forEach((q,i)=>{const d=Math.hypot(q[0]-this.b.x,q[1]-this.b.z);if(d<m){m=d;this.i=i}})}
-  input(dt,ahead=3.2){const b=this.b,P=this.p,la=ahead+Math.abs(b.v)*.55;while(this.i<P.length-1&&Math.hypot(P[this.i][0]-b.x,P[this.i][1]-b.z)<la)this.i++;const q=P[this.i];if(this.i==P.length-1&&Math.hypot(q[0]-b.x,q[1]-b.z)<Math.max(2.2,la*.6))this.done=true;
-    let d=Math.atan2(-(q[1]-b.z),q[0]-b.x)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));const sh=Math.abs(d);return{s:Math.max(-1,Math.min(1,d*1.9)),f:sh>1.1&&b.v>2.2?-.3:sh>.5&&b.v>4?0:1,b:sh>1.5&&b.v>3,sp:false}}}
+// steering helper: follow a polyline. Aims at a point further along the line, nearer when the straight way there is not clear, and slows down for bends
+export class Pilot{constructor(b,pts){this.b=b;this.p=pts;const c=this.c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));this.L=c[c.length-1];this.i=0;this.s=0;this.done=false;this.w=0;this.back=0;this.backs=0}
+  at(s){const c=this.c,P=this.p;s=Math.max(0,Math.min(this.L,s));let i=this.i;while(i>0&&c[i]>s)i--;while(i<P.length-2&&c[i+1]<s)i++;const a=P[i],b=P[i+1]||a,k=(s-c[i])/((c[i+1]??c[i])-c[i]||1);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+  project(s0,s1){const P=this.p,c=this.c,b=this.b;let m=1e9,r=s0;for(let i=s0==0?0:this.i;i<P.length-1;i++){if(c[i+1]<s0)continue;if(c[i]>s1)break;const A=P[i],B=P[i+1],dx=B[0]-A[0],dz=B[1]-A[1],L=c[i+1]-c[i]||1e-6;let t=Math.max(0,Math.min(1,((b.x-A[0])*dx+(b.z-A[1])*dz)/(L*L)));t=Math.max(s0,Math.min(s1,c[i]+t*L));const k=(t-c[i])/L,d=Math.hypot(A[0]+dx*k-b.x,A[1]+dz*k-b.z);if(d<m-1e-6){m=d;r=t}}return r}
+  seek(s){this.s=s;while(this.i<this.p.length-2&&this.c[this.i+1]<s)this.i++}
+  nearest(){this.i=0;this.s=0;this.seek(this.project(0,this.L))}
+  clear(x,z){const b=this.b,dx=x-b.x,dz=z-b.z,D=Math.hypot(dx,dz)||1,ux=dx/D,uz=dz/D;for(let t=.5;t<D+.3;t+=.45)for(const o of[-.42,0,.42])if(b.w.solid(b.x+ux*t-uz*o,b.z+uz*t+ux*o))return false;return true}
+  input(dt,ahead=2.6){const b=this.b,v=Math.abs(b.v),la=ahead+v*.62;this.seek(this.project(this.s,this.s+4+v));let q,l=la;for(;;l-=.7){q=this.at(this.s+l);if(l<1.5||this.clear(q[0],q[1]))break}
+    const E=this.p[this.p.length-1];if(this.L-this.s<Math.max(1.6,v*.35)&&Math.hypot(E[0]-b.x,E[1]-b.z)<Math.max(2.2,la*.6))this.done=true;
+    let d=Math.atan2(-(q[1]-b.z),q[0]-b.x)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));const sh=Math.abs(d);
+    if(this.back>0){this.back-=dt;return{s:-Math.sign(d)*Math.min(1,sh*2),f:-1,b:false,sp:false}} // stopped by something: back up, turned the other way, and try again
+    this.w=v<.3?this.w+dt:0;if(this.w>1.6){this.w=0;this.back=1.5;this.backs++}
+    // bend ahead: compare the heading now with the heading a little further on
+    const f=this.at(this.s+la+2.5),g=this.at(this.s+la+.5);let k=Math.atan2(-(f[1]-g[1]),f[0]-g[0])-b.a;k=Math.abs(Math.atan2(Math.sin(k),Math.cos(k)));let top=l<la-.3?Math.max(1.6,l*.75):9;if(this.s+la+1<this.L&&k>.6)top=Math.min(top,k>1.2?2.4:3.8);if(sh>.45)top=Math.min(top,sh>1?1.5:2.8);
+    return{s:Math.max(-1,Math.min(1,d*2.1)),f:v>top+.3?0:1,b:v>top+1.2,sp:false}}}
 const V=THREE.Vector3,up=new V(0,1,0);
 export class Riders{ // all cyclists share instanced parts; legs and arms are solved each frame
   constructor(scene,N,w){this.N=N;const bm=w.bm,sk=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),tx=sk;
