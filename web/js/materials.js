@@ -72,3 +72,9 @@ export function make(){
      float a=WH(p),b=WH(p+vec2(e,0.)),c=WH(p+vec2(0.,e));vec3 nw=normalize(vec3((a-b)*.55,1.,(a-c)*.55)*vec3(1.,e*6.,1.));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`)});
   return M}
 export const patchMat=patch;
+// gives every other lit material in the scene (people, cars, bikes, benches) the same street lamp light
+export function lampAll(S){const done=new Set();S.traverse(o=>{for(const m of o.isMesh?[].concat(o.material):[]){if(!m.isMeshStandardMaterial||m.userData.lamp||done.has(m))continue;done.add(m);m.userData.lamp=1;const f=m.onBeforeCompile,k=m.customProgramCacheKey.bind(m);
+  m.onBeforeCompile=(s,r)=>{f&&f.call(m,s,r);if(s.fragmentShader.includes('uLamp'))return;s.uniforms.uLamp=U.lamp;s.uniforms.uNightL=U.night;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLw;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 lq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nlq=instanceMatrix*lq;\n#endif\nvLw=(modelMatrix*lq).xyz;}');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLw;uniform sampler2D uLamp;uniform float uNightL;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uNightL>.01){vec2 l=texture2D(uLamp,(vLw.xz+vec2(1400.,520.))/vec2(2800.,1040.)).rg;float up=.55+.45*dot(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.70,.40)*l.r*uNightL*.62*up*exp(-max(0.,vLw.y-l.g-4.2)*.32);}')};
+  const src=f?String(f).length:0;m.customProgramCacheKey=()=>k()+'|lamp'+src;m.needsUpdate=true}})}

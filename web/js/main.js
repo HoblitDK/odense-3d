@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {make,M,U,tex} from './materials.js';
+import {make,M,U,tex,lampAll} from './materials.js';
 import {World} from './world.js';
 import {Bike,Pilot,Riders} from './bike.js';
 import {Life} from './life.js';
@@ -92,7 +92,7 @@ async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('
   const ks=Object.keys(W.w.tiles),dist=(k,p)=>{const[i,j]=k.split('_').map(Number);return Math.hypot(W.x0+(i+.5)*128-p[0],-(W.n0+(j+.5)*128)-p[1])};const s1=[bike.x,bike.z],s2=st=='b'?PL.a.p:PL.b.p,near=ks.filter(k=>dist(k,s1)<330).sort((a,b)=>dist(a,s1)-dist(b,s1)),rest=ks.filter(k=>!near.includes(k)).sort((a,b)=>Math.min(dist(a,s2),dist(a,s1)*1.2)-Math.min(dist(b,s2),dist(b,s1)*1.2));
   let n=0;const pool=async(L,c,cb)=>{let i=0;await Promise.all([...Array(c)].map(async()=>{while(i<L.length){const k=L[i++];await W.loadTile(k).catch(e=>console.error(k,e));cb?.()}}))};
   W.props();stat('Planter træer',.3);await pool(near,6,()=>stat('Bygger gader og huse',.3+.55*(++n/near.length)));
-  riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);minimap();light(true);W.update(bike.x,bike.z);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
+  riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);lampAll(S);minimap();light(true);W.update(bike.x,bike.z);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
   await pool(rest,3);window.T_ALL=(performance.now()-T0)/1000;if(Q.has('shot'))go()}catch(e){console.error(e);stat('Kunne ikke starte: '+e.message,0)}}
 function go(k){if(k)toStart(k);$('#start').classList.add('off');$('#hud').hidden=false;ready=true;if(!Q.has('shot')){snd.start();setTimeout(()=>$('#start').remove(),700)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
