@@ -32,7 +32,7 @@ def openings(lines):
         c=np.array(l.coords);f=lambda v:v/max(np.linalg.norm(v),1e-6);c[0]-=f(c[1]-c[0])*.9;c[-1]+=f(c[-1]-c[-2])*.9;r.append(LineString(c))
     return r
 def classmap(g,bd,solid=(),lines=()):
-    """0.5 m class map; 8 water, 9 building, 12 other solid things"""
+    """0.5 m class map; 8 water, 9 building, 12 other solid things. Bits 6-7 hold the height of the paving above the terrain: 0, 1 = 0.07 m, 2 = 0.10 m. Use value & 15 for the class"""
     from PIL import Image,ImageDraw
     im=Image.new('L',(W_,H_),0);d=ImageDraw.Draw(im)
     def draw(p,v):
@@ -45,7 +45,8 @@ def classmap(g,bd,solid=(),lines=()):
                 for r in q.interiors: md.polygon(sh(r),fill=0)
                 im.paste(v,bx,m)
             else: d.polygon(f(q.exterior),fill=v)
-    for m,l,p in g.out[::-1]: draw(p,CL.get(m,0))
+    for m,l,p in g.out[::-1]: draw(p,CL.get(m,0)+(0 if l<.03 else 64 if l<.085 else 128))
+    a=np.array(im);lift=a&192;im=Image.fromarray(a&15);d=ImageDraw.Draw(im)
     draw(g.water.difference(g.deckU),8)
     for b in bd.bs:
         if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
@@ -58,10 +59,10 @@ def classmap(g,bd,solid=(),lines=()):
     a[(np.array(im)==1)&(a==9)]=4;im=Image.fromarray(a);d=ImageDraw.Draw(im)
     for l in bd.passages: draw(l.buffer(1.7),4)
     for p in solid: draw(p,12)
-    return im
+    return Image.fromarray(np.array(im)|lift)
 NB=[(a,b,(a*a+b*b)**.5/S) for a in(-1,0,1) for b in(-1,0,1) if a or b]
 class Clear:
-    def __init__(s,cm): s.d=distance_transform_edt(~np.isin(cm,(8,9,12)))/S
+    def __init__(s,cm): s.d=distance_transform_edt(~np.isin(np.asarray(cm)&15,(8,9,12)))/S
     def ij(s,p): return int((N1-p[1])*S),int((p[0]-X0)*S)
     def xy(s,i,j): return X0+(j+.5)/S,N1-(i+.5)/S
     def at(s,p):

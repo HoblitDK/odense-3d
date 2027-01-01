@@ -25,15 +25,15 @@ export class Post{
         c=mix(vec3(.0031308)*0.+c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
         float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,1.05);c=mix(c,c*c*(3.-2.*c),.18);c=mix(c*vec3(.985,.995,1.025),c*vec3(1.018,1.005,.975),smoothstep(.15,.75,g));
         vec2 q=v-.5;c*=1.-dot(q,q)*.34;c+=(h(gl_FragCoord.xy+fract(time)*71.)-.5)*.012;gl_FragColor=vec4(c,1.);}`,{t:t(),tA:t(),tB:t(),ao:{value:1},bloom:{value:.05},ex:{value:1},night:{value:0},time:{value:0},wet:{value:0}});
-    this.w=0}
+    this.w=0;this.useAO=this.useBloom=true;this.white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);this.white.needsUpdate=true;this.black=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);this.black.needsUpdate=true}
   size(w,h){if(w==this.w&&h==this.h)return;this.w=w;this.h=h;for(const k of['rt','a','b',...(this.m||[]).map((_,i)=>'')])this[k]?.dispose?.();this.m?.forEach(x=>x.dispose());
     const o={type:HALF,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};const d=new THREE.DepthTexture(w,h);d.type=THREE.UnsignedIntType;this.rt=new THREE.WebGLRenderTarget(w,h,{...o,samples:this.samples??4,depthTexture:d});const W=w>>1,H=h>>1;this.a=new THREE.WebGLRenderTarget(W,H,{...o,depthBuffer:false});this.b=this.a.clone();this.m=[];for(let i=1,x=W,y=H;i<=5;i++){x=Math.max(2,x>>1);y=Math.max(2,y>>1);this.m.push(new THREE.WebGLRenderTarget(x,y,{...o,depthBuffer:false}),new THREE.WebGLRenderTarget(x,y,{...o,depthBuffer:false}))}}
   pass(mat,rt){this.q.material=mat;this.R.setRenderTarget(rt);this.R.render(this.sc,this.cam)}
   render(S,cam,env){const R=this.R,v=this.v??=new THREE.Vector2;if(!this.on){R.setRenderTarget(null);R.render(S,cam);return}
     R.getDrawingBufferSize(v);this.size(v.x,v.y);const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;R.setRenderTarget(this.rt);R.clear();R.render(S,cam);this.calls=R.info.render.calls;this.tris=R.info.render.triangles;const sh=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;
-    const W=this.a.width,H=this.a.height,A=this.ao.uniforms;A.tZ.value=this.rt.depthTexture;A.P.value.copy(cam.projectionMatrix);A.I.value.copy(cam.projectionMatrixInverse);A.px.value.set(1/W,1/H);this.pass(this.ao,this.a);
-    const B=this.bl.uniforms;B.t.value=this.a.texture;B.d.value.set(1/W,0);this.pass(this.bl,this.b);B.t.value=this.b.texture;B.d.value.set(0,1/H);this.pass(this.bl,this.a);
-    const D=this.dn.uniforms;let src=this.rt;for(let i=0;i<5;i++){D.t.value=src.texture;D.px.value.set(1/src.width,1/src.height);D.th.value=i?-1:(env.night>.3?.55:1.6);const t=this.m[i*2];this.pass(this.dn,t);src=t}
-    const Uu=this.up.uniforms;for(let i=3;i>=0;i--){Uu.t.value=src.texture;Uu.b.value=this.m[i*2].texture;Uu.px.value.set(1/src.width,1/src.height);const t=this.m[i*2+1];this.pass(this.up,t);src=t}
-    const O=this.out.uniforms;O.t.value=this.rt.texture;O.tA.value=this.a.texture;O.tB.value=src.texture;O.ex.value=R.toneMappingExposure;O.bloom.value=.05+.11*env.night;O.night.value=env.night;O.time.value=env.time;this.pass(this.out,null);R.shadowMap.autoUpdate=sh;R.toneMapping=tm}
+    if(this.useAO){const W=this.a.width,H=this.a.height,A=this.ao.uniforms;A.tZ.value=this.rt.depthTexture;A.P.value.copy(cam.projectionMatrix);A.I.value.copy(cam.projectionMatrixInverse);A.px.value.set(1/W,1/H);this.pass(this.ao,this.a);
+    const B=this.bl.uniforms;B.t.value=this.a.texture;B.d.value.set(1/W,0);this.pass(this.bl,this.b);B.t.value=this.b.texture;B.d.value.set(0,1/H);this.pass(this.bl,this.a)}
+    let src=this.rt;if(this.useBloom){const D=this.dn.uniforms;for(let i=0;i<5;i++){D.t.value=src.texture;D.px.value.set(1/src.width,1/src.height);D.th.value=i?-1:(env.night>.3?.55:1.6);const t=this.m[i*2];this.pass(this.dn,t);src=t}
+    const Uu=this.up.uniforms;for(let i=3;i>=0;i--){Uu.t.value=src.texture;Uu.b.value=this.m[i*2].texture;Uu.px.value.set(1/src.width,1/src.height);const t=this.m[i*2+1];this.pass(this.up,t);src=t}}
+    const O=this.out.uniforms;O.t.value=this.rt.texture;O.tA.value=this.useAO?this.a.texture:this.white;O.tB.value=this.useBloom?src.texture:this.black;O.ex.value=R.toneMappingExposure;O.bloom.value=.05+.11*env.night;O.night.value=env.night;O.time.value=env.time;this.pass(this.out,null);R.shadowMap.autoUpdate=sh;R.toneMapping=tm}
 }
