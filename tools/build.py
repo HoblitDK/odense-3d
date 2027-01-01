@@ -8,7 +8,6 @@ from buildings import Builder,protos
 from meshio import Mesh,write_glb
 OUT=os.path.join(ROOT,'web','data');NI,NJ=int(-(-(X1-X0)//TILE)),int(-(-(N1-N0)//TILE))
 COL={'glass':(.25,.32,.36),'frame':(1,1,1)}
-surfaces.raw=lambda p:os.path.join(ROOT,'data',p) if p=='ground_cache.pkl' else raw(p)   # the cache belongs to this copy of the project, data/raw may be shared
 def setup():
     osm=load_osm();g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
     for l in bd.passages: # a gateway is only open in the detailed model

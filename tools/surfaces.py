@@ -3,6 +3,16 @@ import sys,time,math,numpy as np,shapely
 from common import *
 from meshio import Mesh
 EXT=box(X0,N0,X1,N1)
+# Gartnerbyen: the height survey is from the last building phase. Steep cones of 1-2.4 m (about 45 degrees, some right on finished paths) are
+# heaps of soil, and the trench in front of the shops at Gartnertorvet is an open excavation: both are smoothed over. ESTIMATED
+def _gfix():
+    import common;H=common._H
+    for a,b,c,d in((-1052,-1038,11,28),(-1036,-1022,16,31),(-1142,-1116,-121,-101),(-1130,-1118,-102,-90),(-1138,-1124,-164,-149),(-1039,-1024,-171,-149),(-934,-922,-158,-145),(-1083,-1073,-145,-131),(-1076,-1060,34,54),(-960,-946,71,79)): common._patch(H,a,b,c,d)
+    j0,j1=-262-common.GN,-199-common.GN;i0=-969-common.GX;jm=-241-common.GN
+    for k in range(1,28): # up to the wall of the block, which steps back 10 m at n -241
+        H[j0:jm,i0+k]=H[j0:jm,i0]
+        if k<20: H[jm:j1,i0+k]=H[jm:j1,i0]
+_gfix()
 CORE=Polygon([(330,-330),(330,120),(560,330),(900,420),(1260,420),(1260,-60),(1215,-190),(1060,-330),(640,-360)]) # paved old town
 W={'motorway':11,'secondary':8.5,'tertiary':7,'residential':6.2,'unclassified':6.2,'living_street':5.2,'service':4,'secondary_link':4.5,'tertiary_link':4.5,'pedestrian':5,'cycleway':2.6,'footway':2.2,'path':1.8,'track':3,'bridleway':2}
 DRIVE={'motorway','secondary','tertiary','residential','unclassified','living_street','service','secondary_link','tertiary_link'}
@@ -18,11 +28,11 @@ def width(t):
 class Ground:
     def __init__(g,osm):
         import pickle
-        g.osm=osm;t0=time.time();c=raw('ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,raw('osm.json'),raw('dtm_1m.npy'))]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('osm.json'),raw('dtm_1m.npy'))]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
-        g.build();pickle.dump({**{k:v for k,v in g.__dict__.items() if k!='osm'},'src':src},open(c,'wb'));print('ground classes',round(time.time()-t0,1),'s')
+        g.build();os.makedirs(os.path.dirname(c),exist_ok=True);pickle.dump({**{k:v for k,v in g.__dict__.items() if k!='osm'},'src':src},open(c,'wb'));print('ground classes',round(time.time()-t0,1),'s')
     def build(g):
         L={k:[] for k in('water','rail','ballast','road','service','parking','cycle','walk')};mats={}
         L['mat']={};g.ways=[];bridges=[]
@@ -70,13 +80,16 @@ class Ground:
                         if cy=='track': L['cycle'].append(shapely.buffer(l,sg*(w/2+2.1),single_sided=True,join_style='round'));c=2.1
                         if sw or cy=='track': L['walk'].append(shapely.buffer(l,sg*(w/2+c+2.3),single_sided=True,join_style='round'))
                         g.ways[-1]['cy_'+side]=cy
+                elif h=='cycleway' and t.get('surface')=='compacted' and B_BOX.intersects(l): put('gravel',b)
                 elif h=='cycleway' or t.get('bicycle')=='designated' and SURF.get(t.get('surface'),'asphalt')=='asphalt': L['cycle'].append(b)
                 elif h=='pedestrian': put(SURF.get(t.get('surface'),'slab'),l.buffer(max(w/2,3.2),join_style='round'))
-                else: put(SURF.get(t.get('surface'),'asphalt' if h!='path' else 'gravel'),b)
+                else: put(SURF.get(t.get('surface'),('slab' if h=='footway' and B_BOX.intersects(l) else 'asphalt') if h!='path' else 'gravel'),b)
             elif t.get('railway')=='rail': L['ballast'].append(l.buffer(2.3));L['rail'].append((l,'rail',t))
             elif t.get('railway')=='tram':
                 L['rail'].append((l,'tram',t))
                 if 'bridge' in t: bridges.append(l.buffer(2.8,cap_style='flat'))
+        import gartner;from buildings import GARTNER;g.gsite=gartner.site(g.osm,g.ways,L,GARTNER)
+        for m,p in g.gsite['surf']: put(m,p)
         U=lambda a: unary_union([p for p in a if not p.is_empty]).intersection(EXT) if a else Polygon()
         g.rails=L['rail'];water=U(L['water']);road=U(L['road']);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
@@ -108,7 +121,7 @@ class Ground:
         for k in [k for k in M if k.endswith('_road')]: take(k[:-5],M[k].intersection(road),0)
         take('asphalt',road,0);take('asphalt2',serv.difference(CORE) if 0 else serv,.1)
         take('cycle',cyc,.07);take('slab',walk,.1);take('asphalt2',park,.1)
-        for k in('setts','cobble','concrete','slab','wood','asphalt','gravel'): 
+        for k in('setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
             if k in M: take('asphalt2' if k=='asphalt' else k,M[k],.1)
         take('ballast',bal,.1)
         land=[(a,m,p.intersection(EXT)) for a,m,p in sorted(land,key=lambda q:q[0]) if p.intersects(EXT)];tr=STRtree([p for _,_,p in land]);by={}

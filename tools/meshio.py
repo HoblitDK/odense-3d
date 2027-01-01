@@ -23,6 +23,7 @@ class Mesh:
     def box(s,mat,c,ax,ay,sx,sy,z0,z1,col,bottom=False):
         """c=(x,n) centre, ax unit dir (2d), sx,sy full sizes"""
         ax=np.asarray(ax,float);ay=np.asarray(ay,float);c=np.asarray(c,float)
+        if ax[0]*ay[1]-ax[1]*ay[0]<0: ay=-ay # keep the faces pointing outwards
         q=[c-ax*sx/2-ay*sy/2,c+ax*sx/2-ay*sy/2,c+ax*sx/2+ay*sy/2,c-ax*sx/2+ay*sy/2]
         for i in range(4):
             a,b=q[i],q[(i+1)%4];s.quad(mat,(*a,z0),(*b,z0),(*b,z1),(*a,z1),col)
@@ -52,13 +53,32 @@ def tri(p):
         a,b,c=v[f[:,0]],v[f[:,1]],v[f[:,2]];k=(b[:,0]-a[:,0])*(c[:,1]-a[:,1])-(b[:,1]-a[:,1])*(c[:,0]-a[:,0])<0
         f[k]=f[k][:,::-1]
     return v,f
+# .glz tiles: numbers are stored as steps from the previous one, which gzip packs far better. Nothing is rounded. A bufferView says how with 'd':
+# 1 and 2 indices of 16 and 32 bits, 3 positions (all x steps, all y steps, all z steps, then padding), 4 texture coordinates (all u, then all v)
+def pack(a,d):
+    if d<3: return np.diff(a,prepend=a[:1]*0).tobytes()
+    if d==3: return np.r_[np.diff(a,axis=0,prepend=a[:1]*0)[:,:3].T.ravel(),np.zeros(len(a),a.dtype)].tobytes()
+    return a.T.tobytes()
+def unpack(b,d):
+    if d<3: return np.cumsum(np.frombuffer(b,('<u2','<u4')[d-1]),dtype=('<u2','<u4')[d-1]).tobytes()
+    if d==3: return np.cumsum(np.frombuffer(b,'<i2').reshape(4,-1),axis=1,dtype='<i2').T.tobytes()
+    return np.frombuffer(b,'<u4').reshape(2,-1).T.tobytes()
+def read_glz(path):
+    """tile file -> plain GLB bytes"""
+    import gzip
+    d=bytearray(gzip.open(path).read());n=struct.unpack('<I',d[12:16])[0];g=json.loads(bytes(d[20:20+n]));o=28+n
+    for v in g['bufferViews']:
+        if v.get('d'): a=o+v['byteOffset'];e=a+v['n'];d[a:e]=unpack(bytes(d[a:e]),v['d'])
+    return bytes(d)
 def write_glb(path,groups,colors=None,quant=True):
     """groups: {nodename: merged dict}"""
     bufs=[];views=[];acc=[];mats=[];mi={};nodes=[];meshes=[];off=0
-    def put(a,comp,typ,norm=False,target=34962,mm=None,stride=None):
+    z=path.endswith('.glz')
+    def put(a,comp,typ,norm=False,target=34962,mm=None,stride=None,d_=0):
         nonlocal off
-        b=a.tobytes();b+=b'\0'*(-len(b)%4);v={'buffer':0,'byteOffset':off,'byteLength':len(b),'target':target}
+        b=pack(a,d_) if z and d_ else a.tobytes();n=len(b);b+=b'\0'*(-n%4);v={'buffer':0,'byteOffset':off,'byteLength':len(b),'target':target}
         if stride: v['byteStride']=stride
+        if z and d_: v['d']=d_;v['n']=n
         views.append(v);bufs.append(b);off+=len(b);d={'bufferView':len(views)-1,'componentType':comp,'count':len(a),'type':typ}
         if norm: d['normalized']=True
         if mm is not None: d['min'],d['max']=mm
@@ -71,15 +91,15 @@ def write_glb(path,groups,colors=None,quant=True):
                 mi[mat]=len(mats);c=(colors or {}).get(mat,(1,1,1));mats.append({'name':mat,'pbrMetallicRoughness':{'baseColorFactor':[*c,1],'metallicFactor':0,'roughnessFactor':.85}})
             p=np.c_[P[:,0],P[:,2],-P[:,1]];n=np.c_[N[:,0],N[:,2],-N[:,1]];at={}
             if quant:
-                q=np.zeros((len(p),4),np.int16);q[:,:3]=np.round((p-ctr)/sc*32767);at['POSITION']=put(q,5122,'VEC3',True,mm=((q[:,:3].min(0)).tolist(),(q[:,:3].max(0)).tolist()),stride=8)
+                q=np.zeros((len(p),4),np.int16);q[:,:3]=np.round((p-ctr)/sc*32767);at['POSITION']=put(q,5122,'VEC3',True,mm=((q[:,:3].min(0)).tolist(),(q[:,:3].max(0)).tolist()),stride=8,d_=3)
                 q=np.zeros((len(p),4),np.int8);q[:,:3]=np.round(n*127);at['NORMAL']=put(q,5120,'VEC3',True,stride=4)
             else:
                 p=p.astype(np.float32);at['POSITION']=put(p,5126,'VEC3',mm=(p.min(0).tolist(),p.max(0).tolist()));at['NORMAL']=put(n.astype(np.float32),5126,'VEC3')
-            at['TEXCOORD_0']=put(uv.astype(np.float32),5126,'VEC2')
-            if uv1.any(): at['TEXCOORD_1']=put(uv1.astype(np.float32),5126,'VEC2')
+            at['TEXCOORD_0']=put(uv.astype(np.float32),5126,'VEC2',d_=4)
+            if uv1.any(): at['TEXCOORD_1']=put(uv1.astype(np.float32),5126,'VEC2',d_=4)
             c=np.full((len(p),4),255,np.uint8);c[:,:3]=np.clip(((np.clip(col,0,255)/255)**2.2)*255,0,255).round();at['COLOR_0']=put(c,5121,'VEC4',True)
             idx=F.reshape(-1);idx=idx.astype(np.uint16) if len(p)<65536 else idx.astype(np.uint32)
-            prims.append({'attributes':at,'indices':put(idx,5123 if idx.dtype==np.uint16 else 5125,'SCALAR',target=34963),'material':mi[mat]})
+            prims.append({'attributes':at,'indices':put(idx,5123 if idx.dtype==np.uint16 else 5125,'SCALAR',target=34963,d_=1 if idx.dtype==np.uint16 else 2),'material':mi[mat]})
         meshes.append({'name':name,'primitives':prims});nd={'name':name,'mesh':len(meshes)-1}
         if quant: nd['translation']=ctr.tolist();nd['scale']=[float(sc)]*3
         nodes.append(nd)

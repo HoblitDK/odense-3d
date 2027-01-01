@@ -5,6 +5,11 @@ import * as Md from './models.js';
 import {Field,Windows,simplify,low,view} from './lod.js';
 export const gz=async(u,n=3)=>{let r;try{r=await fetch(u)}catch(e){if(n){await new Promise(a=>setTimeout(a,400));return gz(u,n-1)}throw e}if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const plant=m=>patchMat(m,{plant:1,frag:f=>f.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')});
+// tile files hold steps between numbers (see pack() in tools/meshio.py): add them up again
+async function glz(u){const b=await gz(u),n=new DataView(b).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),o=28+n;
+  for(const v of g.bufferViews){if(!v.d)continue;const a=o+v.byteOffset;if(v.d<3){const q=v.d==1?new Uint16Array(b,a,v.n/2):new Uint32Array(b,a,v.n/4);for(let i=1;i<q.length;i++)q[i]+=q[i-1]}
+    else if(v.d==3){const q=new Int16Array(b,a,v.n/2),s=q.slice(),c=s.length/4;for(let k=0;k<4;k++){let p=0;for(let i=0;i<c;i++){p+=s[k*c+i];q[i*4+k]=p}}}
+    else{const q=new Uint32Array(b,a,v.n/4),s=q.slice(),c=s.length/2;for(let i=0;i<c;i++){q[i*2]=s[i];q[i*2+1]=s[c+i]}}}return b}
 export class World{
   constructor(scene){this.s=scene;this.tiles=new Map();this.fields=[];this.rev=0;this.lamps=[];this.tmp=new THREE.Object3D()}
   async meta(){const g=async(u,t)=>{const r=await fetch('data/'+u);if(!r.ok)throw Error(u+' '+r.status);return r[t]()};
@@ -20,10 +25,10 @@ export class World{
   gy(x,z){let l=0;for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])l+=this.lift(x+a,z+b);return this.ht(x,z)+l/4}
   tile(k){let t=this.tiles.get(k);if(t)return t;t={k,g:new THREE.Group()};const[i,j]=k.split('_').map(Number),T=this.w.tile;t.box=[this.x0+i*T,-(this.n0+(j+1)*T),this.x0+(i+1)*T,-(this.n0+j*T)];this.tiles.set(k,t);this.s.add(t.g);return t}
   // the distant copy: one flat-coloured mesh (and water)
-  async loadLow(k){const t=this.tile(k);if(t.lo||t.lw)return;t.lw=1;const g=await new GLTFLoader().parseAsync(await gz(`data/tiles/${k}.lod.glz`),'');M.lod??=patchMat(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),{win:1,macro:.14,frag:f=>f.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n diffuseColor.rgb*=1.-.3*uWet*step(.6,vWN.y);')});
+  async loadLow(k){const t=this.tile(k);if(t.lo||t.lw)return;t.lw=1;const g=await new GLTFLoader().parseAsync(await glz(`data/tiles/${k}.lod.glz`),'');M.lod??=patchMat(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),{win:1,macro:.14,frag:f=>f.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n diffuseColor.rgb*=1.-.3*uWet*step(.6,vWN.y);')});
     t.lo=g.scene.children[0];t.lo.traverse(m=>{if(m.isMesh){m.material=M[m.material.name]||M.lod;m.receiveShadow=true;m.castShadow=m.material!==M.water;m.matrixAutoUpdate=false;m.updateMatrix()}});t.g.add(t.lo);t.g.updateMatrixWorld(true);this.rev++;this.lod(t)}
   // the full tile
-  async loadTile(k){const t=this.tile(k);if(t.full||t.fw)return t;t.fw=1;let g;try{g=await new GLTFLoader().parseAsync(await gz(`data/tiles/${k}.glz`),'')}catch(e){t.fw=0;throw e}const nodes=[...g.scene.children];
+  async loadTile(k){const t=this.tile(k);if(t.full||t.fw)return t;t.fw=1;let g;try{g=await new GLTFLoader().parseAsync(await glz(`data/tiles/${k}.glz`),'')}catch(e){t.fw=0;throw e}const nodes=[...g.scene.children];
     for(const n of nodes){const kind=n.name.split('_')[0];n.traverse(m=>{if(m.isMesh){const mn=m.material.name;m.material=M[mn]||M.concrete;if(!M[mn])console.warn('material',mn);const gr=kind=='ground';m.receiveShadow=true;m.castShadow=!gr||mn=='hedge'||mn=='metal'||mn=='brick'||mn=='concrete';if(mn=='water'||mn=='paint'||mn=='railglass')m.castShadow=false;m.matrixAutoUpdate=false;m.updateMatrix()}});t[kind]=n;t.g.add(n)}
     const[o,n]=this.w.tiles[k].w;if(n)this.wins.add(t,o,n);t.full=1;this.rev++;t.g.updateMatrixWorld(true);this.lod(t);this.moved=1;return t}
   lod(t,cx=this.cx||0,cz=this.cz||0,cy=this.cy||0){const b=t.box,d=Math.hypot(Math.max(b[0]-cx,0,cx-b[2]),Math.max(b[1]-cz,0,cz-b[3]),cy);t.d=d;const det=t.full&&(d<(t.det?this.dd+20:this.dd)||!t.lo),near=det&&d<(t.near?this.hd+15:this.hd);if(det!==t.det||near!==t.near)this.moved=1;t.det=det;t.near=near;const has=!!t.hero;if(t.lo)t.lo.visible=!det;if(t.ground)t.ground.visible=det;if(t.base)t.base.visible=det;if(t.hero)t.hero.visible=near;if(t.far)t.far.visible=det&&(!near||!has);t.g.visible=d<this.vd}
@@ -57,13 +62,13 @@ export class World{
       const tr={vy,keep:70,exact:1};this.inst(a,[[A.leaf,n,tint],[A.trunk,bm]],near,tr);this.inst(b,[[A2.leaf,n,tint],[A2.trunk,bm]],near,tr);this.inst(L,[[B.leaf,n,tint],[B.trunk,bm]],1400,{near,...tr})}
     for(let k=0;k<3;k++){const t=tex(`leaf${k}.png`,true,false),m=plant(new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.4,side:2,roughness:1}));this.inst((P.bush||[]).filter(p=>p[5]==k),[[Md.bush(k),m]],260)}
     this.inst(P.grassy||[],[[Md.grassy(),plant(new THREE.MeshStandardMaterial({map:tex('grassy.png',true,false),vertexColors:true,alphaTest:.35,side:2,roughness:1})),(p,c)=>c.setHex([0xffffff,0xe8dca8,0xc9b2d0][p[5]])]],75,{cast:false});
-    [0xd9607e,0xf0d9dc,0x8a1f3c,0xe8b04a].forEach((c,i)=>this.inst((P.holly||[]).filter(p=>p[5]==i),[[Md.holly(c),v]],60));this.inst(P.pot||[],[[Md.pot(),v]],70);this.inst(P.bed||[],[[Md.bed(),v]],120);
+    [0xd9607e,0xf0d9dc,0x8a1f3c,0xe8b04a].forEach((c,i)=>this.inst((P.holly||[]).filter(p=>p[5]==i),[[simplify(Md.holly(c),.09),v]],60,{mid:[[15,[[Md.holly(c),v]],[simplify(Md.holly(c),.14)]]]}));this.inst(P.pot||[],[[simplify(Md.pot(),.08),v]],70,{mid:[[18,[[Md.pot(),v]],[simplify(Md.pot(),.12)]]]});this.inst(P.bed||[],[[Md.bed(),v]],120);
     {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#4b4d4f';x.beginPath();x.arc(64,64,63,0,7);x.fill();x.fillStyle='#2c2e30';for(let i=0;i<9;i++)for(let j=0;j<9;j++)if(Math.hypot(i-4,j-4)<4.3)x.fillRect(12+i*12,12+j*12,7,7);x.strokeStyle='#2a2b2d';x.lineWidth=4;x.beginPath();x.arc(64,64,57,0,7);x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;this.inst(P.cover||[],[[new THREE.CircleGeometry(.32,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.5,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})]],90,{cast:false})}
     this.grassInit();
     // parked cars
     const cm=this.carPaint=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.38,metalness:.35,clearcoat:.8,clearcoatRoughness:.06}),dm=this.carDet=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.2});this.cars=[0,1,2].map(Md.car);
     this.cc=[0xe9ebec,0xe9ebec,0x17191b,0x17191b,0x6d7378,0x8d9499,0xb9bec1,0x23395c,0x7c1a1e,0x2e4a3d,0x3e4449,0x51718f];
-    const pc=(p,q)=>q.setHex(this.cc[p[5]*7%12]);this.carMid=this.cars.map(c=>[simplify(c.body,.07),simplify(c.det,.055)]);this.carLow=this.cars.map(c=>[simplify(c.body,.24),simplify(c.det,.2)]);
+    const pc=(p,q)=>q.setHex(this.cc[p[5]*7%12]);this.carMid=this.cars.map(c=>[simplify(c.body,.07),simplify(c.det,.055)]);this.carLow=this.cars.map(c=>[simplify(c.body,.28),simplify(c.det,.3)]);
     this.cars.forEach((c,i)=>{const m=this.carMid[i],l=this.carLow[i];this.inst((P.car||[]).filter(p=>[0,1,0,1,2,0,1,0][p[5]%8]==i),[[l[0],cm,pc],[l[1],dm]],420,{mid:[[28,[[c.body,cm,pc],[c.det,dm]],m],[85,[[m[0],cm,pc],[m[1],dm]],l]]})});
     // parked bicycles
     const lk=Md.fork();lk.translate(.4,0,0);const w1=Md.wheel().translate(-.52,Md.WR,0),w2=Md.wheel().translate(.58,Md.WR,0);this.bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.45});

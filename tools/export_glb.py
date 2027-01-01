@@ -1,5 +1,6 @@
 """Buildings as ordinary GLB files with textures and windows: export/buildings_*.glb (metres, y up, origin E587000 N6139800)."""
 import os,sys,json,gzip,struct,glob,numpy as np
+from meshio import read_glz
 sys.path.insert(0,os.path.dirname(__file__))
 from common import *
 W=ROOT+'/web/';SZ={'brick':(.95,.95),'plaster':(2.4,2.4),'wood':(1.2,1.2),'concrete':(2.4,2.4),'cladding':(3,3),'tile':(1.6,1.98),'slate':(2.4,2.1),'felt':(1.8,1.8),'copper':(2,2),'metalroof':(2,2),'granite':(.8,.8),'hedge':(1.1,1.1),'grass':(2.6,2.6)}
@@ -7,7 +8,7 @@ IMG={'cladding':'concrete','felt':'concrete','copper':'concrete','metalroof':'co
 MR={'metal':(.35,.5),'steel':(.85,.32),'glassroof':(.1,.1),'glass':(.1,.06),'railglass':(0,.05)}
 CT={5120:np.int8,5121:np.uint8,5122:np.int16,5123:np.uint16,5125:np.uint32,5126:np.float32};NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
 def read(p):
-    d=open(p,'rb').read();d=gzip.decompress(d) if p.endswith('.glz') else d;n=struct.unpack('<I',d[12:16])[0];g=json.loads(d[20:20+n]);B=memoryview(d)[28+n:]
+    d=read_glz(p) if p.endswith('.glz') else open(p,'rb').read();n=struct.unpack('<I',d[12:16])[0];g=json.loads(d[20:20+n]);B=memoryview(d)[28+n:]
     def acc(i):
         a=g['accessors'][i];v=g['bufferViews'][a['bufferView']];t=np.dtype(CT[a['componentType']]);c=NC[a['type']];st=v.get('byteStride',t.itemsize*c)
         x=np.ndarray((a['count'],c),t,B,v['byteOffset']+a.get('byteOffset',0),(st,t.itemsize)).astype(np.float64 if a.get('normalized') else t);return x/np.iinfo(t).max if a.get('normalized') else x
@@ -56,7 +57,7 @@ def main():
     os.makedirs(ROOT+'/export',exist_ok=True);R=[{},{},{}]
     def add(k,m,P,N,uv,C,F):
         if len(F): R[k].setdefault(m,[]).append((P,N,uv,C,F))
-    for fn in sorted(glob.glob(W+'data/tiles/*.glz')):
+    for fn in sorted(f for f in glob.glob(W+'data/tiles/*.glz') if not f.endswith('.lod.glz')): # not the distant copies
         t=read(fn)
         for g in('hero','base'):
             for m,P,N,uv,C,F in t.get(g,[]):

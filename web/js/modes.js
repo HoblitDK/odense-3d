@@ -4,6 +4,8 @@ import * as Md from './models.js';
 import * as Pp from './people.js';
 import {Bike} from './bike.js';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),C=Math.cos,N=Math.sin;
+// parked vehicles keep their distance
+const clear=(me,x,z,r)=>!(me.all||[]).some(o=>o!==me&&o.left&&o.g!==undefined&&Math.hypot(o.x-x,o.z-z)<r);
 class Base extends Bike{constructor(w,kind){super(w);this.kind=kind;this.g=new THREE.Group();this.g.visible=false}
   put(){const g=this.g;g.position.set(this.x,this.y,this.z);g.rotation.order='YZX';g.rotation.set(this.roll2||0,this.a,this.pitch);g.updateMatrixWorld()}}
 // ---------- on foot ----------
@@ -17,14 +19,14 @@ export class Walk extends Base{constructor(w,scene){super(w,'walk');this.q={f:0,
 // ---------- by car ----------
 const PTS=[[2.25,.8],[2.25,-.8],[2.3,0],[-2.25,.8],[-2.25,-.8],[-2.3,0],[.8,.9],[.8,-.9],[-.8,.9],[-.8,-.9]];
 export class Drive extends Base{constructor(w,scene){super(w,'car');const g=Md.car(1),mk=(x,m,s=true)=>{const o=new THREE.Mesh(x,m);o.castShadow=o.receiveShadow=s;this.g.add(o);return o},p=w.carPaint.clone();p.color.setHex(0x8f1f24);mk(g.body,p);this.det=mk(g.det,w.carDet);
-    const D=0x1b1d20,b=[Md.loft([[.72,.13,.84,.86],[.95,.12,.84,.9],[1.2,.05,.8,.93]],'x',D,16,.5),Md.box(.28,.16,.4,.72,.98,-.38,0x15171a),Md.box(.03,.14,.36,.57,1.0,-.38,0x0b0d0f),Md.box(.02,.17,.3,.6,.96,.02,0x0a1014),Md.box(.6,.5,.2,.35,.5,0,0x202225)];
+    const D=0x3a3d41,b=[Md.loft([[.72,.13,.84,.86],[.95,.12,.84,.9],[1.2,.05,.8,.93]],'x',D,16,.5),Md.box(.28,.16,.4,.72,.98,-.38,0x15171a),Md.box(.03,.14,.36,.57,1.0,-.38,0x0b0d0f),Md.box(.02,.17,.3,.6,.96,.02,0x0a1014),Md.box(.6,.5,.2,.35,.5,0,0x202225)];
     for(const z of[-1,1])b.push(Md.rod([1.06,1.0,z*.86],[.36,1.42,z*.68],.032,0x26282b,8),Md.rod([.36,1.42,z*.68],[-1.7,1.44,z*.66],.03,0x3a3c3f,8),Md.box(2.2,.5,.05,-.2,.7,z*.85,0x202225));b.push(Md.box(.05,.05,1.34,.36,1.44,0,0x3a3c3f),Md.box(.02,.06,.24,.4,1.36,0,0x101214));
-    this.cock=mk(Md.merge(b),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),false);
+    this.cock=mk(Md.merge(b),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,emissive:0x2b3a46,emissiveIntensity:0}),false);
     const sw=new THREE.Group();sw.position.set(.46,.98,-.38);sw.rotation.z=.42;const wm=new THREE.Mesh(Md.merge([Md.col(new THREE.TorusGeometry(.18,.014,8,36).rotateY(Math.PI/2),0x141618),Md.box(.02,.03,.34,0,0,0,0x1c1f22),Md.box(.02,.17,.03,0,-.085,0,0x1c1f22),Md.ell(.03,.05,.055,0,0,0,0x22262a,12)]),this.cock.material);sw.add(wm);this.g.add(sw);this.sw=sw;this.wm=wm;
     this.beam=new THREE.PointLight(0xfff0d6,0,1);this.brk=new THREE.Mesh(Md.merge([Md.box(.02,.09,.3,-2.3,.9,.62,0xffffff),Md.box(.02,.09,.3,-2.3,.9,-.62,0xffffff)]),new THREE.MeshBasicMaterial({color:0xff2418}));this.g.add(this.brk);scene.add(this.g)}
   hitAt(x,z,a){const c=C(a),s=N(a);for(const[f,l]of PTS)if(this.w.solid(x+c*f-s*l,z-s*f-c*l))return true;return false}
   place(x,z,a){ // onto the nearest street, in the right-hand lane
-    const W=this.w.w,P=W.pts;let m=1e9,B=null;for(const y of W.ways){if(!/^(tertiary|secondary|residential|unclassified|living_street)$/.test(y.h))continue;for(let i=0;i<y.p.length-1;i++){const p=P[y.p[i]],q=P[y.p[i+1]],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<9)continue;const t=cl(((x-p[0])*(q[0]-p[0])+(z-p[1])*(q[1]-p[1]))/L/L,.3,.7),X=p[0]+(q[0]-p[0])*t,Z=p[1]+(q[1]-p[1])*t,d=Math.hypot(X-x,Z-z);if(d>=m)continue;let h=Math.atan2(-(q[1]-p[1]),q[0]-p[0]);if(y.o==-1||!y.o&&C(h-a)<0)h+=Math.PI;const o=y.o?0:Math.min(1.9,y.w/4),x2=X+N(h)*o,z2=Z+C(h)*o;if(!this.hitAt(x2,z2,h)){m=d;B=[x2,z2,h]}}}
+    const W=this.w.w,P=W.pts;let m=1e9,B=null;for(const y of W.ways){if(!/^(tertiary|secondary|residential|unclassified|living_street)$/.test(y.h))continue;for(let i=0;i<y.p.length-1;i++){const p=P[y.p[i]],q=P[y.p[i+1]],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<9)continue;const t=cl(((x-p[0])*(q[0]-p[0])+(z-p[1])*(q[1]-p[1]))/L/L,.3,.7),X=p[0]+(q[0]-p[0])*t,Z=p[1]+(q[1]-p[1])*t,d=Math.hypot(X-x,Z-z);if(d>=m)continue;let h=Math.atan2(-(q[1]-p[1]),q[0]-p[0]);if(y.o==-1||!y.o&&C(h-a)<0)h+=Math.PI;const o=y.o?0:Math.min(1.9,y.w/4),x2=X+N(h)*o,z2=Z+C(h)*o;if(!this.hitAt(x2,z2,h)&&clear(this,x2,z2,7)){m=d;B=[x2,z2,h]}}}
     if(!B)B=[...this.free(x,z),a];[this.x,this.z,this.a]=B;this.v=this.st=0;this.y=this.w.gy(this.x,this.z);this.far=m}
   step(dt,i){let v=this.v;const c=this.w.c(this.x,this.z),top=c==0?8:i.sp?36:16.7,f=i.f;this.hit=Math.max(0,this.hit-dt);let br=0;
     if(i.b)br=9;else if(f>0){if(v<-.2)br=7;else v+=(4.6*f*Math.max(0,1-v/top)+(v>top?-3:0))*dt}else if(f<0){if(v>.4)br=7.5;else v=Math.max(-5,v-2.6*dt)}
@@ -51,11 +53,11 @@ export class Heli extends Base{constructor(w,scene){super(w,'heli');const W_=0xf
     this.disc=new THREE.Mesh(new THREE.RingGeometry(.4,5.1,48,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x202428,transparent:true,opacity:0,side:2,depthWrite:false}));this.rot.add(this.disc);this.g.add(this.rot);
     this.tail=new THREE.Mesh(Md.merge([0,1,2,3,4].map(k=>Md.box(.09,.9,.02,0,0,0,0x2a2d30).rotateZ(k*.628))),M);this.tail.position.set(-7.2,2.5,0);this.g.add(this.tail);
     const d=[Md.loft([[1.45,.2,.5,.98],[1.75,.22,.5,1.0],[1.95,.12,.44,1.0]],'x',0x1a1c1f,16,.5),Md.box(.03,.24,.7,1.46,1.12,0,0x0c0f12),Md.rod([.9,.7,-.42],[1.1,1.1,-.42],.018,0x202326,8)];for(let k=0;k<4;k++)d.push(Md.cyl(.05,.05,.02,0,0,0,0x35566b,14).rotateZ(Math.PI/2).translate(1.44,1.14,-.26+k*.17));for(const z of[-1,1])d.push(Md.rod([2.3,1.2,z*.3],[.9,2.28,z*.34],.022,0x2a2d30,8),Md.rod([1.2,1.1,z*.88],[.6,2.25,z*.7],.03,0x2a2d30,8));
-    this.cock=mk(Md.merge(d),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),false);const nl=(c,x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:c}));o.position.set(x,y,z);this.g.add(o);return o};this.nav=[nl(0xff3020,-.2,1.0,-.95),nl(0x28ff60,-.2,1.0,.95),nl(0xffffff,-7.5,3.9,0)];
+    this.cock=mk(Md.merge(d),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,emissive:0x2b3a46,emissiveIntensity:0}),false);const nl=(c,x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:c}));o.position.set(x,y,z);this.g.add(o);return o};this.nav=[nl(0xff3020,-.2,1.0,-.95),nl(0x28ff60,-.2,1.0,.95),nl(0xffffff,-7.5,3.9,0)];
     this.vy=this.side=this.rpm=this.up=0;this.air=false;this.t=0;scene.add(this.g)}
   floor(x,z,r=1.3){let h=this.w.gy(cl(x,-1398,1398),cl(z,-518,518));const R=this.roofs;if(R)for(const[i,j]of[[0,0],[r,0],[-r,0],[0,r],[0,-r]]){const v=R(x+i,z+j);if(v>h)h=v}return h}
   place(x,z,a){const q=this.free(x,z,1.6);this.x=q[0];this.z=q[1];this.a=a;this.v=this.vy=this.side=0;this.y=this.floor(this.x,this.z);this.air=false;this.rpm=0;this.pitch=this.roll2=0}
-  free(x,z){for(let r=0;r<60;r+=1)for(let i=0;i<12;i++){const a=i*.5236,X=x+C(a)*r,Z=z+N(a)*r;if([[0,0],[2,0],[-2,0],[0,2],[0,-2],[4,0],[-4,0],[0,4],[0,-4]].every(k=>!this.w.solid(X+k[0],Z+k[1])))return[X,Z]}return super.free(x,z)}
+  free(x,z){for(let r=0;r<60;r+=1)for(let i=0;i<12;i++){const a=i*.5236,X=x+C(a)*r,Z=z+N(a)*r;if(clear(this,X,Z,7.5)&&[[0,0],[2,0],[-2,0],[0,2],[0,-2],[4,0],[-4,0],[0,4],[0,-4]].every(k=>!this.w.solid(X+k[0],Z+k[1])))return[X,Z]}return super.free(x,z)}
   step(dt,i){this.t+=dt;const u=i.u||0;this.rpm+=((u>0||this.air?1:.45)-this.rpm)*Math.min(1,dt*.9);const lift=this.rpm>.75;this.hit=Math.max(0,this.hit-dt);const fl=this.floor(this.x,this.z),hgt=this.y-fl;
     const fv=this.air?i.f*(i.f>0?48:14):0;this.v+=cl(fv-this.v,-9*dt,(i.f?7.5:5)*dt);if(!i.f)this.v*=1-Math.min(1,dt*.35);const tv=u*(u>0?11:9);if(this.air||u>0&&lift)this.vy+=cl(tv-this.vy,-9*dt,8*dt);
     const ys=this.air?i.s*1.05/(1+Math.abs(this.v)*.012):0;this.yr=(this.yr||0)+(ys-(this.yr||0))*Math.min(1,dt*3);this.a+=this.yr*dt;

@@ -8,13 +8,58 @@ const cache={};const tx=(n,s)=>cache[n]||(cache[n]=tex(n+'.jpg',s));
 const NOISE=`
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`;
+// Shop interiors: a display plinth with goods or mannequins close to the glass, shelves on a warm back wall, ceiling spots.
+// kd: 0 clothes, 1 food and drink, 2 goods, 3 clean (pharmacy, bank, hair), 4 door glass. r: one random number per shop.
+const SHOP=`
+vec3 spal(float h){vec3 c=.44+.26*cos(6.2832*(h+vec3(.0,.10,.22)));return mix(vec3(dot(c,vec3(.33))),c,.5)*(.55+.75*fract(h*7.7));}
+vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
+  r=floor(r*500.+.5)/500.; // the value arrives interpolated: without this the hashes below flicker
+  float px=length(fwidth(p))*.7+1e-4,far=smoothstep(.03,.10,px),D=kd>3.5?4.2:3.1;em=vec3(0.);
+  vec3 wall=mix(mix(vec3(.60,.53,.43),vec3(.50,.49,.47),step(.5,fract(r*7.))),vec3(.66,.66,.63),step(2.5,kd)*step(kd,3.5)),wood=mix(vec3(.42,.29,.18),vec3(.24,.17,.12),fract(r*5.));
+  float H=S.y+.3,tc=o.y>1e-4?(H-p.y)/o.y:1e3,tf=o.y<-1e-4?(-.2-p.y)/o.y:1e3;vec3 c;float lit=1.;
+  if(tc<D){vec2 q=vec2(p.x+o.x*tc,tc);c=vec3(.52,.50,.47);vec2 g=vec2(fract(q.x/1.1+r)-.5,fract(q.y/1.05)-.5);float s=smoothstep(.13,.07,length(g*vec2(1.1,1.05)));em+=vec3(1.,.86,.64)*s*2.2;}
+  else if(tf<D){vec2 q=vec2(p.x+o.x*tf,tf);c=wood*1.25*(.85+.15*step(.06,fract(q.y*4.5)))*(.75+.25*vn(q*3.));lit=.75;}
+  else{vec2 q=p+o*D;c=wall;lit=.72+.45*smoothstep(.55,.0,abs(fract(q.x/1.3+r)-.5))*smoothstep(-.2,2.3,q.y);
+    if(kd<.5){ // clothes rails: soft vertical folds in a few muted colours
+      float row=step(1.35,q.y),y=q.y-row*1.3;float id=floor(q.x*9.+r*40.),f=fract(q.x*9.+r*40.);float bay=step(.16,fract(q.x/1.7+r));float in1=step(.35+.25*h21(vec2(id,row)),y)*step(y,1.08)*bay;
+      vec3 g=spal(fract(r*3.+floor(h21(vec2(floor(id/5.),row+2.))*4.)*.17))*(.55+.5*sin(f*3.14));c=mix(c,mix(g,spal(r)*.8,far),in1);c=mix(c,vec3(.12),step(abs(y-1.11),.014)*bay*(1.-far));}
+    else if(kd<3.5){float cw=1.35,bx=q.x/cw+r,sh=.42;float fy=fract(q.y/sh),iy=floor(q.y/sh);float on=step(.2,q.y)*step(q.y,2.3);
+      float ux=q.x*(kd<1.5?8.5:5.2)+iy*3.7+r*50.,id=floor(ux),f=fract(ux),k=h21(vec2(id,iy)),hh=(.34+.42*h21(vec2(id,iy+9.)))*(kd>2.5?.7:1.);
+      float it=step(.10,f)*step(f,.62+.3*k)*step(fy,hh)*step(.10,fy)*step(kd>2.5?.3:.12,k);
+      if(kd<1.5)it*=step(abs(f-.45),mix(.3,.11,step(hh*.62,fy)));
+      vec3 g=spal(fract(r*3.+floor(k*5.)*.13+iy*.05))*(.75+.35*(1.-abs(f-.4)));c=mix(c,wood*.8,on*.55);c=mix(c,g,it*on*(1.-far*.5)*.92);
+      c*=1.-.45*step(fy,.09)*on;c*=1.-.35*step(fract(bx),.035)*on;
+      if(kd<1.5&&q.y<1.02){c=wood*(.8+.2*step(.05,fract(q.x*2.2)));if(q.y>.96)c=vec3(.5,.47,.43);}}
+  }
+  c*=lit;
+  if(kd>.5&&kd<1.5){vec2 q=p+o*1.5;float x=(fract(q.x/1.25+r)-.5)*1.25,y=q.y-1.95; // pendant lamps
+    float s=step(abs(x),.17*sqrt(clamp((.14-y)/.24,0.,1.)))*step(-.1,y)*step(y,.14);if(s>.5){c=vec3(.16,.15,.14);if(y<-.07)em+=vec3(1.,.74,.42)*2.;}else if(abs(x)<.008&&y>0.)c*=.4;}
+  if(kd<3.5){float ph=kd<.5?.22:.5,fr=.14,tp=o.y<-1e-4?(ph-p.y)/o.y:1e3;vec2 f=p+o*fr;vec3 pc=mix(vec3(.55,.53,.49),wood,step(.55,fract(r*9.)));
+    if(f.y<ph)c=pc*.62;else if(tp<1.05)c=pc*1.05*(.7+.3*tp);
+    if(kd<.5){ // mannequins
+      vec2 q=p+o*.6;q.y-=ph;float u=q.x/1.12+r*9.,id=floor(u),x=(fract(u)-.5)*1.12+.12*(h21(vec2(id,3.))-.5),y=q.y,k=h21(vec2(id,r*9.));
+      if(k>.16&&y>0.&&y<1.74){float sk=step(.5,fract(k*7.)),w;
+        if(y<.78)w=mix(.145,.15+.10*smoothstep(.78,.35,y),sk);else if(y<1.02)w=mix(.15,.115,(y-.78)/.24);else if(y<1.36)w=mix(.115,.2,smoothstep(1.02,1.33,y));else if(y<1.44)w=.2*sqrt(max(1.-(y-1.36)/.085,0.))+.04;else w=.042;
+        float hd=length(vec2(x/.085,(y-1.6)/.12)),m=step(abs(x),w);if(sk<.5&&y<.7)m*=step(.014,abs(x));if(sk>.5&&y<.38)m=step(abs(abs(x)-.07),.034);if(y>1.48)m=max(step(hd,1.),step(abs(x),.042)*step(y,1.55));
+        float arm=step(abs(abs(x)-.215+.05*smoothstep(1.3,.8,y)),.036)*step(.78,y)*step(y,1.34);
+        vec3 a=spal(fract(r*3.+k*.45)),b2=spal(fract(r*5.+k*.3+.3))*.75;vec3 g=(sk>.5&&y<.38)||y>1.44?vec3(.60,.55,.49):(y<.86&&sk<.5?b2:a);
+        g*=.55+.6*sqrt(max(1.-pow(min(abs(x)/max(w,.03),1.),2.),0.));if(arm>.5&&m<.5)g=a*.72;c=mix(c,g,max(m,arm));}}
+    else for(int i=1;i>=0;i--){ // two rows of goods on the plinth
+      float fi=float(i),z=.42+fi*.42;vec2 q=p+o*z;q.y-=ph+fi*.24;if(q.y<0.&&q.y>-.24&&i==1){c=pc*.8;continue;}
+      float cw=mix(.30,.44,fi),u=q.x/cw+r*17.+fi*.5,id=floor(u),x=(fract(u)-.5)*cw,k=h21(vec2(id,fi+r*7.)),k2=fract(k*17.),hh=(.13+.24*k2)*(1.+fi*.4),y=q.y/hh;
+      if(k<(kd>2.5?.55:.2)||y<0.||y>1.)continue;float w,t=floor(fract(k*5.3)*4.);
+      if(t<1.)w=cw*.34;else if(t<2.)w=cw*mix(.2,.07,smoothstep(.55,.7,y));else if(t<3.)w=cw*(.16+.22*sin(y*2.6+.3));else w=cw*mix(.06,.34,step(.55,y))*(1.-.35*step(.55,y)*(y-.55)/.45);
+      if(kd<1.5&&t<1.)w*=sqrt(max(1.-y*y*.9,0.));
+      if(abs(x)<w){vec3 g=kd<1.5?mix(vec3(.52,.34,.18),vec3(.62,.50,.36),k2):spal(fract(r*3.+k*.6));if(t>=3.&&y>.55)g=vec3(.66,.60,.50);c=g*(.6+.5*sqrt(max(1.-x*x/(w*w),0.)))*(1.-.25*step(.93,y));}}
+  }
+  em+=c*vec3(1.,.9,.74)*.55;return c*.62;}`;
 function patch(m,o={}){
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,{uTime:U.time,uNight:U.night,uWet:U.wet,uLit:U.lit,uLamp:U.lamp});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;${o.inst?'attribute vec4 iw;attribute vec2 is2;varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}`)
       .replace('#include <project_vertex>',`#include <project_vertex>\n vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n wq=instanceMatrix*wq;\n#endif\n vW=(modelMatrix*wq).xyz;vWN=normalize(mat3(modelMatrix)*objectNormal);${o.inst?'vI=iw;vQ=uv;vS=is2;':''}${o.win?'vB=uv1;':''}`);
     if(o.win)s.vertexShader=s.vertexShader.replace('#include <uv_pars_vertex>','#include <uv_pars_vertex>\n#ifndef USE_UV1\nattribute vec2 uv1;\n#endif');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;uniform float uTime,uNight,uWet,uLit;uniform sampler2D uLamp;${o.inst?'varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}${NOISE}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;varying vec3 vWN;uniform float uTime,uNight,uWet,uLit;uniform sampler2D uLamp;${o.inst?'varying vec4 vI;varying vec2 vQ;varying vec2 vS;':''}${o.win?'varying vec2 vB;':''}${NOISE}${o.inst?SHOP:''}`);
     if(!o.water)s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       if(uNight>.01){vec2 l=texture2D(uLamp,(vW.xz+vWN.xz*1.1+vec2(1400.,520.))/vec2(2800.,1040.)).rg;totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.70,.40)*l.r*uNight*.62*exp(-max(0.,vW.y-l.g-4.2)*.32);}`);
     if(o.macro)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -33,14 +78,15 @@ function patch(m,o={}){
     if(o.inst)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       // glass with a cheap room behind it
       vec3 wem=vec3(0.);{vec3 V=normalize(vW-cameraPosition);vec3 N=normalize(vI.xyz);vec3 X=vec3(N.z,0.,-N.x);float vz=max(-dot(V,N),.12);vec2 o=vec2(dot(V,X),V.y)/vz;vec2 p=(vQ-vec2(.0,.0))*vS;p.x*=1.;
-      float dep=1.9;vec2 b=p+o*dep;float r=vI.w;float cur=smoothstep(.34,.3,min(vQ.x,1.-vQ.x)*(1.3+r));bool shop=vS.x>1.9&&vS.y>2.1;
+      if(vI.w>=1.){vec3 day;diffuseColor.rgb=shop(p,o,vS,floor(vI.w+.001)-1.,fract(vI.w),day);wem=day*mix(vec3(1.),vec3(1.,.84,.62),uNight)*(.42+.55*uNight*step(.12,fract(vI.w*7.1)));}
+      else{float dep=1.9;vec2 b=p+o*dep;float r=vI.w;float cur=smoothstep(.34,.3,min(vQ.x,1.-vQ.x)*(1.3+r));
       vec3 room=mix(vec3(.20,.17,.14),vec3(.30,.29,.27),fract(r*7.3));float fl=step(b.y,-.35),ce=step(vS.y+.45,b.y);room*=mix(1.,.45,fl)*mix(1.,1.5,ce);room*=.55+.45*vn(b*1.6+r*40.);
-      if(shop){vec2 g=b*vec2(2.6,2.1)+r*30.;vec2 gi=floor(g),gf=fract(g);float k=h21(gi);float bx=step(.12,gf.x)*step(gf.x,.5+.4*k)*step(gf.y,.35+.5*h21(gi+5.))*step(.3,k)*step(b.y,1.9)*step(.15,b.y);
-       room=mix(vec3(.46,.44,.40),vec3(.30,.27,.23),fract(r*3.1));room=mix(room,.12+.55*vec3(h21(gi+1.),h21(gi+2.)*.9,h21(gi+3.)*.8),bx);room*=1.-.5*step(gf.y,.06)*step(b.y,1.9);room*=.6+.4*smoothstep(-.4,2.4,b.y);}
-      vec3 ct=mix(vec3(.62,.6,.56),vec3(.5,.45,.38),fract(r*13.));float cv=(shop||fract(r*3.7)<.35)?0.:cur;
-      float on=step(fract(r*5.13+.17),shop?.85:uLit);vec3 lc=mix(vec3(1.,.66,.34),vec3(1.,.86,.66),fract(r*11.));
+      vec3 ct=mix(vec3(.62,.6,.56),vec3(.5,.45,.38),fract(r*13.));float cv=fract(r*3.7)<.35?0.:cur;
+      float on=step(fract(r*5.13+.17),uLit);
+      // lamp light: orange to warm white, each room with its own strength and a soft pool around one lamp
+      vec3 lc=mix(vec3(1.,.50,.18),vec3(1.,.72,.42),fract(r*11.));float pw=mix(.22,.85,pow(fract(r*23.7),1.6));vec2 lp=vec2(vS.x*(.25+.5*fract(r*31.)),vS.y*.75);float pool=.35+.9*exp(-dot(b-lp,b-lp)*.9);
       diffuseColor.rgb=mix(room*.42,ct*.7*(.8+.2*sin(vQ.x*90.)),cv*.9);
-      wem=on*uNight*lc*(mix(room*(shop?1.5:2.1),ct*.75,cv));}`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
+      wem=on*uNight*lc*pw*mix(room*2.*pool,ct*.38*(.7+.3*sin(vQ.x*90.)),cv);}}`).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
     if(o.rain)s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       {float pud=smoothstep(.52,.66,vn(vW.xz*.35)*.7+vn(vW.xz*1.7)*.3)*step(.9,vWN.y);float w=uWet*(.55+.45*pud);roughnessFactor=mix(roughnessFactor,mix(.38,.05,pud),w*${o.rain.toFixed(2)});diffuseColor.rgb*=1.-.42*w;}`);
     if(o.frag)s.fragmentShader=o.frag(s.fragmentShader);if(o.vert)s.vertexShader=o.vert(s.vertexShader);
