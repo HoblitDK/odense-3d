@@ -39,3 +39,5 @@ Parks and green areas are searched by name too (list: `data/raw/green.json`). Wr
 Sights are searched by name (`data/raw/sights.json`): the cathedral, H.C. Andersens Hus and the childhood home, City Hall, museums, churches, statues and sculptures. Modern buildings and artworks can be protected themselves: describe shape, size, material and colour, and never copy a picture of them.
 
 Also searched: bridges, tunnels, car parks, underground car parks (entrances, ramps) and aerial pictures from drones and planes. Aerial pictures are best for roof shape, roof colour, dormers, courtyards and the layout of car parks. Nothing from Google Earth.
+
+Squares and market places are searched by name too (Flakhaven, Gråbrødre Plads, Albani Torv, Sortebrødre Torv, Fisketorvet, Klingenberg, Amfipladsen, Brandts Torv, Banegårdspladsen, Dronning Christines Plads, Elisabeth Klixbülls Plads, Gartnertorvet and so on): paving pattern, steps, fountains, sculptures, trees, lamps, seating, cafés, market stalls.

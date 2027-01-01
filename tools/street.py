@@ -12,10 +12,10 @@ def objects(osm):
     for o in osm: # what the map already knows, to avoid doubles
         t=o['t']
         if o['type']=='node' and 'p' in o:
-            k='lamp' if t.get('highway')=='street_lamp' else 'bench' if t.get('amenity')=='bench' else 'bin' if t.get('amenity')=='waste_basket' else 'rack' if t.get('amenity')=='bicycle_parking' else 'bollard' if t.get('barrier')=='bollard' else 'tree' if t.get('natural')=='tree' else 'seating' if t.get('leisure')=='outdoor_seating' else None
+            k='lamp' if t.get('highway')=='street_lamp' else 'bench' if t.get('amenity')=='bench' else 'bin' if t.get('amenity')=='waste_basket' else 'rack' if t.get('amenity')=='bicycle_parking' else 'bollard' if t.get('barrier')=='bollard' else 'tree' if t.get('natural')=='tree' else 'seating' if t.get('leisure')=='outdoor_seating' else 'art' if t.get('tourism')=='artwork' or t.get('historic') in('memorial','monument') else None
             if k: have.setdefault(k,[]).append(Point(o['p']))
-    idx={k:STRtree(v) for k,v in have.items()};near={'lamp':9,'bench':4,'bin':4,'rack':6,'bollard':1.2,'tree':4,'seating':7};used={}
-    T={'lamp':{'highway':'street_lamp'},'bench':{'amenity':'bench'},'bin':{'amenity':'waste_basket'},'bollard':{'barrier':'bollard'},'tree':{'natural':'tree'},'seating':{'leisure':'outdoor_seating'},'rack':{'amenity':'bicycle_parking'}}
+    idx={k:STRtree(v) for k,v in have.items()};near={'lamp':9,'bench':4,'bin':4,'rack':6,'bollard':1.2,'tree':4,'seating':7,'art':12,'playground':16};used={}
+    T={'lamp':{'highway':'street_lamp'},'bench':{'amenity':'bench'},'bin':{'amenity':'waste_basket'},'bollard':{'barrier':'bollard'},'tree':{'natural':'tree'},'seating':{'leisure':'outdoor_seating'},'rack':{'amenity':'bicycle_parking'},'art':{'tourism':'artwork','artwork_type':'statue'},'playground':{'leisure':'playground'}}
     ways=[o for o in osm if 'g' in o and o['t'].get('highway') and o['t'].get('name')];cnt={}
     def node(k,p,t):
         nonlocal n
@@ -24,9 +24,12 @@ def objects(osm):
         used.setdefault(k,[]).append(p);n+=1;out.append({'id':-2*10**6-n,'type':'node','t':t,'p':(p.x,p.y)});cnt[k]=cnt.get(k,0)+1
     for e in items():
         k=e.get('what');v=str(e.get('value','')).lower();a=e.get('from');b=e.get('to');at=e.get('at');c=int(e.get('n') or 1)
+        if k=='other' and 'playground' in v: k='playground'
+        if k=='seating' and ('step' in v or 'stage' in v) or k=='art' and any(w in v for w in('boat','butterfl','bird bath')) or k in('tree','bench','rack') and not at and not(a and b): continue
         if k in T:
             t={**T[k],'seen':e.get('source','1')}
             if k=='tree' and e.get('h'): t['height']=str(e['h'])
+            if k=='tree' and 'weep' in v: t['genus']='salix'
             if k=='rack': t['capacity']=str(max(4,c*2 if c<4 else c));c=1
             if a and b:
                 l=LineString([a,b]);m=max(c,1) if c>1 else max(1,int(l.length/{'lamp':28,'tree':10,'bollard':1.8}.get(k,15)))
