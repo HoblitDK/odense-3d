@@ -27,6 +27,7 @@ Many roof heights, facade colours, windows and plants are estimated from age and
 - Terrain: Danmarks Højdemodel, Klimadatastyrelsen, CC BY 4.0, through [Mapterhorn](https://mapterhorn.com/).
 - Building age and materials: BBR data shown in FBB, Slots- og Kulturstyrelsen. Local plans: Plandata.dk.
 - Textures and skies: [ambientCG](https://ambientcg.com/) and [Poly Haven](https://polyhaven.com/), CC0.
+- Facts about real facades and streets: pictures on Wikimedia Commons and other pages, listed with author and licence in [web/pictures.html](web/pictures.html). No picture is copied into the map.
 - Three.js: MIT.
 
 ## Build it again

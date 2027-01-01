@@ -68,3 +68,12 @@ Tokens that other public websites carry in their page source were seen and delib
 - Landmarks beyond the first version (station, Byens Bro, stadium, harbour, hospital, cemetery chapels): outlines and heights from the map and the terrain model, facades ESTIMATED because no free photos were used for most of them.
 - Byens Bro: the stairs to the platforms cannot be cycled, and trains stop on both sides of it. Three pier footways in the harbour and the ways inside the hospital's parking house are closed to the player.
 - Building files are now written per section (old town, Gartnerbyen, route, centre south, station, harbour, west, middle, south-west).
+
+## Facts from pictures and the data map, asked for by the user on 2027-01-01
+- Pictures are searched by street, district, park, sight, bridge, tunnel, car park, square and aerial view. Only facts are written down (colour, material, floors, roof, windows, paving, furniture, planting): `data/facades/*.json`, rules in `docs/FACADES.md`. No picture is copied into the map. Pictures with a free licence come from Wikimedia Commons; other web pages are only looked at. Nothing comes from Google Maps, Street View or Google Earth. People and number plates are never noted.
+- Each entry carries its source. A house without an entry keeps its ESTIMATED look. Entries marked "medium" were read from far away or from one aerial view.
+- Colours read from a picture are brightened before use (`facts.LIFT`), because the textures and the light of the map darken and saturate them. Judged by eye.
+- An address point up to 14 m outside its house is given to the nearest house.
+- Wikimedia limits how fast pictures may be fetched. The fetcher waits as long as the service asks.
+- Gartnerbyen now follows the builder's own pictures for brick, floors, roof and balconies (`gartner.seen`). One house with several bricks changes tone about every 15 m. The set-back top floors of Duftrankevej 136-268 and Hibiscusvej 70-116 are drawn as full floors.
+- Data map (O or "Datakort" in the helicopter, `tools/coverage.py`): "real data" counts outline 20, floors 15, roof 15, wall 15, front 15, year 10, colour 10 per house. "Detail" is the builder's own assessment of how finely the house is modelled. The two are kept apart.
