@@ -11,8 +11,10 @@ Cycle through Odense, Denmark in a web browser: from Gartnerbyen in Bolbro to th
 
 | Key | |
 |---|---|
-| W A S D or arrows | ride and steer |
-| Shift / Space | sprint / brake |
+| 1 2 3 4 | bicycle, on foot, car, helicopter |
+| W A S D or arrows | move and steer |
+| E / Q | helicopter up / down |
+| Shift / Space | faster / brake (jump on foot, up in the helicopter) |
 | C, N, R | camera, time of day, rain |
 | G, J | ride the route by itself, jump to another place |
 | B, M, H | bell, sound, help |

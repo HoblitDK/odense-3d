@@ -48,3 +48,7 @@ Tokens that other public websites carry in their page source were seen and delib
 - Night: light from every street lamp is baked into one map that lights walls, trees and ground.
 - Building files: `tools/export_glb.py` writes three ordinary GLB files with textures and windows. Distant buildings outside the detailed areas have plain walls there, because their windows are drawn by the browser.
 - To go faster, four jobs work at the same time, each in its own copy of the project, and the results are merged and tested before publishing. Allowed by the user.
+- Besides cycling you can walk, drive a car and fly a helicopter (asked for by the user). The car starts on the nearest street and brakes by itself for people and traffic. The helicopter can land on roofs; roof heights come from the model itself. The helicopter has to land before you switch.
+- Gartnerbyen: every plot in the map has a building, so there is no construction site. Storey counts come mostly from local plans 8-811, 8-890 and 8-903. Brick colours, windows, balconies and yard furniture are ESTIMATED.
+- Trekloeveren: footprints and house numbers are mapped. Six storeys are supported by addresses in no. 2 and 4 and ESTIMATED in no. 6. Facades are ESTIMATED.
+- Old town: individual facades, colours, dormers and shop displays are ESTIMATED; shop names and addresses are mapped.
