@@ -3,6 +3,9 @@ import json,math,random,numpy as np,shapely
 from common import *
 from meshio import Mesh,tri
 from surfaces import tkey
+import landmarks
+OLDQ=Polygon([(1018,214),(1030,208),(1066,226),(1088,232),(1120,246),(1128,292),(1018,292)])
+BERG=box(1094,185,1165,320)
 # ---------- window types ----------
 PANED,DANNE,SASH,TALL,SHOP,DOOR,GDOOR,SQUARE,GOTHIC,GARAGE=range(10)
 GARTNER={ # id suffix: (floors, tint, balcony density, roof) ESTIMATED from local plans 8-811, 8-890, 8-903
@@ -17,7 +20,7 @@ GARTNER={ # id suffix: (floors, tint, balcony density, roof) ESTIMATED from loca
 TREK={855296,855297,855298}
 GT={'redbrown':(150,98,80),'buff':(205,180,146),'grey':(158,152,146),'dark':(92,84,80),'yellow':(200,166,110)}
 PLASTER=[(232,214,170),(236,226,204),(214,150,110),(226,190,120),(200,120,96),(240,236,226),(188,200,190),(226,180,150),(222,170,90),(206,212,214),(178,92,76)]
-BRICK=[(158,88,68),(146,78,60),(172,102,78),(196,160,110),(206,176,128),(138,74,60)]
+BRICK=[(164,100,80),(150,92,76),(176,116,92),(198,168,124),(206,182,140),(142,86,72),(158,108,90),(180,130,104)]
 class B: pass
 def rng(i): return random.Random(i*7919+13)
 def unit(v): return v/max(np.linalg.norm(v),1e-9)
@@ -53,6 +56,23 @@ def load(osm,ground):
                 for i in tr.query(q):
                     a=fp[i].intersection(q).area
                     if a>best: best=a;b.f=fd[i] if a>.3*min(q.area,fp[i].area) else b.f
+    AD=[o['p'] for o in osm if o['type']=='node' and 'addr:housenumber' in o['t'] and 'p' in o];at=STRtree([Point(q) for q in AD]);new=[]
+    for b in out:
+        y=num(b.f.get('Opførelsesår'));c=b.p.centroid
+        if not(A_BOX.buffer(60).contains(c) and CORE_P.contains(c)) or b.p.area>1100 or b.p.area<120 or b.t.get('building') in('church','civic') or b.name or (y or 1800)>1932 or num(b.t.get('building:levels'),0)>3 or b.p.interiors: new.append(b);continue
+        o=obb(b.p)
+        if not o or o[5]<.6 or o[3]/o[4]<1.25: new.append(b);continue
+        u=sorted({round(float((np.array(AD[i])-o[0])@o[1]),1) for i in at.query(b.p.buffer(2.5),predicate='intersects')});v=[]
+        for x in u:
+            if not v or x-v[-1]>4.5: v.append(x)
+        if len(v)<2: new.append(b);continue
+        cut=[-200]+[(p+q)/2 for p,q in zip(v,v[1:])]+[200];n=0
+        for k,(p0,p1) in enumerate(zip(cut,cut[1:])):
+            g=halfclip(halfclip(b.p,o[1][0],o[1][1],-(o[1]@o[0])-p1),-o[1][0],-o[1][1],(o[1]@o[0])+p0)
+            for g in polys(g):
+                if g.area>12:
+                    import copy;e=copy.copy(b);e.p=shapely.geometry.polygon.orient(g,1);e.id=b.id+(k+1)*10**11;e.k=k;new.append(e);n+=1
+    out=new
     # outlines fully described by parts are replaced
     tp=STRtree([b.p for b in parts]) if parts else None
     for b in out:
@@ -80,6 +100,10 @@ def attrs(b,ground,parent=None):
     core=CORE_P.contains(c);b.year=y
     if b.gart: y=2021
     if y is None: y=num(t.get('start_date')) or getattr(b,'ny',None) or (1890 if core and a<500 else 1955 if kind in('detached','house') else 1975);b.est=True
+    lv=num(t.get('building:levels')) or num(f.get('Antal etager'));oldq=OLDQ.contains(c) and b.year is None and kind in('yes','house') and parent is None and a>25
+    if oldq: y=1795
+    berg=BERG.contains(c) and b.year is None and kind=='yes' and a>60 and not lv and not oldq
+    if berg: y=1984
     if t.get('building:material')=='timber_framing': wall='Bindingsværk'
     small=a<45 or kind in('shed','garage','carport','greenhouse','allotment_house','roof')
     if 'Binding' in wall: b.style='timber'
@@ -93,6 +117,8 @@ def attrs(b,ground,parent=None):
     L=num(t.get('building:levels')) or num(f.get('Antal etager'))
     use=(f.get('Anvendelse') or '').lower()
     if b.gart: L=GARTNER[b.sid][0]
+    if oldq and not lv: L=2 if r.random()<.3 else 1
+    if berg: L=2
     if not L:
         if small: L=1
         elif kind in('detached','allotment_house','bungalow'): L=1 if a>110 or y>1955 else 2 if r.random()<.5 else 1
@@ -109,6 +135,7 @@ def attrs(b,ground,parent=None):
     if not rs:
         if b.gart: rs={'gable':'gabled'}.get(GARTNER[b.sid][3],'flat')
         elif 'lille' in roof or 'Glas' in roof or b.style=='shed' and kind!='allotment_house' and a<30: rs='flat'
+        elif berg: rs='gabled'
         elif b.style in('new','m70') and 'Tegl' not in roof and 'stor' not in roof and kind not in('detached','house','terrace','allotment_house') and not(a<260 and not core): rs='flat'
         else: rs='gabled'
         o=obb(b.p)
@@ -138,7 +165,8 @@ def attrs(b,ground,parent=None):
     if rs=='flat' or b.rm=='felt' and False: b.rm='felt' if b.rm!='copper' else 'copper'
     if b.gart and rs=='gabled': b.rm='tile';rc=rc or (88,78,76)
     b.rc=rc or {'tile':r.choice([(190,98,66),(178,86,58),(200,110,74),(150,84,66)]),'slate':r.choice([(110,112,116),(128,126,124),(92,90,92)]),'copper':(130,170,150),'metalroof':(120,126,130),'felt':r.choice([(88,88,90),(104,102,100)]),'glassroof':(170,190,196)}[b.rm]
-    b.core=core
+    if berg: b.rm='tile';b.pitch=math.radians(38);b.rc=(170,92,68)
+    b.core=core;landmarks.override(b,parent)
 from surfaces import CORE as CORE_P
 # ---------- roofs as minimum of planes ----------
 def planes_for(p,rs,rise,pitch,axis=None):
@@ -151,8 +179,9 @@ def planes_for(p,rs,rise,pitch,axis=None):
     k=math.tan(pitch) if rise is None else rise/(W/2)
     def pl(d,half,kk): return(-d[0]*kk,-d[1]*kk,kk*(half+d@c))
     side=[pl(v,W/2,k),pl(-v,W/2,k)]
-    if rs in('gabled','gambrel','round','saltbox'): return side
-    if rs=='hipped': return side+[pl(u,L/2,k),pl(-u,L/2,k)]
+    cap=[(0,0,7.0)] if k*W/2>8 and rise is None else []
+    if rs in('gabled','gambrel','round','saltbox'): return side+cap
+    if rs=='hipped': return side+[pl(u,L/2,k),pl(-u,L/2,k)]+cap
     if rs=='half-hipped': s=1.6;return side+[pl(u,L/2+k*W*.28/s,s),pl(-u,L/2+k*W*.28/s,s)]
     if rs=='mansard':
         top=min(rise or 99,4.2);s=1.3;return [pl(d,h,s) for d,h in((v,W/2),(-v,W/2),(u,L/2),(-u,L/2))]+[(0,0,top)]
@@ -253,6 +282,7 @@ class Builder:
         return r
     def build(s,b,M,hero):
         """M: Mesh of the tile; hero: real openings, otherwise shader windows"""
+        if b.id in landmarks.CUSTOM: landmarks.CUSTOM[b.id](s,b,M,hero);return
         if b.parts and b.covered>.55:
             lo=b.p.difference(unary_union([k.p for k in b.parts]).buffer(.05))
             for k in b.parts: s.one(k,M,hero)
@@ -436,27 +466,25 @@ class Builder:
         cfg={ # bay, win w, win h, sill, type, frame, recess
          'timber':(1.9,.95,1.15,.75,PANED,(240,238,230),.05),'old':(2.15,1.0,1.45,.8,PANED,(244,242,236),.1),'b1900':(2.25,1.1,1.85,.8,DANNE,(244,243,238),.14),
          'func':(3.1,1.75,1.4,.85,SQUARE,(236,234,228),.12),'m70':(3.0,2.1,1.5,.85,SQUARE,(70,64,60),.12),'new':(2.7,1.5,2.05,.35,TALL,(44,46,50),.2),'gartner':(2.9,1.45,2.15,.25,TALL,(40,42,46),.2)}[st]
+        cfg=getattr(b,'cfg',None) or cfg;raad=getattr(b,'raad',False);plain=getattr(b,'plain',False)
         bay,ww,wh,sill,ty,fc,rec=cfg
-        if st in('old','timber'): fc=R.choice([(244,242,236),(244,242,236),(52,84,70),(120,48,42)]) if idx0(b) else fc
+        if st in('old','timber') and not plain: fc=rng(b.id+5).choice([(244,242,236),(244,242,236),(52,84,70),(120,48,42),(70,96,112)])
         if church:
             nb=max(1,int(L/4.2));gy=G+min(3.2,b.eave*.3);gh=min((E-gy)*.72,9)
             q(0,L,z0,G+.9,'granite',(176,170,160))
             x=0
             for k in range(nb if L>2.6 and b.eave>4 else 0):
                 c=L*(k+.5)/nb;w=min(1.7,L/nb*.45);q(x,c-w/2,G+.9,top);q(c-w/2,c+w/2,G+.9,gy);q(c-w/2,c+w/2,gy+gh,top);s.reveal(M,pt,mat,tuple(v*.92 for v in col),c-w/2,c+w/2,gy,gy+gh,.35);s.addwin(a+d*c-n*.33,gy,n,w,gh,GOTHIC,(210,205,196));x=c+w/2
-                # pointed arch corners
-                for sg in(-1,1):
-                    pts=[(c+sg*w/2,gy+gh-w*.95)]+[(c+sg*w/2*(1-math.sin(t*math.pi/2)**1.3),gy+gh-w*.95*(1-t)) for t in(.25,.5,.75,1)]+[(c+sg*w/2,gy+gh)]
-                    v,f=tri(Polygon(pts).buffer(0)) if Polygon(pts).is_valid else ([],[])
-                    if len(f): M.add(mat,np.array([pt(*w2) for w2 in v]),f,v,col)
+                s.arch(M,pt,mat,col,c,w,gy+gh)
                 if k<nb and nb>1: M.box('brick',a+d*(L*k/nb)+n*.35,d,n,.75,.9,z0,G+b.eave*.72,tuple(v*.97 for v in col));
             q(x,L,G+.9,top)
             M.box(mat,a+d*L/2+n*.08,d,n,L,.3,E-.5,E-.05,tuple(v*.95 for v in col));return
         nb=max(1,round(L/bay)) if L>1.5 else 0
         if L<1.5: q(0,L,z0,top);return
         shops=[(t,x) for pp,t in s.shopof.get(id(getattr(b,'parent',b)),[]) for x in [(np.array(pp)-a)@d] if -2<x<L+2]
+        if plain or raad: shops=[]
         # which shops belong to this wall: nearest front edge
-        shop=front and bool(shops) and e['st']<12 and st!='gartner' or front and b.core and b.L>=2 and e['st']<8 and st in('b1900','m70','new','func','old') and R.random()<.55 and L>4 and st!='timber'
+        shop=front and bool(shops) and e['st']<12 and st!='gartner' or front and b.core and b.L>=2 and e['st']<8 and st in('b1900','m70','new','func') and not plain and not raad and R.random()<.55 and L>4 and st!='timber'
         if st=='gartner': shop=b.sid in(116964,349630) and front and L>20 and bool(shops or b.sid==116964)
         cs=[L*(k+.5)/nb for k in range(nb)];doorbay=nb//2 if nb<8 else None
         doors=set() if not front and not(st=='gartner') else {nb//2} if nb<9 else {k for k in range(nb) if k%6==3}
@@ -481,6 +509,10 @@ class Builder:
                 w=min(w,maxw,L-.3);h=min(h,f1-f0-sy-.2)
                 if h<.5: continue
                 x0,x1,y0,y1=c-w/2,c+w/2,f0+sy,f0+sy+h
+                if raad and t==GOTHIC: s.arch(M,pt,mat,col,c,w,y1)
+                if st=='old' and mat=='plaster' and t in(PANED,DOOR) and not plain:
+                    sc=(238,235,226) if sum(col)<600 else (212,206,192)
+                    for u0,u1,v0,v1 in((x0-.11,x0,y0,y1+.11),(x1,x1+.11,y0,y1+.11),(x0,x1,y1,y1+.11)): M.box('plaster',a+d*(u0+u1)/2+n*.012,d,n,u1-u0,.03,v0,v1,sc)
                 q(x,x0,f0,f1);q(x0,x1,f0,y0);q(x0,x1,y1,f1);s.reveal(M,pt,mat,tuple(v*.9 for v in col) if mat!='plaster' else tuple(min(255,v*1.03) for v in col),x0,x1,y0,y1,rc)
                 s.addwin(a+d*c-n*(rc-.02),y0,n,w,h,t,fcol,b.id);x=x1
                 if t not in(DOOR,GDOOR,SHOP):
@@ -499,6 +531,16 @@ class Builder:
                 if st in('new','m70') and fl>0 and b.t.get('building') in('apartments','residential') and not shop and L>10 and k%3==1 and not front: s.balcony(M,a,d,n,c,f0+.05,2.6,1.3,b)
             q(x,L,f0,f1);y=f1
         if top>E: q(0,L,E,top)
+        if raad: # light stone bands, corbel frieze and battlements
+            for z in np.arange(G+1.0,E-.8,1.15):
+                x=0
+                for c in cs+[None]:
+                    x1=L if c is None else c-ww/2-.06
+                    if x1-x>.1: M.quad('granite',pt(x,z,.012),pt(x1,z,.012),pt(x1,z+.13,.012),pt(x,z+.13,.012),(222,206,172))
+                    x=0 if c is None else c+ww/2+.06
+            for k in range(int(L/.62)): M.box('brick',a+d*(.31+k*.62)+n*.09,d,n,.26,.2,E-.62,E-.22,tuple(v*.92 for v in col))
+            M.box('granite',a+d*L/2+n*.1,d,n,L,.24,E-.22,E-.04,(222,206,172))
+            for k in range(int(L/1.5)): M.box('brick',a+d*(.75+k*1.5)-n*.14,d,n,.8,.3,top,top+.8,col);M.box('granite',a+d*(.75+k*1.5)-n*.14,d,n,.9,.4,top+.8,top+.9,(222,206,172))
         # plinth, cornice, bands, downpipes
         if st in('old','b1900','func','timber') and not shop: 
             x=0
@@ -527,13 +569,19 @@ class Builder:
             for t,x in shops[:6]:
                 x=min(max(x,1.6),L-1.6) if L>3.4 else L/2
                 if any(abs(x-u)<3 for u in used): continue
-                used.append(x);w=min(4.2,L-.5,.6+len(t['name'])*.26);s.signs.append([*(a+d*x+n*.13),yb+.03,*n,w,.44,t['name'],1 if sum(bc)<400 else 0]);t['_used']=1
+                used.append(x);
+                if st in('old','timber','b1900') and b.core: q0=a+d*min(x+1.9,L-.3);M.box('metal',q0+n*.45,n,d,.9,.03,yb+1.0,yb+1.03,(30,30,32));M.box('metal',q0+n*.6,n,d,.58,.05,yb+.42,yb+.97,bc)
+                w=min(4.2,L-.5,.6+len(t['name'])*.26);s.signs.append([*(a+d*x+n*.13),yb+.03,*n,w,.44,t['name'],1 if sum(bc)<400 else 0]);t['_used']=1
             if R.random()<.45 and st!='new':
                 ac=R.choice([(170,40,40),(40,80,60),(230,226,214),(36,60,100),(70,70,72)])
                 for c in cs[::1]:
                     w=L/nb*.94
                     if cs.index(c) in doors: continue
                     M.quad('fabric',pt(c-w/2,yb-.45,1.15),pt(c+w/2,yb-.45,1.15),pt(c+w/2,yb,.12),pt(c-w/2,yb,.12),ac);M.quad('fabric',pt(c+w/2,yb-.45,1.15),pt(c-w/2,yb-.45,1.15),pt(c-w/2,yb,.12),pt(c+w/2,yb,.12),tuple(v*.6 for v in ac));M.quad('fabric',pt(c-w/2,yb-.68,1.16),pt(c+w/2,yb-.68,1.16),pt(c+w/2,yb-.45,1.15),pt(c-w/2,yb-.45,1.15),ac)
+    def arch(s,M,pt,mat,col,c,w,y1):
+        for sg in(-1,1):
+            k=w*.866;P=Polygon([(c+sg*w/2,y1-k)]+[(c+sg*(-w/2+math.sqrt(max(w*w-(k*t)**2,0))),y1-k+k*t) for t in(.2,.4,.6,.8,1)]+[(c+sg*w/2,y1)])
+            if P.is_valid: v,f=tri(P);M.add(mat,np.array([pt(*q) for q in v]),f,v,col)
     def reveal(s,M,pt,mat,col,x0,x1,y0,y1,r):
         M.quad(mat,pt(x0,y0),pt(x0,y0,-r),pt(x0,y1,-r),pt(x0,y1),col);M.quad(mat,pt(x1,y0,-r),pt(x1,y0),pt(x1,y1),pt(x1,y1,-r),col)
         M.quad(mat,pt(x0,y1,-r),pt(x1,y1,-r),pt(x1,y1),pt(x0,y1),tuple(v*.8 for v in col));M.quad(mat,pt(x0,y0),pt(x1,y0),pt(x1,y0,-r),pt(x0,y0,-r),col)

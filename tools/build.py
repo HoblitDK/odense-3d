@@ -1,5 +1,5 @@
 """Full build: python tools/build.py  ->  web/data"""
-import sys,os,time,json,collections,pickle,concurrent.futures as cf,traceback
+import sys,os,gzip,time,json,collections,pickle,concurrent.futures as cf,traceback
 import numpy as np
 from common import *
 import surfaces,buildings,props
@@ -40,13 +40,11 @@ def main():
     ex=cf.ProcessPoolExecutor(n);fut=[ex.submit(work,([k],route)) for k in keys]
     gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground')
     P=props.Props(osm,g,bd);P.run(gt);log('props '+str({k:len(v) for k,v in P.I.items()}))
-    if os.path.exists(os.path.join(ROOT,'tools','landmarks.py')):
-        import landmarks;landmarks.build(gt,g,bd,P)
     wins={};signs=[];tiles={};errs=0;size=0;trs=[0,0,0,0]
     for f in fut:
         for k,(H,F,G,w,s,e) in f.result().items():
             for i,tb in e[:2]: print('ERR',i,tb[-400:])
-            errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glb';write_glb(f'{OUT}/tiles/{fn}',grp);size+=os.path.getsize(f'{OUT}/tiles/{fn}')
+            errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp);size+=os.path.getsize(f'{OUT}/tiles/{fn}')
             for q,m in enumerate(grp.values()): trs[q]+=sum(len(v[1]) for v in m.values())
             wins[k]=w;signs+=s;tiles[f'{k[0]}_{k[1]}']={'hero':bool(H)}
     log(f'tiles {size/1e6:.1f} MB, errors {errs}, tris ground/hero/far/base {trs}')
@@ -54,10 +52,10 @@ def main():
     for k in tiles:
         i,j=map(int,k.split('_'));w=wins[i,j];tiles[k]['w']=[off,len(w)];off+=len(w)
         for q in w: A.append((q[0],q[2],-q[1],q[3],-q[4],q[5],q[6],q[7],q[8]/255,q[9]/255,q[10]/255,q[11]))
-    np.array(A,np.float32).tofile(OUT+'/windows.bin');log(f'windows {len(A)}')
+    open(OUT+'/windows.glz','wb').write(gzip.compress(np.array(A,np.float32).tobytes(),7,mtime=0));log(f'windows {len(A)}')
     write_glb(OUT+'/windows.glb',{k:m.merged() for k,m in protos().items()},quant=False)
     # height grid, 2 m, cm
-    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);np.round(hz*100).astype(np.int16).tofile(OUT+'/height.bin')
+    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hq=np.round(hz*100).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
     # class map 0.5 m
     from PIL import Image,ImageDraw
     S=2;W_,H_=(X1-X0)*S,(N1-N0)*S;im=Image.new('L',(W_,H_),0);d=ImageDraw.Draw(im);CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0}

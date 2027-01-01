@@ -86,4 +86,7 @@ def write_glb(path,groups,colors=None,quant=True):
     g={'asset':{'version':'2.0','generator':'odense-3d'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':meshes,'materials':mats,'accessors':acc,'bufferViews':views,'buffers':[{'byteLength':off}]}
     if quant: g['extensionsUsed']=g['extensionsRequired']=['KHR_mesh_quantization']
     j=json.dumps(g,separators=(',',':')).encode();j+=b' '*(-len(j)%4);b=b''.join(bufs)
-    with open(path,'wb') as f: f.write(struct.pack('<III',0x46546C67,2,28+len(j)+len(b)));f.write(struct.pack('<II',len(j),0x4E4F534A)+j);f.write(struct.pack('<II',len(b),0x004E4942)+b)
+    import gzip,io
+    f=io.BytesIO()
+    if 1: f.write(struct.pack('<III',0x46546C67,2,28+len(j)+len(b)));f.write(struct.pack('<II',len(j),0x4E4F534A)+j);f.write(struct.pack('<II',len(b),0x004E4942)+b)
+    d=f.getvalue();open(path,'wb').write(gzip.compress(d,7,mtime=0) if path.endswith('.glz') else d)

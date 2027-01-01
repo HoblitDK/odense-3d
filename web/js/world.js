@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {M,U,tex,patchMat} from './materials.js';
 import * as Md from './models.js';
+export const gz=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 export class World{
   constructor(scene){this.s=scene;this.tiles=new Map();this.chunks=[];this.lamps=[];this.tmp=new THREE.Object3D()}
   async meta(){const g=async(u,t)=>{const r=await fetch('data/'+u);if(!r.ok)throw Error(u+' '+r.status);return r[t]()};
-    const [w,h,win,cl]=await Promise.all([g('world.json','json'),g('height.bin','arrayBuffer'),g('windows.bin','arrayBuffer'),new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=b;i.src='data/class.png'})]);
+    const [w,h,win,cl]=await Promise.all([g('world.json','json'),gz('data/height.glz'),gz('data/windows.glz'),new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=b;i.src='data/class.png'})]);
     this.w=w;[this.x0,this.x1,this.n0,this.n1]=w.extent;this.hm=new Int16Array(h);this.hw=(this.x1-this.x0)/2+1;this.hh=(this.n1-this.n0)/2+1;this.win=new Float32Array(win);
     const c=document.createElement('canvas');c.width=cl.width;c.height=cl.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(cl,0,0);const d=x.getImageData(0,0,c.width,c.height).data;this.cw=c.width;this.ch=c.height;this.cls=new Uint8Array(c.width*c.height);for(let i=0;i<this.cls.length;i++)this.cls[i]=d[i*4];
     this.pg=await new GLTFLoader().loadAsync('data/windows.glb').then(g=>{const o={};g.scene.traverse(m=>{if(m.isMesh){let n=m.name.replace(/_\d+$/,'');if(!/^w\d/.test(n))n=m.parent.name;(o[n]??={})[m.material.name]=m.geometry}});return o})}
@@ -15,7 +16,7 @@ export class World{
   lift(c){return c==1?0:c==3?.07:.1}
   gy(x,z){let l=0;for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])l+=this.lift(this.c(x+a,z+b));return this.ht(x,z)+l/4}
   async loadTile(k){if(this.tiles.has(k))return;const t={k,g:new THREE.Group()};this.tiles.set(k,t);const[i,j]=k.split('_').map(Number),T=this.w.tile;t.box=[this.x0+i*T,-(this.n0+(j+1)*T),this.x0+(i+1)*T,-(this.n0+j*T)];
-    const g=await new GLTFLoader().loadAsync(`data/tiles/${k}.glb`);const nodes=[...g.scene.children];
+    const g=await new GLTFLoader().parseAsync(await gz(`data/tiles/${k}.glz`),'');const nodes=[...g.scene.children];
     for(const n of nodes){const kind=n.name.split('_')[0];n.traverse(m=>{if(m.isMesh){const mn=m.material.name;m.material=M[mn]||M.concrete;if(!M[mn])console.warn('material',mn);const gr=kind=='ground';m.receiveShadow=true;m.castShadow=!gr||mn=='hedge'||mn=='metal'||mn=='brick'||mn=='concrete';if(mn=='water'||mn=='paint'||mn=='railglass')m.castShadow=false;m.matrixAutoUpdate=false;m.updateMatrix()}});t[kind]=n;t.g.add(n)}
     const[o,n]=this.w.tiles[k].w;if(n)this.windows(t,o,n);this.s.add(t.g);t.g.updateMatrixWorld(true);this.lod(t);return t}
   windows(t,o,n){const S=12,w=this.win,by={},q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),p=new THREE.Vector3(),sc=new THREE.Vector3(),m=new THREE.Matrix4(),G=new THREE.Group();let ng=0;for(let i=o;i<o+n;i++){const ty=w[i*S+7];(by[ty]??=[]).push(i);if(ty!=9)ng++}

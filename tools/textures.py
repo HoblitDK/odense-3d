@@ -18,7 +18,7 @@ def noise(n,f,seed=0):
     o-=o.min();return o/o.max()
 def pair(name,src,n=1024,keep=.35,mean=.82,raw=False):
     c=get(src,'Color',n);save(c if raw else neutral(c,keep,mean),name);save(get(src,'NormalGL',n),name+'_n',88)
-pair('brick','Bricks059',keep=.55,mean=.86);pair('plaster','Plaster001',512,.5,.95);pair('asphalt','Asphalt031',keep=.3,mean=.40);pair('cobble','PavingStones070',raw=True);pair('setts','PavingStones046',raw=True)
+pair('brick','Bricks059',keep=.12,mean=.92);pair('plaster','Plaster001',512,.5,.95);pair('asphalt','Asphalt031',keep=.3,mean=.40);pair('cobble','PavingStones070',raw=True);pair('setts','PavingStones046',raw=True)
 pair('grass','Grass004',raw=True);pair('gravel','Gravel022',raw=True);pair('concrete','Concrete034',512,.5,.9);pair('wood','Wood051',512,.2,.8);pair('bark','Bark012',512,.6,.45)
 # pantiles (vingetegl): 0.2 m wide waves, 0.33 m courses; texture covers 1.6 x 1.98 m
 n=1024;y,x=np.mgrid[0:n,0:n]/n;cx,cy=8,6;u=(x*cx)%1;v=(y*cy)%1;wave=np.where(u<.68,np.sin(u/.68*np.pi)*-.5,np.sin((u-.68)/.32*np.pi)*.9);h=wave*.5+(1-v)*-.35

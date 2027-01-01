@@ -4,9 +4,11 @@ import {World} from './world.js';
 import {Bike,Pilot,Riders} from './bike.js';
 import {Life} from './life.js';
 import {Audio} from './audio.js';
+import {Post} from './post.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),T0=performance.now();
-const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+R.info.autoReset=false;const post=new Post(R);post.on=!Q.has('nopost');
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(66,1,.06,4200);S.fog=new THREE.FogExp2(0xbfd0dc,.00085);S.add(cam);
 let pr=Math.min(devicePixelRatio||1,Q.get('pr')||1.75);const fit=()=>{R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?80:66;cam.updateProjectionMatrix()};addEventListener('resize',fit);fit();
 // ---------- sky and light ----------
@@ -82,17 +84,18 @@ function tick(dt){U.time.value+=dt;fr++;sim(dt);life?.update(dt,bike,dens);rider
   {const c=Math.cos(bike.a+bike.st),s=Math.sin(bike.a+bike.st);head.position.set(bike.x+c*.7,bike.y+.9,bike.z-s*.7);head.target.position.set(bike.x+c*9,bike.y-.3,bike.z-s*9)}
   if(fr%3==0){drawMap();$('#kmh').textContent=Math.round(Math.abs(bike.v)*3.6)}
   if(fr%6==0&&life&&snd.c){let T=99,C=99,tv=0;for(const r of life.tr)for(const u of r.u){const d=Math.hypot(u.x-bike.x,u.z-bike.z);if(d<T){T=d;tv=Math.min(1,r.v/8)}}for(const c of life.cars)if(c.on)C=Math.min(C,Math.hypot(c.x-bike.x,c.z-bike.z));snd.update(dt*6,bike,{cls:W.c(bike.x,bike.z),wet:U.wet.value,rain:E.rain,night:U.night.value,tram:T,car:C,tv})}
-  R.render(S,cam)}
+  draw()}
+const draw=()=>{R.info.reset();post.render(S,cam,{night:U.night.value,time:U.time.value})};
 let dens=+(Q.get('people')||1);
 async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('Bygger byen',.2);bike=new Bike(W);const st=Q.get('at')||'b';toStart(PL[st]?st:'b');
   const ks=Object.keys(W.w.tiles),dist=(k,p)=>{const[i,j]=k.split('_').map(Number);return Math.hypot(W.x0+(i+.5)*128-p[0],-(W.n0+(j+.5)*128)-p[1])};const s1=[bike.x,bike.z],s2=st=='b'?PL.a.p:PL.b.p,near=ks.filter(k=>dist(k,s1)<330).sort((a,b)=>dist(a,s1)-dist(b,s1)),rest=ks.filter(k=>!near.includes(k)).sort((a,b)=>Math.min(dist(a,s2),dist(a,s1)*1.2)-Math.min(dist(b,s2),dist(b,s1)*1.2));
   let n=0;const pool=async(L,c,cb)=>{let i=0;await Promise.all([...Array(c)].map(async()=>{while(i<L.length){const k=L[i++];await W.loadTile(k).catch(e=>console.error(k,e));cb?.()}}))};
   W.props();stat('Planter træer',.3);await pool(near,6,()=>stat('Bygger gader og huse',.3+.55*(++n/near.length)));
-  riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);minimap();light(true);W.update(bike.x,bike.z);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);R.compile(S,cam);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
+  riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);minimap();light(true);W.update(bike.x,bike.z);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
   await pool(rest,3);window.T_ALL=(performance.now()-T0)/1000;if(Q.has('shot'))go()}catch(e){console.error(e);stat('Kunne ikke starte: '+e.message,0)}}
 function go(k){if(k)toStart(k);$('#start').classList.add('off');$('#hud').hidden=false;ready=true;if(!Q.has('shot')){snd.start();setTimeout(()=>$('#start').remove(),700)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-window.G={S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:R.info.render.calls,tris:R.info.render.triangles,geo:R.info.memory.geometries,pr}),
+window.G={post,S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:post.calls,tris:post.tris,geo:R.info.memory.geometries,pr}),
  view(x,y,z,tx,ty,tz){ // fixed camera for screenshots
-  U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.update(x,z);const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);R.render(S,cam)}};
+  U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.update(x,z);const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);draw()}};
 boot();
