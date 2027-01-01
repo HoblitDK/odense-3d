@@ -79,7 +79,7 @@ export function car(t){ // 0 hatch, 1 estate, 2 van: one smooth skin over statio
     for(const x of[xc-.42,P.B,...(P.van?[]:[P.C+.06])])det.push(box(.009,P.belt[0]-.42,.006,x,(P.belt[0]+.34)/2,z*(W*.995),0x1a1c1e));for(const x of[P.B+.17,...(P.van?[]:[P.C+.24])])det.push(box(.17,.028,.03,x,P.belt[0]-.1,z*(W+.004),0x2a2d2f));det.push(box(P.wx[0]-P.wx[1]-2*P.r-.1,.07,.03,(P.wx[0]+P.wx[1])/2,.24,z*(W*.975),0x16181a))}
   det.push(box(.03,.15,W*1.1,h-.005,.4,0,0x101214),box(.03,.055,W*.8,h-.02,P.van?.72:.62,0,0x14171a),box(.02,.11,.52,h+.012,P.van?.55:.5,0,0xf4f4ee),box(.02,.11,.52,-h-.006,P.van?.5:.62,0,0xf4f4ee),box(.03,.16,W*1.5,-h+.0,.3,0,0x15181a),box(.25,.02,W*1.5,-h+.12,.2,0,0x111111));
   const wl=P.r;for(const x of P.wx)for(const z of[-1,1]){const zz=z*(W-.1);det.push(col(new THREE.TorusGeometry(wl-.055,.062,8,24).scale(1,1,1.7).translate(x,wl,zz),0x141516),cyl(wl*.8,wl*.8,.03,0,0,0,0x202325,18).rotateX(Math.PI/2).translate(x,wl,zz+z*.02),col(new THREE.TorusGeometry(wl*.66,.014,5,20).translate(x,wl,zz+z*.075),0xb4b8ba),ell(.035,.035,.02,x,wl,zz+z*.075,0xb4b8ba,8));for(let k=0;k<7;k++){const a=k/7*6.283+.3;det.push(rod([x+Math.cos(a)*.03,wl+Math.sin(a)*.03,zz+z*.07],[x+Math.cos(a)*wl*.66,wl+Math.sin(a)*wl*.66,zz+z*.066],.019,0xaab0b3,4))}
-    det.push(cyl(wl+.05,wl+.05,.34,0,0,0,0x0a0b0c,16).rotateX(Math.PI/2).translate(x,wl+.01,z*(W-.27)))}
+    det.push(cyl(wl+.085,wl+.085,.3,0,0,0,0x0a0b0c,16).rotateX(Math.PI/2).translate(x,wl+.01,z*(W-.27)))}
   return{body:merge(body),det:merge(det)}}
 // ---------- long vehicles ----------
 export function vehicle(len,H,W,cMain,cBand,tram){const b=[],g=[];const h=len/2;
