@@ -52,16 +52,22 @@ def classmap(g,bd,solid=(),lines=()):
     for b in bd.bs:
         if b.id in landmarks.OPEN or b.id in landmarks.SKIPB: continue
         if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
-    # the pixel grid makes walls up to 0.5 m thicker: reopen real gaps beside and between houses where a path runs, keeping 0.25 m from the drawn wall
+    # the pixel grid makes walls up to 0.5 m thicker: reopen real gaps beside and between houses where a path runs, right up to the drawn wall
     a=np.array(im);B=[b.p for b in bd.bs];T=STRtree(B);im.paste(0,(0,0,W_,H_))
     for l in [w['l'] for w in g.ways if w['h'] not in SKIP]+list(lines):
         for q in polys(l.buffer(.8)):
             i=T.query(q.buffer(.5),predicate='intersects')
-            if len(i): draw(q.difference(unary_union([B[k] for k in i]).buffer(.25)),1)
+            if len(i): draw(q.difference(unary_union([B[k] for k in i])),1)
     a[(np.array(im)==1)&(a==9)]=4;im=Image.fromarray(a);d=ImageDraw.Draw(im)
     for l in bd.passages: draw(l.buffer(1.7),4)
+    a=np.array(im);a[a==8]=4
     for p in solid: draw(p,12)
-    return Image.fromarray(np.array(im)|lift)
+    # hedges, fences and posts right beside a mapped path leave it open: the map's lines are less exact than a path is wide
+    b=np.array(im);im.paste(0,(0,0,W_,H_))
+    for w in g.ways:
+        if w['h'] not in SKIP: draw((w['l'] if g.water.distance(w['l'])>1 else w['l'].difference(g.water)).buffer(.75),1)
+    k=(np.array(im)==1)&((b==12)|(b==8));b[k]=a[k]
+    return Image.fromarray(b|lift)
 NB=[(a,b,(a*a+b*b)**.5/S) for a in(-1,0,1) for b in(-1,0,1) if a or b]
 class Clear:
     def __init__(s,cm): s.d=distance_transform_edt(~np.isin(np.asarray(cm)&15,(8,9,12)))/S
@@ -109,6 +115,13 @@ def lines(g,bd,cm):
     """ridden ways with their lines moved clear of obstacles. Returns ways (nd, c) and a log"""
     K=Clear(cm);use=collections.Counter(n for w in g.ways if w['h'] not in SKIP for n in set(w['nd']));mv={};out=[];log=[];new=0;nsh=0
     inb=lambda p:inside(p[0],p[1],3)
+    for w in g.ways: # a kink of less than 1.5 m that turns back is a drawing slip in the map: nobody can ride it
+        c=[tuple(q) for q in w['l'].coords];nd=list(w['nd']);k=1
+        while len(c)>2 and k<len(c)-1:
+            u,v=np.subtract(c[k],c[k-1]),np.subtract(c[k+1],c[k]);a,b=math.hypot(*u[:2]),math.hypot(*v[:2])
+            if use[nd[k]]==1 and min(a,b)<1.5 and u[:2]@v[:2]<-.3*a*b: del c[k],nd[k]
+            else: k+=1
+        if len(c)<len(w['nd']): w['l']=LineString(c);w['nd']=nd
     for w in g.ways:
         if w['h'] in SKIP: continue
         for k,(n,c) in enumerate(zip(w['nd'],w['l'].coords)):

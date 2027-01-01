@@ -45,7 +45,7 @@ def main():
     while 0<k<len(rt)-1: # a stop at the end of a side street gives a U-turn on the spot: skip that spur
         if rt[k-1]==rt[k+1]: del rt[k:k+2];k=max(1,k-1)
         else: k+=1
-    route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
+    route=[pts[i] for i in rt] if len(rt)>1 else [pts[rt[0]]]*2;log(f'route {LineString(route).length:.0f} m')
     keys=list(KEYS);cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
     ex=cf.ProcessPoolExecutor(n);RL=[(w['l'],list(w['l'].coords)) for w in g.ride];tb=lambda k:box(X0+k[0]*TILE-60,N0+k[1]*TILE-60,X0+(k[0]+1)*TILE+60,N0+(k[1]+1)*TILE+60);fut=[ex.submit(work,([k],route,[c for l,c in RL if l.intersects(tb(k))])) for k in keys]
     gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground');gl=lod.ground(g,keys);log('coarse ground')
