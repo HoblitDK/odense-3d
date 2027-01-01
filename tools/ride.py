@@ -2,6 +2,7 @@
 import heapq,collections,numpy as np,shapely
 from common import *
 from surfaces import W,DRIVE,width,SURF
+from landmarks import CUSTOM
 from scipy.ndimage import distance_transform_edt
 S=2;W_,H_=(X1-X0)*S,(N1-N0)*S
 CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0}
@@ -133,3 +134,75 @@ def lines(g,bd,cm):
             if len(N)>1: out.append({**w,'nd':N,'l':LineString(Q)})
     log.append(f'riding lines: {sum(1 for w in g.ways if w["h"] not in SKIP)} ways, {sum(1 for w in g.ways if w["h"] not in SKIP for n,c in zip(w["nd"],w["l"].coords) if n in mv and math.dist(mv[n],c)>.05)} nodes moved, {nsh} stretches moved')
     return out,log
+# ---------- openings in the finished building meshes ----------
+def _split(poly,pl):
+    """cut a convex polygon (rows of attributes, first three x,n,h) by plane a*x+b*n+c*h<=d. Returns (inside, outside)"""
+    s=poly[:,:3]@pl[:3]-pl[3]
+    if (s<=1e-6).all(): return poly,None
+    if (s>=-1e-6).all(): return None,poly
+    I,O=[],[];n=len(poly)
+    for k in range(n):
+        a,b,sa,sb=poly[k],poly[(k+1)%n],s[k],s[(k+1)%n]
+        if sa<=0: I.append(a)
+        if sa>=0: O.append(a)
+        if sa*sb<0: m=a+(b-a)*(sa/(sa-sb));I.append(m);O.append(m)
+    return (np.array(I) if len(I)>2 else None),(np.array(O) if len(O)>2 else None)
+def gate(b,M,win,passages):
+    """cut every gateway through building b out of its mesh and line it with walls and a ceiling. Returns the windows that are left"""
+    ls=[l for l in passages if l.distance(b.p)<1.5]
+    if not ls or b.minh>2.4: return win
+    R=unary_union([l.buffer(1.62,cap_style='flat',join_style='mitre') for l in ls]);ins=R.intersection(b.p);xy=shapely.get_coordinates(ins)
+    if not len(xy): return win
+    z=dtm(xy[:,0],xy[:,1]);top=max(b.z+min(3.3,b.eave-.5),float(z.max())+2.15);pr=[]
+    for l in ls:
+        c=np.array(l.coords)
+        for k,(p,q) in enumerate(zip(c,c[1:])):
+            L=np.linalg.norm(q-p)
+            if L<.05: continue
+            d=(q-p)/L;n=np.array([-d[1],d[0]]);e0,e1=(.9 if k==0 else .3),(.9 if k==len(c)-2 else .3)
+            pr.append((LineString([p-d*e0,q+d*e1]).buffer(1.62,cap_style='flat').bounds,np.array([(*n,0,n@p+1.6),(*-n,0,-(n@p)+1.6),(*d,0,d@q+e1),(*-d,0,-(d@p)+e0),(0,0,1,top)])))
+    for mat in list(M.m):
+        o=[]
+        for ch in M.m[mat]:
+            P,F,N,uv,col,u1=ch;a,c=P.min(0),P.max(0);hit=[q for bb,q in pr if a[2]<top and a[0]<bb[2] and c[0]>bb[0] and a[1]<bb[3] and c[1]>bb[1]]
+            if not hit: o.append(ch);continue
+            A=np.c_[P,N,uv,col,u1].astype(float);T=[A[f] for f in F];ch2=False
+            for q in hit:
+                nt=[]
+                for t in T:
+                    inn=t;out=[]
+                    for pl in q:
+                        inn,x=_split(inn,pl)
+                        if x is not None: out.append(x)
+                        if inn is None: break
+                    if inn is None: nt.append(t)
+                    else: nt+=out;ch2=True
+                T=nt
+            if not ch2: o.append(ch);continue
+            V=[];G=[];n=0
+            for t in T: V.append(t);G+=[(n,n+k,n+k+1) for k in range(1,len(t)-1)];n+=len(t)
+            if G: V=np.concatenate(V);o.append((V[:,:3],np.array(G),V[:,3:6],V[:,6:8].astype(np.float32),V[:,8:11],V[:,11:13].astype(np.float32)))
+        if o: M.m[mat]=o
+        else: del M.m[mat]
+    wm,col=('wood',(150,106,72)) if b.id in CUSTOM else (b.wm,tuple(v*.86 for v in b.wc));e=b.p.boundary.buffer(.06)
+    for r in polys(ins) if ins.area>1.5 else []:
+        for ring in [r.exterior]+list(r.interiors):
+            for s in [ring.difference(e)]:
+                for s in ([s] if s.geom_type=='LineString' else getattr(s,'geoms',[])):
+                    c=np.array(s.coords)
+                    for p,q in zip(c,c[1:]):
+                        L=np.linalg.norm(q-p)
+                        if L<.03: continue
+                        m=(p+q)/2;d=(q-p)/L
+                        if not r.contains(Point(m[0]+d[1]*.04,m[1]-d[0]*.04)): p,q=q,p
+                        z0=float(dtm(*m))-.35;M.quad(wm,(*p,z0),(*q,z0),(*q,top),(*p,top),col,[(0,z0),(L,z0),(L,top),(0,top)])
+        M.flat('plaster',r,top,(196,190,180),True)
+    return [w for w in win if w[2]>top-.3 or R.distance(Point(w[0],w[1]))>w[5]/2-.12]
+def terraces(b,M,rides):
+    """leave out balcony rails and slabs at ground level where a path runs through them"""
+    u=unary_union([l.buffer(.6) for l in rides]) if len(rides) else None
+    if u is None or not u.intersects(b.p.buffer(2.5)): return
+    shapely.prepare(u)
+    for mat in('railglass','metal','concrete'):
+        if mat in M.m: M.m[mat]=[c for c in M.m[mat] if not((lambda a,d:d[2]-a[2]<1.3 and a[2]<dtm(a[0],a[1])+2.1 and u.intersects(box(a[0]-.01,a[1]-.01,d[0]+.01,d[1]+.01)))(c[0].min(0),c[0].max(0)))]
+        if mat in M.m and not M.m[mat]: del M.m[mat]

@@ -96,7 +96,9 @@ async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('
   await pool(rest,3);window.T_ALL=(performance.now()-T0)/1000;if(Q.has('shot'))go()}catch(e){console.error(e);stat('Kunne ikke starte: '+e.message,0)}}
 function go(k){if(k)toStart(k);$('#start').classList.add('off');$('#hud').hidden=false;ready=true;if(!Q.has('shot')){snd.start();setTimeout(()=>$('#start').remove(),700)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-window.G={post,S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:post.calls,tris:post.tris,geo:R.info.memory.geometries,pr}),
+// draw calls and triangles of the main view and of the shadow pass apart
+function count(){const g=R.getContext(),I=R.info.render,n=s=>{sun.castShadow=s;post.reset=1;R.info.reset();R.setRenderTarget(post.rt||null);R.render(S,cam);const r=[I.calls,I.triangles];R.setRenderTarget(null);return r};n(true);const a=n(true),b=n(false);sun.castShadow=true;n(true);return{main:b,shadow:[a[0]-b[0],a[1]-b[1]],all:a}}
+window.G={count,M,post,S,Bike,Pilot,routePts,cam,R,W,E,U,get bike(){return bike},get life(){return life},act,light,tick,toStart,go,THREE,set mode(v){mode=v;cs=null},set freeze(v){frz=v},info:()=>({fps:Math.round(fps),calls:post.calls,tris:post.tris,geo:R.info.memory.geometries,pr}),
  view(x,y,z,tx,ty,tz){ // fixed camera for screenshots
   U.time.value+=.1;sky.position.set(x,y,z);cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);W.update(x,z);{const l=Math.hypot(tx-x,tz-z)||1;W.grass(x,z,(tx-x)/l,(tz-z)/l)}const b={...bike};bike.x=x;bike.z=z;bike.a=Math.atan2(-(tz-z),tx-x);bike.y=W.ht(x,z);const m=mode;mode=1;const l=look;look=[0,0];shadow();look=l;mode=m;Object.assign(bike,b);draw()}};
 boot();

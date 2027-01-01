@@ -18,9 +18,9 @@ _s=None
 def work(args):
     """build all buildings in some tiles; returns merged meshes"""
     global _s
-    keys,route=args
+    keys,route,rides=args
     if _s is None: _s=setup()
-    osm,g,bd=_s;rt=LineString(route).buffer(26);out={}
+    osm,g,bd=_s;rt=LineString(route).buffer(26);out={};rides=[LineString(c) for c in rides];rt_=STRtree(rides)
     bak=os.path.join(ROOT,'web','data','tiles')
     for k in keys:
         H,F,G=Mesh(),Mesh(),Mesh();bd.win=[];bd.signs=[];errs=[]
@@ -28,7 +28,8 @@ def work(args):
             if tkey(b.c)!=k: continue
             hero=b.hero or getattr(b,'gate',False) or b.p.intersects(rt)
             try:
-                if hero: bd.build(b,H,True)
+                if hero:
+                    w0=bd.win;bd.win=[];Q=Mesh();bd.build(b,Q,True);gp=[l for l in bd.passages if l.distance(b.p)<1.5];bd.win=w0+(ride.gate(b,Q,bd.win,gp) if gp else bd.win);ride.terraces(b,Q,[rides[i] for i in rt_.query(b.p.buffer(2.5),predicate='intersects')]);H.extend(Q)
                 w,s=bd.win,bd.signs;bd.win,bd.signs=[],[];bd.build(b,F if hero else G,False);bd.win,bd.signs=w,s
             except Exception: errs.append((b.id,traceback.format_exc()))
         # far copies: split into buildings that have a hero twin and those that do not
@@ -47,7 +48,7 @@ def main():
         else: k+=1
     route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
     keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
-    ex=cf.ProcessPoolExecutor(n);fut=[ex.submit(work,([k],route)) for k in keys]
+    ex=cf.ProcessPoolExecutor(n);RL=[(w['l'],list(w['l'].coords)) for w in g.ride];tb=lambda k:box(X0+k[0]*TILE-60,N0+k[1]*TILE-60,X0+(k[0]+1)*TILE+60,N0+(k[1]+1)*TILE+60);fut=[ex.submit(work,([k],route,[c for l,c in RL if l.intersects(tb(k))])) for k in keys]
     gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground')
     P=props.Props(osm,g,bd);P.run(gt);log('props '+str({k:len(v) for k,v in P.I.items()}))
     wins={};signs=[];tiles={};errs=0;size=0;trs=[0,0,0,0]

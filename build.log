@@ -32,10 +32,10 @@
   5.0s not ridden: way 1205560942 (path) at 741,497: an underpass, not through a house
   5.0s not ridden: way 1500065559 (service) at 1395,-162: an underpass, not through a house
   5.0s riding lines: 2319 ways, 122 nodes moved, 89 stretches moved
-  5.0s route 3236 m
-ground mesh 23.3 s
- 28.3s ground
- 69.4s props {'tree': 2897, 'bush': 966, 'busstop': 35, 'rack': 1065, 'pbike': 710, 'bin': 169, 'statue': 62, 'play': 25, 'fountain': 5, 'bench': 177, 'lamp': 1837, 'picnic': 26, 'table': 242, 'parasol': 152, 'signal': 119, 'sign': 139, 'cyc': 243, 'car': 1584, 'grassy': 2761, 'holly': 260, 'pot': 78, 'bed': 33, 'cover': 989}
- 73.4s tiles 41.5 MB, errors 0, tris ground/hero/far/base [737075, 2158329, 86252, 140544]
- 73.5s windows 62310
- 76.9s done
+  5.1s route 3236 m
+ground mesh 20.1 s
+ 29.4s ground
+ 57.1s props {'tree': 2897, 'bush': 966, 'busstop': 35, 'rack': 1065, 'pbike': 710, 'bin': 169, 'statue': 62, 'play': 25, 'fountain': 5, 'bench': 177, 'lamp': 1837, 'picnic': 26, 'table': 242, 'parasol': 152, 'signal': 119, 'sign': 139, 'cyc': 243, 'car': 1584, 'grassy': 2761, 'holly': 260, 'pot': 78, 'bed': 33, 'cover': 989}
+ 59.6s tiles 41.6 MB, errors 0, tris ground/hero/far/base [737075, 2159904, 86252, 140544]
+ 59.7s windows 62162
+ 61.5s done
