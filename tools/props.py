@@ -1,7 +1,7 @@
 """Trees, street furniture, markings, hedges, parked vehicles, road graph, route."""
 import json,math,random,heapq,numpy as np,shapely
 from common import *
-import gartner
+import gartner,gardens
 from surfaces import tkey,CORE,DRIVE
 R=random.Random(5)
 def along(l,step,start=0):
@@ -51,7 +51,7 @@ class Props:
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
     def run(s,tiles):
-        s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small()
+        s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
     def tree(s,p,t=None,sc=None,small=False):
         t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
@@ -81,7 +81,7 @@ class Props:
         # gardens: private trees and bushes around detached houses (estimated)
         for b in s.bld.bs:
             k=b.t.get('building')
-            if inside(*b.c,20) and not b.core and (k in('detached','house','allotment_house','terrace','semidetached_house') or k in('yes','residential','apartments') and 55<b.p.area<1500):
+            if inside(*b.c,20) and not b.core and not getattr(b,'ty',None) and (k in('detached','house','allotment_house','terrace','semidetached_house') or k in('yes','residential','apartments') and 55<b.p.area<1500):
                 c=np.array(b.c)
                 for _ in range(3 if b.p.area<250 else 6):
                     w_=8+.75*math.sqrt(b.p.area);q=c+np.array([R.uniform(-w_,w_),R.uniform(-w_,w_)])
@@ -247,7 +247,12 @@ class Props:
             for q in ([l] if l.geom_type=='LineString' else getattr(l,'geoms',[])):
                 if q.geom_type!='LineString' or q.length<.6: continue
                 h=num(o['t'].get('height'))
-                if b=='hedge': s.strip(tiles,q,.7,h or 1.5,'hedge',(255,255,255))
+                old=A_BOX.intersects(q) or B_BOX.intersects(q) or CORE.contains(q.centroid);ft=o['t'].get('fence_type','')
+                if b=='hedge': s.strip(tiles,q,.7,h or 1.5,'hedge',(255,255,255)) if old else s.G.hedge(q,.8,h or 1.6,(206,230,180),R)
+                elif b=='fence' and not old: # kind from the tag, otherwise ESTIMATED: boards by houses, steel panels elsewhere
+                    nb=[s.bld.bs[i] for i in s.bt.query(q.buffer(12),predicate='intersects')]
+                    if ft=='wood' or not ft and sum(getattr(k,'ty',None) in gardens.HOME|{'row'} for k in nb)>len(nb)/2: s.G.boards(q,h or 1.5,(128,100,74),0)
+                    else: s.G.steel(q,h or (1.9 if ft in('chain_link','wire_mesh') else 1.25),(74,86,80) if ft!='metal' else (110,114,116),ft in('railing','bars') or not ft and q.length<40)
                 elif b=='fence':
                     s.solid.append(q.buffer(.1));s.strip(tiles,q,.05,.06,'metal',(70,76,74),(h or 1.2));s.strip(tiles,q,.05,.06,'metal',(70,76,74),.3)
                     for p,d,_ in along(q,.16 if A_BOX.contains(q) or B_BOX.contains(q) else 1.2): 

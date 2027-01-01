@@ -154,7 +154,7 @@ def gate(b,M,win,passages):
     """cut every gateway through building b out of its mesh and line it with walls and a ceiling. Returns the windows that are left"""
     ls=[l for l in passages if l.distance(b.p)<1.5]
     if not ls or b.minh>2.4: return win
-    R=unary_union([l.buffer(1.62,cap_style='flat',join_style='mitre') for l in ls]);ins=R.intersection(b.p);xy=shapely.get_coordinates(ins)
+    R=unary_union([l.buffer(1.62,cap_style='flat',join_style='mitre') for l in openings(ls)]);ins=R.intersection(b.p);xy=shapely.get_coordinates(ins)
     if not len(xy): return win
     z=dtm(xy[:,0],xy[:,1]);top=max(b.z+min(3.3,b.eave-.5),float(z.max())+2.15);pr=[]
     for l in ls:
@@ -187,7 +187,7 @@ def gate(b,M,win,passages):
             if G: V=np.concatenate(V);o.append((V[:,:3],np.array(G),V[:,3:6],V[:,6:8].astype(np.float32),V[:,8:11],V[:,11:13].astype(np.float32)))
         if o: M.m[mat]=o
         else: del M.m[mat]
-    wm,col=('wood',(150,106,72)) if b.id in CUSTOM else (b.wm,tuple(v*.86 for v in b.wc));e=b.p.boundary.buffer(.06)
+    wm,col=('wood',(150,106,72)) if b.id in CUSTOM else (b.wm,tuple(v*.86 for v in b.wc));e=b.p.boundary.buffer(.015)
     for r in polys(ins) if ins.area>1.5 else []:
         for ring in [r.exterior]+list(r.interiors):
             for s in [ring.difference(e)]:
@@ -200,7 +200,7 @@ def gate(b,M,win,passages):
                         if not r.contains(Point(m[0]+d[1]*.04,m[1]-d[0]*.04)): p,q=q,p
                         z0=float(dtm(*m))-.35;M.quad(wm,(*p,z0),(*q,z0),(*q,top),(*p,top),col,[(0,z0),(L,z0),(L,top),(0,top)])
         M.flat('plaster',r,top,(196,190,180),True)
-    return [w for w in win if w[2]>top-.3 or R.distance(Point(w[0],w[1]))>w[5]/2-.12]
+    return [w for w in win if w[2]>top-.3 or not R.intersects(LineString([(w[0]-w[4]*(w[5]/2-.12),w[1]+w[3]*(w[5]/2-.12)),(w[0]+w[4]*(w[5]/2-.12),w[1]-w[3]*(w[5]/2-.12))]))]
 def terraces(b,M,rides):
     """leave out balcony rails and slabs at ground level where a path runs through them"""
     u=unary_union([l.buffer(.6) for l in rides]) if len(rides) else None

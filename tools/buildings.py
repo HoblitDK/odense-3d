@@ -3,7 +3,7 @@ import json,math,re,random,numpy as np,shapely
 from common import *
 from meshio import Mesh,tri
 from surfaces import tkey
-import landmarks,gartner
+import landmarks,gartner,homes,ride
 from landmarks import bx,trim,lancet
 OLDQ=Polygon([(1018,214),(1030,208),(1066,226),(1088,232),(1120,246),(1128,292),(1018,292)])
 BERG=box(1094,185,1165,320)
@@ -91,7 +91,7 @@ def load(osm,ground):
     # outlines fully described by parts are replaced
     tp=STRtree([b.p for b in parts]) if parts else None
     for b in out:
-        ks=[parts[i] for i in tp.query(b.p) if parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
+        ks=[parts[i] for i in (tp.query(b.p) if tp else ()) if parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
         b.parts=[k for k in ks if 'height' in k.t or 'building:levels' in k.t];b.covered=unary_union([k.p for k in b.parts]).area/b.p.area if b.parts else 0
         for k in b.parts: k.parent=b
     kn=[b for b in out if num(b.f.get('Opførelsesår'))];kt=STRtree([b.p.centroid for b in kn])
@@ -100,6 +100,7 @@ def load(osm,ground):
         if b not in kn and kn:
             c=b.p.centroid;ii=sorted(kt.query(c.buffer(90)),key=lambda i:kn[i].p.centroid.distance(c))[:3]
             if len(ii): b.ny=float(np.median([num(kn[i].f['Opførelsesår']) for i in ii]))
+    homes.sort(out,osm,CORE_P)
     for b in out: attrs(b,ground)
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
@@ -269,6 +270,7 @@ def attrs(b,ground,parent=None):
     b.fac=dict(sur=rq.choice([0,1,2]),rust=rq.random()<.5,quoin=rq.random()<.25,dent=rq.random()<.55,ped=rq.random()<.4,kvist=rq.random()<.3,light=rq.choice([(236,230,216),(226,216,196),(214,206,190)]),win=rq.choice([(244,242,236)]*5+[(58,78,66),(92,44,38),(70,58,48)]))
     b.core=core;b.sacral=(parent or b).t.get('building') in('church','cathedral');landmarks.override(b,parent)
     if b.wm=='brick' and not b.gart: b.wc=tuple(int(.68*v+.32*w) for v,w in zip(b.wc,(226,182,150))) # fired clay is lighter and less red than the map colours
+    if parent is None and getattr(b,'ty',None): homes.dress(b,hexc)
 from surfaces import CORE as CORE_P
 # ---------- roofs as minimum of planes ----------
 def planes_for(p,rs,rise,pitch,axis=None):
@@ -342,6 +344,13 @@ def roof_pieces(b,street):
         return [(p,P)]
     if b.rs=='mansard':
         return [(q,planes_for(q,'mansard',None,b.pitch)) for q in (split(p) if obb(p)[5]<.8 else [p])]
+    if b.rs=='multi': # old factory halls: several ridges side by side
+        c,u,v,L,W,_=obb(p);n=max(2,round(W/b.span));w=W/n;o=[]
+        for k in range(n):
+            m=c+v*((k+.5)*w-W/2)
+            for g in polys(p.intersection(Polygon([m+u*i*(L/2+1)+v*j*w/2 for i,j in((-1,-1),(1,-1),(1,1),(-1,1))]))):
+                if g.area>1: o.append((g,[(-v[0]*t*math.tan(b.pitch),-v[1]*t*math.tan(b.pitch),math.tan(b.pitch)*(w/2+t*(v@m))) for t in(1,-1)]))
+        return o
     ps=split(p.simplify(.25));out=[]
     for q in ps:
         o=obb(q);ax=o[1]
@@ -385,6 +394,8 @@ class Builder:
             if s.bs[i].p.distance(Point(q))<8: s.shopof.setdefault(id(s.bs[i]),[]).append((q,t))
     def neighbour(s,b,p):
         return [s.bs[i] for i in s.tree.query(Point(p),predicate='within') if s.bs[i] is not b and s.bs[i] is not getattr(b,'parent',None)]
+    def plan(s,b):
+        if getattr(b,'ty',None): homes.plan(s,b)
     def street(s,p,n,maxd=16):
         """distance to the way in front of a wall point"""
         q=LineString([p+n*.3,p+n*maxd]);r=maxd
@@ -422,7 +433,7 @@ class Builder:
                 q=o[0]+o[1]*((i+.5)/k-.5)*o[3]+o[2]*r
                 if p.buffer(.3).contains(Point(q)): g=float(dtm(*q));bx(M,'metal',q,o[1],o[2],.26,.26,g,z,dark);hero and bx(M,'metal',q,o[1],o[2],.3,min(o[4]*.7,5),z-.28,z,dark)
     def one(s,b,M,hero):
-        r=rng(b.id+b.p.area.__int__());p=b.p;z0=b.z-.4 if b.minh==0 else b.z+b.minh;E=b.z+b.eave
+        r=rng(b.id+b.p.area.__int__());p=b.p;z0=min(b.z,getattr(b,'zlo',b.z))-.4 if b.minh==0 else b.z+b.minh;E=b.z+b.eave;s.plan(b)
         xy=np.array(p.exterior.coords);edges=[]
         for a,c in zip(xy,xy[1:]):
             L=np.linalg.norm(c-a)
@@ -434,7 +445,7 @@ class Builder:
         street=fr['d'] if fr and fr['st']<16 else None
         pcs=roof_pieces(b,street)
         oth=[s.bs[i].p for i in s.tree.query(p.buffer(1)) if s.bs[i] is not b and s.bs[i] is not getattr(b,'parent',None)]
-        flat=b.rs=='flat' ;ov=0 if flat or b.part and b.minh>0 else .28
+        flat=b.rs=='flat' ;ov=0 if flat or b.part and b.minh>0 else .28 if b.rs!='multi' else .1
         s.roof(b,M,pcs,E,ov,oth,flat,hero,r)
         H=lambda x:max([max(0,hp(P,x)) for q,P in pcs if q.distance(Point(x))<.12] or [0])
         for i,e in enumerate(edges): s.wall(b,M,e,i,z0,E,H,pcs,hero,r,flat)
@@ -458,7 +469,7 @@ class Builder:
             for q in polys(inner):
                 c=np.array(q.exterior.coords)
                 for a,d in zip(c,c[1:]): M.quad('felt',(*d,E),(*a,E),(*a,E+ph),(*d,E+ph),b.rc)
-            if hero or b.p.area>300:
+            if (hero or b.p.area>300) and getattr(b,'ty',None) not in homes.HOME:
                 o=obb(b.p)
                 for k in range(min(6,int(b.p.area/160)+(1 if b.p.area>80 else 0))):
                     for _ in range(6):
@@ -472,8 +483,14 @@ class Builder:
                 R=q.buffer(ov,join_style='mitre');
                 if len(pcs)>1: R=R.difference(b.p.difference(q)) if R.area<1e5 else q
                 R=R.difference(oth.difference(b.p.buffer(.02))) if not oth.is_empty else R # never cut inside the own footprint
-                if b.rs=='gabled' and len(P)>1: # no deep overhang at gable ends
+                if b.rs in('gabled','multi') and len(P)>1: # no deep overhang at gable ends
                     v=unit(np.array(P[0][:2]));ax=np.array([-v[1],v[0]]);l=np.array(q.exterior.coords)@ax;lo,hi=l.min()-.06,l.max()+.06;R=halfclip(halfclip(R,ax[0],ax[1],-hi),-ax[0],-ax[1],lo)
+            if len(pcs)>1 and getattr(b,'ty',None): # no eaves of a low wing in front of a higher gable
+                for q2,P2 in pcs:
+                    if q2 is q: continue
+                    for g in polys(R.intersection(q2.buffer(ov+.02,join_style='mitre')).difference(b.p)):
+                        m=g.representative_point().coords[0]
+                        if hp(P2,m)>hp(P,m)+.1: R=R.difference(g.buffer(.005))
             for g in polys(R):
                 for k,(a,bb,c) in regions(g,P):
                     v,f=tri(k);h=a*v[:,0]+bb*v[:,1]+c;sl=math.hypot(a,bb)
@@ -487,8 +504,12 @@ class Builder:
                     for a,d in zip(c,c[1:]):
                         ha,hd=E+hp(P,a),E+hp(P,d)
                         if b.p.buffer(-.02).contains(Point((a+d)/2)): continue
+                        if len(pcs)>1 and getattr(b,'ty',None) and any(q2 is not q and hp(P2,(a+d)/2)>hp(P,(a+d)/2)+.12 and q2.distance(Point((a+d)/2))<ov+.02 for q2,P2 in pcs): continue # hidden behind a higher gable
                         M.quad('frame' if hero else 'wood',(*a,ha-.15),(*d,hd-.15),(*d,hd),(*a,ha),(215,210,200) if b.style!='func' else (90,84,78))
             if getattr(b,'stack',False): cc=np.array(q.centroid.coords[0]);h=hp(P,cc);bx(M,'brick',cc,(1,0),(0,1),.8,.6,E+h-.8,E+h+.9,(165,92,70));bx(M,'brick',cc,(1,0),(0,1),.92,.72,E+h+.65,E+h+.78,(150,84,66))
+            if getattr(b,'ty',None):
+                if hero: homes.roofbits(s,b,M,q,P,E,q.area>=max(k.area for k,_ in pcs)-.01,r)
+                continue
             # ridge tiles, chimneys, dormers
             if len(P)>=2 and b.rs in('gabled','half-hipped','hipped') and not (b.part and b.minh>0) and b.style!='shed':
                 o=obb(q);v2=np.array([-P[0][0],-P[0][1]]);v2=unit(v2);ax=np.array([-v2[1],v2[0]]);c=np.array(q.centroid.coords[0]);qq=np.array(q.exterior.coords);lo,hi=(qq@ax).min(),(qq@ax).max();sl=math.hypot(P[0][0],P[0][1])
@@ -571,6 +592,7 @@ class Builder:
                     for j in range(i):
                         A,Bq,C=[P[i][k]-P[j][k] for k in range(3)];f0=A*a[0]+Bq*a[1]+C;f1=A*d[0]+Bq*d[1]
                         if abs(f1)>1e-9 and .02<-f0/f1<L-.02: ts.add(-f0/f1)
+            if b.rs=='multi' or getattr(b,'ty',None) and len(pcs)>1: ts|={float(x) for q,_ in pcs for v in np.array(q.exterior.coords) for x in [(v-a)@d] if abs((v-a)@n)<.1 and .02<x<L-.02}
             ts=sorted(ts);hs=[H(a+d*min(max(t,.03),L-.03)) for t in ts];hs=[h if h>.05 else 0 for h in hs]
             e['eav']=max(hs)<=.15
             if max(hs)>.15:
@@ -579,7 +601,9 @@ class Builder:
                 for g in polys(poly):
                     v,f=tri(g);P3=np.array([pt(x,E+y) for x,y in v]);M.add(gm,P3,f,np.c_[v[:,0],v[:,1]+E],gc)
                 gh=max(hs)
-                if hero and not e['nb'] and gh>3 and b.minh==0 and not b.sacral and not getattr(b,'raad',False) and b.style not in('shed',):
+                if getattr(b,'ty',None):
+                    if hero and not e['nb'] and b.style!='shed': homes.gable(s,b,M,e,E,ts,hs)
+                elif hero and not e['nb'] and gh>3 and b.minh==0 and not b.sacral and not getattr(b,'raad',False) and b.style not in('shed',):
                     tm=ts[hs.index(gh)];k=1 if gh<4.5 else 2
                     for x in([tm] if k==1 else [tm-1.1,tm+1.1]):
                         if .8<x<L-.8: s.addwin(a+d*x+n*.02,E+.7,n,.95,1.3,PANED if b.style in('old','timber') else DANNE if b.style=='b1900' else SQUARE,(244,242,236));bx(M,'granite',a+d*x+n*.04,d,n,1.15,.14,E+.62,E+.69,(200,196,188))
@@ -600,7 +624,7 @@ class Builder:
             if not e['nb'] or nbtop<E+3: M.quad(mat,pt(0,z0),pt(L,z0),pt(L,top),pt(0,top),col,[(0,z0),(L,z0),(L,top),(0,top)])
             return
         if not hero:
-            plain=b.style=='shed' or L<2.2 or e['nb'] or b.minh>0
+            plain=b.style=='shed' or getattr(b,'ty',None) in('industry','hall','market') or L<2.2 or e['nb'] or b.minh>0
             if plain: M.quad(mat,pt(0,z0),pt(L,z0),pt(L,top),pt(0,top),col,[(0,z0),(L,z0),(L,top),(0,top)]);return
             nb=max(1,round(L/{'timber':1.9,'old':2.2,'b1900':2.3,'func':3.0,'m70':3.2,'new':2.9,'gartner':3}[b.style]));zb=b.z;h=E-zb
             M.quad(mat,pt(0,z0),pt(L,z0),pt(L,zb),pt(0,zb),tuple(c*.8 for c in col))
@@ -609,19 +633,28 @@ class Builder:
             return
         ps=[]
         for l in s.passages:
-            X=LineString([a,a+d*L]).intersection(l)
-            if X.geom_type=='Point' and not X.is_empty: ps.append((np.array(X.coords[0])-a)@d)
-        for x in sorted(ps):
-            w=min(1.9,L/2-.1);x=min(max(x,w+.05),L-w-.05);hh=min(3.3,E-b.z-.5)
-            if x-w<.2 and L-x-w<.2 or L>2*w+.3:
-                k=dict(e);k.update(b=a+d*(x-w),L=x-w);k2=dict(e);k2.update(a=a+d*(x+w),L=L-x-w)
-                for q in(k,k2):
-                    if q['L']>.3: s.wall_sub(b,M,q,z0,E,top,r)
-                M.quad(mat,pt(x-w,b.z+hh),pt(x+w,b.z+hh),pt(x+w,top),pt(x-w,top),col,[(x-w,b.z+hh),(x+w,b.z+hh),(x+w,top),(x-w,top)]);s.reveal(M,pt,mat,col,x-w,x+w,b.z-.3,b.z+hh,6);return
+            if l.distance(LineString([a,a+d*L]))<2: # the stretch of wall that the passage, 3.24 m wide and often oblique, takes away
+                X=LineString([a,a+d*L]).intersection(ride.openings([l])[0].buffer(1.64,cap_style='flat',join_style='mitre'))
+                if not X.is_empty and X.length>.05: t=(shapely.get_coordinates(X)-a)@d;ps.append((t.min()-.28,t.max()+.28))
+        cut=[] # blank wall where a gateway comes: ride.gate cuts the opening and lines it. Overlapping gateways share one blank
+        for x0,x1 in sorted(ps):
+            if cut and x0<cut[-1][1]+.3: cut[-1][1]=max(cut[-1][1],min(L,x1))
+            else: cut.append([max(0,x0),min(L,x1)])
+        if cut:
+            x=0
+            for x0,x1 in cut+[[L,L]]:
+                if x0-x>.3: k=dict(e);k.update(a=a+d*x,b=a+d*x0,L=x0-x);s.wall_sub(b,M,k,z0,E,top,r)
+                elif x0>x: x1=max(x0,x1);M.quad(mat,pt(x,z0),pt(x0,z0),pt(x0,top),pt(x,top),col,[(x,z0),(x0,z0),(x0,top),(x,top)])
+                if x1>x0:
+                    y=z0 if b.minh<=2.4 else b.z+min(3.3,E-b.z-.5)
+                    M.quad(mat,pt(x0,y),pt(x1,y),pt(x1,top),pt(x0,top),col,[(x0,y),(x1,y),(x1,top),(x0,top)])
+                x=x1
+            return
         s.hero_wall(b,M,e,z0,E,top,r,pt,nbtop)
     def wall_sub(s,b,M,e,z0,E,top,r):
         a,d,n=e['a'],e['d'],e['n'];s.hero_wall(b,M,e,z0,E,top,r,lambda x,z,o=0:(*(a+d*x+n*o),z),None)
     def hero_wall(s,b,M,e,z0,E,top,r,pt,nbtop):
+        if getattr(b,'ty',None): homes.wall(s,b,M,e,z0,E,top);return
         a,d,n,L,st=e['a'],e['d'],e['n'],e['L'],b.style;mat,col=b.wm,b.wc;front=e is b.front or e['st']<9;G=b.z
         if st=='gartner': gartner.wall(s,b,M,e,z0,E,top);return
         R=rng(b.id*31+int(a[0]*10)+int(a[1]*10));church=b.t.get('building') in('church','cathedral') or b.part and getattr(b,'parent',None) is not None and b.parent.t.get('building') in('church','cathedral')
@@ -872,4 +905,4 @@ def protos():
     out['w7']=mk(1.75,1.4,[('V',0,1,-.16),('V',0,1,.5-.34)],.07)
     out['w8']=mk(1.6,7,[('v',0,1,-.17),('v',0,1,.17)]+[('h',-.5,.5,y/10) for y in range(1,10)],.09,True,None,.05)
     G=mk(2.4,2.05,[],.06,False,[(-.5,.5,y/6+.01,(y+1)/6-.01) for y in range(6)]);G.quad('frame',(-.5,0,0),(.5,0,0),(.5,0,1),(-.5,0,1),(190,190,190));out['w9']=G
-    return out
+    out.update(homes.protos(mk));return out
