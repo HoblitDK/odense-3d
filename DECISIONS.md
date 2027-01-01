@@ -36,3 +36,15 @@ Tokens that other public websites carry in their page source were seen and delib
 - Most free photo searches on Wikimedia Commons were refused for too many requests, so facade colours rely on tags and rules.
 - All sounds are generated in the browser, so there are no sound files.
 - The browser draws close tiles in full detail and distant ones as simple blocks. Quality drops by itself if the frame rate is low.
+
+## Added 2027-01-01, after the first demo
+- The map is public on the user's request: source on `main`, the playable site on `gh-pages`. Each tested version is republished to the same link.
+- Brick: the colour tags in OpenStreetMap look too dark and red on a lit wall, so brick colours are mixed about one third towards light clay. ESTIMATED.
+- Long frontages in the old core are split into single houses where the address points show several houses.
+- Houses in the old quarter without a year are treated as about 1795, one or two storeys. ESTIMATED.
+- The main shopping streets and a strip along the route get real window openings and shopfronts. Shop names come from OpenStreetMap; the fronts are ESTIMATED.
+- The cathedral follows its measured parts in OpenStreetMap. The portal, belfry openings, niches and string courses are ESTIMATED.
+- Paths that OpenStreetMap draws through a building become a gateway 3.3 m high. Height ESTIMATED.
+- Night: light from every street lamp is baked into one map that lights walls, trees and ground.
+- Building files: `tools/export_glb.py` writes three ordinary GLB files with textures and windows. Distant buildings outside the detailed areas have plain walls there, because their windows are drawn by the browser.
+- To go faster, four jobs work at the same time, each in its own copy of the project, and the results are merged and tested before publishing. Allowed by the user.
