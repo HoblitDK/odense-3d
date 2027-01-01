@@ -1,6 +1,7 @@
 """Trees, street furniture, markings, hedges, parked vehicles, road graph, route."""
 import json,math,random,heapq,numpy as np,shapely
 from common import *
+import gartner
 from surfaces import tkey,CORE,DRIVE
 R=random.Random(5)
 def along(l,step,start=0):
@@ -105,6 +106,7 @@ class Props:
             elif am=='shelter': s.put('busstop',p,al,v=1)
             elif t.get('leisure')=='picnic_table': s.put('picnic',p,al,solid=.8)
             elif t.get('barrier')=='bollard': s.put('bollard',p,0,solid=.15)
+            elif am=='waste_disposal' and B_BOX.contains(Point(p)): pass # drawn in gartner.py
             elif am in('recycling','waste_disposal'): s.put('bin',p,fa,1.3,solid=.4)
             elif am=='post_box': s.put('bin',p,fa,1,2,solid=.3)
             elif am=='fountain': s.put('fountain',p,0,solid=1.6)
@@ -284,41 +286,14 @@ class Props:
             u=np.array([math.cos(a),math.sin(a)]);v=np.array([-u[1],u[0]])
             s.put('car',m,a,v=R.randrange(64));s.solid.append(Polygon([m+u*x*2.1+v*y*.85 for x,y in((-1,-1),(1,-1),(1,1),(-1,1))]))
     def gartner(s,tiles):
-        """new planting in Gartnerbyen: street trees and courtyards, ESTIMATED from the local plan drawings"""
-        w=[w for w in s.g.ways if w['t'].get('name')=='Gartnerbyen' and w['h'] in('residential','unclassified','living_street') and B_BOX.intersects(w['l'])]
-        for k in w:
-            if k['l'].length<60: continue
-            for p,d,_ in along(k['l'],9.5,5):
-                n=np.array([-d[1],d[0]])
-                for sg in(1,-1):
-                    for of in(1.2,3.6,5.2):
-                        q=p+n*sg*(k['w']/2+of)
-                        if s.free(q,.5): s.put('tree',q,R.random()*6,R.uniform(.42,.6),R.choice([2,0,2]),lift=.05,solid=.12,sep=7);break
-        for b in s.bld.bs:
-            if b.gart:
-                c=np.array(b.c);r=math.sqrt(b.p.area)+6
-                for _ in range(16):
-                    q=c+np.array([R.uniform(-r,r),R.uniform(-r,r)])
-                    if s.free(q,1.6) and s.ok_green(q): s.put('tree',q,R.random()*6,R.uniform(.35,.62),R.choice([2,0,1]),lift=.05,solid=.12,sep=6) if R.random()<.4 else s.put('bush',q,R.random()*6,R.uniform(.5,1.0),R.randrange(3),sep=1.8)
-                e=b.p.buffer(.8,join_style='mitre').exterior
-                for p,d,_ in along(e,1.3): # low planting along facades
-                    if s.free(p,.45) and s.ok_green(p) and R.random()<.55: s.put('grassy',p,R.random()*6,R.uniform(.7,1.2),R.randrange(3))
+        """yards, beds, hedges, sheds and young trees of Gartnerbyen, see gartner.py"""
+        gartner.props(s,tiles,tkey)
     def small(s):
-        """flowers and pots by old houses, raised beds and bike racks by new ones, manhole covers. ESTIMATED"""
+        """flowers and pots by old houses, manhole covers. ESTIMATED"""
         for b in s.bld.bs:
             if b.style in('old','timber') and b.core and A_BOX.buffer(80).contains(Point(b.c)):
                 for p,d,_ in along(b.p.buffer(.24,join_style='mitre').exterior,1.5,.7):
                     if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
-            if b.gart and b.L>=3:
-                o=b.p.buffer(3.2,join_style='mitre').exterior;n=0
-                for p,d,_ in along(o,9,4):
-                    if n<5 and all(s.free(p+d*k*.65,.5) for k in(-3,0,3)):
-                        n+=1
-                        if n%2:
-                            for k in range(-3,4):
-                                q=p+d*k*.65;al=math.atan2(d[1],d[0]);s.put('rack',q,al+math.pi/2)
-                                if R.random()<.6: s.put('pbike',q,al+math.pi/2+R.uniform(-.1,.1),v=R.randrange(6),solid=.3)
-                        elif s.ok_green(p): s.put('bed',p,math.atan2(d[1],d[0]),solid=.9)
         for w in s.g.ways:
             if w['h'] in('residential','tertiary','secondary','unclassified','living_street','primary') and not w['t'].get('bridge'):
                 for p,d,_ in along(w['l'],38,11): 
