@@ -1,16 +1,26 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "date": "2027-01-02",
   "featured": "bike",
   "news": [
-    "Rigtige vinduer, døre og farver på over 10.000 huse, målt på skråfotos fra 2025.",
-    "73 lysreklamer lyser op om aftenen og spejler sig i de våde gader.",
-    "P-kælderen under byen er åben i to etager. Kør, cykl eller gå derned.",
-    "35 broer og tunneller har fået rigtige højder. Du kan komme både over og under.",
-    "Nye træer, hække, slidt asfalt, vejstriber, skilte og gadeudstyr.",
-    "Seks rundture viser det nye. Styr selv, eller lad turen køre af sig selv."
+    "Del et sted: Ét tryk kopierer et link, der åbner kortet, hvor du står.",
+    "Meld en fejl: Gem stedet med ét tryk, og skriv en note. Listen bliver i din egen browser.",
+    "Trækroner skjuler ikke længere cyklisten, og aftenen er lidt lysere.",
+    "Siden 1.1: målte facader på over 10.000 huse, lysreklamer, P-kælder, broer og nye træer. Se dem på rundturene."
   ],
   "history": [
+    {
+      "version": "1.1",
+      "date": "2027-01-02",
+      "news": [
+        "Rigtige vinduer, døre og farver på over 10.000 huse, målt på skråfotos fra 2025.",
+        "73 lysreklamer lyser op om aftenen og spejler sig i de våde gader.",
+        "P-kælderen under byen er åben i to etager. Kør, cykl eller gå derned.",
+        "35 broer og tunneller har fået rigtige højder. Du kan komme både over og under.",
+        "Nye træer, hække, slidt asfalt, vejstriber, skilte og gadeudstyr.",
+        "Seks rundture viser det nye. Styr selv, eller lad turen køre af sig selv."
+      ]
+    },
     {
       "version": "1.0",
       "date": "2027-01-01",

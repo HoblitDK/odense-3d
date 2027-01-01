@@ -11,7 +11,7 @@
   <canvas id="map" width="400" height="400"></canvas>
   <nav id="bar">
     <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button><button id="dbtn" data-k="o" title="Hvor meget er rigtige data? (O)" hidden>Datakort</button>
-    <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button id="tbtn" data-k="t" title="Nyt og rundture (T)" hidden>Rundture</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
+    <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button id="tbtn" data-k="t" title="Nyt og rundture (T)" hidden>Rundture</button><button data-k="l" title="Kopiér et link til stedet her (L)">Del</button><button data-k="x" title="Gem stedet og skriv, hvad der er galt (X)">Meld fejl</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
   </nav>
   <nav id="veh" aria-label="Vælg hvordan du kommer rundt"><button data-v="bike" class="on" title="1">Cykel</button><button data-v="walk" title="2">Gå</button><button data-v="car" title="3">Bil</button><button data-v="heli" title="4">Helikopter</button></nav>
   <div id="updn" hidden><button data-u="up">Op</button><button data-u="down">Ned</button></div>
@@ -37,7 +37,7 @@
       <button id="here" data-go="f" aria-pressed="false">Start her</button>
       <div class="pl" role="group" aria-label="Eller begynd et andet sted"><button data-go="a" aria-pressed="false">Domkirken</button><button data-go="b" aria-pressed="false">Gartnerbyen</button><button data-go="st" aria-pressed="false">Banegården</button><button data-go="hv" aria-pressed="false">Havnen</button><button data-go="sd" aria-pressed="false">Stadion</button></div>
       <h2>Se det nye på en rundtur</h2><ol id="tours" class="tours"></ol>
-      <details class="keys"><summary>Taster</summary><dl><dt>W A S D, piletaster</dt><dd>kør og styr</dd><dt>Shift, mellemrum</dt><dd>hurtigere, brems</dd><dt>1 2 3 4</dt><dd>cykel, gå, bil, helikopter</dd><dt>E Q</dt><dd>helikopter op, ned</dd><dt>C N R G J B M T</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd, rundture</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl></details>
+      <details class="keys"><summary>Taster</summary><dl><dt>W A S D, piletaster</dt><dd>kør og styr</dd><dt>Shift, mellemrum</dt><dd>hurtigere, brems</dd><dt>1 2 3 4</dt><dd>cykel, gå, bil, helikopter</dd><dt>E Q</dt><dd>helikopter op, ned</dd><dt>C N R G J B M T</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd, rundture</dd><dt>L X</dt><dd>del stedet, meld en fejl</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl></details>
       <details class="touch"><summary>Sådan styrer du</summary><dl><dt>Rund knap til højre</dt><dd>skub op for at køre, til siden for at dreje, ned for at bremse</dd><dt>Træk på billedet</dt><dd>se dig omkring</dd><dt>Op og Ned</dt><dd>helikopterens højde</dd></dl></details>
     </section>
     <p class="cr">Data: OpenStreetMap (ODbL), GeoDanmark og Danmarks Højdemodel (Klimadatastyrelsen og kommunerne, CC BY 4.0), BBR/FBB, Plandata.dk. Teksturer: ambientCG og Poly Haven (CC0). <a href="credits.html">Kilder</a></p>

@@ -115,3 +115,6 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - The car park has its own short tour by car instead of a stop on the evening tour, which was already 4 minutes long.
 - After each build: `tools/signs.py`, then `tools/sizes.py web web/data` (the loading screen's MB total), then the robot, then publish.
 - Estimated: tree kinds without a source, tree squares, cabinets, wear in the asphalt, inner ramps and floor heights in the car park, tunnel interiors, deck thickness and river bed depth, and whether some signs are lit at night.
+
+## Version 1.2
+- Share links hold only place, direction, vehicle, hour and rain. The fault list is kept in localStorage and never leaves the browser by itself.
