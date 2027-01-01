@@ -8,6 +8,7 @@ import {Post} from './post.js';
 import {Crowd,view,simplify,low} from './lod.js';
 import {Walk,Drive,Heli,roofMap} from './modes.js';
 import {Edge} from './edge.js';
+import {Cover} from './cover.js';
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),T0=performance.now();
 const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('shot')});
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
@@ -56,11 +57,12 @@ const key={},inp={f:0,s:0,b:false,sp:false,u:0};let look=[0,0],lookT=0,drag=null
 const say=(t,ms=2600)=>{const m=$('#msg');m.textContent=t;m.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>m.classList.remove('show'),ms)};
 function routePts(){const w=W.w;return w.route.map(i=>w.pts[i])}
 function toStart(k){if(bike&&bike.kind&&V.bike){const o=bike;o.v=0;o.left=true;o.air=false;bike=V.bike;cs=null;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v=='bike'));$('#bell').hidden=false;$('#updn').hidden=true;$('#alt').hidden=true}const q=PL[k];const P=routePts();let bi=0,m=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-q.p[0],p[1]-q.p[1]);if(d<m){m=d;bi=i}});const[x,z]=q.snap===false?q.p:P[bi],n=P[Math.min(bi+2,P.length-1)],o=P[Math.max(0,Math.min(bi,P.length-3))];bike.place(x,z,q.h??Math.atan2(-(n[1]-o[1]),n[0]-o[0]));cs=null;if(pilot){pilot=null;auto=false}W.update(bike.x,bike.z,bike.y)}
+let cover=null;
 const TI=[['Formiddag',10.2],['Middag',13.4],['Aftensol',19.9],['Skumring',20.75],['Nat',23]];let ti=1;
 const act={c(){mode=(mode+1)%3;cs=null;say(['Tæt på','Førsteperson','Længere væk'][mode])},n(){ti=(ti+1)%TI.length;E.h=TI[ti][1];light(true);say(TI[ti][0])},r(){E.rt=E.rt?0:1;say(E.rt?'Regn':'Tørvejr')},
  f(){const k=Object.keys(CM);ride(k[(k.indexOf(bike.kind||'bike')+1)%4])},1(){ride('bike')},2(){ride('walk')},3(){ride('car')},4(){ride('heli')},
  g(){if(!auto&&bike.kind){ride('bike');if(bike.kind)return}auto=!auto;if(auto){pilot=new Pilot(bike,routePts());pilot.nearest();say('Autotur mod H.C. Andersens Hus.\nTryk G eller styr selv for at stoppe.')}else pilot=null;$('[data-k=g]').classList.toggle('on',auto)},
- j(){const k=Object.keys(PL);act.i=((act.i??-1)+1)%k.length;toStart(k[act.i]);say(PL[k[act.i]].t)},m(){snd.on=!snd.on;say(snd.on?'Lyd til':'Lyd fra')},b(){snd.bell()},h(){say(HT[bike.kind||'bike']+'\n1 cykel, 2 gå, 3 bil, 4 helikopter\nC kamera, N tid, R regn, G autotur, J sted, B klokke, M lyd\nTræk med musen for at se dig omkring',8000)}};
+ j(){const k=Object.keys(PL);act.i=((act.i??-1)+1)%k.length;toStart(k[act.i]);say(PL[k[act.i]].t)},o(){if(bike.kind!='heli'){say('Datakortet vises fra helikopteren. Tryk 4.');return}cover??=new Cover(S,say);const on=cover.toggle();$('#dbtn').classList.toggle('on',on);if(on)say('Datakort til.\n'+((bike.alt||0)>20?'Træk med musen for at se ned over byen.':'Flyv over 20 meter op, og se ned over byen.'),4500)},m(){snd.on=!snd.on;say(snd.on?'Lyd til':'Lyd fra')},b(){snd.bell()},h(){say(HT[bike.kind||'bike']+'\n1 cykel, 2 gå, 3 bil, 4 helikopter\nC kamera, N tid, R regn, O datakort i helikopteren, G autotur, J sted, B klokke, M lyd\nTræk med musen for at se dig omkring',8000)}};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(!e.repeat&&act[k]&&ready)act[k]();key[k]=1;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()});addEventListener('keyup',e=>key[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in key)key[k]=0});
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ride(b.dataset.v);b.blur()});document.querySelectorAll('[data-u]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key['u'+b.dataset.u]=1};b.onpointerup=b.onpointercancel=()=>key['u'+b.dataset.u]=0});
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{act[b.dataset.k]();b.blur()});
@@ -112,7 +114,8 @@ function tick(dt){U.time.value+=dt;fr++;sim(dt);life?.update(dt,bike,dens);if(ri
   W.grass(cam.position.x,cam.position.z,Math.cos(bike.a+look[0]),-Math.sin(bike.a+look[0]));
   {const c=Math.cos(bike.a+(bike.st||0)),s=Math.sin(bike.a+(bike.st||0));head.position.set(bike.x+c*.7,bike.y+.9,bike.z-s*.7);head.target.position.set(bike.x+c*9,bike.y-.3,bike.z-s*9)}
   if(bike.kind){const car=bike.kind=='car',c=Math.cos(bike.a),s=Math.sin(bike.a);head.intensity=U.night.value*(car?170:bike.kind=='heli'?500:0);head.distance=car?60:160;head.angle=car?.5:.34;head.position.set(bike.x+c*2.3,bike.y+(car?.75:1),bike.z-s*2.3);head.target.position.set(bike.x+c*(car?16:26),bike.y-(car?0:22),bike.z-s*(car?16:26))}else{head.distance=30;head.angle=.42;head.intensity=U.night.value*16}
-  if(fr%3==0){drawMap();$('#kmh').textContent=Math.round(Math.abs(bike.v)*3.6);if(bike.kind=='heli')$('#alt').textContent=Math.round(Math.max(0,bike.alt||0))+' m oppe'}
+  cover?.update(cam,bike.kind=='heli',bike.alt||0);
+  if(fr%3==0){$('#dbtn').hidden=bike.kind!='heli';drawMap();$('#kmh').textContent=Math.round(Math.abs(bike.v)*3.6);if(bike.kind=='heli')$('#alt').textContent=Math.round(Math.max(0,bike.alt||0))+' m oppe'}
   if(fr%6==0&&life&&snd.c){let T=99,C=99,tv=0;for(const r of life.tr)for(const u of r.u){const d=Math.hypot(u.x-bike.x,u.z-bike.z);if(d<T){T=d;tv=Math.min(1,r.v/8)}}for(const c of life.cars)if(c.on)C=Math.min(C,Math.hypot(c.x-bike.x,c.z-bike.z));snd.update(dt*6,bike,{cls:W.c(bike.x,bike.z),wet:U.wet.value,rain:E.rain,night:U.night.value,tram:T,car:C,tv})}
   draw()}
 const draw=()=>{R.info.reset();post.render(S,cam,{night:U.night.value,time:U.time.value})};

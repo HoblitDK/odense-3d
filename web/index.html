@@ -10,11 +10,12 @@
   <div id="speed"><b id="kmh">0</b><span>km/t</span><em id="alt" hidden></em></div>
   <canvas id="map" width="400" height="400"></canvas>
   <nav id="bar">
-    <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button>
+    <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button><button id="dbtn" data-k="o" title="Hvor meget er rigtige data? (O)" hidden>Datakort</button>
     <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
   </nav>
   <nav id="veh" aria-label="Vælg hvordan du kommer rundt"><button data-v="bike" class="on" title="1">Cykel</button><button data-v="walk" title="2">Gå</button><button data-v="car" title="3">Bil</button><button data-v="heli" title="4">Helikopter</button></nav>
   <div id="updn" hidden><button data-u="up">Op</button><button data-u="down">Ned</button></div>
+  <div id="clabels" hidden></div><section id="cover" aria-label="Datakort" hidden></section>
   <div id="msg" role="status"></div>
   <div id="stick"><i></i></div><button id="bell" data-k="b">Klokke</button>
 </div>
