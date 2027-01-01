@@ -23,6 +23,7 @@ class Mesh:
     def box(s,mat,c,ax,ay,sx,sy,z0,z1,col,bottom=False):
         """c=(x,n) centre, ax unit dir (2d), sx,sy full sizes"""
         ax=np.asarray(ax,float);ay=np.asarray(ay,float);c=np.asarray(c,float)
+        if ax[0]*ay[1]-ax[1]*ay[0]<0: ay=-ay # keep the faces pointing outwards
         q=[c-ax*sx/2-ay*sy/2,c+ax*sx/2-ay*sy/2,c+ax*sx/2+ay*sy/2,c-ax*sx/2+ay*sy/2]
         for i in range(4):
             a,b=q[i],q[(i+1)%4];s.quad(mat,(*a,z0),(*b,z0),(*b,z1),(*a,z1),col)
