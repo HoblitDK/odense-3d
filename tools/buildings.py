@@ -132,6 +132,15 @@ def load(osm,ground):
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
     return out
+def photo_walls(bd):
+    """real colours, floors, windows and doors where the slanted photos show them"""
+    import walls
+    if not walls.data(): return
+    n=0
+    for b in bd.bs:
+        if getattr(b,'geo',0) and not b.parts and not b.gart and not b.sacral and b.id not in landmarks.CUSTOM:
+            walls.dress(b,[walls.key(p,q) for p,q,_ in walls.edges(bd,b)]);n+=bool(getattr(b,'wrec',None))
+    print('houses with measured walls',n)
 def register(D):
     """building register by address: only main buildings (number 1, no sheds)"""
     o={}
@@ -821,13 +830,31 @@ class Builder:
         doors=set() if not front and not(st=='gartner') else {nb//2} if nb<9 else {k for k in range(nb) if k%6==3}
         row=st=='gartner' and b.sid in ROWS
         if row: unitn=max(1,round(L/5.6));doors={int((k+.3)*nb/unitn) for k in range(unitn)} if L>12 else set()
-        y=G;x_wins=[]
+        y=G;x_wins=[];cs0=cs;doors0=doors;nb0=nb
+        import walls;mw=walls.rows(b,a,e['c'] if 'c' in e else a+d*L) if not(row or raad or plain or st=='gartner') else None
         q(0,L,z0,G+.02)
+        def seen(fl,f0,f1):
+            """openings of this floor as they were measured in the slanted photos"""
+            o=[]
+            for z,h,w in mw:
+                if f0-G<=z+h/2<f1-G: o+=[(c,w_,(.12 if dr else max(.12,G+z-f0)),(min(2.15,f1-f0-.35) if dr else h),dr) for c,w_,dr in w]
+            o.sort();r=[]
+            for c,w_,sy,h,dr in o: # never over each other or over the corner
+                lo=(r[-1][0]+r[-1][1]/2+.18) if r else .15;x0=max(c-w_/2,lo);x1=min(c+w_/2,L-.15)
+                if x1-x0>.38: r.append(((x0+x1)/2,x1-x0,sy,h,dr))
+            if fl==0 and front and L>4.2 and not any(v[4] for v in r): # a front needs its door: in the widest gap, else in place of a window
+                ed=[0]+[v for q_ in r for v in(q_[0]-q_[1]/2,q_[0]+q_[1]/2)]+[L];gp=max(range(0,len(ed),2),key=lambda i:ed[i+1]-ed[i])
+                if ed[gp+1]-ed[gp]>1.7: r.append(((ed[gp]+ed[gp+1])/2,1.05,.12,2.1,1));r.sort()
+                elif len(r)>2: i=len(r)//2;v=r[i];r[i]=(v[0],max(.95,min(v[1],1.15)),.12,2.1,1)
+            return r
         plh=.45 if st in('old','b1900','func') else .25
         for fl in range(b.L):
-            f0=y;f1=min(y+(b.g if fl==0 else b.fh),E) if fl<b.L-1 else E;x=0
+            f0=y;f1=min(y+(b.g if fl==0 else b.fh),E) if fl<b.L-1 else E;x=0;cs,doors,nb=cs0,doors0,nb0;sw=None
+            if mw is not None and not(fl==0 and shop): sw=seen(fl,f0,f1);cs=[v[0] for v in sw];doors={i for i,v in enumerate(sw) if v[4]} if fl==0 else set();nb=max(1,len(cs))
+            if fl==0: cs1,doors1=cs,doors
             for k,c in enumerate(cs):
                 w,h,sy,t,rc=ww,wh,sill,ty,rec;maxw=L/nb-.25;fcol=fc
+                if sw: maxw=sw[k][1]
                 if fl==0 and k in doors: 
                     w,h,sy,t=(1.05,2.15,.12,DOOR) if st in('old','timber','b1900','func') else (1.3,2.3,.05,GDOOR);rc=.18
                     if st in('b1900',) and b.core and not shop: w,h=1.3,2.7
@@ -839,6 +866,7 @@ class Builder:
                 elif st in('new','gartner') and (k*7+fl*3+b.id)%4==0 and not row: w=.85
                 elif st=='gartner' and row: w=1.3 if (k+fl)%2 else .9
                 elif st=='new' and (k+b.id)%5==0: w=2.0
+                if sw: w,h,sy=(sw[k][1],sw[k][3],sw[k][2]) if not sw[k][4] else (min(sw[k][1],1.9),h,sy)
                 w=min(w,maxw,L-.3);h=min(h,f1-f0-sy-.2)
                 if h<.5: continue
                 x0,x1,y0,y1=c-w/2,c+w/2,f0+sy,f0+sy+h
@@ -886,6 +914,7 @@ class Builder:
             for k in range(int(L/.62)): bx(M,'brick',a+d*(.31+k*.62)+n*.09,d,n,.26,.2,E-.62,E-.22,tuple(v*.92 for v in col))
             bx(M,'granite',a+d*L/2+n*.1,d,n,L,.24,E-.22,E-.04,(222,206,172))
             for k in range(int(L/1.5)): bx(M,'brick',a+d*(.75+k*1.5)-n*.14,d,n,.8,.3,top,top+.8,col);bx(M,'granite',a+d*(.75+k*1.5)-n*.14,d,n,.9,.4,top+.8,top+.9,(222,206,172))
+        cs,doors=cs1,doors1
         # plinth, cornice, bands, downpipes
         if st in('old','b1900','func','timber') and not shop: 
             x=0
