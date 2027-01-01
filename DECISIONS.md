@@ -53,3 +53,7 @@ Tokens that other public websites carry in their page source were seen and delib
 - Trekloeveren: footprints and house numbers are mapped. Six storeys are supported by addresses in no. 2 and 4 and ESTIMATED in no. 6. Facades are ESTIMATED.
 - Old town: individual facades, colours, dormers and shop displays are ESTIMATED; shop names and addresses are mapped.
 - Beyond the detailed map lies a simple version of Odense, 7.2 x 5.1 km, for the view from the helicopter: mapped house outlines, roads, woods and water (OpenStreetMap) on measured terrain. House heights, colours, roof slopes and garden trees there are ESTIMATED. You can fly over it, but not land and get out.
+
+## Larger area, asked for by the user on 2027-01-01
+- The user outlined three joined rectangles on a picture. In local metres (east, north), good to about 30-50 m: west x -1910..30, n -780..890; centre and harbour x 30..1300, n -780..1860; south-west x -2460..440, n -2100..-780. About 10 km². All of it gets full detail. The picture is used only for the outline.
+- Built in sections outwards from the cathedral and Gartnerbyen. Each section is published when it works.
