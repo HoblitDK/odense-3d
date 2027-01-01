@@ -172,7 +172,7 @@ TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5'
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
 def attrs(b,ground,parent=None):
     t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y);fa=getattr(b,'fact',None) or {}
-    if getattr(b,'ty',None) and (any(fa.get(k) for k in('dent','ped','quoin','rust')) or (fa.get('floors') or 0)>3): b.ty=None # the picture shows a town house, not one of the suburban types
+    if getattr(b,'ty',None) and (any(fa.get(k) for k in('dent','ped','quoin','rust')) or (fa.get('floors') or 0)>(1 if b.ty in('industry','hall','market') else 3)): b.ty=None # the picture shows a town house, not one of the suburban types
     b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and t.get('building') not in('shed','garage','garages','carport','greenhouse','roof') or b.p.intersects(main_streets(ground)) and a>25
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
@@ -248,6 +248,10 @@ def attrs(b,ground,parent=None):
         if rs=='gabled' and not u and o and o[4]>19 and o[5]>.5 and b.p.area>500 : rs='mansard'
     if fa.get('roof') and not b.gart: rs={'gable':'gabled','hip':'hipped'}.get(fa['roof'],fa['roof'])
     b.rs=rs;b.pitch=math.radians({'timber':47,'old':46,'b1900':44,'func':38,'m70':27,'new':30,'gartner':36,'shed':18}[b.style])
+    if b.p.area>1200 and rs in('gabled','hipped','half-hipped') and not b.gart: # a wide block: keep the gable from growing into a blank wall
+        o=obb(b.p)
+        if b.p.area>1800 and o and o[5]<.75 and min(obb(q)[5] for q in split(b.p.simplify(.25)))<.8: b.rs=rs='flat' # wings that do not follow one ridge: flat is closer than half a gable
+        if o and o[4]>24: b.pitch=min(b.pitch,max(math.atan(14/o[4]),math.radians(14)))
     if 'Fibercement' in roof and b.style in('func','m70'): b.pitch=math.radians(26)
     b.rise=num(t.get('roof:height'))
     if num(t.get('height')): 
