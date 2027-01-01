@@ -53,44 +53,7 @@ export function holly(c){const L=[];let s=c*77+9;const R=()=>(s=(s*16807)%214748
 export const pot=()=>{const L=[cyl(.15,.2,.34,0,.17,0,0xb0694a,12),cyl(.215,.215,.05,0,.34,0,0xa86044,12)];let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<46;i++){const a=R()*6.28,r=R()*.2,y=.4+R()*.3*(1-r*2);L.push(ell(.06,.035,.05,Math.cos(a)*r,y,Math.sin(a)*r,i%4==0?0xd86a8a:i%2?0x55763a:0x6b8c48,5))}return merge(L)};
 export const bed=()=>{const L=[box(2,.42,1,0,.21,0,0x8a6a48),box(1.9,.02,.9,0,.43,0,0x3d2c20)];let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<46;i++){const x=(R()-.5)*1.75,z=(R()-.5)*.8,h=.14+R()*.3,c=[0x55763a,0x6f9146,0x84a055,0x466a38][i%4];for(let k=0;k<5;k++){const a=k*1.26+i,g=new THREE.PlaneGeometry(.05,h);g.translate(0,h/2,0);g.rotateX(.5);g.rotateY(a);g.translate(x,.43,z);L.push(col(g,c),col(g.clone().scale(1,1,1),c));const q=L.at(-1),I=q.index.array;for(let m=0;m<I.length;m+=3){const t=I[m];I[m]=I[m+1];I[m+1]=t}}if(i%3==0)L.push(ell(.035,.03,.035,x,.45+h,z,[0xc8503c,0xe0b23c,0xd9dcd0][i%9/3|0],6))}return merge(L)};
 export function grassy(){const L=[];for(let i=0;i<3;i++){const g=new THREE.PlaneGeometry(.9,.75);g.translate(0,.36,0);g.rotateY(i*1.05);const n=g.attributes.normal;for(let j=0;j<4;j++)n.setXYZ(j,0,1,0);L.push(col(g,0xffffff))}return merge(L)}
-// ---------- cars ---------- length along +x
-export function car(t){ // 0 hatch, 1 estate, 2 van: one smooth skin over stations along x, glass split out by region
-  const P=[{L:4.06,W:.885,wr:.63,belt:[.9,.99],roof:[.16,-1.28],wx:[1.24,-1.28],r:.315,B:-.42,C:-1.34,
-     top:[[2.03,.56],[1.99,.68],[1.86,.77],[1.55,.85],[1.02,.96],[.9,1.0],[.16,1.405],[-.3,1.47],[-.8,1.465],[-1.28,1.40],[-1.7,1.06],[-1.86,.98],[-1.98,.84],[-2.03,.55]]},
-   {L:4.7,W:.915,wr:.65,belt:[.93,1.02],roof:[.35,-1.95],wx:[1.42,-1.4],r:.335,B:-.38,C:-1.42,
-     top:[[2.35,.58],[2.3,.72],[2.14,.82],[1.75,.91],[1.18,1.02],[1.06,1.06],[.35,1.44],[-.2,1.51],[-1.1,1.50],[-1.95,1.43],[-2.2,1.05],[-2.28,.94],[-2.33,.82],[-2.35,.55]]},
-   {L:5.1,W:.98,wr:.83,belt:[1.14,1.16],roof:[1.15,-2.42],wx:[1.6,-1.5],r:.34,B:.42,C:.42,van:1,
-     top:[[2.55,.62],[2.5,.82],[2.36,.98],[2.05,1.13],[1.9,1.2],[1.15,1.93],[.8,2.0],[-.8,2.02],[-2.3,2.0],[-2.42,1.95],[-2.5,1.5],[-2.53,1.0],[-2.55,.6]]}][t];
-  const h=P.L/2,xs=[],ip=(k,x)=>{for(let i=0;i<k.length-1;i++)if(x<=k[i][0]&&x>=k[i+1][0]){const f=(k[i][0]-x)/(k[i][0]-k[i+1][0]||1);return k[i][1]+(k[i+1][1]-k[i][1])*f}return x>k[0][0]?k[0][1]:k.at(-1)[1]};
-  const add=x=>{if(!xs.some(v=>Math.abs(v-x)<.012))xs.push(x)};for(const p of P.top)add(p[0]);for(const w of P.wx)for(let k=0;k<=12;k++)add(w+Math.cos(k/12*Math.PI)*(P.r+.055));for(let x=-h;x<h;x+=.17)if(!xs.some(v=>Math.abs(v-x)<.06))xs.push(x);add(P.B+.045);add(P.B-.045);if(!P.van){add(P.C+.05);add(P.C-.05)}xs.sort((a,b)=>b-a);
-  const pos=[],M=10,cowl=P.top.findIndex(p=>p[0]==P.roof[0]),xc=P.top[cowl-1][0],xr=P.top.find(p=>p[0]<P.roof[1])[0];
-  for(const x of xs){const e=Math.max(0,Math.abs(x)-(h-.55))/.55,wd=P.W*(1-.16*e**2.4),tp=ip(P.top,x),bl=Math.min(P.belt[0]+(P.belt[1]-P.belt[0])*(h-x)/P.L,tp-.02),cab=Math.max(0,Math.min(1,(tp-bl)/(P.van?.72:.42)));let lo=.2+.1*e*e;let ar=0;for(const w of P.wx){const d=Math.abs(x-w),R=P.r+.055;if(d<R){lo=Math.max(lo,P.r+Math.sqrt(R*R-d*d));ar=1}}
-    const mid=Math.max(lo+.02,.52*bl+.06),sh=Math.max(mid+.01,bl-.13),wt=wd*(1-cab)*.9+P.wr*cab;
-    pos.push([x,lo,wd*.965],[x,Math.max(lo+.008,Math.min(mid,lo+.09)),wd*.995],[x,mid,wd*1.0],[x,sh,wd*.985],[x,bl,wd*.945],[x,tp-.055*cab-.012,wt*1.0],[x,tp-.018*cab,wt*.9],[x,tp+.004,wt*.5],[x,tp+.012,0]);}
-  const m=9,n=xs.length,V=[],add2=(a)=>V.push(a[0],a[1],a[2]);for(const p of pos)add2(p);for(const p of pos)add2([p[0],p[1],-p[2]]);const F=[],G=[];
-  for(let i=0;i<n-1;i++){const x=(xs[i]+xs[i+1])/2;for(let k=0;k<m-1;k++){let gl=false;const side=k==4,up=k>=6;if(side&&x<xc-.16&&x>(P.van?.1:xr+.2)&&Math.abs(x-P.B)>.045&&(P.van||Math.abs(x-P.C)>.05))gl=true;if(up&&(x<xc&&x>P.roof[0]-.01||x<P.roof[1]-.02&&x>xr+(P.van?9:.03)))gl=true;if(k==5&&x<xc&&x>P.roof[0])gl=false;
-      const a=i*m+k,b=a+m,c=a+1,d=b+1,o=n*m,A=gl?G:F;A.push(a,c,b,c,d,b,a+o,b+o,c+o,c+o,b+o,d+o)}}
-  const cap=(i,f)=>{const o=n*m;for(let k=0;k<m-1;k++){const a=i*m+k,b=a+1;f?F.push(a,a+o,b,b,a+o,b+o):F.push(a,b,a+o,b,b+o,a+o)}};cap(0,true);cap(n-1,false);
-  const full=new THREE.BufferGeometry();full.setAttribute('position',new THREE.Float32BufferAttribute(V,3));full.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(V.length/3*2),2));full.setIndex([...F,...G]);full.computeVertexNormals();
-  const sub=(I,c)=>{const g=full.clone();g.setIndex(I);return col(g.toNonIndexed(),c)};const body=[sub(F,0xffffff)],det=[sub(G,0x0c1216)];
-  const fx=h-.1,W=P.W;for(const z of[-1,1]){
-    body.push(ell(.07,.075,.11,xc-.25,P.belt[0]+.09,z*(W+.09),0xffffff,10));det.push(rod([xc-.25,P.belt[0]+.03,z*(W-.03)],[xc-.25,P.belt[0]+.06,z*(W+.05)],.018,0x151719,5));
-    det.push(ell(.15,.05,.17,fx-.13,P.van?.84:.665,z*W*.66,0x9fabb2,12),ell(.05,.03,.05,fx+.0,P.van?.84:.665,z*W*.62,0xf2f6f8,8),ell(.05,.03,.05,fx-.03,P.van?.84:.665,z*W*.78,0xf2f6f8,8));det.push(P.van?box(.05,.34,.1,-h+.04,1.12,z*W*.8,0xa01418):ell(.1,.07,.2,-h+.12,P.belt[1]-.12,z*W*.72,0xa01418,12));
-    for(const x of[xc-.42,P.B,...(P.van?[]:[P.C+.06])])det.push(box(.009,P.belt[0]-.42,.006,x,(P.belt[0]+.34)/2,z*(W*.995),0x1a1c1e));for(const x of[P.B+.17,...(P.van?[]:[P.C+.24])])det.push(box(.17,.028,.03,x,P.belt[0]-.1,z*(W+.004),0x2a2d2f));det.push(box(P.wx[0]-P.wx[1]-2*P.r-.1,.07,.03,(P.wx[0]+P.wx[1])/2,.24,z*(W*.975),0x16181a))}
-  det.push(box(.03,.15,W*1.1,h-.005,.4,0,0x101214),box(.03,.055,W*.8,h-.02,P.van?.72:.62,0,0x14171a),box(.02,.11,.52,h+.012,P.van?.55:.5,0,0xf4f4ee),box(.02,.11,.52,-h-.006,P.van?.5:.62,0,0xf4f4ee),box(.03,.16,W*1.5,-h+.0,.3,0,0x15181a),box(.25,.02,W*1.5,-h+.12,.2,0,0x111111));
-  const wl=P.r;for(const x of P.wx)for(const z of[-1,1]){const zz=z*(W-.1);det.push(col(new THREE.TorusGeometry(wl-.055,.062,8,24).scale(1,1,1.7).translate(x,wl,zz),0x141516),cyl(wl*.8,wl*.8,.03,0,0,0,0x202325,18).rotateX(Math.PI/2).translate(x,wl,zz+z*.02),col(new THREE.TorusGeometry(wl*.66,.014,5,20).translate(x,wl,zz+z*.075),0xb4b8ba),ell(.035,.035,.02,x,wl,zz+z*.075,0xb4b8ba,8));for(let k=0;k<7;k++){const a=k/7*6.283+.3;det.push(rod([x+Math.cos(a)*.03,wl+Math.sin(a)*.03,zz+z*.07],[x+Math.cos(a)*wl*.66,wl+Math.sin(a)*wl*.66,zz+z*.066],.019,0xaab0b3,4))}
-    det.push(cyl(wl+.085,wl+.085,.3,0,0,0,0x0a0b0c,16).rotateX(Math.PI/2).translate(x,wl+.01,z*(W-.27)))}
-  return{body:merge(body),det:merge(det)}}
-// ---------- long vehicles ----------
-export function vehicle(len,H,W,cMain,cBand,tram){const b=[],g=[];const h=len/2;
-  b.push(loft([[-h,H*.34,W*.38,H*.42],[-h+.35,H*.44,W*.47,H*.48],[-h+1.2,H*.47,W*.5,H*.5],[h-1.2,H*.47,W*.5,H*.5],[h-.35,H*.44,W*.47,H*.48],[h,H*.34,W*.38,H*.42]],'x',cMain,16,.28));
-  for(const z of[-1,1]){b.push(box(len-2.2,.16,.02,0,.52,z*(W/2+.006),cBand));g.push(box(len-2.6,1.05,.03,0,H*.58,z*(W/2+.004),0x11181c));for(let x=-h+1.9;x<h-1.5;x+=1.55)b.push(box(.07,1.08,.035,x,H*.58,z*(W/2+.007),0x20262a));
-    for(let x=-h+3;x<h-2;x+=tram?6.2:5.2){g.push(box(1.25,2.05,.04,x,1.38,z*(W/2+.008),0x18242a));b.push(box(.05,2.05,.05,x,1.38,z*(W/2+.01),cMain))}}
-  for(const x of[-1,1]){g.push(box(.05,1.25,W*.74,x*(h-.07),H*.6,0,0x0d1418));b.push(box(.06,.14,.24,x*(h-.02),.75,W*.3,0xf6f4e6),box(.06,.14,.24,x*(h-.02),.75,-W*.3,0xf6f4e6));g.push(box(.05,.25,W*.6,x*(h-.14),H*.86,0,0x2a1e08))}
-  b.push(box(len*.5,.3,W*.6,0,H+.02,0,0xb8bcbe));
-  if(tram){for(let x=-h+6.4;x<h-4;x+=6.4)g.push(box(.45,H*.9,W*.96,x,H*.5,0,0x15181a));b.push(rod([-.5,H,0],[.6,H+1.1,0],.03,0x333333),rod([.6,H+1.1,0],[-.3,H+2,0],.03,0x333333),box(.08,.05,1.5,-.3,H+2.02,0,0x333333))}
-  for(let x=-h+(tram?2:2.4);x<h-1;x+=tram?6.4:len*.52)for(const z of[-1,1])g.push(col(new THREE.CylinderGeometry(tram?.3:.48,tram?.3:.48,.25,16).rotateX(Math.PI/2).translate(x,tram?.32:.48,z*(W/2-.1)),0x101112));
-  return merge([...b,...g])}
+// cars, buses and trams: see vehicles.js
 // ---------- people (shader-animated) ---------- faces +x ; attribute 'part': x=limb id, y=pivot height, z=colour slot
 export {figure as person} from './people.js'; // static figure for statues
 // ---------- bicycle parts (wheelbase 1.1, rear hub at x=-.52, front at .58, wheel r .34) ----------

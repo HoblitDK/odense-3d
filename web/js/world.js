@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {M,U,tex,patchMat,lampMap} from './materials.js';
 import * as Md from './models.js';
+import * as Vh from './vehicles.js';
 import {Field,Windows,simplify,low,view} from './lod.js';
 export const gz=async(u,n=3)=>{let r;try{r=await fetch(u)}catch(e){if(n){await new Promise(a=>setTimeout(a,400));return gz(u,n-1)}throw e}if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const plant=m=>patchMat(m,{plant:1,frag:f=>f.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')});
@@ -74,10 +75,8 @@ export class World{
     {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#4b4d4f';x.beginPath();x.arc(64,64,63,0,7);x.fill();x.fillStyle='#2c2e30';for(let i=0;i<9;i++)for(let j=0;j<9;j++)if(Math.hypot(i-4,j-4)<4.3)x.fillRect(12+i*12,12+j*12,7,7);x.strokeStyle='#2a2b2d';x.lineWidth=4;x.beginPath();x.arc(64,64,57,0,7);x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;this.inst(P.cover||[],[[new THREE.CircleGeometry(.32,24).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:t,roughness:.5,metalness:.5,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6})]],90,{cast:false})}
     this.grassInit();
     // parked cars
-    const cm=this.carPaint=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.38,metalness:.35,clearcoat:.8,clearcoatRoughness:.06}),dm=this.carDet=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.2});this.cars=[0,1,2].map(Md.car);
-    this.cc=[0xe9ebec,0xe9ebec,0x17191b,0x17191b,0x6d7378,0x8d9499,0xb9bec1,0x23395c,0x7c1a1e,0x2e4a3d,0x3e4449,0x51718f];
-    const pc=(p,q)=>q.setHex(this.cc[p[5]*7%12]);this.carMid=this.cars.map(c=>[simplify(c.body,.07),simplify(c.det,.055)]);this.carLow=this.cars.map(c=>[simplify(c.body,.28),simplify(c.det,.3)]);
-    this.cars.forEach((c,i)=>{const m=this.carMid[i],l=this.carLow[i];this.inst((P.car||[]).filter(p=>[0,1,0,1,2,0,1,0][p[5]%8]==i),[[l[0],cm,pc],[l[1],dm]],420,{mid:[[28,[[c.body,cm,pc],[c.det,dm]],m],[85,[[m[0],cm,pc],[m[1],dm]],l]]})});
+    const vm=Vh.init(),pc=(p,q)=>q.setHex(p[5]%16==15||p[5]%8==7?0xe6e8e8:Vh.PAINT[(p[5]*7+(p[5]>>4)*5)%12]);this.carDet=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.14,metalness:.2});
+    Vh.CARS.forEach((n,i)=>{const L=(P.car||[]).filter(p=>Vh.MIXN[p[5]%16]==i);if(L.length){const g=[0,1,2].map(l=>Vh.geo(n,l));this.inst(L,[[g[2],vm,pc]],420,{mid:[[26,[[g[0],vm,pc]],[g[1]]],[85,[[g[1],vm,pc]],[g[2]]]]})}});
     // parked bicycles
     const lk=Md.fork();lk.translate(.4,0,0);const w1=Md.wheel().translate(-.52,Md.WR,0),w2=Md.wheel().translate(.58,Md.WR,0);this.bm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.45});
     const bt=(p,c)=>c.setHex([0x1b1d1f,0x2c5a7a,0x7a2420,0x3f5b46,0xc9c9c4,0x8a6a2e][p[5]]),lb=[Md.merge([low.det(),low.fork().translate(.4,0,0),low.wheel().translate(-.52,Md.WR,0),low.wheel().translate(.58,Md.WR,0)]),low.frame()];

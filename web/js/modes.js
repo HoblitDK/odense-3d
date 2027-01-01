@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import * as Md from './models.js';
 import * as Pp from './people.js';
+import * as Vh from './vehicles.js';
 import {Bike} from './bike.js';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),C=Math.cos,N=Math.sin;
 // parked vehicles keep their distance
@@ -18,12 +19,12 @@ export class Walk extends Base{constructor(w,scene){super(w,'walk');this.q={f:0,
   draw(life,fp,on){const m=this.m;m.visible=on&&!fp;if(!m.visible)return;const d=this.D;d.position.set(this.x,this.y+this.up,this.z);d.rotation.set(0,this.a,0);d.updateMatrix();m.setMatrixAt(0,d.matrix);m.instanceMatrix.needsUpdate=true;life.gait(this.q,m);for(const k of['jA','jB','jC','jH'])m[k].needsUpdate=true}}
 // ---------- by car ----------
 const PTS=[[2.25,.8],[2.25,-.8],[2.3,0],[-2.25,.8],[-2.25,-.8],[-2.3,0],[.8,.9],[.8,-.9],[-.8,.9],[-.8,-.9]];
-export class Drive extends Base{constructor(w,scene){super(w,'car');const g=Md.car(1),mk=(x,m,s=true)=>{const o=new THREE.Mesh(x,m);o.castShadow=o.receiveShadow=s;this.g.add(o);return o},p=w.carPaint.clone();p.color.setHex(0x8f1f24);mk(g.body,p);this.det=mk(g.det,w.carDet);
+export class Drive extends Base{constructor(w,scene){super(w,'car');const mk=(x,m,s=true)=>{const o=new THREE.Mesh(x,m);o.castShadow=o.receiveShadow=s;this.g.add(o);return o},car=this.car=Vh.fleet('estate',1);car.setColorAt(0,new THREE.Color(0x8f1f24));car.setMatrixAt(0,new THREE.Matrix4);this.g.add(car);this.wr=this.lp=this.lr=0;
     const D=0x3a3d41,b=[Md.loft([[.72,.13,.84,.86],[.95,.12,.84,.9],[1.2,.05,.8,.93]],'x',D,16,.5),Md.box(.28,.16,.4,.72,.98,-.38,0x15171a),Md.box(.03,.14,.36,.57,1.0,-.38,0x0b0d0f),Md.box(.02,.17,.3,.6,.96,.02,0x0a1014),Md.box(.6,.5,.2,.35,.5,0,0x202225)];
     for(const z of[-1,1])b.push(Md.rod([1.06,1.0,z*.86],[.36,1.42,z*.68],.032,0x26282b,8),Md.rod([.36,1.42,z*.68],[-1.7,1.44,z*.66],.03,0x3a3c3f,8),Md.box(2.2,.5,.05,-.2,.7,z*.85,0x202225));b.push(Md.box(.05,.05,1.34,.36,1.44,0,0x3a3c3f),Md.box(.02,.06,.24,.4,1.36,0,0x101214));
     this.cock=mk(Md.merge(b),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,emissive:0x2b3a46,emissiveIntensity:0}),false);
     const sw=new THREE.Group();sw.position.set(.46,.98,-.38);sw.rotation.z=.42;const wm=new THREE.Mesh(Md.merge([Md.col(new THREE.TorusGeometry(.18,.014,8,36).rotateY(Math.PI/2),0x141618),Md.box(.02,.03,.34,0,0,0,0x1c1f22),Md.box(.02,.17,.03,0,-.085,0,0x1c1f22),Md.ell(.03,.05,.055,0,0,0,0x22262a,12)]),this.cock.material);sw.add(wm);this.g.add(sw);this.sw=sw;this.wm=wm;
-    this.beam=new THREE.PointLight(0xfff0d6,0,1);this.brk=new THREE.Mesh(Md.merge([Md.box(.02,.09,.3,-2.3,.9,.62,0xffffff),Md.box(.02,.09,.3,-2.3,.9,-.62,0xffffff)]),new THREE.MeshBasicMaterial({color:0xff2418}));this.g.add(this.brk);scene.add(this.g)}
+    this.beam=new THREE.PointLight(0xfff0d6,0,1);scene.add(this.g)}
   hitAt(x,z,a){const c=C(a),s=N(a);for(const[f,l]of PTS)if(this.w.solid(x+c*f-s*l,z-s*f-c*l))return true;return false}
   place(x,z,a){ // onto the nearest street, in the right-hand lane
     const W=this.w.w,P=W.pts;let m=1e9,B=null;for(const y of W.ways){if(!/^(tertiary|secondary|residential|unclassified|living_street)$/.test(y.h))continue;for(let i=0;i<y.p.length-1;i++){const p=P[y.p[i]],q=P[y.p[i+1]],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<9)continue;const t=cl(((x-p[0])*(q[0]-p[0])+(z-p[1])*(q[1]-p[1]))/L/L,.3,.7),X=p[0]+(q[0]-p[0])*t,Z=p[1]+(q[1]-p[1])*t,d=Math.hypot(X-x,Z-z);if(d>=m)continue;let h=Math.atan2(-(q[1]-p[1]),q[0]-p[0]);if(y.o==-1||!y.o&&C(h-a)<0)h+=Math.PI;const o=y.o?0:Math.min(1.9,y.w/4),x2=X+N(h)*o,z2=Z+C(h)*o;if(!this.hitAt(x2,z2,h)&&clear(this,x2,z2,7)){m=d;B=[x2,z2,h]}}}
@@ -39,8 +40,8 @@ export class Drive extends Base{constructor(w,scene){super(w,'car');const g=Md.c
     else{let ok=0;if(this.hitAt(this.x,this.z,this.a)){for(let r=.1;r<12&&!ok;r+=.15)for(let k=0;k<16;k++){const t=k*.3927,x=this.x+C(t)*r,z=this.z+N(t)*r;if(!this.hitAt(x,z,this.a)){this.x=x;this.z=z;ok=1;break}}v=0}
       else for(const o of[.02,-.02,.05,-.05]){const A=this.a+o,h=v*dt*.8,x=this.x+C(A+o*4)*h,z=this.z-N(A+o*4)*h;if(!this.hitAt(x,z,A)){this.a=A;this.x=x;this.z=z;v*=1-1.2*dt;ok=1;break}}if(!ok){if(Math.abs(v)>1.5)this.hit=.35;v*=-.12}}
     const acc=(v-this.v)/dt;this.v=v;this.odo+=Math.abs(v)*dt;const c1=C(this.a),s1=N(this.a),g=this.w,y1=g.gy(this.x+c1*1.4,this.z-s1*1.4),y2=g.gy(this.x-c1*1.4,this.z+s1*1.4),l=g.gy(this.x-s1*.8,this.z-c1*.8),r=g.gy(this.x+s1*.8,this.z+c1*.8),k=Math.min(1,dt*11);
-    this.y+=((y1+y2)/2-this.y)*k;this.pitch+=(Math.atan2(y1-y2,2.8)+cl(acc,-9,5)*.0042-this.pitch)*k;this.roll2=(this.roll2||0)+((Math.atan2(r-l,1.6)*-1)+cl(v*yr,-8,8)*.006-(this.roll2||0))*k}
-  draw(life,fp,on,night){this.g.visible=on||this.left;if(!this.g.visible)return;this.put();this.cock.visible=this.sw.visible=fp&&on;this.wm.rotation.x=this.st*7;this.brk.visible=on&&(this.br||night>.3)}}
+    this.y+=((y1+y2)/2-this.y)*k;this.pitch+=(Math.atan2(y1-y2,2.8)-this.pitch)*k;this.roll2=(this.roll2||0)+((Math.atan2(r-l,1.6)*-1)-(this.roll2||0))*k;const q=1-Math.exp(-dt*7);this.lp+=(cl(acc,-9,5)*.006-this.lp)*q;this.lr+=(cl(-v*yr,-8,8)*.007-this.lr)*q;this.wr+=v*dt/.335}
+  draw(life,fp,on,night){this.g.visible=on||this.left;if(!this.g.visible)return;this.put();this.cock.visible=this.sw.visible=fp&&on;this.wm.rotation.x=this.st*7;const A=this.car.geometry.attributes,s=this.st>.2?4:this.st<-.2?8:0;A.iv.setXYZW(0,this.wr%6.28318,this.st,on?1+(this.br?2:0)+(Math.abs(this.v)<9?s:0):0,0);A.ib.setXY(0,on?this.lp:0,on?this.lr:0);A.iv.needsUpdate=A.ib.needsUpdate=true}}
 // ---------- by helicopter ----------
 export class Heli extends Base{constructor(w,scene){super(w,'heli');const W_=0xf3f3ef,B=0x17365c,Y=0xe3a32c,b=[
       Md.loft([[-2.7,.2,.18,2.02],[-2.1,.58,.5,1.82],[-1.1,.9,.84,1.62],[.3,.95,.9,1.56],[1.4,.84,.84,1.46],[2.2,.56,.62,1.28],[2.62,.3,.36,1.12],[2.78,.06,.08,1.06]],'x',W_,26),Md.loft([[-1.9,.42,.6,1.06],[-.9,.5,.875,1.08],[.4,.52,.925,1.08],[1.5,.46,.85,1.06],[2.25,.33,.62,1.0],[2.6,.16,.34,.98]],'x',B,24),
