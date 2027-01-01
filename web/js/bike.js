@@ -39,6 +39,7 @@ export class Riders{ // all cyclists share instanced parts; legs and arms are so
   limb(k,i,j,a,b,fx){ // orient -y axis from a to b, keep +x towards fx
     const y=this.t1??=new V,x=this.t2??=new V,z=this.t3??=new V,m=this.t4??=new THREE.Matrix4();y.subVectors(a,b).normalize();x.copy(fx).addScaledVector(y,-fx.dot(y)).normalize();z.crossVectors(x,y);m.makeBasis(x,y,z);this.set(k,i,j,a,this.q.setFromRotationMatrix(m))}
   ik(a,b,l1,l2,hint,out){const d=Math.min(a.distanceTo(b),l1+l2-.002),c=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-c*c)),u=this.u??=new V,v=this.v2??=new V;u.subVectors(b,a).normalize();v.copy(hint).addScaledVector(u,-hint.dot(u)).normalize();return out.copy(a).addScaledVector(u,c).addScaledVector(v,h)}
+  park(i,s){this.pose(i,s,false);for(const k in this.m)if(!/^(wheel|frame|det|fork|crank)$/.test(k)){const m=this.m[k];for(let j=0;j<m.n;j++)m.setMatrixAt(i*m.n+j,this.zero)}} // the bicycle alone
   hide(i){for(const k in this.m){const m=this.m[k];for(let j=0;j<m.n;j++)m.setMatrixAt(i*m.n+j,this.zero)}}
   pose(i,s,fpv){const O=this.O,I=this.I??=new THREE.Quaternion(),q=new THREE.Quaternion(),p=new V,E=new THREE.Euler();O.position.set(s.x,s.y,s.z);O.rotation.set(-s.lean,s.a,s.pitch);O.updateMatrix();this.M.copy(O.matrix);
     // wheels, frame, fork

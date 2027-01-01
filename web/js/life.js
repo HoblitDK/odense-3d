@@ -53,7 +53,7 @@ export class Life{
     b.push(Md.box(L*.6,.28,W*.66,-.2,H+.08,0,0xaeb3b5),Md.box(.35,H*.86,W*.9,-h-.05,H*.5,0,0x1a1d1f));for(const x of(nose?[-h*.2]:[0]))for(const z of[-1,1])b.push(Md.box(2.1,.5,.2,x,.3,z*(W/2-.12),0x191b1c));return Md.merge(b)}
   onchain(c,s,o){s=((s%c.l)+c.l)%c.l;const a=c.a;let i=0,j=a.length-1;while(j-i>1){const m=i+j>>1;a[m]<=s?i=m:j=m}const k=(s-a[i])/(a[j]-a[i]||1);o.x=c.p[i][0]+(c.p[j][0]-c.p[i][0])*k;o.z=c.p[i][1]+(c.p[j][1]-c.p[i][1])*k;return o}
   // ---- per frame
-  update(dt,p,dens){this.px=p.x;this.pz=p.z;const d=this.D??=new THREE.Object3D(),w=this.w,t=U.time.value;const DRF=e=>e.d,coff=e=>e.y.o?0:Math.min(2.1,e.y.w/4);
+  update(dt,p,dens){this.px=p.x;this.pz=p.z;if(p.kind=='heli'&&p.alt>3.5)p={...p,x:1e5,z:1e5,v:0};const d=this.D??=new THREE.Object3D(),w=this.w,t=U.time.value;const DRF=e=>e.d,coff=e=>e.y.o?0:Math.min(2.1,e.y.w/4);
     const pf=[Math.cos(p.a),-Math.sin(p.a)];
     for(const c of this.cars){const big=c.k==3;if(!c.on){if(R()<.15)this.spawn(c,big?e=>/tertiary|secondary/.test(e.y.h):DRF,coff,p.boot?25:110,330);if(c.on){c.v=6;c.vm=7+R()*4.5;c.la=big?6:4}}
       if(c.on){let tv=c.vm*(1-Math.min(.65,Math.abs(c.dq||0)*1.3))*({residential:.75,living_street:.5}[c.e.y.h]||1);const fx=Math.cos(c.a),fz=-Math.sin(c.a),chk=(x,z,r,half)=>{const dx=x-c.x,dz=z-c.z,f=dx*fx+dz*fz,s=Math.abs(-dx*fz+dz*fx);if(f>0&&f<r&&s<half)tv=Math.min(tv,Math.max(0,(f-(big?9:5.2))*.9))};
@@ -66,7 +66,7 @@ export class Life{
     for(let i=0;i<this.NP;i++){const q=this.ped[i],m=this.pm[q.f];if(!q.on&&i<n&&R()<.2){q.off=(R()-.5)*3.4;q.sd=R()<.5?1:-1;q.st=0;this.spawn(q,e=>PF(e)&&(e.y.h=='pedestrian'||R()<.35),po(q),p.boot?4:38,150);q.v=q.v0=.95+R()*.42;q.la=1.6;
         const o=this.ped[i+1];if(q.on&&i+1<n&&!o.on&&q.e.y.h=='pedestrian'&&q.e.y.w>4&&R()<.3){ // two people stopping to talk, at the side of the street
           this.at(q.e,q.s,q.sd*q.e.y.w*.3,q);const a=R()*6.28,r=.42+R()*.08,X=q.tx,Z=q.tz,ok=[1,-1].every(k=>!w.solid(X+Math.cos(a)*r*k*1.6,Z-Math.sin(a)*r*k*1.6));if(ok){for(const[u,k]of[[q,1],[o,-1]]){u.on=u.st=1;u.v=u.v0=0;u.x=X-Math.cos(a)*r*k;u.z=Z+Math.sin(a)*r*k;u.a=a+(k<0?Math.PI:0)+(R()-.5)*.5}}}}
-      if(q.on&&q.st){if(Math.hypot(q.x-p.x,q.z-p.z)>165)q.on=0}
+      if(q.on&&q.st){if(Math.hypot(q.x-this.px,q.z-this.pz)>165)q.on=0}
       else if(q.on){const dx=q.x-p.x,dz=q.z-p.z,D=Math.hypot(dx,dz);let tv=q.v0;if(D<5&&Math.abs(p.v)>.5){const s=dx*pf[1]-dz*pf[0];if(dx*pf[0]+dz*pf[1]>-.5&&Math.abs(s)<1.5){const k=dt*1.9*Math.sign(s||1),X=q.x+pf[1]*k,Z=q.z-pf[0]*k;if(!w.solid(X,Z)){q.x=X;q.z=Z}}}for(const o of sb){const X=q.x-o.x,Z=q.z-o.z,D=Math.hypot(X,Z);if(D<1&&D>.01){const k=dt*1.4*(1.1-D)/D,sx=-Z,sz=X,g=sx*Math.cos(q.a)-sz*Math.sin(q.a)>0?1:-1,nx=q.x+(X+sx*g*.6)*k,nz=q.z+(Z+sz*g*.6)*k;if(!w.solid(nx,nz)){q.x=nx;q.z=nz}}}q.v+=(tv-q.v)*dt*3;
         const ox=q.x,oz=q.z;this.drive(q,dt,PF,po(q),165);if(w.solid(q.x,q.z)){if(w.solid(ox,oz)){q.bad=(q.bad||0)+dt;if(q.bad>.8)q.on=q.bad=0}else{q.x=ox;q.z=oz;q.off*=.9;q.bad=(q.bad||0)+dt;if(q.bad>2)q.on=q.bad=0}}
         // the phase follows the distance really covered, so feet do not slide
@@ -82,7 +82,7 @@ export class Life{
     const A={},B={};for(const T of this.tr){let tv=T.kind=='tram'?9.5:22;if(T.kind=='tram'){const h=this.onchain(T.c,T.s,A),g=this.onchain(T.c,T.s+12,B),dx=g.x-h.x,dz=g.z-h.z,L=Math.hypot(dx,dz)||1,f=((p.x-h.x)*dx+(p.z-h.z)*dz)/L,s=Math.abs(-(p.x-h.x)*dz+(p.z-h.z)*dx)/L;if(f>-2&&f<24&&s<2.2)tv=Math.max(0,(f-6)*.5);T.w-=dt;if(T.w>0)tv=0;else if(T.w<-38)T.w=8}
       T.v+=Math.max(-2.5*dt,Math.min(1.1*dt,tv-T.v));T.s+=T.v*dt;for(const u of T.u){const s=T.s+u.o,a=this.onchain(T.c,s+2.4,A),b=this.onchain(T.c,s-2.4,B);const wrap=Math.hypot(a.x-b.x,a.z-b.z)>7;const ya=w.ht(a.x,a.z),yb=w.ht(b.x,b.z);u.x=(a.x+b.x)/2;u.z=(a.z+b.z)/2;d.position.set(u.x,(ya+yb)/2+(T.kind=='tram'?.02:.28),u.z);d.rotation.order='YZX';d.rotation.set(0,Math.atan2(-(a.z-b.z),a.x-b.x)+(u.fl?Math.PI:0),Math.atan2(ya-yb,4.8)*(u.fl?-1:1));d.scale.setScalar(wrap?0:1);d.updateMatrix();u.m.setMatrixAt(u.i,d.matrix);u.m.instanceMatrix.needsUpdate=true}}
     this.r.flush()}
-  hitPlayer(p){ // soft collisions with people and vehicles
+  hitPlayer(p){if(p.kind=='heli')return null; // soft collisions with people and vehicles
     for(const c of this.cars)if(c.on){const dx=p.x-c.x,dz=p.z-c.z,f=dx*Math.cos(c.a)-dz*Math.sin(c.a),s=dx*Math.sin(c.a)+dz*Math.cos(c.a),L=c.k==3?6.3:2.6;if(Math.abs(f)<L&&Math.abs(s)<1.35)return[Math.sin(c.a)*Math.sign(s),Math.cos(c.a)*Math.sign(s)]}
     for(const q of this.ped)if(q.on){const dx=p.x-q.x,dz=p.z-q.z,D=Math.hypot(dx,dz);if(D<.5)return[dx/D||1,dz/D||0]}
     for(const T of this.tr)for(const u of T.u){const dx=p.x-u.x,dz=p.z-u.z,D=Math.hypot(dx,dz);if(D<2)return[dx/D,dz/D]}return null}
