@@ -1,3 +1,5 @@
 .venv/
 data/raw/
 __pycache__/
+web/data/tiles/
+web/data/windows.*

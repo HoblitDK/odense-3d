@@ -24,4 +24,15 @@ Tokens that other public websites carry in their page source were seen and delib
 ## Gartnerbyen
 - Stage 1 is local plan 8-811 (adopted 2017-11-01, with supplement 1 from 2018-09-19).
 - OSM already has every building, last edited between 2022 and 2026, and EDC describes the district as just fully developed. So no plots are shown as construction sites.
-- Footprints are therefore mapped, not taken from plans. Floors come from the plans and are ESTIMATED: garden quarter 2-3, park quarter 2-5, city quarter 5-6, Trekløveren 7.
+- Footprints are therefore mapped, not taken from plans. Floors come from the plans and are ESTIMATED: garden quarter 2-3, park quarter 2-5, city quarter 5-6, Trekløveren 6 (89 flats in three towers).
+
+## Notes from the user during the work
+- The video is the visual target. Its sections showing things that do not work (for example 3:36 to 3:48) are ignored.
+
+## Estimates and rules
+- The height survey shows the H.C. Andersen museum plot as a building site, so the terrain there is smoothed from its edges. ESTIMATED.
+- Buildings without a known year take the year of their neighbours. Roof pitch, storey height, dormers, chimneys and window rhythm follow age and use. ESTIMATED.
+- Planting beds, grasses and courtyard trees in Gartnerbyen that are not in OSM are ESTIMATED.
+- Most free photo searches on Wikimedia Commons were refused for too many requests, so facade colours rely on tags and rules.
+- All sounds are generated in the browser, so there are no sound files.
+- The browser draws close tiles in full detail and distant ones as simple blocks. Quality drops by itself if the frame rate is low.

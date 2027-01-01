@@ -1,4 +1,4 @@
-import json,math,os,re,numpy as np,shapely
+import json,math,os,re,numpy as np,shapely,shapely.ops
 from shapely.geometry import Polygon,MultiPolygon,LineString,Point,box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -50,6 +50,12 @@ def polys(g):
 # terrain: grid starts at E585200,N6138900, 1 m
 _H=gaussian_filter(np.load(raw('dtm_1m.npy')).astype(np.float64),1.3)
 GX,GN=585200-OE,6138900-ON
+# The 2018-19 terrain survey caught the H.C. Andersen museum as a building site: smooth that plot over from its surroundings
+def _patch(H,x0,x1,n0,n1):
+    i0,i1,j0,j1=x0-GX,x1-GX,n0-GN,n1-GN;S=H[j0:j1,i0:i1].copy()
+    for _ in range(6000): S[1:-1,1:-1]=(S[:-2,1:-1]+S[2:,1:-1]+S[1:-1,:-2]+S[1:-1,2:])/4
+    H[j0:j1,i0:i1]=S
+_patch(_H,985,1115,160,262)
 def dtm(x,n):
     u=np.clip(np.asarray(x,float)-GX,0,_H.shape[1]-1.001);v=np.clip(np.asarray(n,float)-GN,0,_H.shape[0]-1.001)
     i,j=u.astype(int),v.astype(int);a,b=u-i,v-j

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odense 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="street"><b id="sname"></b><span id="sarea"></span></div>
+  <div id="speed"><b id="kmh">0</b><span>km/t</span></div>
+  <canvas id="map" width="400" height="400"></canvas>
+  <nav id="bar">
+    <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button>
+    <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
+  </nav>
+  <div id="msg" role="status"></div>
+  <div id="stick"><i></i></div><button id="bell" data-k="b">Klokke</button>
+</div>
+<div id="start"><div class="in">
+  <h1>Odense</h1><p>Cykl fra Gartnerbyen til domkirken og H.C. Andersens Hus.</p>
+  <div id="prog"><i></i></div><p id="stat">Henter kortet</p>
+  <div id="go" hidden><button data-go="a">Start ved domkirken</button><button data-go="b">Start i Gartnerbyen</button></div>
+  <dl><dt>W A S D eller piletaster</dt><dd>cykl og styr</dd><dt>Shift / mellemrum</dt><dd>spurt / brems</dd><dt>C N R G J B M</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl>
+  <p class="cr">Data: OpenStreetMap (ODbL), Danmarks Højdemodel (Klimadatastyrelsen, CC BY 4.0) via Mapterhorn, BBR/FBB, Plandata.dk. Teksturer: ambientCG og Poly Haven (CC0). <a href="credits.html">Kilder</a></p>
+</div></div>
+<script type="module" src="js/main.js"></script></body></html>
