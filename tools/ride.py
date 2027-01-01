@@ -5,7 +5,7 @@ from surfaces import W,DRIVE,width,SURF
 from landmarks import CUSTOM
 from scipy.ndimage import distance_transform_edt
 S=2;W_,H_=(X1-X0)*S,(N1-N0)*S
-CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0}
+CL={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7,'soil':0,'grass':0,'litter':0}
 WANT,MIN=1.15,.5     # clearance in metres: what a line should have, and what a bicycle just gets through
 SKIP=('steps','corridor')
 def gateways(osm,g,inside):
@@ -22,7 +22,7 @@ def gateways(osm,g,inside):
     if out: # paving under the gateway
         u=unary_union([l.buffer(1.6,cap_style='flat') for l in out]);add=[]
         for q in g.out:
-            if q[0] in('grass','soil') and q[2].intersects(u): add.append(q[2].intersection(u));q[2]=q[2].difference(u)
+            if q[0] in('grass','soil','litter') and q[2].intersects(u): add.append(q[2].intersection(u));q[2]=q[2].difference(u)
         if add: g.out.append(['slab',.1,unary_union(add)])
     return out,log
 def openings(lines):

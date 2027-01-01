@@ -44,7 +44,7 @@ class Level:
 class Ground:
     def __init__(g,osm):
         import pickle,glob;_mods()
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
@@ -69,6 +69,7 @@ class Ground:
                     m=None
                     lu,le,na=t.get('landuse'),t.get('leisure'),t.get('natural')
                     if lu in('grass','recreation_ground','cemetery','village_green','meadow','allotments','forest') or le in('park','garden','pitch','dog_park') or na in('wood','scrub','grassland','heath','shrubbery'): m='grass'
+                    if lu=='forest' or na=='wood': m='litter'
                     if le=='playground': m='rubber' if t.get('surface') in('rubber','tartan') else 'gravel'
                     if t.get('surface') in('artificial_turf',): m='grass'
                     if lu=='flowerbed': m='soil'
@@ -162,7 +163,7 @@ class Ground:
         return z
     def mesh(g,tiles,detail):
         """adds ground to tiles: dict (i,j)->Mesh"""
-        t0=time.time();TINT={'grass':(255,255,255)}
+        t0=time.time();TINT={'grass':(255,255,255),'concrete':(196,194,188)}
         for mat,lift,poly in g.out:
             for dk in(False,True):
                 P=poly.intersection(g.deckU) if dk else poly.difference(g.deckU)

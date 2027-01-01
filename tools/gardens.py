@@ -9,7 +9,7 @@ SKIPLAND=('park','pitch','playground','track','sports_centre','garden','dog_park
 class Gardens:
     def __init__(s,P,tiles):
         s.P=P;s.g=P.g;s.b=P.bld;s.t=tiles;s.m={k:Q() for k in tiles};g=s.g
-        s.hard=[q for m,l,p in g.out if m!='grass' for _,q in cells(p,64)];s.hk=STRtree(s.hard)
+        s.hard=[q for m,l,p in g.out if m not in('grass','litter') for _,q in cells(p,64)];s.hk=STRtree(s.hard)
         K=[]
         for o in s.P.osm:
             t=o['t']

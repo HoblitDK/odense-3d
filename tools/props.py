@@ -78,6 +78,11 @@ class Props:
                         if inside(*q,2) and p.contains(Point(q)) and s.free(q,.8 if wood else .4): 
                             if wood: s.tree(q,sc=R.uniform(.7,1.3))
                             else: s.put('bush',q,R.random()*6.28,R.uniform(.7,1.3),R.randrange(3))
+                if wood: # undergrowth, denser in patches: ESTIMATED
+                    for x in np.arange(max(a,X0),min(c,X1),5.5):
+                        for y in np.arange(max(b,N0),min(d,N1),5.5):
+                            q=(x+R.uniform(-2.7,2.7),y+R.uniform(-2.7,2.7));dn=.5+.5*math.sin(x*.07+math.sin(y*.05)*2)*math.cos(y*.061)
+                            if R.random()<.12+.5*dn and inside(*q,2) and p.contains(Point(q)) and s.free(q,.9): s.put('bush',q,R.random()*6.28,R.uniform(.45,1.25),R.randrange(3)) if R.random()<.45 else s.put('grassy',q,R.random()*6.28,R.uniform(.5,1.1),3)
         # gardens: private trees and bushes around detached houses (estimated)
         for b in s.bld.bs:
             k=b.t.get('building')
@@ -313,7 +318,7 @@ class Props:
                     q=p+np.array([-d[1],d[0]])*R.uniform(-1.6,1.6)
                     if s.dr.contains(Point(q)): s.put('cover',q,R.random()*6,v=0,lift=.012)
     def ok_green(s,q):
-        if not hasattr(s,'gr'): s.gr=unary_union([p for m,l,p in s.g.out if m in('grass','soil')]).intersection(B_BOX.buffer(50));shapely.prepare(s.gr)
+        if not hasattr(s,'gr'): s.gr=unary_union([p for m,l,p in s.g.out if m in('grass','soil','litter')]).intersection(B_BOX.buffer(50));shapely.prepare(s.gr)
         return s.gr.contains(Point(q))
 def graph(g):
     """ride network for robot, traffic and route"""

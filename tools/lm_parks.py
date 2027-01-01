@@ -318,7 +318,7 @@ def noise(x,f): return .5+.25*math.sin(x[0]*f*1.3+1.7*math.sin(x[1]*f*.7))+.25*m
 def shores(k):
     """reeds in the water's edge and tall grass on the bank where the shore is plain grass"""
     from surfaces import CORE
-    P=k.P;R=random.Random(21);gr=unary_union([p for m,l,p in P.g.out if m=='grass']);shapely.prepare(gr);hb=box(-400,900,1400,1950)
+    P=k.P;R=random.Random(21);gr=unary_union([p for m,l,p in P.g.out if m in('grass','litter')]);shapely.prepare(gr);hb=box(-400,900,1400,1950)
     sl={}
     for p,z in P.g.waterlv: # grass slope in front of the bare bank wall
         pb=p.buffer(.05);shapely.prepare(pb)
