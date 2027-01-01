@@ -3,7 +3,7 @@ import json,math,random,numpy as np,shapely
 from common import *
 from meshio import Mesh,tri
 from surfaces import tkey
-import landmarks
+import landmarks,gartner
 OLDQ=Polygon([(1018,214),(1030,208),(1066,226),(1088,232),(1120,246),(1128,292),(1018,292)])
 BERG=box(1094,185,1165,320)
 # ---------- window types ----------
@@ -100,6 +100,7 @@ def attrs(b,ground,parent=None):
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
     if b.zhi-b.z>1.5: b.z=float(np.percentile(z,25))
+    if b.gart: b.z=float(np.median(z) if b.zhi-b.z<1.5 else 14.15)+.1 # floor level with the paving outside; the two blocks by the raised square have their first floor level with it
     y=num(f.get('Opførelsesår'));wall=f.get('Ydervæg','') or '';roof=f.get('Tagdækning','') or '';kind=t.get('building','yes')
     if parent is not None and kind=='yes': kind=parent.t.get('building','yes')
     core=CORE_P.contains(c);b.year=y
@@ -163,7 +164,7 @@ def attrs(b,ground,parent=None):
     elif 'Metal' in wall: b.wm='cladding'
     elif b.style=='shed' and not brick: b.wm='wood'
     b.wc=wc or (r.choice(PLASTER) if b.wm=='plaster' else r.choice(BRICK if b.style!='func' else BRICK[2:5]) if b.wm=='brick' else r.choice([(118,92,70),(84,78,72),(140,60,50),(70,90,84)]) if b.wm=='wood' else (196,192,186) if b.wm=='concrete' else (130,136,140))
-    if b.gart: b.wc=GT[GARTNER[b.sid][1]];b.wm='brick'
+    if b.gart: b.wc=gartner.TREK_TINT.get(b.sid) or GT[GARTNER[b.sid][1]];b.wm='brick'
     b.rm='tile' if 'egl' in roof or b.style in('timber','old') or not roof and b.style in('b1900','func') else 'slate' if 'Fiber' in roof else 'copper' if t.get('roof:material')=='copper' else 'metalroof' if 'Metal' in roof else 'felt'
     if t.get('roof:material')=='roof_tiles': b.rm='tile'
     if t.get('roof:material')=='glass': b.rm='glassroof'
@@ -296,6 +297,8 @@ class Builder:
     def build(s,b,M,hero):
         """M: Mesh of the tile; hero: real openings, otherwise shader windows"""
         if b.id in landmarks.CUSTOM: landmarks.CUSTOM[b.id](s,b,M,hero);return
+        if gartner.build(s,b,M,hero): return
+        if b.gart and hero: b.gb=[]
         if b.parts and b.covered>.55:
             lo=b.p.difference(unary_union([k.p for k in b.parts]).buffer(.05))
             for k in b.parts: s.one(k,M,hero)
@@ -306,6 +309,7 @@ class Builder:
         for k in b.parts:
             if k.p.area<b.p.area: s.one(k,M,hero)
         s.one(b,M,hero)
+        if b.gart and hero and b.sid in TREK: gartner.corners(s,b,M)
     def one(s,b,M,hero):
         r=rng(b.id+b.p.area.__int__());p=b.p;z0=b.z-.4 if b.minh==0 else b.z+b.minh;E=b.z+b.eave
         xy=np.array(p.exterior.coords);edges=[]
@@ -333,6 +337,7 @@ class Builder:
             v,f=tri(p);M.add(b.wm,np.c_[v,np.full(len(v),z0)],f[:,::-1],v,b.wc)
     def roof(s,b,M,pcs,E,ov,oth,flat,hero,r):
         oth=unary_union(oth) if oth else Polygon()
+        if flat and b.style=='gartner': gartner.roof(s,b,M,E,hero);return
         if flat:
             M.flat('felt' if b.rm!='copper' else 'copper',b.p,E,b.rc)
             if b.style=='shed' or b.minh>0: return
@@ -469,6 +474,7 @@ class Builder:
         a,d,n=e['a'],e['d'],e['n'];s.hero_wall(b,M,e,z0,E,top,r,lambda x,z,o=0:(*(a+d*x+n*o),z),None)
     def hero_wall(s,b,M,e,z0,E,top,r,pt,nbtop):
         a,d,n,L,st=e['a'],e['d'],e['n'],e['L'],b.style;mat,col=b.wm,b.wc;front=e is b.front or e['st']<9;G=b.z
+        if st=='gartner': gartner.wall(s,b,M,e,z0,E,top);return
         R=rng(b.id*31+int(a[0]*10)+int(a[1]*10));church=b.t.get('building') in('church','cathedral') or b.part and getattr(b,'parent',None) is not None and b.parent.t.get('building') in('church','cathedral')
         q=lambda x0,x1,y0,y1,m=mat,c=col:M.quad(m,pt(x0,y0),pt(x1,y0),pt(x1,y1),pt(x0,y1),c,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]) if x1-x0>.005 and y1-y0>.005 else None
         gz=float(dtm(*(a+d*L/2+n*.5)))
