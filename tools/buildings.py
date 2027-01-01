@@ -1,4 +1,5 @@
 """Buildings: attributes (OSM+BBR+rules) -> roofs from planes, walls with real openings, facade details, window instances."""
+import os
 import json,math,re,random,numpy as np,shapely
 from common import *
 from meshio import Mesh,tri
@@ -132,9 +133,31 @@ def load(osm,ground):
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
     return out
+def heights(bd):
+    """houses whose roof could not be fitted with planes still get their real height from the height model"""
+    import roofs
+    if os.environ.get('ODM_OLD'): return
+    d=roofs.dsm();n=0
+    for b in bd.bs:
+        if not getattr(b,'geo',0) or getattr(b,'meas',None) or b.parts or b.gart or b.sacral or b.part or b.minh>0 or b.id in landmarks.CUSTOM or b.p.area<12 or b.t.get('building') in('roof','carport'): continue
+        q=b.p.buffer(-.7);x0,y0,x1,y1=b.p.bounds;st=max(.5,math.sqrt(b.p.area)/40)
+        if q.is_empty: continue
+        gx,gy=np.meshgrid(np.arange(x0,x1,st),np.arange(y0,y1,st));m=shapely.contains_xy(q,gx.ravel(),gy.ravel());x,y=gx.ravel()[m],gy.ravel()[m]
+        if len(x)<8: continue
+        h=np.asarray(d.at(x,y),float)-b.z;h=h[np.isfinite(h)&(h>1.6)]
+        if len(h)<8: continue
+        md=float(np.median(h));flat=float(np.percentile(h,70)-np.percentile(h,30))<.7
+        if md>40 or md<1.8: continue
+        e=md if flat or b.rs=='flat' else max(1.9,float(np.percentile(h,12)))
+        if getattr(b,'ty',None) and abs(e-b.eave)<1.2 or abs(e-b.eave)<.25: continue
+        if b.p.area<45 and e-b.eave>3.5: continue # a tree over a small building
+        if flat and b.p.area>60: b.rs='flat'
+        b.eave=e;b.L=max(1,min(b.L+1,round(e/3.3))) if b.L==1 and b.p.area>600 or b.style=='shed' else max(1,round(e/min(3.6,max(2.7,b.fh))));b.g=e/b.L if b.L==1 else min(b.g,e-2.4*(b.L-1));b.fh=(e-b.g)/max(1,b.L-1) if b.L>1 else e;n+=1
+    print('heights from the height model',n)
 def photo_walls(bd):
     """real colours, floors, windows and doors where the slanted photos show them"""
     import walls
+    heights(bd)
     if not walls.data(): return
     n=0
     for b in bd.bs:

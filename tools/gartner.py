@@ -159,6 +159,25 @@ def openings(h,a,d,n,L,long,kar,ents,fh):
                 if h.win==2: add(fl,c-.55,.72,.3,2.05,TALL);add(fl,c+.55,.72,.3,2.05,TALL)
                 else: add(fl,c-s,.8,.3,2.05,TALL)
     return F,[]
+SEEN=[0,0]
+def measured(b,h,a,d,L,F):
+    """windows read from the slanted photos take the place of the ones from the rules; doors, balconies and terraces stay (they hide the wall behind them in the photos)"""
+    import walls
+    r=walls.data().get(walls.key(a,a+d*L));SEEN[0]+=1
+    if not r or r['cover']<.45: return
+    O=[o for o in r['open'] if .5<o[2]<3.2 and .9<o[3]<2.75 and o[0]-o[2]/2>.2 and o[0]+o[2]/2<L-.2];by={}
+    for o in O:
+        fl=int((o[1]+o[3]/2)//b.fh)
+        if 0<=fl<h.L: by.setdefault(fl,[]).append(o)
+    if sum(len(v) for v in by.values())<max(2,.35*sum(o['k']=='win' for f in F for o in f)): return
+    w=float(np.median([o[2] for o in O]));hh=float(np.median([o[3] for o in O]));SEEN[1]+=1
+    for fl,v in by.items():
+        if fl==0 and len(v)<2: continue
+        keep=[o for o in F[fl] if o['k']!='win']
+        for o in v:
+            W=w if abs(o[2]-w)<.35*w else o[2];H=hh if abs(o[3]-hh)<.3*hh else o[3];x0,x1=o[0]-W/2,o[0]+W/2
+            if all(x0>q['x1']+.2 or x1<q['x0']-.2 for q in keep): keep.append(dict(x0=x0,x1=x1,s=min(max(.08,o[1]-fl*b.fh),b.fh-H-.25) if b.fh-H>.35 else .1,h=min(H,b.fh-.4),t=TALL if H>1.65 else SH7,k='win',c=o[0]))
+        F[fl][:]=keep
 def unit(v): return v/max(np.linalg.norm(v),1e-9)
 # ---------- ground layout ----------
 def site(osm,ways,L,table):
@@ -488,6 +507,7 @@ def wall(s,b,M,e,z0,E,top):
     q=lambda x0,x1,y0,y1,c,m=mat,o=0:M.quad(m,pt(x0,y0,o),pt(x1,y0,o),pt(x1,y1,o),pt(x0,y1,o),c,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]) if x1-x0>.005 and y1-y0>.005 else None
     if bl: q(0,L,zb,top,tc(1));return
     F,bd=openings(h,a,d,n,L,me['long'],me['kar'],en,b.fh);kar=me['kar'];M_w=mat
+    if not kar: measured(b,h,a,d,L,F)
     TN=h.fx.get('tones')
     if TN and not bd and L>20: bd=[L*i/round(L/15) for i in range(round(L/15)+1)] if round(L/15)>1 else bd # one brick per stair
     def tint(x,fl):

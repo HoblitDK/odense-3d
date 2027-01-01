@@ -6,7 +6,7 @@ from scipy import ndimage as nd
 from common import ROOT,dtm
 import oblique,rectify
 warnings.filterwarnings('ignore')
-OFF=np.array([587000.,6139800.]);FILE=oblique.OUT+'/walls.pkl';STEP=.06
+OFF=np.array([587000.,6139800.]);FILE=os.environ.get('ODM_WALLS') or oblique.OUT+'/walls.pkl';STEP=.06
 _C=None;_I={};_S=None
 def cams():
     global _C
@@ -78,7 +78,48 @@ def openings(A,eave):
     eo=[q for q in e[0] if real(q)];eo=eo if len(eo)>.7*len(e[0]) else [];la=_like(a[0])
     O,I=(eo,e[1]) if la<2.2 and _like(eo)>1.15*la+.5 or la<4 and _like(eo)>1.8*la else a
     if O and np.median([L[y+1:y+H-1,p+1:p+W-1].mean()/ref*np.median(g[y:y+H]) for p,y,W,H,v in O])>1.04 and np.median([L[y+1:y+H-1,p+1:p+W-1].std()/max(L[y:y+H,p:p+W].mean(),1) for p,y,W,H,v in O])<.1: return med,[[0,9,.1,.1,0]],cover # light and even: wall between wide dark windows, not windows
+    O=_more(O,nd.gaussian_filter(L,.7),use,I)
     return _finish(O,I,h,w,med,cover)
+def _more(O,Y,use,I):
+    """windows of a house are alike: the mean picture of those found is laid over the whole wall, also the part in shade"""
+    from scipy.signal import fftconvolve as fc
+    g={}
+    for q in O: g.setdefault((q[1],q[3]),[]).append(q)
+    ok=[q for (y,H),v in g.items() if len(v)>1 and .8<H*STEP<2.4 for q in v if .5<q[2]*STEP<2.2]
+    if len(ok)<3: return O
+    a=int(np.median([q[2] for q in ok]));b=int(np.median([q[3] for q in ok]));ok=[q for q in ok if abs(q[2]-a)<.3*a and abs(q[3]-b)<.3*b];m=4;h,w=Y.shape;T=[]
+    for q in ok:
+        x=q[0]+(q[2]-a)//2;y=q[1]+(q[3]-b)//2
+        if y-m<0 or x-m<0 or y+b+m>h or x+a+m>w: continue
+        t=Y[y-m:y+b+m,x-m:x+a+m];t=t-t.mean();T.append(t/max(t.std(),1e-3))
+    if len(T)<2: return O
+    M=np.mean(T,0)
+    def near(t): # slide each one onto the mean so that the shared picture is sharp
+        return max(((np.roll(t,(i,j),(0,1))*M).mean(),i,j) for i in range(-3,4) for j in range(-3,4))[1:]
+    T=[np.roll(t,near(t),(0,1)) for t in T];M=np.mean(T,0)
+    if M.std()<.45: return O # they are not alike
+    M=(M-M.mean())/M.std();n=M.size;o=np.ones(M.shape)
+    if M.shape[0]>=h or M.shape[1]>=w: return O
+    s1=fc(Y,o,'valid');s2=fc(Y*Y,o,'valid');sd=np.sqrt(np.maximum(s2/n-(s1/n)**2,1e-3));r=fc(Y,M[::-1,::-1],'valid')/n/sd;u=fc(use.astype(float),o,'valid')/n;r[(u<.8)|(sd<.025*np.maximum(s1/n,20))]=-1
+    self=[max(r[max(0,q[1]-m-5):q[1]-m+6,max(0,q[0]-m-6):q[0]-m+7].max(initial=-1),-1) for q in ok];bar=max(.5,min(.72,.78*float(np.median(self))))
+    F=[];r=r.copy()
+    while len(F)<250:
+        i,j=np.unravel_index(r.argmax(),r.shape);v=float(r[i,j])
+        if v<bar: break
+        F.append((j+m,i+m,a,b,v));r[max(0,i-int(b*1.15)):i+int(b*1.15)+1,max(0,j-int(a*1.05)):j+int(a*1.05)+1]=-1
+    if len(F)<max(3,.6*len(ok)): return O
+    # rows: middle value of their height; lone finds that fit neither a row nor a column go
+    F.sort(key=lambda q:q[1]);R=[]
+    for q in F:
+        if R and q[1]-np.median([k[1] for k in R[-1]])<.45/STEP: R[-1].append(q)
+        else: R.append([q])
+    cols=[q[0] for q in F];G=[]
+    for v in R:
+        y=int(np.median([q[1] for q in v]))
+        for q in v:
+            if len(v)>1 or sum(abs(c-q[0])<5 for c in cols)>1: G.append((q[0],y,a,b,q[4]))
+    hit=lambda q,o:max(0,min(q[0]+q[2],o[0]+o[2])-max(q[0],o[0]))*max(0,min(q[1]+q[3],o[1]+o[3])-max(q[1],o[1]))/min(q[2]*q[3],o[2]*o[3])
+    return G+[q for q in O if all(hit(q,k)<.2 for k in G)]
 def _like(O):
     """how much finds look like a house front: several alike in a row"""
     g={}
@@ -153,6 +194,12 @@ def _finish(O,I,h,w,med,cover):
         for ci,c in enumerate(cand):
             best=max(((I[y+H,max(0,int(c-W/2)+j):int(c+W/2)+j].sum()-I[y,max(0,int(c-W/2)+j):int(c+W/2)+j].sum())/(W*H),j) for j in range(-6,7));p=int(c-W/2)+best[1]
             if best[0]>(-.3 if ci<own else .02) and p>1 and p+W<w-1 and all(p+W<q[0]+1 or q[0]+q[1]<p+1 for q in v): v.append((p,W));O.append((p,y,W,H,.3+max(0,best[0])))
+    # never two on the same spot: the one that lines up with most others stays
+    al=lambda q:sum(abs(q[1]-k[1])<3 and abs(q[3]-k[3])<4 for k in O)+sum(abs(q[0]+q[2]/2-k[0]-k[2]/2)<4 for k in O)
+    K=[]
+    for q in sorted(O,key=lambda q:-al(q)-q[4]):
+        if all(max(0,min(q[0]+q[2],k[0]+k[2])-max(q[0],k[0]))*max(0,min(q[1]+q[3],k[1]+k[3])-max(q[1],k[1]))<.15*min(q[2]*q[3],k[2]*k[3]) for k in K): K.append(q)
+    O=K
     return med,[[round((x+a/2)*STEP,2),round((h-y-b)*STEP,2),round(a*STEP,2),round(b*STEP,2),round(float(v),2)] for x,y,a,b,v in O],cover
 def measure(b,edges):
     """{wall key: record} for house b"""
@@ -263,9 +310,10 @@ if __name__=='__main__':
         from multiprocessing import Pool
         class H: pass
         L=[(b.z,[(a,c,t) for a,c,t in e]) for b,e in ds];L=[L[i:i+25] for i in range(0,len(L),25)]
-        with Pool(jobs) as P:
+        if os.environ.get('ODM_ON'): L=[q for q in L if not all(D.get(key(a,c),{}).get('v')==2 for z,e in q for a,c,t in e)] # go on after a stop
+        with Pool(jobs,maxtasksperchild=6) as P: # new workers now and then, so that the photo memory is given back
             for i,q in enumerate(P.imap_unordered(_some,L)):
-                D.update(q);n+=len(q)
+                [r.__setitem__('v',2) for r in q.values()];D.update(q);n+=len(q)
                 if i%20==19: print(i+1,'of',len(L),round(time.time()-t),'s',flush=True);pickle.dump(D,open(FILE,'wb'))
     else:
         for b,e in ds:
