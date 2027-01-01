@@ -264,6 +264,13 @@ class Builder:
         s.bs=load(osm,ground);s.tree=STRtree([b.p for b in s.bs]);s.win=[];s.signs=[];s.g=ground
         W=[w for w in ground.ways if w['h'] not in('steps','corridor')];s.ways=W;s.wt=STRtree([w['l'] for w in W])
         s.shops=[];s.passages=[LineString(o['g']) for o in osm if o['t'].get('tunnel')=='building_passage' and 'g' in o and num(o['t'].get('layer'),0)>=0]
+        for w in W: # any other path drawn through a building becomes a gateway
+            if 'tunnel' in w['t'] or num(w['t'].get('layer'),0)<0 or w['t'].get('indoor')=='yes': continue
+            for i in s.tree.query(w['l'],predicate='intersects'):
+                g=w['l'].intersection(s.bs[i].p)
+                for l in ([g] if g.geom_type=='LineString' else list(getattr(g,'geoms',[]))):
+                    if l.geom_type=='LineString' and .5<l.length<32:
+                        c=np.array(l.coords);c[0]-=unit(c[1]-c[0])*.9;c[-1]+=unit(c[-1]-c[-2])*.9;s.passages.append(LineString(c))
         for o in osm:
             t=o['t']
             if t.get('name') and ('shop' in t or t.get('amenity') in('restaurant','cafe','fast_food','bar','pub','bank','pharmacy','ice_cream','nightclub') or t.get('tourism') in('hotel',)):
