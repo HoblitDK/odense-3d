@@ -1,8 +1,9 @@
 """Trees, street furniture, markings, hedges, parked vehicles, road graph, route."""
 import json,math,random,heapq,numpy as np,shapely
 from common import *
-import gartner,gardens
+import gartner,gardens,marks,opendata
 from surfaces import tkey,CORE,DRIVE
+from meshio import tri
 R=random.Random(5)
 def along(l,step,start=0):
     s=start
@@ -25,7 +26,7 @@ class Props:
         if road and s.road.intersects(P.buffer(r*.6)) or s.rb.intersects(P.buffer(.3)): return False
         if water and s.water.contains(P): return False
         return True
-    def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None):
+    def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None,cr=None):
         """ang: heading of local +x axis, math angle in (x,n)"""
         if k=='tree' and s.real and not s.sure and not B_BOX.contains(Point(p)): return False # trees are measured: none are invented
         if solid or k=='rack':
@@ -48,24 +49,35 @@ class Props:
                         if (q[0]-p[0])**2+(q[1]-p[1])**2<sep*sep: return False
             s.occ.setdefault((k,*c),[]).append(p)
         z=float(s.g.h(p[0],p[1],True)[0])+lift if z is None else z
-        s.I.setdefault(k,[]).append([round(float(p[0]),2),round(z,2),round(-float(p[1]),2),round(ang,3),round(sc,2),v])
+        s.I.setdefault(k,[]).append([round(float(p[0]),2),round(z,2),round(-float(p[1]),2),round(ang,3),round(sc,2),v]+([round(cr,1)] if cr else []))
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
     def run(s,tiles):
         from scipy.spatial import cKDTree
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
         s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
+    # kinds drawn by web/js/plants.js: 0 maple 1 lime 2 birch 3 spruce 4 horse chestnut 5 beech 6 plane 7 oak 8 willow 9 small garden tree 10 pollarded lime
+    GEN=[('ace',0),('til',1),('betul',2),('aesc',4),('fag',5),('carp',5),('plat',6),('quer',7),('sali',8),('pop',2),('frax',0),('ulm',1),('prun',9),('mal',9),('pyr',9),('sorb',9),('crat',9),('magn',9),('rob',0),('aln',2)]
+    def kind(s,p,sc):
+        """kind of a tree nobody has named, ESTIMATED: one kind along a street, willow by water, small garden trees when low, mixed elsewhere"""
+        P=Point(p);q=random.Random(f'{p[0]:.1f},{p[1]:.1f}')
+        if s.water.distance(P)<5 and q.random()<.5: return 8
+        if not hasattr(s,'kt'): s.kw=[w for w in s.g.ways if w['h'] in DRIVE and w['h']!='service'];s.kt=STRtree([w['l'] for w in s.kw])
+        i=s.kt.query_nearest(P,max_distance=11,all_matches=False)
+        if len(i):
+            w=s.kw[i[0]]
+            if s.kt.geometries[i[0]].distance(P)<w['w']/2+3.2: return random.Random(w['t'].get('name') or str(w['nd'][0])).choice([1,1,1,0,0,6,4,10] if .5<sc<.95 else [1,1,0,0,6,4,7] if sc>=.95 else [9,9,0,10])
+        if sc<.62: return q.choice([9,9,9,9,2,0,3])
+        return q.choice([0,1,1,2,2,4,5,5,7,7,0,3 if sc>.9 else 2])
     def tree(s,p,t=None,sc=None,small=False):
         import bridges
         if bridges.no_tree(p[0],p[1],s.road): return
         t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
-        elif 'betul' in g: v=2
-        elif 'til' in g or 'plat' in g or 'fag' in g or 'querc' in g: v=1
-        elif 'salix' in g or 'pop' in g: v=2
-        else: v=R.choice([0,0,1,1,2])
+        else: v=next((c for a,c in s.GEN if g.startswith(a)),None) if g else None
         s.sure='real' in t or 'pic' in t;h=num(t.get('height'));cr=num(t.get('diameter_crown'));sc=sc or ((h/10) if h else (cr/7 if cr else R.uniform(.75,1.15)))
-        s.put('tree',p,R.random()*6.28,min(max(sc,.3),2.6),v,lift=.05,solid=.28,sep=2.2);s.sure=False
+        if v is None: v=s.kind(p,sc)
+        s.put('tree',p,R.random()*6.28,min(max(sc,.3),2.6),v,lift=.05,solid=.28,sep=2.2,cr=cr if h else None);s.sure=False
     def trees(s):
         for o in s.osm:
             t=o['t']
@@ -133,8 +145,8 @@ class Props:
                         s.put('rack',q,al+math.pi/2)
                         if R.random()<.72: s.put('pbike',q,al+math.pi/2+R.uniform(-.1,.1),v=R.randrange(6),solid=.3)
             elif hw=='street_lamp': s.put('lamp',p,fa,v=0 if not CORE.contains(Point(p)) else 1,solid=.12,sep=9)
-            elif hw=='bus_stop' : s.put('busstop',p,al,v=1 if t.get('shelter')=='yes' else 0,solid=.15)
-            elif am=='shelter': s.put('busstop',p,al,v=1)
+            elif hw=='bus_stop' : s.put('busstop',p,fa+math.pi/2,v=1 if t.get('shelter')=='yes' else 0,solid=.15)
+            elif am=='shelter': s.put('busstop',p,fa+math.pi/2,v=1)
             elif t.get('leisure')=='picnic_table': s.put('picnic',p,al,solid=.8)
             elif t.get('barrier')=='bollard': s.put('bollard',p,0,solid=.15)
             elif am=='waste_disposal' and B_BOX.contains(Point(p)): pass # drawn in gartner.py
@@ -177,6 +189,7 @@ class Props:
                 C=[p-n,q-n,q+n,p+n];z=s.g.h([c[0] for c in C],[c[1] for c in C],True)+.022
                 tiles[t].quad('paint',*[(*c,zz) for c,zz in zip(C,z)],col)
         s.paint=paint
+        real=s.marks(tiles)
         # junction nodes, keep dashes away
         J=[c for nd,l in nw.items() if sum((1 if i in(0,len(w['nd'])-1) else 2) for w,i in l if w['h'] in DRIVE and w['h']!='service')>2 for w,i in l[:1] for c in [w['l'].coords[i]]];jt=STRtree([Point(c) for c in J]) if J else None
         for w in (w for w in s.g.ways if '_lo' not in w['t']):
@@ -187,7 +200,7 @@ class Props:
                     for p,d,sd in along(l,10,2):
                         n=np.array([-d[1],d[0]]);a=p+n*of;b=a+d*5
                         if jt is not None and len(jt.query(Point(a+d*2.5).buffer(9),predicate='intersects')): continue
-                        if s.dr.contains(Point(b)): paint(a,b,.12)
+                        if s.dr.contains(Point(b)) and not real(a+d*2.5,16): paint(a,b,.12)
             if h in DRIVE and h!='service':
                 for side,sg in(('left',1),('right',-1)):
                     if w.get('cy_'+side)=='lane':
@@ -215,7 +228,7 @@ class Props:
                         a=p+nn*x;k=tkey(a)
                         if k in tiles: 
                             C=[a,a+nn*.5,a+nn*.25-dd*.65];z=s.g.h([c[0] for c in C],[c[1] for c in C],True)+.022;tiles[k].add('paint',[(*c,zz) for c,zz in zip(C,z)],[(0,2,1)] if (C[1]-C[0])[0]*(C[2]-C[0])[1]-(C[1]-C[0])[1]*(C[2]-C[0])[0]<0 else [(0,1,2)],np.zeros((3,2)),(238,238,232))
-                    sp=p-nn*(W2+.7);s.put('sign',sp,math.atan2(-dd[1],-dd[0]),v=0,solid=.06) if s.free(sp,.2) else 0
+                    sp=p-nn*(W2+.7);s.put('sign',sp,math.atan2(-dd[1],-dd[0]),v=2 if hw=='stop' else 0,solid=.06) if s.free(sp,.2) else 0
                 elif hw=='crossing':
                     cr=t.get('crossing','');mk=t.get('crossing:markings','');sig=cr=='traffic_signals'
                     if cr in('uncontrolled','zebra','marked') or 'zebra' in mk:
@@ -232,13 +245,23 @@ class Props:
                 elif hw=='traffic_signals':
                     for sg in(1,-1):
                         if w['t'].get('oneway')=='yes' and sg<0: continue
-                        if sg>0 or True: paint(p-sg*n*W2,p-sg*n*.1,.35)
+                        if not real(p-sg*n*W2/2,5,d): paint(p-sg*n*W2,p-sg*n*.1,.35)
                         sp=p-sg*n*(W2+.5)
                         if s.free(sp,.15): s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.1,sep=3)
         # cycle symbols are instances
         for w in (w for w in s.g.ways if '_lo' not in w['t']):
             if w['h']=='cycleway' and w['l'].length>25:
                 for p,d,sd in along(w['l'],55,10): s.put('cyc',p,math.atan2(d[1],d[0]),lift=.092)
+        # cycle path and no entry signs where such a way begins. The ways are from OpenStreetMap, the exact places ESTIMATED
+        for w in s.g.ways:
+            t=w['t'];L=w['l'].length;cyc=w['h']=='cycleway' and L>40 and t.get('footway')!='crossing';one=w['h'] in DRIVE and w['h']!='service' and t.get('oneway')=='yes' and L>25 and t.get('junction')!='roundabout'
+            if not(cyc or one): continue
+            for e in((0,-1) if cyc and t.get('oneway')!='yes' else (0,) if cyc else (-1,)):
+                if not any(x['h'] in DRIVE and x is not w and x['h']!='service' for x,_ in nw.get(w['nd'][e],[])): continue
+                c=np.array(w['l'].coords[e]);q=np.array(w['l'].interpolate(5 if e==0 else L-5).coords[0]);d=(q-c)/max(np.linalg.norm(q-c),1e-6);r=np.array([d[1],-d[0]])
+                for o in((w['w']/2+.6),(w['w']/2+1.1)):
+                    sp=q+r*o
+                    if s.free(sp,.2) and s.put('sign',sp,math.atan2(-d[1],-d[0]),v=3 if one else 5 if t.get('foot') in('yes','designated') else 4,solid=.06,sep=9): break
         # street names: signs at ends of named streets
         s.names=[];seen=set()
         for w in (w for w in s.g.ways if '_lo' not in w['t']):
@@ -254,6 +277,28 @@ class Props:
                     sp=q+np.array([-d[1],d[0]])*sg*(w['w']/2+.8)
                     if s.free(sp,.2) and all(s.wl[i].distance(Point(sp))>=1 for i in s.wt.query(Point(sp).buffer(1))): 
                         seen.add(k);z=float(s.g.h(*sp,True)[0]);s.names.append([round(sp[0],2),round(z+.1,2),round(-sp[1],2),round(math.atan2(d[1],d[0])+math.pi/2,3),n]);s.solid.append(Point(sp).buffer(.06));break
+    def marks(s,tiles):
+        """lines and arrows read in the aerial photo (marks.py); gives a test: is there a real line near p?"""
+        M=marks.load();A=np.array(M['line']).reshape(-1,5);c=(A[:,:2]+A[:,2:4])/2;k=np.array([inside(*q,1) for q in c],bool) if len(A) else np.zeros(0,bool);A,c=A[k],c[k]
+        if not len(A): return lambda *a:False
+        from scipy.spatial import cKDTree
+        T=cKDTree(c);D=A[:,2:4]-A[:,:2];L=np.linalg.norm(D,axis=1);D/=L[:,None];keep=s.dr.contains(Point(0,0))|shapely.contains(s.dr,shapely.points(c))
+        Z=[o['p'] for o in s.osm if 'p' in o and o['t'].get('highway')=='crossing' and (o['t'].get('crossing') in('uncontrolled','zebra','marked') or 'zebra' in o['t'].get('crossing:markings',''))];zt=cKDTree(Z) if Z else None
+        for i in np.nonzero(keep)[0]:
+            if zt is not None and A[i,4]>.3 and zt.query(c[i])[0]<9: keep[i]=False;continue # bars of a zebra that is painted below
+            if A[i,4]>.28 and L[i]<6: # a broad short line alone is the side of a car
+                n=[j for j in T.query_ball_point(c[i],1.6) if j!=i and abs(D[j]@D[i])>.97 and A[j,4]>.28]
+                if len(n)<2: keep[i]=False
+        A,c,D=A[keep],c[keep],D[keep];T=cKDTree(c)
+        for a in A: s.paint(a[:2],a[2:4],a[4] if a[4]>.24 else max(.11,a[4]*.9))
+        for q in M['shape']:
+            p=Polygon(np.array(q).reshape(-1,2));o=p.centroid
+            if not inside(o.x,o.y,1) or not s.dr.contains(o) or p.area>6: continue
+            k=tkey((o.x,o.y))
+            if k in tiles: v,f=tri(p);tiles[k].add('paint',np.c_[v[:,:2],s.g.h(v[:,0],v[:,1],True)+.022],f,v[:,:2],(238,238,232))
+        s.nmark=len(A)
+        def real(p,r,d=None): return any(d is None or abs(D[j]@d)<.3 for j in T.query_ball_point(p,r))
+        return real
     def strip(s,tiles,l,w,h,mat,col,lift=0,step=2.5,uv=1):
         c=np.array(shapely.segmentize(l,step).coords);s.solid.append(LineString(c).buffer(w/2,cap_style='flat'))
         for a,b in zip(c,c[1:]):
@@ -357,11 +402,32 @@ class Props:
             if b.style in('old','timber') and b.core and A_BOX.buffer(80).contains(Point(b.c)):
                 for p,d,_ in along(b.p.buffer(.24,join_style='mitre').exterior,1.5,.7):
                     if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
-        for w in (w for w in s.g.ways if '_lo' not in w['t']):
-            if w['h'] in('residential','tertiary','secondary','unclassified','living_street','primary') and not w['t'].get('bridge'):
-                for p,d,_ in along(w['l'],38,11): 
-                    q=p+np.array([-d[1],d[0]])*R.uniform(-1.6,1.6)
-                    if s.dr.contains(Point(q)): s.put('cover',q,R.random()*6,v=0,lift=.012)
+        # manhole covers and drains where they really are: GeoDanmark Broenddaeksel and Nedloebsrist. A drain turns with the nearest road edge
+        G=opendata.geo();E=[g for g,_ in G.get('Vejkant',[])];et=STRtree(E) if E else None;KB=[LineString(r.coords) for q in polys(s.dr) for r in [q.exterior]+list(q.interiors)];kt=STRtree(KB)
+        for k,n in(('cover','Broenddaeksel'),('drain','Nedloebsrist')):
+            for g,_ in G.get(n,[]):
+                p=(g.x,g.y);P=Point(p)
+                if not inside(*p,1) or len(s.bt.query(P,predicate='intersects')) or s.water.contains(P): continue
+                a=R.random()*6.28;kb=None
+                if k=='drain' and len(kt.query(P,predicate='dwithin',distance=1.3)): kb=KB[kt.query_nearest(P,all_matches=False)[0]]
+                if k=='drain' and et is not None:
+                    i=et.query_nearest(P,max_distance=6,all_matches=False)
+                    if len(i): l=E[i[0]];u=l.project(P);q=np.subtract(l.interpolate(min(u+.5,l.length)).coords[0][:2],l.interpolate(max(u-.5,0)).coords[0][:2]);a=math.atan2(q[1],q[0])
+                if k=='drain' and kb is not None and kb.distance(P)<1.3: # the drawn kerb may lie a little beside the real one: the drain stays in the gutter
+                    u=kb.project(P);q=np.array(kb.interpolate(u).coords[0]);e=np.array(kb.interpolate(u+.3).coords[0])-np.array(kb.interpolate(max(u-.3,0)).coords[0]);e/=np.linalg.norm(e)+1e-9
+                    for m in(np.array([-e[1],e[0]]),np.array([e[1],-e[0]])):
+                        if s.dr.contains(Point(q+m*.27)): p=tuple(q+m*.27);P=Point(p);a=math.atan2(e[1],e[0]);break
+                s.put(k,p,a,v=0,lift=.012 if s.dr.contains(P) else .082 if s.road.contains(P) else .112)
+        # cable cabinets at the back of the pavement, ESTIMATED: about one each 130 m, they are on no free map
+        pv=unary_union([p for m,l,p in s.g.out if m in('slab','setts','cobble')]);shapely.prepare(pv)
+        for w in s.g.ways:
+            if w['h'] in('residential','tertiary','secondary') and not w['t'].get('bridge'):
+                for p,d,_ in along(w['l'],170,37):
+                    sg=R.choice((1,-1));n=np.array([-d[1],d[0]])*sg
+                    O=[o for o in np.arange(.8,5,.2) if pv.contains(Point(p+n*(w['w']/2+o)))]
+                    for o in((O[-1]+.1,O[-1]-.15) if O and O[-1]-O[0]>.9 else ()):
+                        q=p+n*(w['w']/2+o)
+                        if s.free(q,.35): s.put('cab',q,math.atan2(-n[1],-n[0])+math.pi/2,v=R.choice((0,1,1)),solid=.45,sep=40);break
     def ok_green(s,q):
         if not hasattr(s,'gr'): s.gr=unary_union([p for m,l,p in s.g.out if m in('grass','soil','litter')]).intersection(B_BOX.buffer(50));shapely.prepare(s.gr)
         return s.gr.contains(Point(q))
