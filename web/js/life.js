@@ -1,6 +1,7 @@
 // Traffic, trams, trains, pedestrians and other cyclists, kept around the player
 import * as THREE from 'three';
 import * as Md from './models.js';
+import * as Pp from './people.js';
 import {U} from './materials.js';
 const R=Math.random;
 export class Life{
@@ -23,18 +24,17 @@ export class Life{
     this.at(e,Math.min(s,e.L),off(e),o);const d=Math.atan2(-(o.tz-o.z),o.tx-o.x),D=Math.hypot(o.tx-o.x,o.tz-o.z);let q=d-o.a;q=Math.atan2(Math.sin(q),Math.cos(q));o.dq=q;o.a+=Math.max(-1.6*dt,Math.min(1.6*dt,q*Math.min(1,dt*4)))*(.4+Math.min(1.6,o.v*.4));if(D>la*3){o.on=0;return}const k=D/la;o.x+=Math.cos(o.a)*o.v*dt*Math.min(1.3,k);o.z-=Math.sin(o.a)*o.v*dt*Math.min(1.3,k);if(Math.hypot(o.x-this.px,o.z-this.pz)>kill)o.on=0}
   spawn(o,f,off,r0,r1){const p=this.pick(f,r0,r1);if(!p)return;let[e,s]=p;if(!this.ok(e))return;o.e=e;o.s=s;o.n=null;this.at(e,s,off(e),o);o.x=o.tx;o.z=o.tz;const A=this.P[e.a],B=this.P[e.b];o.a=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(this.w.solid(o.x,o.z))return;o.on=1;o.y=this.w.ht(o.x,o.z)}
   // ---- pedestrians
-  people(scene){const N=this.NP=170,mat=c=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9});m.onBeforeCompile=s=>{s.uniforms.uTime=U.time;s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-     attribute vec4 part;attribute vec2 wk;attribute vec3 c1;attribute vec3 c2;attribute vec3 c3;attribute vec3 c4;uniform float uTime;
-     vec3 rz(vec3 p,float py,float px,float a){float c=cos(a),s=sin(a);p.y-=py;p.x-=px;p.xy=mat2(c,s,-s,c)*p.xy;p.y+=py;p.x+=px;return p;}
-     vec3 walk(vec3 p,bool n){float l=part.x,ph=wk.x,am=wk.y;float sg=mod(l,2.)<.5?-1.:1.;float py=n?0.:part.y,pk=n?0.:part.w;
-       if(l>.5&&l<4.5){float a=sin(ph)*sg*.52*am;if(l>2.5){float k=max(0.,sin(ph*1.+sg*1.57-1.1+(sg>0.?0.:3.14159)*0.))*am;k=max(0.,-cos(ph+ (sg>0.?0.:3.14159)-.6))*.95*am;p=rz(p,pk,0.,-k);}p=rz(p,py,0.,a);}
-       if(l>4.5){float a=-sin(ph)*sg*.42*am;if(l>6.5)p=rz(p,pk,0.,.22+.25*am);p=rz(p,py,0.,a);}
-       if(!n)p.y+=abs(cos(ph))*.028*am-.02*am;return p;}`).replace('#include <beginnormal_vertex>','vec3 objectNormal=walk(vec3(normal),true);').replace('#include <begin_vertex>','vec3 transformed=walk(vec3(position),false);')
-     .replace('#include <color_vertex>',`#include <color_vertex>\n {float q=part.z;vec3 k=q<1.5?c1:q<2.5?c2:q<3.5?c3:q<4.5?c4:vec3(.03,.028,.025);vColor.rgb*=k;}`)};return m};
-    const M=mat();const dep=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dep.onBeforeCompile=s=>{const src={vertexShader:'#include <common>\n#include <beginnormal_vertex>\n#include <begin_vertex>\n#include <color_vertex>',uniforms:{}};M.onBeforeCompile(src);s.vertexShader=s.vertexShader.replace('#include <common>',src.vertexShader.split('\nvec3 objectNormal')[0]).replace('#include <begin_vertex>','vec3 transformed=walk(vec3(position),false);')};
-    this.pm=[false,true].map(f=>{const g=Md.person(f),m=new THREE.InstancedMesh(g,M,N/2),c=new THREE.Color();m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=dep;const at=(n,sz)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(N/2*sz),sz);g.setAttribute(n,a);return a};m.wk=at('wk',2);
-      const J=[0x23282e,0x2e3b52,0x6b2f2f,0x8c8473,0x3f5142,0xc9c2b2,0x1b1b1d,0x7a5d41,0xb8862f,0x5a6f86],T=[0x22262e,0x31405c,0x1c1c1e,0x6c614f,0x4a4f55],S=[0xe2b798,0xd9a583,0xf0cbb0,0x8c5c3e,0xc08c66],H=[0x3a281b,0x15110f,0xb99256,0x80502e,0x9a968f];[['c1',J],['c2',T],['c3',S],['c4',H]].forEach(([n,l])=>{const a=at(n,3);for(let i=0;i<N/2;i++){c.setHex(l[R()*l.length|0]);a.setXYZ(i,c.r,c.g,c.b)}});scene.add(m);return m});
-    this.ped=[...Array(N)].map((_,i)=>({on:0,f:i%2,i:i>>1,ph:R()*6,h:.93+R()*.14,off:0}))}
+  people(scene){const N=this.NP=170,K=Pp.KIND.length,pk=l=>l[R()*l.length|0];this.pm=Pp.KIND.map((k,i)=>{const n=Math.ceil((N-i)/K),m=Pp.instanced(Pp.person(i),n,scene);
+      const J=[[0x23282e,0x2b3648,0x4e5343,0x5d2f2c,0x6f6858,0x1d1e20,0x3c4a50,0x8a6a42],[0xbfbcb3,0x2f3c4e,0x6e7f86,0x7c4238,0x55604c,0x8d8a84,0x26282b,0xa98d5a],[0x2a2c30,0x6e5c46,0x3a3f46,0x8b7c66,0x1f2226,0x4b5046],[0x394a5e,0x6a3b40,0x5c6650,0xa39a88,0x26282c,0xa67f3e,0x74808a],[0x8f7757,0x2b2d31,0x5b6068,0x6c3a3a,0xb3a793,0x3d4a42],[0x35425a,0x6b3038,0x3f5548,0x8a8f98,0x232428,0x94705a]][i],
+        T=k.bare?[0x1e1e22,0x1e1e22,0x2a2730,0,0]:[0x2a3341,0x36465c,0x212327,0x5e5646,0x46494e,0x53657a],S=[0xdcae90,0xd29c7c,0xe6c0a6,0x8a5b40,0xb98262,0xdcae90,0xe2b79c],H=[0x3a291d,0x17110e,0xa8854f,0x6b432b,0x8f8a84,0x503926,0xc0a06a],A=[0xb9b3a6,0x6e2c2e,0x39495a,0x8c7a4c,0x4d5648,0x7f8488],B=[0x23262b,0x4a3424,0x3a4a44,0x6c5238,0x7c7f82],F=[0x1f1d1c,0xbab7b0,0x4a3323,0x26282b,0x8f8b84];
+      for(let j=0;j<n;j++){const s=pk(S),l=pk(T)||s,bag=R()<(k.bag=='tote'?.3:k.bag=='cross'?.65:.5),hat=R()<(i==4?.4:.45),boot=k.fem?R()<.45:R()<.12;m.ca.setXYZW(j,pk(J),l,s,s==0x8a5b40||s==0xb98262?pk([0x17110e,0x1f1713,0x3a291d]):pk(H));m.cb.setXYZW(j,pk(A),boot?pk([0x1c1a19,0x3d2a1e,0x26231f]):pk(F),k.bag=='tote'?pk([0xd6d0c2,0x8a6e4a,0x2c3e50,0xa8a59c]):pk(B),k.top+8*(!k.fem&&R()<.55?1+(R()*2.4|0):0)+32*(bag?{back:1,cross:2,tote:0}[k.bag]:0)+128*boot+256*(R()*3|0)+1024*(k.fem?1:0));m.jH.setXYZW(j,0,0,k.fem||hat?(hat?2:1):R()<.6?1:0,bag?3:0)}return m});
+    this.ped=[...Array(N)].map((_,i)=>{const f=i%K,h=Pp.KIND[f].fem?.9+R()*.075:.955+R()*.085,bag=this.pm[f].jH.getW((i-f)/K)>0;return{on:0,f,i:(i-f)/K,ph:R(),h,off:0,sw:.85+R()*.35,bg:bag&&Pp.KIND[f].bag=='tote'?.35:1,t0:R()*60,st:0}})}
+  // joint angles of one person: rolling steps when walking, small shifts of weight when standing
+  gait(q,m){const A=this.fa??=[0,0,0],B=this.fb??=[0,0,0],a=this.ja??=[0,0,0],b=this.jb??=[0,0,0],t=U.time.value+q.t0,w=Math.min(1,q.v/.7),L=q.L||1.2,i=q.i;Pp.step(q.ph,L,A);Pp.step(q.ph+.5,L,B);
+    if(w<1){const s=1-w,l=.5+.5*Math.sin(t*.35);A[0]=A[0]*w+s*.03;B[0]=B[0]*w-s*.025;A[1]=A[1]*w+s*.085;B[1]=B[1]*w+s*.085;A[2]*=w;B[2]*=w;q.bend=s*(.001+.004*l)}else q.bend=0;
+    const h=Math.min(.926-.003*w+.006*Math.cos(q.ph*12.566-1.2)*w,Pp.reach(A),Pp.reach(B))-q.bend;Pp.bend(A,h,a);Pp.bend(B,h,b);const c=Math.cos(q.ph*6.2832-.35),sw=.34*q.sw*w*L/1.2,g=q.st?Math.max(0,Math.sin(t*.23))*Math.max(0,Math.sin(t*1.9+Math.sin(t))*.5+.5):0,e=.2+.12*w;
+    m.jA.setXYZW(i,a[0],a[1],a[2],-c*sw*q.bg-.02+g*.35);m.jB.setXYZW(i,b[0],b[1],b[2],c*sw-.02);m.jC.setXYZW(i,(q.bg<1?.1:e)+Math.max(0,-c)*.22*w*q.bg+g*1.2,(q.st?e+.1:e)+Math.max(0,c)*.22*w,c*.07*w,h-Pp.HIP);
+    m.jH.setX(i,-.03-g*.05+(q.st?.05*Math.sin(t*.8):0));m.jH.setY(i,(q.st?.16:.12)*Math.sin(t*.31)-c*.05*w)}
   // ---- trams and trains
   rail(scene,w){const W=w.w.rails,chain=kind=>{const L=W.filter(r=>r.k==kind&&r.p.length>1).map(r=>r.p),out=[],used=new Set;const len=p=>p.reduce((s,q,i)=>i?s+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0);
       const ord=L.map((p,i)=>[len(p),i]).sort((a,b)=>b[0]-a[0]);for(const[,i]of ord){if(used.has(i))continue;used.add(i);let c=[...L[i]];for(let side=0;side<2;side++){for(;;){const e=c[c.length-1],b=c[c.length-2],h=Math.atan2(e[1]-b[1],e[0]-b[0]);let best=null;L.forEach((p,j)=>{if(used.has(j))return;for(const q of[p,[...p].reverse()]){if(Math.hypot(q[0][0]-e[0],q[0][1]-e[1])>1)continue;let d=Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])-h;d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));if(d<.5&&(!best||d<best[0]))best=[d,j,q]}});if(!best)break;used.add(best[1]);c.push(...best[2].slice(1))}c.reverse()}const l=len(c);if(l>600)out.push({p:c,l})}return out};
@@ -62,12 +62,17 @@ export class Life{
       const[m,m2]=big?[this.bus]:this.cm[c.k];if(c.on){const h=big?4:1.3,y1=w.ht(c.x+Math.cos(c.a)*h,c.z-Math.sin(c.a)*h),y2=w.ht(c.x-Math.cos(c.a)*h,c.z+Math.sin(c.a)*h);d.position.set(c.x,(y1+y2)/2+.01,c.z);d.rotation.order='YZX';d.rotation.set(0,c.a,Math.atan2(y1-y2,2*h));d.scale.setScalar(1)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(c.i,d.matrix);m2?.setMatrixAt(c.i,d.matrix);this.beam.setMatrixAt(big?this.NC+c.i:c.i,d.matrix)}
     for(const a of this.cm)for(const m of a)m.instanceMatrix.needsUpdate=true;this.bus.instanceMatrix.needsUpdate=true;this.beam.instanceMatrix.needsUpdate=true;
     // pedestrians
-    const PF=e=>({pedestrian:1,footway:1,path:1}[e.y.h])||e.d&&e.y.h!='secondary',po=(q)=>e=>e.d?q.sd*(e.y.w/2+1.25+(e.y.cl||e.y.cr?2:0)):q.off*Math.min(1,e.y.w/5),n=this.NP*dens;
-    for(let i=0;i<this.NP;i++){const q=this.ped[i];if(!q.on&&i<n&&R()<.2){q.off=(R()-.5)*3.4;q.sd=R()<.5?1:-1;this.spawn(q,e=>PF(e)&&(e.y.h=='pedestrian'||R()<.35),po(q),p.boot?4:38,150);q.v=q.v0=1.05+R()*.55;q.la=1.6}
-      if(q.on){const dx=q.x-p.x,dz=q.z-p.z,D=Math.hypot(dx,dz);let tv=q.v0;if(D<5&&Math.abs(p.v)>.5){const s=dx*pf[1]-dz*pf[0];if(dx*pf[0]+dz*pf[1]>-.5&&Math.abs(s)<1.5){const k=dt*1.9*Math.sign(s||1),X=q.x+pf[1]*k,Z=q.z-pf[0]*k;if(!w.solid(X,Z)){q.x=X;q.z=Z}}}q.v+=(tv-q.v)*dt*3;
-        const ox=q.x,oz=q.z;this.drive(q,dt,PF,po(q),165);if(w.solid(q.x,q.z)){if(w.solid(ox,oz)){q.bad=(q.bad||0)+dt;if(q.bad>.8)q.on=q.bad=0}else{q.x=ox;q.z=oz;q.off*=.9;q.bad=(q.bad||0)+dt;if(q.bad>2)q.on=q.bad=0}}q.ph+=q.v*dt*4.3}
-      const m=this.pm[q.f];if(q.on){d.position.set(q.x,w.gy(q.x,q.z),q.z);d.rotation.set(0,q.a,0);d.scale.setScalar(q.h)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix);m.wk.setXY(q.i,q.ph,Math.min(1,q.v/1.2))}
-    for(const m of this.pm){m.instanceMatrix.needsUpdate=true;m.wk.needsUpdate=true}
+    const PF=e=>({pedestrian:1,footway:1,path:1}[e.y.h])||e.d&&e.y.h!='secondary',po=q=>e=>e.d?q.sd*(e.y.w/2+1.25+(e.y.cl||e.y.cr?2:0)):q.off*Math.min(1,e.y.w/5),n=this.NP*dens,sb=this.ped.filter(q=>q.on&&q.st);
+    for(let i=0;i<this.NP;i++){const q=this.ped[i],m=this.pm[q.f];if(!q.on&&i<n&&R()<.2){q.off=(R()-.5)*3.4;q.sd=R()<.5?1:-1;q.st=0;this.spawn(q,e=>PF(e)&&(e.y.h=='pedestrian'||R()<.35),po(q),p.boot?4:38,150);q.v=q.v0=.95+R()*.42;q.la=1.6;
+        const o=this.ped[i+1];if(q.on&&i+1<n&&!o.on&&q.e.y.h=='pedestrian'&&q.e.y.w>4&&R()<.3){ // two people stopping to talk, at the side of the street
+          this.at(q.e,q.s,q.sd*q.e.y.w*.3,q);const a=R()*6.28,r=.42+R()*.08,X=q.tx,Z=q.tz,ok=[1,-1].every(k=>!w.solid(X+Math.cos(a)*r*k*1.6,Z-Math.sin(a)*r*k*1.6));if(ok){for(const[u,k]of[[q,1],[o,-1]]){u.on=u.st=1;u.v=u.v0=0;u.x=X-Math.cos(a)*r*k;u.z=Z+Math.sin(a)*r*k;u.a=a+(k<0?Math.PI:0)+(R()-.5)*.5}}}}
+      if(q.on&&q.st){if(Math.hypot(q.x-p.x,q.z-p.z)>165)q.on=0}
+      else if(q.on){const dx=q.x-p.x,dz=q.z-p.z,D=Math.hypot(dx,dz);let tv=q.v0;if(D<5&&Math.abs(p.v)>.5){const s=dx*pf[1]-dz*pf[0];if(dx*pf[0]+dz*pf[1]>-.5&&Math.abs(s)<1.5){const k=dt*1.9*Math.sign(s||1),X=q.x+pf[1]*k,Z=q.z-pf[0]*k;if(!w.solid(X,Z)){q.x=X;q.z=Z}}}for(const o of sb){const X=q.x-o.x,Z=q.z-o.z,D=Math.hypot(X,Z);if(D<1&&D>.01){const k=dt*1.4*(1.1-D)/D,sx=-Z,sz=X,g=sx*Math.cos(q.a)-sz*Math.sin(q.a)>0?1:-1,nx=q.x+(X+sx*g*.6)*k,nz=q.z+(Z+sz*g*.6)*k;if(!w.solid(nx,nz)){q.x=nx;q.z=nz}}}q.v+=(tv-q.v)*dt*3;
+        const ox=q.x,oz=q.z;this.drive(q,dt,PF,po(q),165);if(w.solid(q.x,q.z)){if(w.solid(ox,oz)){q.bad=(q.bad||0)+dt;if(q.bad>.8)q.on=q.bad=0}else{q.x=ox;q.z=oz;q.off*=.9;q.bad=(q.bad||0)+dt;if(q.bad>2)q.on=q.bad=0}}
+        // the phase follows the distance really covered, so feet do not slide
+        const mv=(q.x-ox)*Math.cos(q.a)-(q.z-oz)*Math.sin(q.a);q.L=.52+.48*q.v;q.ph+=mv/(q.L*q.h)}
+      if(q.on){d.position.set(q.x,w.gy(q.x,q.z),q.z);d.rotation.set(0,q.a,0);d.scale.setScalar(q.h);this.gait(q,m)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix)}
+    for(const m of this.pm){m.instanceMatrix.needsUpdate=true;for(const k of['jA','jB','jC','jH'])m[k].needsUpdate=true}
     // cyclists
     const CF=e=>e.y.h=='cycleway'||e.d||e.y.h=='pedestrian'&&R()<.3,co=e=>e.d?(e.y.cl||e.y.cr?e.y.w/2+1:Math.max(.9,e.y.w/2-.8)):Math.min(.7,e.y.w/4);
     this.cyc.forEach((q,i)=>{if(!q.on&&R()<.08){this.spawn(q,e=>CF(e)&&(e.y.h=='cycleway'||e.y.cl||e.y.cr||R()<.3),co,p.boot?14:60,190);q.v=q.v0=4+R()*2.4;q.la=2.6;q.lean=q.pitch=q.roll=0;q.ped=R()*6;q.st=0}

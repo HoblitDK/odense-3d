@@ -1,6 +1,7 @@
 // Cycling physics (no rendering, also used by the robot test) and the instanced rider system
 import * as THREE from 'three';
 import * as Md from './models.js';
+import * as Pp from './people.js';
 export class Bike{
   constructor(w){this.w=w;this.x=0;this.z=0;this.a=0;this.v=0;this.st=0;this.lean=0;this.y=0;this.pitch=0;this.roll=0;this.ped=0;this.hit=0;this.odo=0;this.cad=0}
   place(x,z,a){const f=this.free(x,z);this.x=f[0];this.z=f[1];this.a=a;this.v=0;this.st=0;this.y=this.w.gy(this.x,this.z)}
@@ -27,19 +28,12 @@ export class Pilot{constructor(b,pts){this.b=b;this.p=pts;this.i=0;this.stuck=0;
     let d=Math.atan2(-(q[1]-b.z),q[0]-b.x)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));const sh=Math.abs(d);return{s:Math.max(-1,Math.min(1,d*1.9)),f:sh>1.1&&b.v>2.2?-.3:sh>.5&&b.v>4?0:1,b:sh>1.5&&b.v>3,sp:false}}}
 const V=THREE.Vector3,up=new V(0,1,0);
 export class Riders{ // all cyclists share instanced parts; legs and arms are solved each frame
-  constructor(scene,N,w){this.N=N;const bm=w.bm,sk=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85}),tx=sk;
-    const seg=(s,c)=>Md.loft(s.map(([y,a,b,o=0])=>[-y,a,b,o,0]).reverse(),'y',c,12);
-    const hand=Md.merge([Md.ell(.045,.024,.04,.01,-.0,0,0xd9a888,10),...[0,1,2,3].map(i=>Md.tube([[.02,.01,-.033+i*.021],[.052,.006,-.034+i*.021],[.058,-.024,-.033+i*.021],[.034,-.04,-.032+i*.021]],.0098,0xd9a888,7,8)),Md.tube([[-.02,.0,.03],[.012,-.022,.045],[.04,-.034,.032]],.0108,0xd9a888,7,8)]);
-    const G={wheel:[Md.wheel(),bm,2],frame:[Md.frame(),bm,1,1],det:[Md.bikeDet(),bm,1],fork:[Md.fork(),bm,1],crank:[Md.crank(),bm,1],
-      hips:[Md.loft([[-.14,.1,.12],[-.03,.14,.165],[.09,.125,.16]],'y',0xffffff,14),sk,1,2],
-      torso:[Md.merge([Md.loft([[.0,.12,.16],[.12,.118,.155],[.3,.135,.18],[.44,.12,.2],[.52,.085,.15],[.56,.055,.07]],'y',0xffffff,16),Md.tube([[-.0,.55,-.06],[.05,.56,0],[0,.55,.06]],.022,0xdddddd,6,8)]),sk,1,3],
-      head:[Md.merge([Md.cyl(.052,.05,.14,0,-.02,0,0xe0b090,10),Md.loft([[.03,.035,.03,.012],[.05,.075,.058,.02],[.11,.094,.073,.01],[.18,.104,.08,0],[.24,.094,.072,-.005],[.275,.05,.04,-.005]],'y',0xe0b090,14),Md.ell(.02,.024,.015,.104,.125,0,0xd9a080,7),Md.ell(.02,.03,.012,0,.13,.082,0xd9a080,7),Md.ell(.02,.03,.012,0,.13,-.082,0xd9a080,7)]),sk,1],
-      hair:[Md.loft([[.1,.045,.07,-.06],[.17,.088,.088,-.026],[.24,.103,.084,-.012],[.285,.06,.05,-.01]],'y',0xffffff,14),sk,1,4],
-      thigh:[seg([[-.03,.075,.07],[.08,.088,.08],[.25,.072,.066],[.43,.055,.055]],0xffffff),sk,2,2],shin:[Md.merge([seg([[-.02,.054,.054],[.12,.06,.055,-.01],[.3,.044,.042],[.4,.036,.036]],0xffffff)]),sk,2,2],
-      foot:[Md.loft([[-.09,.03,.032,.02],[-.02,.05,.042,.03],[.09,.032,.044,.01],[.175,.018,.034,.004]],'x',0x2a2622,10),sk,2],
-      uarm:[seg([[-.03,.05,.048],[.06,.056,.054],[.2,.047,.046],[.3,.043,.042]],0xffffff),sk,2,3],farm:[Md.merge([seg([[-.02,.044,.043],[.1,.045,.043],[.2,.039,.037],[.238,.041,.039],[.243,.03,.028]],0xffffff),Md.tube([[.0,-.215,.0],[.03,-.216,.02],[.0,-.217,.039],[-.03,-.216,.02],[0,-.215,0]],.005,0x999999,5,10)]),sk,2,3],hand:[hand,sk,2]};
-    this.m={};const c=new THREE.Color();const J=[0x4f5a38,0x23405e,0x8a2c2c,0xd0c8b6,0x26292c,0xc79a3c,0x5f7d8c,0x7a4a6a],T=[0x2d3440,0x3a4a66,0x20221f,0x6d624e],F=[0x3f79ad,0x1c1f21,0x7a2420,0xcfcfca,0x35553f,0xb07a2a],H=[0x4a3322,0x1d1714,0xb08a50,0x7c4a2a,0x8a8680];
-    for(const k in G){const[g,mat,n,t]=G[k],m=new THREE.InstancedMesh(g,mat,n*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;if(t)for(let i=0;i<N;i++)for(let j=0;j<n;j++)m.setColorAt(i*n+j,c.setHex([0,F,T,J,H][t][i*(t==2?3:1)%[0,F,T,J,H][t].length]));m.n=n;this.m[k]=m;scene.add(m)}
+  constructor(scene,N,w){this.N=N;const bm=w.bm,K=Pp.riderParts(),G={wheel:[Md.wheel(),bm,2],frame:[Md.frame(),bm,1,1],det:[Md.bikeDet(),bm,1],fork:[Md.fork(),bm,1],crank:[Md.crank(),bm,1]};
+    this.m={};const c=new THREE.Color(),F=[0x3f79ad,0x1c1f21,0x7a2420,0xcfcfca,0x35553f,0xb07a2a];
+    for(const k in G){const[g,mat,n,t]=G[k],m=new THREE.InstancedMesh(g,mat,n*N);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;if(t)for(let i=0;i<N;i++)m.setColorAt(i,c.setHex(F[i%6]));m.n=n;this.m[k]=m;scene.add(m)}
+    // body parts: [top, legs, skin, hair], [helmet, shoes, straps, style]
+    const J=[0x46503c,0x2c4058,0x7c3431,0xa79f8e,0x2a2d31,0x9a7c42,0x56707c,0x5f4358],T=[0x2b313b,0x3b4859,0x24262a,0x5f5748],S=[0xd9a98a,0xe0b698,0xc99474,0x8a5b40],H=[0x3d2a1e,0x1b1512,0x9c7a4c,0x66402a,0x85807a],HE=[0xd8d8d4,0x23262a,0x3c5566,0x8c8f90,0x6d7a5a];
+    for(const k in K){const n=/thigh|shin|foot|arm/.test(k)?2:1,m=Pp.instanced(K[k],n*N,scene);m.n=n;this.m[k]=m;for(let i=0;i<N;i++)for(let j=0;j<n;j++){const q=i*n+j;m.ca.setXYZW(q,J[i*3%8],T[i%4],S[i*5%7%4],i*5%7%4==3?H[1]:H[i*3%5]);m.cb.setXYZW(q,HE[i%5],[0x2a2724,0xb9b6ae,0x4b3526][i%3],0x1a1b1d,i%3==2?8:0);m.jH.setXYZW(q,0,0,i%3==1&&i?2:1,0)}}
     this.O=new THREE.Object3D();this.O.rotation.order='YZX';this.M=new THREE.Matrix4();this.L=new THREE.Matrix4();this.q=new THREE.Quaternion();this.zero=new THREE.Matrix4().makeScale(0,0,0)}
   set(k,i,j,pos,q,s=1){this.L.compose(pos,q,this.sv??=new V(1,1,1));this.L.premultiply(this.M);this.m[k].setMatrixAt(i*this.m[k].n+j,this.L)}
   limb(k,i,j,a,b,fx){ // orient -y axis from a to b, keep +x towards fx
@@ -51,9 +45,11 @@ export class Riders{ // all cyclists share instanced parts; legs and arms are so
     this.set('wheel',i,0,p.set(-.52,Md.WR,0),q.setFromEuler(E.set(0,0,-s.roll)));const st=s.st*1.0,sq=new THREE.Quaternion().setFromEuler(E.set(0,st,0)),hub=new V(.18,0,0).applyQuaternion(sq);this.set('wheel',i,1,p.set(.4+hub.x,Md.WR,hub.z),q.copy(sq).multiply(new THREE.Quaternion().setFromEuler(E.set(0,0,-s.roll))));
     this.set('frame',i,0,p.set(0,0,0),I.identity());this.set('det',i,0,p,I);this.set('fork',i,0,p.set(.4,0,0),sq);this.set('crank',i,0,p.set(-.06,.3,0),q.setFromEuler(E.set(0,0,-s.ped)));
     const hip=new V(-.2,1.06,0),ln=fpv?.1:.16,sway=Math.sin(s.ped)*.012;this.set('hips',i,0,p.set(-.2,1.06,sway),q.setFromEuler(E.set(0,0,-.1)));
-    const tq=new THREE.Quaternion().setFromEuler(E.set(sway*2,0,-ln)),sh=new V(0,.5,0).applyQuaternion(tq).add(new V(-.19,1.1,0));this.set('torso',i,0,p.set(-.19,1.1,0),tq);const hp=new V(.01,.62,0).applyQuaternion(tq).add(p);const hq=q.setFromEuler(E.set(0,st*.5,-.03));
-    if(fpv){for(const k of['head','hair','torso'])this.m[k].setMatrixAt(i,this.zero)}else{this.set('head',i,0,hp,hq);this.set('hair',i,0,hp,hq)}
+    const tq=new THREE.Quaternion().setFromEuler(E.set(sway*2,0,-ln)),sh=new V(0,.458,0).applyQuaternion(tq).add(new V(-.19,1.1,0));this.set('torso',i,0,p.set(-.19,1.1,0),tq);const hp=new V(-.004,.555,0).applyQuaternion(tq).add(p);const hq=q.setFromEuler(E.set(0,st*.5,-.03));
+    if(fpv)for(const k of['head','torso'])this.m[k].setMatrixAt(i,this.zero);else this.set('head',i,0,hp,hq);
     const fx=new V(1,0,0),kn=new V,el=new V;for(let j=0;j<2;j++){const z=j?-1:1,a=s.ped+(j?Math.PI:0),pd=new V(-.06+Math.cos(a)*.17,.3-Math.sin(a)*.17,z*.13),an=new V(pd.x-.075,pd.y+.115+Math.sin(a)*.012,pd.z),h=new V(-.19,1.03,z*.095);
       this.ik(h,an,.43,.415,fx,kn);this.limb('thigh',i,j,h,kn,fx);this.limb('shin',i,j,kn,an,fx);this.set('foot',i,j,p.set(an.x+.02,an.y-.055,an.z),q.setFromEuler(E.set(0,0,-.12-Math.cos(a)*.12)));
-      const g=new V(-.24,1.085,z*.288).applyQuaternion(sq).add(new V(.4,0,0)),S=new V(sh.x+.0,sh.y-.02,z*(fpv?.235:.2)),wr=new V(g.x-.085,g.y+.012,g.z+z*.012);this.ik(S,wr,.3,.27,new V(-.25,-.8,z*.75),el);if(fpv)this.m.uarm.setMatrixAt(i*2+j,this.zero);else this.limb('uarm',i,j,S,el,up);this.limb('farm',i,j,el,wr,up);this.set('hand',i,j,g.setY(g.y-.008),q.setFromEuler(E.set(z*-.12,st+z*.22,-.12)))}}
+      // hands lie diagonally on the swept-back grips, wrists behind them, elbows low and a little out
+      const g=new V(-.245,1.066,z*.287).applyQuaternion(sq).add(new V(.4,0,0)),yw=st-z*.62,hd=q.setFromEuler(E.set(0,yw,.1)),wr=new V(-.098,.02,0).applyQuaternion(hd).add(g),S=fpv?new V(-.33,1.38,z*.2):new V(sh.x,sh.y,z*.172);this.set(j?'handL':'handR',i,0,g,hd);
+      this.ik(S,wr,.3,.27,new V(-.35,-.8,z*.5),el);this.limb('uarm',i,j,S,el,fx);this.limb('farm',i,j,el,wr,fx)}}
   flush(){for(const k in this.m)this.m[k].instanceMatrix.needsUpdate=true}}
