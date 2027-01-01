@@ -1,0 +1,65 @@
+{
+  "version": "1.1",
+  "date": "2027-01-02",
+  "featured": "bike",
+  "news": [
+    "Rigtige vinduer, døre og farver på over 10.000 huse, målt på skråfotos fra 2025.",
+    "73 lysreklamer lyser op om aftenen og spejler sig i de våde gader.",
+    "P-kælderen under byen er åben i to etager. Kør, cykl eller gå derned.",
+    "35 broer og tunneller har fået rigtige højder. Du kan komme både over og under.",
+    "Nye træer, hække, slidt asfalt, vejstriber, skilte og gadeudstyr.",
+    "Seks rundture viser det nye. Styr selv, eller lad turen køre af sig selv."
+  ],
+  "history": [
+    {
+      "version": "1.0",
+      "date": "2027-01-01",
+      "news": [
+        "Rigtige mål på vinduer, døre og farver i den første gade, Ramsherred ved H.C. Andersens Hus.",
+        "Nye mennesker og cyklister i gaderne.",
+        "Nye biler, busser og letbanetog."
+      ]
+    }
+  ],
+  "tours": {
+    "bike": [
+      {"x": 1134, "n": 276, "look": [1095, 255, 3], "title": "Ramsherred", "text": "Vinduer, døre og farver er målt på de rigtige facader.", "seconds": 10},
+      {"x": 1092, "n": 254, "look": [1075, 241, 2.5], "title": "H.C. Andersens Hus", "text": "Det gule hjørnehus er en af byens mest kendte bygninger.", "seconds": 9},
+      {"x": 1030, "n": 33, "look": [985, 2, 4], "title": "Overgade", "text": "Kantsten og belægning følger de målte kanter i gaden.", "seconds": 7},
+      {"x": 900, "n": -44, "look": [925, -85, 5], "title": "Flakhaven", "text": "Cyklister og gående krydser pladsen foran rådhuset.", "seconds": 9},
+      {"x": 790, "n": -94, "look": [750, -112, 3], "title": "Vestergade", "text": "Gågaden er fuld af mennesker, der går, står og taler sammen.", "seconds": 8}
+    ],
+    "walk": [
+      {"x": 1146, "n": 282, "look": [1115, 262, 2.5], "title": "Hele gaden", "text": "Hvert hus har sin egen højde, farve og port.", "seconds": 9},
+      {"x": 1118, "n": 268, "look": [1100, 259, 2.5], "title": "Ramsherred", "text": "Vinduer, døre og farver er målt på de rigtige facader.", "seconds": 10},
+      {"x": 1090, "n": 253, "look": [1076, 241, 2.5], "title": "H.C. Andersens Hus", "text": "Det gule hjørnehus er en af byens mest kendte bygninger.", "seconds": 10},
+      {"x": 1017, "n": 209, "look": [1050, 232, 2], "title": "Husene i strædet", "text": "Brosten, kantsten og hække ligger, hvor de er målt.", "seconds": 10}
+    ],
+    "car": [
+      {"x": 640, "n": 455, "look": [700, 466, 2.5], "title": "Letbanen", "text": "De nye letbanetog kører på skinnerne ved siden af vejen.", "seconds": 12, "tram": true},
+      {"x": 900, "n": 542, "look": [960, 556, 6], "title": "Banegården", "text": "Her mødes letbane, busser og tog.", "seconds": 8},
+      {"x": 1235, "n": 360, "look": [1262, 322, 2], "title": "Hans Mules Gade", "text": "Kantsten, hække og hegn følger vejen.", "seconds": 7},
+      {"x": 1320, "n": 195, "look": [1334, 150, 4], "title": "Mod Overgade", "text": "Taget på hvert hus har sin målte form og farve.", "seconds": 8}
+    ],
+    "heli": [
+      {"x": 1000, "n": 150, "h": 60, "look": [1110, 265, 0], "title": "H.C. Andersen Kvarteret", "text": "Tagene i den gamle by er målt fra luften og har deres rigtige farver.", "seconds": 10},
+      {"x": 1120, "n": -20, "h": 75, "look": [960, -170, 0], "title": "Domkirken og Eventyrhaven", "text": "Træerne i parken langs åen står på deres rigtige pladser.", "seconds": 9},
+      {"x": 800, "n": -330, "h": 70, "look": [680, -480, 0], "title": "Munke Mose", "text": "37.500 rigtige træer er sat ind i byen.", "seconds": 9},
+      {"x": 420, "n": -60, "h": 70, "look": [620, -40, 0], "title": "Vestergade fra luften", "text": "Gårde og baghuse har fået deres egne tage.", "seconds": 8},
+      {"x": 560, "n": 330, "h": 75, "look": [740, 500, 0], "title": "Banegården", "text": "Her ser du letbanen, sporene og Kongens Have på én gang.", "seconds": 9}
+    ],
+    "aften": {"vehicle": "bike", "name": "Aften på cykel", "stops": [
+      {"x": 985, "n": -1, "look": [940, -24, 4], "title": "Vestergade om aftenen", "text": "Butikkerne har lys i vinduerne, og gadelamperne spejler sig i den våde gade.", "seconds": 9, "time": 21.3, "wet": 1},
+      {"x": 911, "n": -76, "look": [917, -28, 12], "title": "Flakhaven", "text": "Se op: Lysreklamerne sidder på tagene, hvor de sidder i byen.", "seconds": 8, "wet": 1},
+      {"x": 801, "n": -73, "look": [786, -79, 5], "title": "Café Vivaldi", "text": "Skiltene lyser på hjørnet af Vestergade og Jernbanegade.", "seconds": 8, "time": 21.6, "wet": 1},
+      {"x": 948, "n": 138, "look": [957, 144, 3], "title": "Nørregade", "text": "Det begynder at regne, og caféerne har åbent.", "seconds": 8, "rain": 1},
+      {"x": 1074, "n": 244, "look": [1112, 267, 3], "title": "Hans Jensens Stræde", "text": "Gamle lamper og små ruder i den gamle gade.", "seconds": 9, "time": 22, "rain": 0, "wet": 1}
+    ]},
+    "pkaelder": {"vehicle": "car", "name": "P-kælderen i bil", "stops": [
+      {"x": 1117.9, "n": -63.4, "y": 10.34, "look": [1096, -43.6, 1], "title": "Ned i P-kælderen", "text": "Nedkørslen i Albanigade fører ind under gaden.", "seconds": 6},
+      {"x": 1065, "n": -12.8, "y": 8.2, "look": [1052, 4.5, 1], "title": "Under byen", "text": "Båse, søjler og skilte følger den officielle plan.", "seconds": 8, "via": [[1114, -59.8, 10.43], [1110.2, -56.3, 9.99], [1106.4, -52.8, 9.53], [1102.6, -49.4, 9.09], [1098.8, -45.9, 8.74], [1094.9, -42.5, 8.43], [1091, -39.1, 8.2], [1087.9, -35, 8.2], [1084.5, -31.3, 8.2], [1079.7, -29.6, 8.2], [1074.9, -27.9, 8.2], [1071.3, -24.2, 8.2], [1068.6, -19.8, 8.2]]},
+      {"x": 1034.2, "n": 9.8, "y": 8.2, "look": [1014, 0, 1], "title": "Øverste etage", "text": "Her er plads til at køre rundt. Ramper fører videre ned til næste etage.", "seconds": 8, "via": [[1062.7, -8.2, 8.2], [1060, -3.9, 8.2], [1056.5, 0.1, 8.2], [1052.9, 3.8, 8.2], [1049, 7.4, 8.2], [1044.4, 9.2, 8.2], [1039.4, 9.7, 8.2]]},
+      {"x": 1024.5, "n": -48.6, "y": 13.19, "look": [1030, -64, 3], "title": "Op i dagslyset", "text": "Udkørslen ender ved Albani Torv, tæt på rådhuset.", "seconds": 7, "via": [[1029.2, 9, 8.2], [1024.5, 7.1, 8.2], [1020, 4.3, 8.2], [1015.7, 1.2, 8.2], [1012, -2.3, 8.2], [1010.3, -7.1, 8.3], [1011.4, -12, 8.83], [1013, -17, 9.45], [1014.7, -21.9, 10.07], [1016.5, -26.6, 10.67], [1018.2, -31.3, 11.28], [1020, -36.1, 11.89], [1021.8, -41.1, 12.52]]}
+    ]}
+  }
+}

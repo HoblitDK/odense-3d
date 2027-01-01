@@ -107,3 +107,11 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - People are 15 skinned models with motion capture from the Microsoft Rocketbox library (MIT licence, text in `web/folk/LICENSE.txt`), recoloured per person; bikes, prams, dogs and bags are made in code.
 - Order of areas for the measured walls, decided by the owner: test street, station and harbour, Gartnerbyen, south-west, Bolbro and stadium, old town and centre.
 - Versions are numbered from 1.0 (online 1 January 2027, 22:52). Each published version goes up by 0.1, is shown on the start screen and is listed in CHANGELOG.md.
+
+## Version 1.1 (2 January 2027)
+- Measured walls are used everywhere except on buildings with their own model. Those at the harbour take only the colour from the photos.
+- Gartnerbyen keeps its own doors, balconies and terraces; only the windows come from the photos.
+- Night got more light from the sky than is strictly real, so that streets without lamps can still be seen.
+- The car park has its own short tour by car instead of a stop on the evening tour, which was already 4 minutes long.
+- After each build: `tools/signs.py`, then `tools/sizes.py web web/data` (the loading screen's MB total), then the robot, then publish.
+- Estimated: tree kinds without a source, tree squares, cabinets, wear in the asphalt, inner ramps and floor heights in the car park, tunnel interiors, deck thickness and river bed depth, and whether some signs are lit at night.

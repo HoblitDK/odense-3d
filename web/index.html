@@ -11,20 +11,35 @@
   <canvas id="map" width="400" height="400"></canvas>
   <nav id="bar">
     <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button><button id="dbtn" data-k="o" title="Hvor meget er rigtige data? (O)" hidden>Datakort</button>
-    <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
+    <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button id="tbtn" data-k="t" title="Nyt og rundture (T)" hidden>Rundture</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
   </nav>
   <nav id="veh" aria-label="Vælg hvordan du kommer rundt"><button data-v="bike" class="on" title="1">Cykel</button><button data-v="walk" title="2">Gå</button><button data-v="car" title="3">Bil</button><button data-v="heli" title="4">Helikopter</button></nav>
   <div id="updn" hidden><button data-u="up">Op</button><button data-u="down">Ned</button></div>
   <div id="clabels" hidden></div><section id="cover" aria-label="Datakort" hidden></section>
-  <div id="msg" role="status"></div>
+  <section id="tend" aria-label="Rundture" hidden></section>
+  <div id="msg" role="status"></div><div id="rest"></div>
   <div id="stick"><i></i></div><button id="bell" data-k="b">Klokke</button>
 </div>
-<div id="start"><div class="in">
-  <h1>Odense</h1><p>Cykl, gå, kør bil eller flyv helikopter rundt i Odense: fra havnen og banegården til domkirken, Gartnerbyen, stadion og hospitalet.</p>
-  <div id="prog"><i></i></div><p id="stat">Henter kortet</p>
-  <div id="go" hidden><button data-go="a">Start ved domkirken</button><button data-go="b">Start i Gartnerbyen</button><button data-go="st">Banegården</button><button data-go="hv">Havnen</button><button data-go="sd">Stadion</button></div>
-  <dl><dt>W A S D eller piletaster</dt><dd>cykl og styr</dd><dt>Shift / mellemrum</dt><dd>spurt / brems</dd><dt>1 2 3 4</dt><dd>cykel, gå, bil, helikopter</dd><dt>E / Q</dt><dd>helikopter op / ned</dd><dt>C N R G J B M</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl>
-  <p class="cr" id="ver"><b>Version 1.0</b>, 1. januar 2027: rigtige vægge i Ramsherred, nye mennesker og cyklister, nye biler, busser og letbane</p>
-  <p class="cr">Data: OpenStreetMap (ODbL), GeoDanmark og Danmarks Højdemodel (Klimadatastyrelsen og kommunerne, CC BY 4.0), BBR/FBB, Plandata.dk. Teksturer: ambientCG og Poly Haven (CC0). <a href="credits.html">Kilder</a></p>
-</div></div>
+<div id="start"><div id="pics" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="start/m1.webp"><img class="on" src="start/p1.webp" alt=""></picture></div>
+  <div class="in">
+    <header><h1>Odense</h1><p id="ver"></p></header>
+    <section id="load" aria-label="Indlæsning">
+      <div class="nums"><span id="pct" aria-hidden="true">0 %</span><div aria-hidden="true"><span id="mb"></span><span id="time"></span></div></div>
+      <div id="prog" role="progressbar" aria-label="Byen hentes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <div class="two"><ol id="steps"></ol><canvas id="lmap" width="248" height="256" role="img" aria-label="Kort over Odense, der fyldes ud, mens byen hentes"></canvas></div>
+      <p id="stat" role="status" aria-live="polite">Siden hentes</p><p id="slow" role="status" aria-live="polite"></p><button id="again" hidden>Prøv igen</button>
+    </section>
+    <section id="news" aria-label="Nyt i denne version" hidden></section>
+  </div>
+  <div class="in2">
+    <section id="go" aria-label="Kør frit"><h2>Hvordan vil du rundt?</h2>
+      <div class="sv" role="group" aria-label="Vælg, hvordan du vil rundt"><button data-sv="bike" aria-pressed="true">Cykel</button><button data-sv="walk" aria-pressed="false">Gå</button><button data-sv="car" aria-pressed="false">Bil</button><button data-sv="heli" aria-pressed="false">Helikopter</button></div>
+      <button id="here" data-go="f" aria-pressed="false">Start her</button>
+      <div class="pl" role="group" aria-label="Eller begynd et andet sted"><button data-go="a" aria-pressed="false">Domkirken</button><button data-go="b" aria-pressed="false">Gartnerbyen</button><button data-go="st" aria-pressed="false">Banegården</button><button data-go="hv" aria-pressed="false">Havnen</button><button data-go="sd" aria-pressed="false">Stadion</button></div>
+      <h2>Se det nye på en rundtur</h2><ol id="tours" class="tours"></ol>
+      <details class="keys"><summary>Taster</summary><dl><dt>W A S D, piletaster</dt><dd>kør og styr</dd><dt>Shift, mellemrum</dt><dd>hurtigere, brems</dd><dt>1 2 3 4</dt><dd>cykel, gå, bil, helikopter</dd><dt>E Q</dt><dd>helikopter op, ned</dd><dt>C N R G J B M T</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd, rundture</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl></details>
+      <details class="touch"><summary>Sådan styrer du</summary><dl><dt>Rund knap til højre</dt><dd>skub op for at køre, til siden for at dreje, ned for at bremse</dd><dt>Træk på billedet</dt><dd>se dig omkring</dd><dt>Op og Ned</dt><dd>helikopterens højde</dd></dl></details>
+    </section>
+    <p class="cr">Data: OpenStreetMap (ODbL), GeoDanmark og Danmarks Højdemodel (Klimadatastyrelsen og kommunerne, CC BY 4.0), BBR/FBB, Plandata.dk. Teksturer: ambientCG og Poly Haven (CC0). <a href="credits.html">Kilder</a></p>
+  </div></div>
 <script type="module" src="js/main.js"></script></body></html>
