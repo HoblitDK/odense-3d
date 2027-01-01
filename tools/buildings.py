@@ -91,7 +91,7 @@ def load(osm,ground):
     # outlines fully described by parts are replaced
     tp=STRtree([b.p for b in parts]) if parts else None
     for b in out:
-        ks=[parts[i] for i in tp.query(b.p) if parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
+        ks=[parts[i] for i in (tp.query(b.p) if tp else ()) if parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
         b.parts=[k for k in ks if 'height' in k.t or 'building:levels' in k.t];b.covered=unary_union([k.p for k in b.parts]).area/b.p.area if b.parts else 0
         for k in b.parts: k.parent=b
     kn=[b for b in out if num(b.f.get('Opførelsesår'))];kt=STRtree([b.p.centroid for b in kn])

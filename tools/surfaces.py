@@ -29,6 +29,18 @@ def width(t):
     if t.get('oneway')=='yes' and h in('tertiary','secondary'): return 4.6
     if t.get('service')=='parking_aisle': return 5.5
     return W.get(h,2)
+class Level:
+    """water level: flat for lakes and harbour, falling with the terrain model along a river"""
+    def __init__(s,p):
+        xy=shapely.get_coordinates(p);s.z=float(np.percentile(dtm(*xy.T),12))-.25;s.t=None;a,b,c,d=p.bounds;st=5 if p.area<2e5 else 12
+        X,Y=np.meshgrid(np.arange(a,c,st),np.arange(b,d,st));q=np.c_[X.ravel(),Y.ravel()];q=q[shapely.contains_xy(p,q[:,0],q[:,1])];h=dtm(*q.T) if len(q) else np.zeros(0)
+        if len(q)<30 or np.percentile(h,90)-np.percentile(h,10)<.5 or p.area/max(p.length,1)>25: return
+        from scipy.spatial import cKDTree
+        k=cKDTree(q);lo=np.array([np.percentile(h[i],15) for i in k.query_ball_point(q,22)]);s.v=np.array([lo[i].mean() for i in k.query_ball_point(q,45)])-.12;s.t=k
+    def __call__(s,x,n):
+        x=np.asarray(x,float);n=np.asarray(n,float)
+        if s.t is None: return np.full(x.shape,s.z)
+        d,i=s.t.query(np.c_[x.ravel(),n.ravel()],k=4);w=1/(d+.5)**2;return ((s.v[i]*w).sum(1)/w.sum(1)).reshape(x.shape)
 class Ground:
     def __init__(g,osm):
         import pickle,glob;_mods()
@@ -114,7 +126,7 @@ class Ground:
             def end(s0,sg): return float(np.median([dtm(*(cen+d*(s0-cen@d+sg*k)+nn*o)) for k in(1,2.5,4) for o in(-2,0,2)]))
             s0,s1=s.min(),s.max();g.decks.append({'p':c,'d':d,'s0':s0,'s1':s1,'h0':end(s0,-1),'h1':end(s1,1)})
         deckU=unary_union([d['p'] for d in g.decks]) if g.decks else Polygon();g.deckU=deckU
-        g.water=water;g.waterlv=[(p,float(np.percentile(dtm(*shapely.get_coordinates(p).T),12))-.25) for p in polys(water)]
+        g.water=water;g.wl=[Level(p) for p in polys(water)];g.waterlv=[(p,l.z) for p,l in zip(polys(water),g.wl)]
         road_all=unary_union([road,serv,park])
         g.kerbroad=road
         out=[];taken=Polygon();bw=water.difference(deckU)
@@ -157,16 +169,17 @@ class Ground:
                 g.drape(tiles,mat,P,lift,dk,detail)
         # ground under decks
         for p in polys(g.deckU.difference(g.water)): g.drape(tiles,'gravel',p,-.05,False,detail)
-        for p,z in g.waterlv:
+        for (p,z),lv in zip(g.waterlv,g.wl):
             for (i,j),c in cells(p.buffer(1.2).intersection(EXT),TILE):
-                for q in polys(c) if (i,j) in tiles else []: tiles[i,j].flat('water',q,z,(255,255,255))
-            for ring in [p.exterior]+list(p.interiors):
+                if (i,j) not in tiles: continue
+                for q in polys(c) if lv.t is None else [q for _,cc in cells(c,12) for q in polys(cc)]: tiles[i,j].flat('water',q,z,(255,255,255),hf=lv)
+            for outer,ring in [(True,p.exterior)]+[(False,r) for r in p.interiors]:
                 r=np.array(shapely.segmentize(LineString(ring.coords),3).coords)
-                if ring.is_ccw==(ring is p.exterior): r=r[::-1]   # wall faces water
-                zt=dtm(r[:,0],r[:,1])+.1
-                for a,b,za,zb in zip(r,r[1:],zt,zt[1:]):
+                if ring.is_ccw==outer: r=r[::-1]   # wall faces water
+                zt=dtm(r[:,0],r[:,1])+.1;zw=lv(r[:,0],r[:,1])
+                for a,b,za,zb,ya,yb in zip(r,r[1:],zt,zt[1:],zw,zw[1:]):
                     k=tkey(a);
-                    if k in tiles: tiles[k].quad('soil',(*a,z-.6),(*b,z-.6),(*b,max(zb,z-.5)),(*a,max(za,z-.5)),(150,140,120))
+                    if k in tiles: tiles[k].quad('soil',(*a,ya-.6),(*b,yb-.6),(*b,max(zb,yb-.5)),(*a,max(za,ya-.5)),(255,246,214))
         g.kerbs(tiles);g.deckgeo(tiles);g.railgeo(tiles);print('ground mesh',round(time.time()-t0,1),'s')
     def drape(g,tiles,mat,P,lift,deck,detail):
         if P.is_empty: return
@@ -184,6 +197,7 @@ class Ground:
                             V.append(v);F.append(f+n);n+=len(v)
                     if not V: continue
                     V=np.concatenate(V);F=np.concatenate(F);z=g.h(V[:,0],V[:,1],deck)+lift
+                    if lift<0: z=np.minimum(z,g.h(V[:,0],V[:,1],True)-.7) # the bank below a bridge stays below its deck
                     # analytic-ish smooth normals from the height field
                     e=.8;nx=(g.h(V[:,0]-e,V[:,1],deck)-g.h(V[:,0]+e,V[:,1],deck))/(2*e);ny=(g.h(V[:,0],V[:,1]-e,deck)-g.h(V[:,0],V[:,1]+e,deck))/(2*e)
                     if deck: nx=ny=np.zeros(len(V))
