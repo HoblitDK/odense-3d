@@ -164,7 +164,7 @@ def rowsplit(p,W,wt,AD,ADR,at,msz):
 MAIN={'Vestergade','Nedergade','Overgade','Kongensgade','Overstræde','Klingenberg','Jernbanegade','Albani Torv','Albanigade','Skulkenborg','Claus Bergs Gade','Gråbrødre Plads','Pantheonsgade'}
 def main_streets(g):
     """strip along the shopping streets where facades get real openings"""
-    if not hasattr(g,'mainst'): g.mainst=unary_union([w['l'].buffer(13) for w in g.ways if w['t'].get('name') in MAIN]).intersection(box(420,-420,1330,420));shapely.prepare(g.mainst)
+    if not hasattr(g,'mainst'): g.mainst=unary_union([w['l'].buffer(13) for w in g.ways if w['t'].get('name') in MAIN]).intersection(box(445,-420,1330,420));shapely.prepare(g.mainst)
     return g.mainst
 TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5','VESTERGADE59'}
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
@@ -511,7 +511,7 @@ class Builder:
     def patches(s,M,k,a,bb,c,E,d,t,b,r):
         """groups of replaced or weathered tiles, a little lighter or darker than the rest"""
         q=np.array(k.exterior.coords);x,y=q@t,q@d;L=math.sqrt(1+a*a+bb*bb)
-        for _ in range(min(9,int(k.area/9)+1)):
+        for _ in range(min(6,int(k.area/12)+1)):
             w,h=r.randint(2,9)*.2,r.randint(1,5)*.33/L;u=round(r.uniform(x.min(),x.max())/.2)*.2;v=-round(r.uniform(-y.max(),-y.min())*L/.33)*.33/L
             P=[t*(u+i*w)+d*(v+j*h) for i,j in((0,1),(1,1),(1,0),(0,0))]
             if k.buffer(-.1).contains(Polygon(P)): f=r.choice([.8,.86,.9,1.1,1.16]);M.add(b.rm,[(*p,E+a*p[0]+bb*p[1]+c+.018) for p in P],[(0,1,2),(0,2,3)] if t[0]*d[1]-t[1]*d[0]<0 else [(0,2,1),(0,3,2)],[(p@t,-(p@d)*L) for p in P],tuple(min(255,z*f) for z in b.rc))
@@ -726,7 +726,7 @@ class Builder:
                 E0=E;E=E-(.23*e.get('sl',0)+.13 if e.get('sl') else 0) # stay below the roof, which comes down over the wall
                 trim(M,cm,a+d*L/2+n*.07,d,n,L,.16,E-.36,E-.2,cc);trim(M,cm,a+d*L/2+n*.11,d,n,L,.24,E-.2,E-.02,cc)
                 if fac['dent'] and front and st=='b1900':
-                    m=int(L/.34)
+                    m=int(L/.46)
                     for k in range(m): trim(M,cm,a+d*(L*(k+.5)/m)+n*.06,d,n,.15,.12,E-.49,E-.36,cc,False)
                 E=E0
             if b.L>1 and st=='b1900': # string courses
