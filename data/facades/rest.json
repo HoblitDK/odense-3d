@@ -1,0 +1,1435 @@
+[
+ {
+  "adr": "Stadionvej 55",
+  "wall": "brick",
+  "wc": [
+   168,
+   96,
+   72
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   86,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "villa with steep gable to the street, white wooden dormer, white windows, hedge",
+  "source": "https://commons.wikimedia.org/wiki/File:Stadionvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Stadionvej 53",
+  "wall": "brick",
+  "wc": [
+   160,
+   86,
+   64
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   180,
+   84,
+   56
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "tall narrow stair window over the door, white dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Stadionvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Stadionvej 51",
+  "wall": "brick",
+  "wc": [
+   164,
+   80,
+   60
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   198,
+   96,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "small house, white door and white verge boards",
+  "source": "https://commons.wikimedia.org/wiki/File:Signs_of_Odense_Letbane_on_Stadionvej_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Stadionvej 49",
+  "wall": "brick",
+  "wc": [
+   196,
+   168,
+   108
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   170,
+   88,
+   64
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "yellow brick, grey dormer, field-stone bed by the pavement",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Stadionvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Stadionvej 47",
+  "wall": "brick",
+  "wc": [
+   160,
+   86,
+   64
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   198,
+   96,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "source": "https://commons.wikimedia.org/wiki/File:Signs_of_Odense_Letbane_on_Stadionvej_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Stadionvej 56",
+  "wall": "brick",
+  "wc": [
+   146,
+   74,
+   56
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   176,
+   84,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "grey box dormers, tall stair window, round clipped bushes on a field-stone edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Stadionvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Stadionvej 61",
+   "Middelfartvej 113"
+  ],
+  "osm": 252297796,
+  "wall": "plaster",
+  "wc": [
+   222,
+   190,
+   98
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   158,
+   82,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "yellow corner house with a tall stepped-out gable, small balconies on the corner, large round-arched white windows on the ground floor with blue pizzeria signs, grey plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_46.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Stadionvej 63",
+   "Middelfartvej 94"
+  ],
+  "osm": 161650169,
+  "wall": "plaster",
+  "wc": [
+   220,
+   186,
+   104
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   204,
+   96,
+   54
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "cut-off corner with balconies, beige ground floor with pizzeria",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_46.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Stadionvej 60",
+   "Middelfartvej 77",
+   "Middelfartvej 79",
+   "Middelfartvej 81",
+   "Middelfartvej 83",
+   "Middelfartvej 85"
+  ],
+  "osm": 144649205,
+  "wall": "brick",
+  "wc": [
+   150,
+   72,
+   52
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "red brick, black awnings, white shop windows, balconies with dark fronts",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_45.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Middelfartvej 69",
+   "Middelfartvej 71",
+   "Middelfartvej 73",
+   "Middelfartvej 75"
+  ],
+  "osm": 135477220,
+  "wall": "brick",
+  "wc": [
+   176,
+   146,
+   88
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   170,
+   80,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "light": [
+   196,
+   188,
+   170
+  ],
+  "kvist": true,
+  "front": "Slagtermestrenes Hus (green metal letters): yellow brick, grey zinc dormers, tall stair windows over doors in pale stone frames, black doors, cellar windows; lower end part with two floors",
+  "source": "https://commons.wikimedia.org/wiki/File:Slagtermestrenes_Hus_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Middelfartvej 74",
+   "Middelfartvej 76",
+   "Middelfartvej 78",
+   "Middelfartvej 80"
+  ],
+  "osm": 135705484,
+  "wall": "brick",
+  "wc": [
+   172,
+   148,
+   104
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   150,
+   72,
+   56
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "yellow-grey brick, tall stair window over a white door, high cellar with small windows",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_45.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Middelfartvej 57",
+   "Middelfartvej 59",
+   "Middelfartvej 61",
+   "Middelfartvej 63"
+  ],
+  "osm": 135705480,
+  "wall": "brick",
+  "wc": [
+   168,
+   142,
+   96
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   196,
+   92,
+   58
+  ],
+  "win": [
+   96,
+   62,
+   48
+  ],
+  "front": "higher hipped end part, green balcony fronts on the east end, white doors in white frames, brown and white windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Middelfartvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Middelfartvej 55",
+   "Christmas Møllers Vej 2",
+   "Christmas Møllers Vej 2B"
+  ],
+  "osm": 153273880,
+  "wall": "brick",
+  "wc": [
+   158,
+   76,
+   56
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   200,
+   92,
+   56
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "corner block with dormers, yellow shop front of a gaming hall and red-yellow signs on the ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Middelfartvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Middelfartvej 52",
+   "Middelfartvej 52A",
+   "Middelfartvej 52B",
+   "Middelfartvej 54",
+   "Middelfartvej 54A",
+   "Middelfartvej 54B",
+   "Roesskovsvej 1C"
+  ],
+  "osm": 153273879,
+  "wall": "brick",
+  "wc": [
+   150,
+   74,
+   58
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   170,
+   84,
+   60
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "twin of no. 55 on the south side, shops below",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Middelfartvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Middelfartvej 8",
+  "osm": 539232122,
+  "wall": "brick",
+  "wc": [
+   178,
+   140,
+   88
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   52,
+   56,
+   60
+  ],
+  "front": "functionalist works building in yellow brick: square tower with white clock and red AO letters, rounded corners beside the grey steel door in a pale stone frame, long band of dark steel windows under the eaves along the side; grey plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:AO_H%C3%A5ndv%C3%A6rkerbutik_Odense_City.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Middelfartvej 3",
+  "osm": 135705477,
+  "wall": "cladding",
+  "wc": [
+   62,
+   64,
+   68
+  ],
+  "roof": "flat",
+  "front": "dark grey boxes of shops with white letters (carsound)",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_seen_from_a_bus_on_Middelfartvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Vesterbro 97",
+   "Vesterbro 99",
+   "Vesterbro 101",
+   "Vesterbro 103",
+   "Vesterbro 105",
+   "Vesterbro 107",
+   "Vesterbro 109",
+   "Vesterbro 111",
+   "Vesterbro 113",
+   "Vesterbro 115",
+   "Vestre Stationsvej 96",
+   "Vestre Stationsvej 98",
+   "Vestre Stationsvej 100",
+   "Vestre Stationsvej 102"
+  ],
+  "osm": 531820764,
+  "wall": "brick",
+  "wc": [
+   164,
+   76,
+   54
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   150,
+   152,
+   152
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "Vesterbrohus: red brick corner block, light grey slate roof with dark zinc dormers, cut-off corner, brown doors, white windows; east part on Vesterbro is older with pointed brick gables",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbrohus.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vesterbro 123",
+   "Vesterbro 125",
+   "Vesterbro 127",
+   "Vesterbro 129",
+   "Vesterbro 131",
+   "Vesterbro 133",
+   "Vesterbro 135",
+   "Vesterbro 137",
+   "Vesterbro 139"
+  ],
+  "osm": 531820759,
+  "wall": "brick",
+  "wc": [
+   144,
+   72,
+   54
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   84,
+   86,
+   90
+  ],
+  "win": [
+   92,
+   60,
+   48
+  ],
+  "kvist": true,
+  "front": "red brick front with lighter bands and arched windows; whole east gable painted blue [64,104,172] with a white bank advert; yellow-grey brick back",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_for_expansion_at_Vesterbro_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vesterbro 118",
+   "Vesterbro 118B",
+   "Vesterbro 120",
+   "Sukkervænget 40",
+   "Sukkervænget 42",
+   "Sukkervænget 44",
+   "Sukkervænget 85",
+   "Sukkervænget 87",
+   "Sukkervænget 87B",
+   "Sukkervænget 89",
+   "Sukkervænget 91",
+   "Sukkervænget 91B",
+   "Sukkervænget 93",
+   "Sukkervænget 95",
+   "Sukkervænget 95B",
+   "Sukkervænget 97",
+   "Sukkervænget 101"
+  ],
+  "osm": 153974824,
+  "wall": "brick",
+  "wc": [
+   188,
+   176,
+   146
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "felt",
+  "rc": [
+   72,
+   74,
+   78
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "old sugar works Sukkerkogeriet (1873 on the gable): pale yellow-grey brick with thin red brick bands, big stepped-frieze gable, very tall round-arched small-paned windows, three rows of paired arched windows to the west, black roof with skylights, red FOA letters",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_for_expansion_at_Vesterbro_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Kanslergade 32A",
+   "Kanslergade 32B",
+   "Kanslergade 32C",
+   "Kanslergade 32D",
+   "Kanslergade 32E"
+  ],
+  "osm": 263188365,
+  "wall": "brick",
+  "wc": [
+   178,
+   158,
+   126
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   44,
+   46,
+   48
+  ],
+  "front": "long sand-coloured brick block, windows paired with dark brown panels [72,60,54]",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane,_Stadler_Variobahn_trainset_at_Vestre_Stationsvej.jpg",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vestre Stationsvej 88",
+   "Vestre Stationsvej 90A",
+   "Vestre Stationsvej 90B",
+   "Vestre Stationsvej 92",
+   "Vestre Stationsvej 94"
+  ],
+  "osm": 531820763,
+  "wall": "brick",
+  "wc": [
+   142,
+   72,
+   54
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   70,
+   70,
+   74
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "dent": true,
+  "kvist": true,
+  "front": "red brick, round-arched windows, toothed brick bands, white-grey dormers; the neighbour to the north-east is plain 1980s red brick, 4 floors, saw-tooth roof and a gateway",
+  "source": "https://commons.wikimedia.org/wiki/File:Vestre_Stationsvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vesterbro 39",
+  "osm": 92414361,
+  "wall": "brick",
+  "wc": [
+   142,
+   122,
+   80
+  ],
+  "floors": 1,
+  "roof": "flat",
+  "rm": "felt",
+  "front": "Føtex: deep dark blue fascia [44,70,120] round the eaves, white letters, olive-yellow brick walls",
+  "source": "https://commons.wikimedia.org/wiki/File:F%C3%B8tex_Vesterbro.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Vesterbro 21",
+   "Vesterbro 21B",
+   "Vesterbro 21C",
+   "Vesterbro 23",
+   "Vesterbro 23B",
+   "Vesterbro 25",
+   "Vesterbro 27",
+   "Vesterbro 29",
+   "Vesterbro 31",
+   "Vesterbro 33",
+   "Vindegade 128",
+   "Vindegade 128A",
+   "Vindegade 128B",
+   "Vindegade 130",
+   "Vindegade 134",
+   "Vindegade 136",
+   "Vindegade 138",
+   "Vindegade 140"
+  ],
+  "osm": 164489572,
+  "wall": "brick",
+  "wc": [
+   140,
+   88,
+   70
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   66,
+   68,
+   72
+  ],
+  "win": [
+   70,
+   74,
+   78
+  ],
+  "kvist": true,
+  "front": "new corner block: brown and red brick in sections, glass-fronted balconies, zinc dormers in the dark roof, green-white 365discount shop below",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Vindegade_No_140.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Vesterbro 26",
+  "wall": "brick",
+  "wc": [
+   122,
+   70,
+   56
+  ],
+  "floors": 2,
+  "roof": "mansard",
+  "rm": "tile",
+  "rc": [
+   116,
+   70,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "Restaurant Dania: cut-off corner, steep tile mansard, white windows, black fascia with gold letters, brown double door, picnic benches outside",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbro_26,_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Falen 2A",
+   "Falen 2B",
+   "Falen 2C",
+   "Falen 6",
+   "Falen 8",
+   "Falen 10",
+   "Falen 12",
+   "Falen 14",
+   "Vesterbro 10"
+  ],
+  "osm": 164489578,
+  "wall": "brick",
+  "wc": [
+   186,
+   146,
+   88
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   132,
+   76,
+   56
+  ],
+  "kvist": true,
+  "front": "yellow brick with small red-framed arched dormers, black balconies; east end higher with red balconies",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbrokvarteret.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Vesterbro 28",
+  "wall": "plaster",
+  "wc": [
+   66,
+   70,
+   70
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   120,
+   72,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "low house, dark grey front, two gabled dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbrokvarteret.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 39",
+   "Søndre Boulevard 39B"
+  ],
+  "osm": 537520893,
+  "wall": "brick",
+  "wc": [
+   164,
+   98,
+   80
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   120,
+   104,
+   86
+  ],
+  "front": "Sydbank: red-brown brick box with slanted roof edge and bevelled corner, bronze-brown windows of different widths, deep entrance cut in at the corner, white letters",
+  "source": "https://commons.wikimedia.org/wiki/File:S%C3%B8ndre_boulevard_39.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 43",
+   "Søndre Boulevard 45",
+   "Søndre Boulevard 47",
+   "Ahlmannsvej 1"
+  ],
+  "osm": 528105442,
+  "wall": "brick",
+  "wc": [
+   182,
+   112,
+   86
+  ],
+  "floors": 4,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   176,
+   92,
+   64
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "light red brick, pointed gables at the corners, red-and-white corner balconies, blue doors",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_No_43-47.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 57",
+   "Søndre Boulevard 59"
+  ],
+  "osm": 528105456,
+  "wall": "brick",
+  "wc": [
+   186,
+   120,
+   92
+  ],
+  "floors": 4,
+  "roof": "mansard",
+  "rm": "tile",
+  "rc": [
+   188,
+   96,
+   64
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "light": [
+   176,
+   166,
+   150
+  ],
+  "kvist": true,
+  "front": "light red brick, small-paned white windows, blue door under a grey stone pediment, red balconies",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 49",
+   "Ahlmannsvej 2"
+  ],
+  "osm": 528105453,
+  "wall": "brick",
+  "wc": [
+   182,
+   114,
+   88
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   180,
+   94,
+   64
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "corner balconies with red fronts",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 260",
+   "Søndre Boulevard 262",
+   "Søndre Boulevard 264",
+   "Søndre Boulevard 266",
+   "Søndre Boulevard 268",
+   "Søndre Boulevard 270",
+   "Søndre Boulevard 272",
+   "Søndre Boulevard 274",
+   "Søndre Boulevard 276",
+   "Søndre Boulevard 278",
+   "Søndre Boulevard 280",
+   "Søndre Boulevard 282",
+   "Søndre Boulevard 284",
+   "Søndre Boulevard 286",
+   "Søndre Boulevard 288",
+   "Søndre Boulevard 290",
+   "Søndre Boulevard 292"
+  ],
+  "osm": 148118130,
+  "wall": "brick",
+  "wc": [
+   112,
+   62,
+   52
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   120,
+   66,
+   54
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "row of dark red brick terraced houses with small brick gables",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Søndre Boulevard 71",
+  "wall": "brick",
+  "wc": [
+   164,
+   100,
+   78
+  ],
+  "floors": 2,
+  "roof": "half-hipped",
+  "rm": "tile",
+  "rc": [
+   164,
+   84,
+   62
+  ],
+  "win": [
+   60,
+   52,
+   48
+  ],
+  "front": "south half of a double house: bare red brick, dark windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_No_69-71.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Søndre Boulevard 69",
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   238
+  ],
+  "floors": 2,
+  "roof": "half-hipped",
+  "rm": "tile",
+  "rc": [
+   164,
+   84,
+   62
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "north half of the same double house: painted white",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_No_69-71.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Søndre Boulevard 85",
+   "Søndre Boulevard 85B"
+  ],
+  "osm": 265304311,
+  "wall": "timber",
+  "wc": [
+   240,
+   240,
+   236
+  ],
+  "beam": [
+   38,
+   88,
+   72
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rc": [
+   132,
+   114,
+   90
+  ],
+  "win": [
+   150,
+   44,
+   38
+  ],
+  "front": "Restaurant Bondestuen: white panels, dark green timbers, red leaded windows and red door; thatched roof with wooden ridge crosses and a stork nest (no thatch in the material list); green awning, green pergola to the north",
+  "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Bondestuen.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Søndre Boulevard 46B",
+  "wall": "brick",
+  "wc": [
+   240,
+   240,
+   238
+  ],
+  "floors": 1,
+  "win": [
+   44,
+   38,
+   36
+  ],
+  "year": 1893,
+  "front": "whitewashed brick yard house, black wooden windows and plank door, black plinth, cobble and sett yard",
+  "source": "https://www.edc.dk/sag/?sagsnr=50006976",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Højstrupvej 30",
+   "Højstrupvej 32",
+   "Højstrupvej 34",
+   "Højstrupvej 36",
+   "Højstrupvej 38",
+   "Højstrupvej 40A",
+   "Højstrupvej 40B",
+   "Højstrupvej 40C",
+   "Højstrupvej 40D",
+   "Yrsavej 2",
+   "Yrsavej 4",
+   "Yrsavej 6",
+   "Yrsavej 8",
+   "Yrsavej 10",
+   "Yrsavej 12",
+   "Yrsavej 14",
+   "Yrsavej 16",
+   "Yrsavej 18",
+   "Yrsavej 20"
+  ],
+  "osm": 120840805,
+  "wall": "brick",
+  "wc": [
+   160,
+   74,
+   54
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   158,
+   92,
+   70
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "light": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "long red brick block with big white round-topped dormers, black chimneys, white windows, letter boxes by the doors",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_H%C3%B8jstrupvej.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Højstrupvej 24",
+   "Højstrupvej 26",
+   "Højstrupvej 28"
+  ],
+  "wall": "brick",
+  "wc": [
+   162,
+   72,
+   52
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "low red brick house, twin offset gables with broad white verge boards",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_H%C3%B8jstrupvej_03.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Thorvalds Vænge 34",
+   "Thorvalds Vænge 36",
+   "Thorvalds Vænge 38",
+   "Thorvalds Vænge 40",
+   "Thorvalds Vænge 42",
+   "Thorvalds Vænge 44"
+  ],
+  "wall": "brick",
+  "wc": [
+   164,
+   86,
+   64
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   124,
+   86,
+   72
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "red brick terrace",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_H%C3%B8jstrupvej_03.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "medium"
+ },
+ {
+  "adr": "Solfaldsvej 11",
+  "osm": 190244689,
+  "wall": "brick",
+  "wc": [
+   170,
+   88,
+   64
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   118,
+   120,
+   120
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "dent": true,
+  "kvist": true,
+  "front": "old barracks of 1892, now a school: red brick, arched white windows, three-floor middle tower with pyramid roof, iron numbers 18 92, shield; the street front only, the yard buildings are not seen",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Kaserne.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "osm": 288087908,
+  "wall": "brick",
+  "wc": [
+   196,
+   170,
+   118
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   88,
+   92,
+   98
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "kvist": true,
+  "front": "Åløkkegaard: yellow brick, pointed middle gable with red-brown double door and steps, white arched dormers, four-floor gabled tower at the right end",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Aaloekkegaard.JPG",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 3.0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "osm": 135668368,
+  "wall": "plaster",
+  "wc": [
+   238,
+   236,
+   228
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   62,
+   58,
+   58
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "ped": false,
+  "kvist": true,
+  "front": "Odd Fellow Logen: white, two-floor middle bay with pediment, three arches on grey columns before a brown door, flagpole",
+  "source": "https://commons.wikimedia.org/wiki/File:Odd_Fellow_Logen,_Odense_2009.JPG",
+  "by": "Watchdogcommittee",
+  "lic": "Public domain",
+  "date": "2009",
+  "conf": "high"
+ },
+ {
+  "osm": 153480293,
+  "wall": "brick",
+  "wc": [
+   146,
+   76,
+   62
+  ],
+  "floors": 3,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   66,
+   68,
+   72
+  ],
+  "win": [
+   238,
+   236,
+   230
+  ],
+  "front": "former Fionia Bank: white-grey ground floor and top floor, red brick between, white corner tower slab",
+  "source": "https://commons.wikimedia.org/wiki/File:Denmark-Odense-Fionia_Bank-main_office.jpg",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 3.0",
+  "date": "2007",
+  "conf": "medium"
+ },
+ {
+  "osm": 105806153,
+  "wall": "brick",
+  "wc": [
+   150,
+   76,
+   58
+  ],
+  "rm": "tile",
+  "rc": [
+   48,
+   46,
+   48
+  ],
+  "year": 1901,
+  "front": "red brick, green glazed brick and sandstone ornament, pyramid roof over the crossing, 45 m tower with copper pyramid spire",
+  "source": "https://lex.dk/Ansgars_Kirke_-_Odense_Kommune",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "osm": 138266806,
+  "wall": "brick",
+  "wc": [
+   152,
+   80,
+   60
+  ],
+  "rm": "slate",
+  "rc": [
+   92,
+   96,
+   102
+  ],
+  "year": 1961,
+  "front": "square with cut-off corners, big pyramid slate roof with skylight on top, two copper spires 20 m high on the east corner",
+  "source": "https://lex.dk/Bolbro_Kirke",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ },
+ {
+  "osm": 137229805,
+  "wall": "brick",
+  "wc": [
+   156,
+   80,
+   60
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   172,
+   82,
+   58
+  ],
+  "year": 1954,
+  "front": "broad low tower under a steep saddle roof, five tall windows in a white niche in the south-east gable; 1930 hall with pale stone bands",
+  "source": "https://lex.dk/Hans_Tausens_Kirke_-_Odense_Kommune",
+  "lic": "web page, looked at only",
+  "conf": "high"
+ }
+]

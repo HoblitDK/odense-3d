@@ -1,0 +1,1165 @@
+[
+ {
+  "street": "Middelfartvej",
+  "what": "paving",
+  "from": [
+   -1340,
+   -322
+  ],
+  "to": [
+   -1260,
+   -318
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   160,
+   112
+  ],
+  "note": "north pavement: yellow-brown pavers in herringbone, strip of grey gravel along the wall",
+  "source": "https://commons.wikimedia.org/wiki/File:Slagtermestrenes_Hus_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "paving",
+  "from": [
+   -700,
+   -298
+  ],
+  "to": [
+   -650,
+   -294
+  ],
+  "value": "brick",
+  "col": [
+   198,
+   150,
+   104
+  ],
+  "note": "yellow and red-brown pavers",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Middelfartvej_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "paving",
+  "from": [
+   -1060,
+   -334
+  ],
+  "to": [
+   -1000,
+   -330
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   160,
+   112
+  ],
+  "note": "south pavement",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Middelfartvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "other",
+  "from": [
+   -1180,
+   -334
+  ],
+  "to": [
+   -1020,
+   -322
+  ],
+  "value": "green tram track",
+  "note": "two tracks in low olive-brown sedum [124,112,58] and grass between light granite kerbs, in the middle of the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Middelfartvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "kerb",
+  "from": [
+   -1020,
+   -318
+  ],
+  "to": [
+   -960,
+   -312
+  ],
+  "value": "granite",
+  "col": [
+   168,
+   168,
+   166
+  ],
+  "note": "broad light grey kerb along the track",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "cyclelane",
+  "from": [
+   -1360,
+   -325
+  ],
+  "to": [
+   -1270,
+   -322
+  ],
+  "value": "asphalt",
+  "col": [
+   108,
+   108,
+   110
+  ],
+  "note": "own level between pavement and carriageway",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_45.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "tree",
+  "from": [
+   -1210,
+   -314
+  ],
+  "to": [
+   -1150,
+   -310
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 6,
+  "note": "clipped round planes on a grass strip before nos 57-63",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Middelfartvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "tree",
+  "from": [
+   -1340,
+   -345
+  ],
+  "to": [
+   -1280,
+   -342
+  ],
+  "value": "round",
+  "h": 6,
+  "n": 3,
+  "note": "round planes before nos 74-80",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_45.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "tree",
+  "at": [
+   -1252,
+   -318
+  ],
+  "value": "round",
+  "h": 7,
+  "note": "plane in a rust-brown steel edged bed with low black railing",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_bus_stop_Hauges_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "sign",
+  "at": [
+   -1248,
+   -318
+  ],
+  "value": "bus stop pole",
+  "note": "yellow bus sign Hauges Plads, grey pole",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_bus_stop_Hauges_Plads.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "lamp",
+  "from": [
+   -1120,
+   -330
+  ],
+  "to": [
+   -1020,
+   -325
+  ],
+  "value": "post_modern",
+  "h": 8,
+  "note": "dark grey tram pole or post with a curved arm and white bell lamp",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Middelfartvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "other",
+  "from": [
+   -1120,
+   -322
+  ],
+  "to": [
+   -1020,
+   -314
+  ],
+  "value": "tram pole",
+  "h": 8,
+  "note": "dark grey round steel poles with black wires",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Middelfartvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "fence",
+  "from": [
+   -700,
+   -302
+  ],
+  "to": [
+   -650,
+   -298
+  ],
+  "value": "galvanised pipe rail",
+  "h": 1.1,
+  "note": "grey rail on the slope up to the railway bridge",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Middelfartvej_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "tree",
+  "at": [
+   -700,
+   -272
+  ],
+  "value": "narrow",
+  "h": 16,
+  "n": 2,
+  "note": "tall Lombardy poplars",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Middelfartvej_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "other",
+  "at": [
+   -1055,
+   -281
+  ],
+  "value": "petrol station canopy",
+  "note": "Circle K: flat white canopy with red edge, orange-red pump columns",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "sign",
+  "at": [
+   -1032,
+   -298
+  ],
+  "value": "totem",
+  "h": 7,
+  "col": [
+   206,
+   40,
+   44
+  ],
+  "note": "red Circle K price tower",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "sign",
+  "at": [
+   -1002,
+   -300
+  ],
+  "value": "totem",
+  "h": 6,
+  "col": [
+   70,
+   76,
+   80
+  ],
+  "note": "grey pillar with green 365discount sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "rack",
+  "at": [
+   -1022,
+   -294
+  ],
+  "value": "bike rack",
+  "note": "before the west end of Green House",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Gartnertorvet",
+  "what": "paving",
+  "at": [
+   -985,
+   -285
+  ],
+  "value": "slab",
+  "col": [
+   166,
+   166,
+   164
+  ],
+  "note": "light grey slabs, young trees in the square, bollards",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_House,_Odense.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "sign",
+  "at": [
+   -1418,
+   -327
+  ],
+  "value": "finger post",
+  "h": 3,
+  "note": "black post with black and grey street arms",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "bench",
+  "at": [
+   -1414,
+   -323
+  ],
+  "value": "grey-brown wooden slats with back on dark steel legs",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "bench",
+  "at": [
+   -1418,
+   -322
+  ],
+  "value": "block seat",
+  "note": "pale concrete block by the planting bed",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "bin",
+  "at": [
+   -1411,
+   -322
+  ],
+  "value": "dark round steel bin",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "tree",
+  "at": [
+   -1414,
+   -319
+  ],
+  "value": "narrow",
+  "h": 6,
+  "note": "young tree in low planting, black railing",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hauges Plads",
+  "what": "paving",
+  "at": [
+   -1416,
+   -327
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   160,
+   112
+  ],
+  "note": "herringbone",
+  "source": "https://commons.wikimedia.org/wiki/File:Directional_signs_at_Hauges_Plads_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Middelfartvej",
+  "what": "paving",
+  "at": [
+   -1425,
+   -334
+  ],
+  "value": "setts",
+  "col": [
+   122,
+   116,
+   110
+  ],
+  "note": "wedge of grey setts between the curving tracks, concrete round the rails",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_day_of_Fynbus_line_46.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "other",
+  "from": [
+   -1431,
+   -290
+  ],
+  "to": [
+   -1440,
+   -130
+  ],
+  "value": "green tram track",
+  "note": "two tracks in bright grass on the east side of the street, light granite kerb",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_and_overhead_lines_on_Stadionvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "paving",
+  "from": [
+   -1424,
+   -280
+  ],
+  "to": [
+   -1434,
+   -130
+  ],
+  "value": "slab",
+  "col": [
+   150,
+   146,
+   140
+  ],
+  "note": "east pavement: big grey slabs with a narrow sett strip in the middle",
+  "source": "https://commons.wikimedia.org/wiki/File:Signs_of_Odense_Letbane_on_Stadionvej_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "sign",
+  "at": [
+   -1431,
+   -226
+  ],
+  "value": "tram sign",
+  "h": 3,
+  "note": "yellow triangle 2 on a black pole",
+  "source": "https://commons.wikimedia.org/wiki/File:Signs_of_Odense_Letbane_on_Stadionvej_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "other",
+  "at": [
+   -1444,
+   -117
+  ],
+  "value": "tram signal",
+  "h": 3,
+  "note": "black signal on a black post",
+  "source": "https://commons.wikimedia.org/wiki/File:Tram_signal_on_Stadionvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "paving",
+  "at": [
+   -1444,
+   -112
+  ],
+  "value": "concrete",
+  "col": [
+   176,
+   174,
+   168
+  ],
+  "note": "track crossing with yellow-white stripes, white zebra and grey tactile slabs",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Stadionvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Stadionvej",
+  "what": "plant",
+  "from": [
+   -1420,
+   -190
+  ],
+  "to": [
+   -1422,
+   -150
+  ],
+  "value": "hedge",
+  "h": 1.5,
+  "note": "green hedge and big trees behind the east pavement",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Stadionvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Højstrupvej",
+  "what": "other",
+  "from": [
+   -1870,
+   246
+  ],
+  "to": [
+   -1740,
+   168
+  ],
+  "value": "green tram track",
+  "note": "dry yellow-green grass",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_H%C3%B8jstrupvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Højstrupvej",
+  "what": "paving",
+  "from": [
+   -1745,
+   172
+  ],
+  "to": [
+   -1860,
+   244
+  ],
+  "value": "slab",
+  "col": [
+   154,
+   150,
+   142
+  ],
+  "note": "north pavement: grey slabs with a sett strip and broad light granite edge to the track",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_H%C3%B8jstrupvej_03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "high"
+ },
+ {
+  "street": "Højstrupvej",
+  "what": "lamp",
+  "from": [
+   -1755,
+   150
+  ],
+  "to": [
+   -1840,
+   206
+  ],
+  "value": "post_modern",
+  "h": 8,
+  "note": "thin grey post with white bell lamp, south side",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_H%C3%B8jstrupvej_03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "medium"
+ },
+ {
+  "street": "Højstrupvej",
+  "what": "bin",
+  "at": [
+   -1856,
+   226
+  ],
+  "value": "underground waste inlets",
+  "n": 3,
+  "note": "black round steel",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_H%C3%B8jstrupvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "tree",
+  "from": [
+   -114,
+   -1895
+  ],
+  "to": [
+   -112,
+   -1800
+  ],
+  "value": "round",
+  "h": 13,
+  "note": "row of limes in a hedge strip, west side",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "tree",
+  "from": [
+   -98,
+   -1895
+  ],
+  "to": [
+   -98,
+   -1800
+  ],
+  "value": "round",
+  "h": 13,
+  "note": "row of limes, ivy on the trunks, east side",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "plant",
+  "from": [
+   -114,
+   -1895
+  ],
+  "to": [
+   -112,
+   -1800
+  ],
+  "value": "hedge",
+  "h": 0.7,
+  "note": "low green hedge under the trees on both sides",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "tree",
+  "from": [
+   -4,
+   -1250
+  ],
+  "to": [
+   -22,
+   -1300
+  ],
+  "value": "round",
+  "h": 12,
+  "note": "tree rows with low hedges between carriageway and bike path",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "cyclelane",
+  "from": [
+   -4,
+   -1252
+  ],
+  "to": [
+   -22,
+   -1302
+  ],
+  "value": "asphalt",
+  "col": [
+   138,
+   136,
+   132
+  ],
+  "note": "beside a sand-yellow brick footpath [190,166,126]",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "bollard",
+  "at": [
+   -99,
+   -1899
+  ],
+  "value": "black with two white bands",
+  "h": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_S%C3%B8ndre_Boulevard_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "plant",
+  "from": [
+   40,
+   -1165
+  ],
+  "to": [
+   25,
+   -1195
+  ],
+  "value": "hedge",
+  "h": 1,
+  "note": "low hedge with big trees in the strip before the old barracks",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Kaserne.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "other",
+  "at": [
+   22,
+   -1150
+  ],
+  "value": "bus shelter",
+  "note": "dark steel and glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Kaserne.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "sign",
+  "at": [
+   -111,
+   -2032
+  ],
+  "value": "bus stop pole",
+  "note": "yellow sign Odense Zoo",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_bus_stop_Odense_Zoo.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "bin",
+  "at": [
+   -111,
+   -2032
+  ],
+  "value": "black plastic bin on the sign pole",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_bus_stop_Odense_Zoo.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "paving",
+  "at": [
+   -112,
+   -2033
+  ],
+  "value": "brick",
+  "col": [
+   150,
+   126,
+   108
+  ],
+  "note": "narrow stop platform between bike lane and road",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_bus_stop_Odense_Zoo.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "awning",
+  "at": [
+   -131,
+   -2172
+  ],
+  "value": "round canvas",
+  "col": [
+   24,
+   92,
+   70
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Bondestuen.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Søndre Boulevard",
+  "what": "other",
+  "at": [
+   -134,
+   -2157
+  ],
+  "value": "glazed pergola",
+  "h": 2.6,
+  "note": "dark green posts, beside Bondestuen",
+  "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Bondestuen.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "paving",
+  "from": [
+   -330,
+   -262
+  ],
+  "to": [
+   -300,
+   -262
+  ],
+  "value": "brick",
+  "col": [
+   200,
+   170,
+   122
+  ],
+  "note": "yellow pavers on the corner",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_for_expansion_at_Vesterbro_02.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "paving",
+  "at": [
+   -335,
+   -262
+  ],
+  "value": "concrete",
+  "col": [
+   178,
+   176,
+   170
+  ],
+  "note": "tram junction in light concrete, grass and brown gravel between unused rails",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_for_expansion_at_Vesterbro_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "paving",
+  "from": [
+   245,
+   -322
+  ],
+  "to": [
+   290,
+   -328
+  ],
+  "value": "brick",
+  "col": [
+   140,
+   112,
+   100
+  ],
+  "note": "north pavement: red, brown and grey pavers mixed",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbrokvarteret.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "lamp",
+  "from": [
+   250,
+   -335
+  ],
+  "to": [
+   290,
+   -340
+  ],
+  "value": "hanging",
+  "note": "grey bell lamps on wires over the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbrokvarteret.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "seating",
+  "at": [
+   279,
+   -344
+  ],
+  "value": "wooden picnic tables",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Vesterbro_26,_Odense.jpg",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "sign",
+  "at": [
+   186,
+   -252
+  ],
+  "value": "totem",
+  "h": 8,
+  "col": [
+   44,
+   84,
+   140
+  ],
+  "note": "blue rounded Føtex sign on white posts",
+  "source": "https://commons.wikimedia.org/wiki/File:F%C3%B8tex_Vesterbro.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "other",
+  "at": [
+   192,
+   -262
+  ],
+  "value": "red hot-dog stand with parasol and wooden benches",
+  "source": "https://commons.wikimedia.org/wiki/File:F%C3%B8tex_Vesterbro.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Vesterbro",
+  "what": "paving",
+  "at": [
+   165,
+   -265
+  ],
+  "value": "asphalt",
+  "col": [
+   104,
+   104,
+   108
+  ],
+  "note": "car park before Føtex: sett-edged islands, white arrows",
+  "source": "https://commons.wikimedia.org/wiki/File:F%C3%B8tex_Vesterbro.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "other",
+  "from": [
+   -250,
+   -146
+  ],
+  "to": [
+   -318,
+   -196
+  ],
+  "value": "green tram track",
+  "note": "grass track on the south-east side, light granite kerb",
+  "source": "https://commons.wikimedia.org/wiki/File:Vestre_Stationsvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "paving",
+  "from": [
+   -262,
+   -158
+  ],
+  "to": [
+   -310,
+   -198
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   148,
+   98
+  ],
+  "note": "yellow-red pavers",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_on_Vestre_Stationsvej_01.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Vestre Stationsvej",
+  "what": "tree",
+  "from": [
+   -268,
+   -163
+  ],
+  "to": [
+   -312,
+   -198
+  ],
+  "value": "narrow",
+  "h": 6,
+  "n": 5,
+  "note": "young trees between pavement and track, low black guards",
+  "source": "https://commons.wikimedia.org/wiki/File:Vestre_Stationsvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Rugårdsvej",
+  "what": "paving",
+  "at": [
+   -118,
+   302
+  ],
+  "value": "setts",
+  "col": [
+   112,
+   110,
+   110
+  ],
+  "note": "Kvægtorvet, TV 2: dark grey setts with lines of red brick",
+  "source": "https://commons.wikimedia.org/wiki/File:TV_2_Kv%C3%A6gtorvet.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2007",
+  "conf": "high"
+ },
+ {
+  "street": "Rugårdsvej",
+  "what": "seating",
+  "at": [
+   -110,
+   310
+  ],
+  "value": "steel chairs and tables, white parasols",
+  "source": "https://commons.wikimedia.org/wiki/File:TV_2_Kv%C3%A6gtorvet.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2007",
+  "conf": "medium"
+ },
+ {
+  "street": "Rugårdsvej",
+  "what": "other",
+  "at": [
+   -112,
+   268
+  ],
+  "value": "gate buildings",
+  "note": "TV 2: two red brick [158,92,70] stepped-shoulder gables with red tile roofs, white arched windows, small balcony, black iron gate between brick posts",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-TV_2_Danmark_towards_Rug%C3%A5rdsvej.jpg",
+  "lic": "CC BY-SA 4.0",
+  "date": "2017",
+  "conf": "medium"
+ },
+ {
+  "street": "Rugårdsvej",
+  "what": "other",
+  "at": [
+   -590,
+   215
+  ],
+  "value": "concrete bridge",
+  "note": "road bridge over the old railway: grey concrete deck with steel rail, rows of round concrete columns, gravel track with grass middle below, bushes both sides",
+  "source": "https://commons.wikimedia.org/wiki/File:Bogensebanen12Rug%C3%A5rdsvej.jpg",
+  "lic": "CC BY-SA 3.0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "street": "Elsesmindevej",
+  "what": "other",
+  "at": [
+   -1868,
+   -1212
+  ],
+  "value": "swimming bath building",
+  "note": "Odense Friluftsbad: very long one-floor building, white panels, dark window band under a flat roof, low wooden posts and trees on the grass",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Friluftsbad.JPG",
+  "lic": "CC BY-SA 3.0",
+  "date": "2012",
+  "conf": "medium"
+ }
+]
