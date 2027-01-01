@@ -61,17 +61,22 @@ export const WR=.34;
 export function wheel(){const a=[col(new THREE.TorusGeometry(WR-.018,.019,8,40),0x17181a),col(new THREE.TorusGeometry(WR-.045,.011,6,40),0xc4c8ca),cyl(.022,.022,.09,0,0,0,0x999999,8).rotateX(Math.PI/2)];for(let i=0;i<18;i++){const t=i/18*6.283,z=i%2?.03:-.03;a.push(rod([Math.cos(t+.5)*.02,Math.sin(t+.5)*.02,z],[Math.cos(t)*(WR-.05),Math.sin(t)*(WR-.05),0],.0013,0xbfc3c5,3))}return merge(a)}
 export function frame(){const F=0xffffff,f=[rod([-.06,.3,0],[-.19,.86,0],.017,F,10),rod([-.06,.3,0],[.4,.72,0],.019,F,10),tube([[.39,.84,0],[.18,.6,0],[-.1,.46,0]],.016,F,10,14),rod([.375,.9,0],[.415,.69,0],.021,F,10)];
   for(const z of[-.055,.055])f.push(rod([-.06,.3,z*.7],[-.52,WR,z],.01,F,8),rod([-.185,.82,z*.3],[-.52,WR,z],.009,F,8));return merge(f)}
-export function bikeDet(){const D=[rod([-.19,.86,0],[-.215,.97,0],.013,0xb5b9bb,8),loft([[-.36,.028,.085,1.0],[-.3,.04,.1,1.005],[-.2,.032,.07,1.0],[-.08,.02,.025,.995]],'x',0x3c2a20,10),
+export function bikeDet(){const D=[rod([-.19,.86,0],[-.205,.92,0],.013,0xb5b9bb,8),loft([[-.36,.028,.085,.95],[-.3,.04,.1,.955],[-.2,.032,.07,.95],[-.08,.02,.025,.945]],'x',0x3c2a20,10),
   ...[-1,1].map(z=>rod([-.52,WR,z*.07],[-.5,.74,z*.06],.006,0x25282a,5)),box(.4,.015,.13,-.5,.745,0,0x25282a),box(.03,.05,.07,-.71,.72,0,0xb01414)];
   const a=[];for(let i=0;i<=12;i++){const t=.2+i/12*2.6;a.push([-.52+Math.cos(t)*.385,WR+Math.sin(t)*.385,0])}const m=tube(a,.02,0x25282a,5,20);m.scale(1,1,1.3);D.push(m,box(.5,.05,.03,-.28,.33,.05,0x202325));return merge(D)}
-export function fork(){ // steering group, origin on the head tube at ground x=.4
+export function fork(bare){ // steering group, origin on the head tube at ground x=.4
   const F=0xffffff,S=0xc7cbcd,o=[rod([-.02,.88,0],[.03,.66,0],.018,S,10)];for(const z of[-.05,.05])o.push(tube([[.03,.66,z*.8],[.09,.5,z],[.18,WR,z]],.011,F,8,8));
   o.push(rod([-.025,.9,0],[-.045,1.03,0],.014,S,10),tube([[-.27,1.06,-.3],[-.2,1.075,-.27],[-.06,1.06,-.17],[-.03,1.035,0],[-.06,1.06,.17],[-.2,1.075,.27],[-.27,1.06,.3]],.0125,S,10,40),
    ...[-1,1].map(z=>tube([[-.29,1.057,z*.305],[-.19,1.075,z*.267]],.018,0x54382a,10,4)),...[-1,1].map(z=>tube([[-.17,1.06,z*.26],[-.22,1.035,z*.3],[-.27,1.02,z*.33]],.006,S,5,6)),
    ell(.027,.022,.027,-.13,1.09,.2,0xc9a545,12),cyl(.01,.01,.03,-.13,1.07,.2,0x555555),tube([[-.17,1.06,-.25],[.02,1.16,-.16],[.07,.98,-.04],[.03,.7,0]],.004,0x1c1e20,5,16),box(.05,.06,.05,.12,.86,0,0x222222),ell(.02,.032,.032,.15,.86,0,0xfdf8e6,8));
   // wire basket
-  const bx=.25,by=.77,W=.19,L=.14,hh=.25,k=0x1d2022;for(let j=0;j<5;j++){const y=by+j*hh/4,s=.86+.14*j/4,r=j==4?.006:.0025,c=[[bx-L*s,y,-W*s],[bx+L*s,y,-W*s],[bx+L*s,y,W*s],[bx-L*s,y,W*s]];for(let i=0;i<4;i++)o.push(rod(c[i],c[(i+1)%4],r,k,4))}
-  for(let i=0;i<9;i++){const z=-W+i*W/4;for(const e of[-1,1])o.push(rod([bx+e*L*.86,by,z*.86],[bx+e*L,by+hh,z],.002,k,3));o.push(rod([bx-L*.86,by,z*.86],[bx+L*.86,by,z*.86],.002,k,3))}for(let i=1;i<7;i++){const x=-L+i*L/3.5;for(const e of[-1,1])o.push(rod([bx+x*.86,by,e*W*.86],[bx+x,by+hh,e*W],.002,k,3));o.push(rod([bx+x*.86,by,-W*.86],[bx+x*.86,by,W*.86],.002,k,3))}
+  if(!bare){const bx=.25,by=.77,W=.19,L=.14,hh=.25,k=0x1d2022;for(let j=0;j<5;j++){const y=by+j*hh/4,s=.86+.14*j/4,r=j==4?.006:.0025,c=[[bx-L*s,y,-W*s],[bx+L*s,y,-W*s],[bx+L*s,y,W*s],[bx-L*s,y,W*s]];for(let i=0;i<4;i++)o.push(rod(c[i],c[(i+1)%4],r,k,4))}
+  for(let i=0;i<9;i++){const z=-W+i*W/4;for(const e of[-1,1])o.push(rod([bx+e*L*.86,by,z*.86],[bx+e*L,by+hh,z],.002,k,3));o.push(rod([bx-L*.86,by,z*.86],[bx+L*.86,by,z*.86],.002,k,3))}for(let i=1;i<7;i++){const x=-L+i*L/3.5;for(const e of[-1,1])o.push(rod([bx+x*.86,by,e*W*.86],[bx+x,by+hh,e*W],.002,k,3));o.push(rod([bx+x*.86,by,-W*.86],[bx+x*.86,by,W*.86],.002,k,3))}}
   // mudguard
   const a=[];for(let i=0;i<=10;i++){const t=.5+i/10*2.1;a.push([.18+Math.cos(t)*.38,WR+Math.sin(t)*.38,0])}o.push(tube(a,.018,0x25282a,5,16));return merge(o)}
+// three-wheeled cargo bike: box in front between two wheels, steering with the whole box
+export function cargo(){const K=0x6b5136,D=0x1e2123,o=[box(.86,.03,.56,.55,.42,0,K)];for(const z of[-1,1])o.push(loft([[.43,.43,.014,.55,z*.285],[.86,.47,.014,.57,z*.305]],'y',K,8,.35),box(.95,.03,.035,.57,.87,z*.305,D),cyl(.02,.02,.1,.6,WR,z*.37,0x999999,8).rotateX(0),box(.5,.02,.1,.6,.7,z*.4,D));
+  o.push(box(.03,.42,.56,.12,.64,0,K),box(.03,.42,.56,.99,.64,0,K),box(.035,.03,.62,.1,.87,0,D),box(.035,.03,.62,1.03,.87,0,D),rod([.6,WR,-.42],[.6,WR,.42],.014,D,8),rod([-.02,.45,0],[.15,.42,0],.02,D,8),rod([-.06,.9,0],[.1,.86,0],.016,0xc7cbcd,8),
+    tube([[-.27,1.06,-.3],[-.2,1.075,-.27],[-.06,1.06,-.17],[-.04,.95,-.05],[-.04,.9,0],[-.04,.95,.05],[-.06,1.06,.17],[-.2,1.075,.27],[-.27,1.06,.3]],.0125,0xc7cbcd,10,40),...[-1,1].map(z=>tube([[-.29,1.057,z*.305],[-.19,1.075,z*.267]],.018,D,10,4)),loft([[.86,.44,.28,.57],[.91,.3,.2,.57]],'y',0x2f3b46,12,.5));return merge(o)}
+export const lights=()=>merge([ell(.014,.024,.024,.567,.86,0,0xffffff,8),ell(.014,.018,.03,-.724,.72,0,0xff1408,8)]);
 export const crank=()=>merge([col(new THREE.TorusGeometry(.085,.008,6,24),0x9a9ea0),...[0,1].map(i=>{const s=i?-1:1;return rod([0,0,s*.075],[s*.17,0,s*.085],.011,0xaeb2b4,6)}),...[0,1].map(i=>{const s=i?-1:1;return box(.09,.022,.09,s*.17,0,s*.13,0x1b1d1f)})]);

@@ -1,8 +1,8 @@
 // The other ways to travel: on foot, by car and by helicopter. Same interface as Bike: x z a v y, step(dt,input), place(x,z,a)
 import * as THREE from 'three';
 import * as Md from './models.js';
-import * as Pp from './people.js';
 import * as Vh from './vehicles.js';
+import * as Fk from './folk.js';
 import {Bike} from './bike.js';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),C=Math.cos,N=Math.sin;
 // parked vehicles keep their distance
@@ -10,13 +10,13 @@ const clear=(me,x,z,r)=>!(me.all||[]).some(o=>o!==me&&o.left&&o.g!==undefined&&M
 class Base extends Bike{constructor(w,kind){super(w);this.kind=kind;this.g=new THREE.Group();this.g.visible=false}
   put(){const g=this.g;g.position.set(this.x,this.y,this.z);g.rotation.order='YZX';g.rotation.set(this.roll2||0,this.a,this.pitch);g.updateMatrixWorld()}}
 // ---------- on foot ----------
-export class Walk extends Base{constructor(w,scene){super(w,'walk');this.q={f:0,i:0,ph:0,h:1,sw:1,bg:1,t0:0,st:0,v:0,L:1.2};this.m=Pp.instanced(Pp.person(0).clone(),1,scene);const m=this.m,c=(a,...v)=>m[a].setXYZW(0,...v);
-    c('ca',0x2f4a5e,0x31405c,0xdcae90,0x3a291d);c('cb',0xb9b3a6,0xbab7b0,0x23262b,Pp.KIND[0].top+32*1);c('jH',0,0,1,0);this.vy=0;this.up=0;this.D=new THREE.Object3D();m.visible=false}
+export class Walk extends Base{constructor(w,scene){super(w,'walk');const A=Fk.F.by.male_adult_02;this.q={A,i:Fk.slot(A),ph:0,t0:0,st:0,v:0,yw:0,c:-1,cf:9,wc:0,sp:0};this.m=A.m;Fk.dress(A,A.m,this.q.i,{top:0x2f4a5e,hair:0x3a291d,bag:1});this.bp=Fk.item('back',0x23262b);
+    this.vy=0;this.up=0;this.D=new THREE.Object3D()}
   step(dt,i){const top=i.sp?5.2:1.75,f=i.f,tv=f>0?f*top:f*1.1;this.v+=cl(tv-this.v,-9*dt,6*dt);if(!f&&Math.abs(this.v)<.05)this.v=0;this.a+=i.s*(2.5-Math.min(1,this.v*.18))*dt;this.hit=0;
     if(i.b&&!this.up&&!this.vy)this.vy=3.3;if(this.vy||this.up){this.vy-=9.8*dt;this.up+=this.vy*dt;if(this.up<=0)this.up=this.vy=0}
     const dx=C(this.a)*this.v*dt,dz=-N(this.a)*this.v*dt,r=.24;let X=this.x+dx,Z=this.z+dz;if(this.bad(X,Z,r)){if(!this.bad(X,this.z,r))Z=this.z;else if(!this.bad(this.x,Z,r))X=this.x;else{if(this.bad(this.x,this.z,.05)){const q=this.free(this.x,this.z);X=q[0];Z=q[1]}else{X=this.x;Z=this.z}this.v*=.5}}
-    const mv=(X-this.x)*C(this.a)-(Z-this.z)*N(this.a),q=this.q;this.x=X;this.z=Z;this.odo+=Math.abs(mv);q.v=Math.abs(this.v);q.L=Math.min(1.62,.52+.48*q.v);q.ph+=mv/q.L;q.sw=1+Math.max(0,q.v-1.8)*.35;this.y+=(this.w.gy(X,Z)-this.y)*Math.min(1,dt*14);this.st=0}
-  draw(life,fp,on){const m=this.m;m.visible=on&&!fp;if(!m.visible)return;const d=this.D;d.position.set(this.x,this.y+this.up,this.z);d.rotation.set(0,this.a,0);d.updateMatrix();m.setMatrixAt(0,d.matrix);m.instanceMatrix.needsUpdate=true;life.gait(this.q,m);for(const k of['jA','jB','jC','jH'])m[k].needsUpdate=true}}
+    const mv=(X-this.x)*C(this.a)-(Z-this.z)*N(this.a),q=this.q;this.x=X;this.z=Z;this.odo+=Math.abs(mv);q.v=Math.abs(this.v);const S=q.A.cs,run=q.v>2.4;q.wc=run?10:0;q.mixC=4;q.mixW=Math.min(1,q.v/.8);q.ph+=mv/S[q.wc].str;this.y+=(this.w.gy(X,Z)-this.y)*Math.min(1,dt*14);this.st=0}
+  draw(life,fp,on){const m=this.m,d=this.D,q=this.q;if(!on||fp){m.instanceMatrix.array.fill(0,q.i*16,q.i*16+16);Fk.hide(this.bp);return}d.position.set(this.x,this.y+this.up,this.z);d.rotation.set(0,this.a,0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix);life.gait(q,m);if(q.mixW>=1)q.mixW=undefined;q.back=this.bp;q.on=1;q.x=this.x;q.z=this.z;q.h=1;life.wear(q,d.matrix)}}
 // ---------- by car ----------
 const PTS=[[2.25,.8],[2.25,-.8],[2.3,0],[-2.25,.8],[-2.25,-.8],[-2.3,0],[.8,.9],[.8,-.9],[-.8,.9],[-.8,-.9]];
 export class Drive extends Base{constructor(w,scene){super(w,'car');const mk=(x,m,s=true)=>{const o=new THREE.Mesh(x,m);o.castShadow=o.receiveShadow=s;this.g.add(o);return o},car=this.car=Vh.fleet('estate',1);car.setColorAt(0,new THREE.Color(0x8f1f24));car.setMatrixAt(0,new THREE.Matrix4);this.g.add(car);this.wr=this.lp=this.lr=0;

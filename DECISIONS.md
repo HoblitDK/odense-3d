@@ -97,4 +97,12 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - **Hedges and fences:** position from GeoDanmark, height from the surface model. Hedge or fence is decided by the thickness: ESTIMATED.
 - **Road edges** (`kerbs.py`): the real edge on both sides every 2 m, where it is mapped (about 180 km). Other ways keep a standard width: ESTIMATED.
 - **Gartnerbyen** keeps the model from plans and pictures, because it is newer than parts of the height survey.
-- **Slanted photos** (Dataforsyningen): the service refuses the key, also when called as the official guide says. Not used yet.
+- **Slanted photos** (Dataforsyningen): in use since the evening of 2027-01-01, see "Walls from slanted photos" below.
+
+## Walls from slanted photos, new vehicles (2027-01-01, evening)
+- The slanted photo service works now (the key needed access to "Skråfoto STAC API"); earlier notes that it refuses the key are out of date. 359 photos from March 2025 are lined up with the 2026 orthophoto to about 0.12 m (`data/oblique_cal.json`).
+- `tools/walls.py` straightens every outer wall and stores numbers only: colour, rows of windows, doors. A wall is used only when it looks like a house front; otherwise the building rules decide (ESTIMATED). Walls in shade are read less often than walls in the sun. First used in the old streets around H.C. Andersens Hus.
+- Walls follow the real height of the roof on their own side of the house. Houses of unknown or impossible building year with a steep roof among old houses are drawn as old.
+- Cars, buses, trams and traffic are made in code (`web/js/vehicles.js`, `traffic.js`). Shapes and the colour mix are ESTIMATED; cars do not obey signals yet.
+- People are 15 skinned models with motion capture from the Microsoft Rocketbox library (MIT licence, text in `web/folk/LICENSE.txt`), recoloured per person; bikes, prams, dogs and bags are made in code.
+- Order of areas for the measured walls, decided by the owner: test street, station and harbour, Gartnerbyen, south-west, Bolbro and stadium, old town and centre.

@@ -91,8 +91,8 @@ def _like(O):
     return n
 def _find(S,t,use,h,w):
     F=np.clip((S-t)/t,-1,1.3);F[~use]=-.25;I=np.zeros((h+1,w));I[1:]=np.cumsum(F,0);O=[];free=np.ones((h,w),bool);mg=4
-    def segs(y0,y1):
-        r=nd.gaussian_filter1d((I[y1]-I[y0])/(y1-y0),1.2);on=np.r_[0,(r>0).astype(int),0];a=np.flatnonzero(np.diff(on)==1);b=np.flatnonzero(np.diff(on)==-1);o=[];edge=np.minimum(((I[y0]-I[max(0,y0-mg)])/mg),0)*0+np.maximum((I[y0]-I[max(0,y0-mg)])/max(1,y0-max(0,y0-mg)),0)+np.maximum((I[min(h,y1+mg)]-I[y1])/max(1,min(h,y1+mg)-y1),0)
+    def segs(y0,y1,r):
+        on=np.r_[0,(r>0).astype(int),0];a=np.flatnonzero(np.diff(on)==1);b=np.flatnonzero(np.diff(on)==-1);o=[];edge=np.minimum(((I[y0]-I[max(0,y0-mg)])/mg),0)*0+np.maximum((I[y0]-I[max(0,y0-mg)])/max(1,y0-max(0,y0-mg)),0)+np.maximum((I[min(h,y1+mg)]-I[y1])/max(1,min(h,y1+mg)-y1),0)
         for p,q in zip(a,b):
             W=(q-p)*STEP
             if W<.42 or W>4.2 or not free[y0:y1,p:q].all(): continue
@@ -105,15 +105,21 @@ def _find(S,t,use,h,w):
                     if len(c2)>1: parts=[(i-1,j+1) for i,j in c2];break
             for i,j in parts: o.append((i,j,r[i:j].mean(),float((r[i:j].sum()-.9*edge[i:j].sum()-4/len(parts))*(y1-y0))))
         return [x for x in o if x[3]>0]
-    ys=range(2,h-9,2);C=[(y,y+d) for y in ys for d in range(11,40,2) if y+d<h-1]
+    q=3 if h>130 else 2;ys=range(2,h-9,q);C=[(y,y+d) for y in ys for d in range(11,40,q) if y+d<h-1]
+    if not C: return O,I
+    Y=np.array(C);RR=nd.gaussian_filter1d((I[Y[:,1]]-I[Y[:,0]])/(Y[:,1]-Y[:,0])[:,None],1.2,axis=1);top=np.maximum(RR,0).sum(1)*(Y[:,1]-Y[:,0])*1.36;order=np.argsort(-top);memo={}
     for turn in range(9): # the best row of windows first, then the next
         b=None
-        for y0,y1 in C:
-            o=segs(y0,y1);sc=sum(x[3] for x in o)*(1+.06*min(len(o),6))
+        for c in order:
+            if top[c]<max(70,b[0] if b else 0): break # cannot beat the best one
+            y0,y1=C[c];o=memo.get(c)
+            if o is None: o=memo[c]=segs(y0,y1,RR[c])
+            sc=sum(x[3] for x in o)*(1+.06*min(len(o),6))
             if o and (b is None or sc>b[0]): b=(sc,y0,y1,o)
         if b is None or b[0]<70: break
         _,y0,y1,o=b
         for p,q,v,_ in o: O.append((p,y0,q-p,y1-y0,min(1,v)));free[max(0,y0-3):y1+3,max(0,p-3):q+3]=False
+        memo={c:v for c,v in memo.items() if C[c][0]>=y1+3 or C[c][1]<=y0-3}
     return O,I
 def _finish(O,I,h,w,med,cover):
     lim=h-int(.95/STEP)

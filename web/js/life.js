@@ -1,7 +1,7 @@
 // Traffic, trams, trains, pedestrians and other cyclists, kept around the player
 import * as THREE from 'three';
 import {Traffic} from './traffic.js';
-import * as Pp from './people.js';
+import * as Fk from './folk.js';
 import {U} from './materials.js';
 const R=Math.random;
 export class Life{
@@ -25,17 +25,30 @@ export class Life{
     this.at(e,Math.min(s,e.L),off(e),o);const d=Math.atan2(-(o.tz-o.z),o.tx-o.x),D=Math.hypot(o.tx-o.x,o.tz-o.z);let q=d-o.a;q=Math.atan2(Math.sin(q),Math.cos(q));o.dq=q;o.a+=Math.max(-1.6*dt,Math.min(1.6*dt,q*Math.min(1,dt*4)))*(.4+Math.min(1.6,o.v*.4));if(D>la*3){o.on=0;return}const k=D/la;o.x+=Math.cos(o.a)*o.v*dt*Math.min(1.3,k);o.z-=Math.sin(o.a)*o.v*dt*Math.min(1.3,k);if(Math.hypot(o.x-this.px,o.z-this.pz)>kill)o.on=0}
   spawn(o,f,off,r0,r1){const p=this.pick(f,r0,r1);if(!p)return;let[e,s]=p;if(!this.ok(e))return;o.e=e;o.s=s;o.n=null;this.at(e,s,off(e),o);o.x=o.tx;o.z=o.tz;const A=this.P[e.a],B=this.P[e.b];o.a=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(this.w.solid(o.x,o.z))return;o.on=1;o.y=this.w.ht(o.x,o.z)}
   // ---- pedestrians
-  people(scene){const N=this.NP=210,K=Pp.KIND.length,pk=l=>l[R()*l.length|0];this.pm=Pp.KIND.map((k,i)=>{const n=Math.ceil((N-i)/K),m=Pp.instanced(Pp.person(i),n,scene);
-      const J=[[0x23282e,0x2b3648,0x4e5343,0x5d2f2c,0x6f6858,0x1d1e20,0x3c4a50,0x8a6a42],[0xbfbcb3,0x2f3c4e,0x6e7f86,0x7c4238,0x55604c,0x8d8a84,0x26282b,0xa98d5a],[0x2a2c30,0x6e5c46,0x3a3f46,0x8b7c66,0x1f2226,0x4b5046],[0x394a5e,0x6a3b40,0x5c6650,0xa39a88,0x26282c,0xa67f3e,0x74808a],[0x8f7757,0x2b2d31,0x5b6068,0x6c3a3a,0xb3a793,0x3d4a42],[0x35425a,0x6b3038,0x3f5548,0x8a8f98,0x232428,0x94705a]][i],
-        T=k.bare?[0x1e1e22,0x1e1e22,0x2a2730,0,0]:[0x2a3341,0x36465c,0x212327,0x5e5646,0x46494e,0x53657a],S=[0xdcae90,0xd29c7c,0xe6c0a6,0x8a5b40,0xb98262,0xdcae90,0xe2b79c],H=[0x3a291d,0x17110e,0xa8854f,0x6b432b,0x8f8a84,0x503926,0xc0a06a],A=[0xb9b3a6,0x6e2c2e,0x39495a,0x8c7a4c,0x4d5648,0x7f8488],B=[0x23262b,0x4a3424,0x3a4a44,0x6c5238,0x7c7f82],F=[0x1f1d1c,0xbab7b0,0x4a3323,0x26282b,0x8f8b84];
-      for(let j=0;j<n;j++){const s=pk(S),l=pk(T)||s,bag=R()<(k.bag=='tote'?.3:k.bag=='cross'?.65:.5),hat=R()<(i==4?.4:.45),boot=k.fem?R()<.45:R()<.12;m.ca.setXYZW(j,pk(J),l,s,s==0x8a5b40||s==0xb98262?pk([0x17110e,0x1f1713,0x3a291d]):pk(H));m.cb.setXYZW(j,pk(A),boot?pk([0x1c1a19,0x3d2a1e,0x26231f]):pk(F),k.bag=='tote'?pk([0xd6d0c2,0x8a6e4a,0x2c3e50,0xa8a59c]):pk(B),k.top+8*(!k.fem&&R()<.55?1+(R()*2.4|0):0)+32*(bag?{back:1,cross:2,tote:0}[k.bag]:0)+128*boot+256*(R()*3|0)+1024*(k.fem?1:0));m.jH.setXYZW(j,0,0,k.fem||hat?(hat?2:1):R()<.6?1:0,bag?3:0)}return m});
-    this.ped=[...Array(N)].map((_,i)=>{const f=i%K,h=Pp.KIND[f].fem?.9+R()*.075:.955+R()*.085,bag=this.pm[f].jH.getW((i-f)/K)>0;return{on:0,f,i:(i-f)/K,ph:R(),h,off:0,sw:.85+R()*.35,bg:bag&&Pp.KIND[f].bag=='tote'?.35:1,t0:R()*60,st:0}})}
-  // joint angles of one person: rolling steps when walking, small shifts of weight when standing
-  gait(q,m){const A=this.fa??=[0,0,0],B=this.fb??=[0,0,0],a=this.ja??=[0,0,0],b=this.jb??=[0,0,0],t=U.time.value+q.t0,w=Math.min(1,q.v/.7),L=q.L||1.2,i=q.i;Pp.step(q.ph,L,A);Pp.step(q.ph+.5,L,B);
-    if(w<1){const s=1-w,l=.5+.5*Math.sin(t*.35);A[0]=A[0]*w+s*.03;B[0]=B[0]*w-s*.025;A[1]=A[1]*w+s*.085;B[1]=B[1]*w+s*.085;A[2]*=w;B[2]*=w;q.bend=s*(.001+.004*l)}else q.bend=0;
-    const h=Math.min(.926-.003*w+.006*Math.cos(q.ph*12.566-1.2)*w,Pp.reach(A),Pp.reach(B))-q.bend;Pp.bend(A,h,a);Pp.bend(B,h,b);const c=Math.cos(q.ph*6.2832-.35),sw=.34*q.sw*w*L/1.2,g=q.st?Math.max(0,Math.sin(t*.23))*Math.max(0,Math.sin(t*1.9+Math.sin(t))*.5+.5):0,e=.2+.12*w;
-    m.jA.setXYZW(i,a[0],a[1],a[2],-c*sw*q.bg-.02+g*.35);m.jB.setXYZW(i,b[0],b[1],b[2],c*sw-.02);m.jC.setXYZW(i,(q.bg<1?.1:e)+Math.max(0,-c)*.22*w*q.bg+g*1.2,(q.st?e+.1:e)+Math.max(0,c)*.22*w,c*.07*w,h-Pp.HIP);
-    m.jH.setX(i,-.03-g*.05+(q.st?.05*Math.sin(t*.8):0));m.jH.setY(i,(q.st?.16:.12)*Math.sin(t*.31)-c*.05*w)}
+  people(scene){const N=this.NP=210,F=Fk.F,K=F.order.length;this.T3=new THREE.Matrix4;
+    this.ped=[...Array(N)].map((_,i)=>{const A=F.order[i%K],q={on:0,A,f:A.k,i:Fk.slot(A),ph:R(),off:0,t0:R()*60,st:0,yw:0,cf:9,c:-1,h:A.kid?.82+R()*.24:A.fem?.93+R()*.07:.955+R()*.065},r=R();q.old=A.n=='male_adult_03'||A.n=='male_adult_14'&&R()<.5||A.n=='business_female_02'&&R()<.5;
+      q.wc=q.old?2+(r<.4):r<.38?0:r<.76?1:r<.88?2:3;q.sp=.93+R()*.18;const kb=A.n=='female_adult_06'?0:A.kid?.4:.3,bag=i%K>25?0:R()<kb?1:0;if(bag)q.back=Fk.item('back',[0x23262b,0x2f3d52,0x4a3a2c,0x5b2f2f,0x3f4a3c,0x7c7f82][R()*6|0]);else if(!A.kid&&R()<.2)q.tote=Fk.item('tote',[0xd6d0c2,0x8a6e4a,0x2c3e50,0xa8a59c][R()*4|0]);Fk.dress(A,A.m,q.i,{bag:q.back?1:!q.tote&&R()<.25?2:0});return q});
+    for(let i=0;i<N;i+=29){const q=this.ped[i];if(q.A.kid||q.tote||q.back)continue;const it=Fk.item('pram',[0x23272e,0x394a5e,0x5c5a52][R()*3|0]);if(it){q.pram=it;q.P=new Fk.Pose(q.A)}}
+    this.dogs=[...Array(6)].map((_,k)=>{const A=F.by.dog,i=Fk.slot(A);A.m.jB.setXYZW(i,A.k*Fk.W1,0,0,-1);return{A,i,ph:R(),l:Fk.item('leash',[0x7c2b2b,0x22252b,0x2f5a7a][k%3])}});let k=0;for(let i=7;i<N&&k<6;i+=31){const q=this.ped[i];if(!q.A.kid&&!q.pram&&!q.tote)q.dog=this.dogs[k++]}}
+  // pose of one person: a row of the ready poses for the step or the moment, a soft change between two kinds, and the head turned to what goes by
+  gait(q,m,p){const A=q.A,F=Fk.F,CL=Fk.CL,t=U.time.value+q.t0;let c,u;
+    if(q.st==1)c=(Math.floor((t-q.t0+q.pt)/9)^q.ro)&1?CL.talk:CL.listen;else if(q.st)c=q.st==2?CL.phone:q.st==4?CL.sit:Math.floor(t/11)%3?CL.idle:CL.look;else c=q.wc||0;
+    if(c!=q.c){q.cp=q.c;q.c=c;q.cf=q.c<0||q.cp<0||q.cp===undefined?9:0;if(!q.on0)q.cf=9}q.on0=1;const S=A.cs[c],at=S=>{const w=S.str>.05?q.ph:t/S.dur;return(w-Math.floor(w))*S.k};u=at(S);let a=Math.floor(u)%S.k,r0=S.row+a,r1=S.row+(a+1)%S.k,mx=u-Math.floor(u);
+    if(q.cf<.5){q.cf+=this.dt||.016;const O=A.cs[q.cp];r1=O.row+Math.floor(at(O))%O.k;mx=Math.max(0,1-q.cf/.5);mx=mx*mx*(3-2*mx)}
+    if(q.mixW!==undefined){const O=A.cs[q.mixC];r1=O.row+Math.floor(at(O))%O.k;mx=1-q.mixW}
+    let y=q.st==2?0:.28*Math.sin(t*.37)*Math.max(0,Math.sin(t*.91));if(p&&q.st!=2&&q.sp>.97){const dx=p.x-q.x,dz=p.z-q.z,D=Math.hypot(dx,dz);if(D<11&&D>.3){let e=Math.atan2(-dz,dx)-q.a;e=Math.atan2(Math.sin(e),Math.cos(e));if(Math.abs(e)<1.5)y=Math.max(-.95,Math.min(.95,e))*(q.st==1?.6:.85)}}q.yw+=(y-q.yw)*Math.min(1,(this.dt||.016)*3.5);
+    m.jA.setXYZW(q.i,r0,r1,mx,q.yw);q.r0=r0}
+  // bags, phone, pram, dog and lead: they hang on the bones of the person
+  wear(q,M){const A=q.A,F=Fk.F,L=this.L4??=new THREE.Matrix4,near=q.on&&Math.hypot(q.x-this.px,q.z-this.pz)<120,rp=A.rp;
+    if(q.back)if(near)Fk.onBone(q.back,M,A,q.r0,3,L.makeTranslation(A.back+.012,rp[3].y-.035,0).scale(this.v3.setScalar(A.h/1.8)));else Fk.hide(q.back);
+    if(q.tote)if(near&&!q.st){const b=Fk.HAND+Fk.SIDE,G=A.grip[1];this.hang(q.tote,M,A,q.r0,b,G)}else Fk.hide(q.tote);
+    const ph=q.on&&q.st==2;if(ph&&!q.fone&&near)q.fone=this.fones?.pop()||Fk.item('phone',0xffffff);if(q.fone){if(ph&&near){const G=A.grip[1];Fk.onBone(q.fone,M,A,q.r0,Fk.HAND+Fk.SIDE,L.makeRotationFromQuaternion(q.fq??=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(G[3],G[4],G[5]),1.2)).setPosition(G[0],G[1],G[2]))}else{Fk.hide(q.fone);(this.fones??=[]).push(q.fone);q.fone=null}}
+    if(q.pram){if(near&&!q.st){q.pram.o.setMatrixAt(q.pram.i,this.T3.copy(M).multiply(L.makeTranslation(.98,0,0).scale(this.v3.setScalar(1))));const P=q.P,V=THREE.Vector3;P.from(q.r0);for(const s of[0,1]){const z=s?.14:-.14;P.hold(s,(this.va??=new V).set(.36/q.h,.985/q.h,z/q.h),(this.vb??=new V).set(0,0,s?-1:1),(this.vc??=new V).set(-.6,-.7,z*3))}P.done();A.m.jB.setX(q.i,-1);A.m.jA.setX(q.i,P.row)}else{Fk.hide(q.pram);A.m.jB.setX(q.i,A.k*Fk.W1)}}
+    if(q.dog){const d=q.dog,D=d.A,on=near&&!(q.st==4);if(on){const s=.55,x=q.x+Math.cos(q.a)*.55+Math.sin(q.a)*s,z=q.z-Math.sin(q.a)*.55+Math.cos(q.a)*s,y=this.w.gy(x,z),S=D.cs[q.st?1:0];if(q.st)d.ph=U.time.value/4;const u=(d.ph-Math.floor(d.ph))*S.k,a=Math.floor(u)%S.k;D.m.jA.setXYZW(d.i,S.row+a,S.row+(a+1)%S.k,u%1,.5*Math.sin(U.time.value*.5+q.t0)*(q.st?1:.5));const k=this.T3.makeRotationY(q.a).setPosition(x,y,z);D.m.setMatrixAt(d.i,k);
+        const b=this.vd??=new THREE.Vector3,h=this.ve??=new THREE.Vector3,G=A.grip[1];this.point(A,q.r0,Fk.HAND+Fk.SIDE,G,h).applyMatrix4(M);b.set(D.rp[4].x+.02,D.rp[4].y+.09,0).applyMatrix4(k);const len=b.distanceTo(h);b.sub(h);const qq=new THREE.Quaternion().setFromUnitVectors(this.up0,b.clone().normalize());d.l.o.setMatrixAt(d.l.i,this.T3.compose(h.addScaledVector(b,.5),qq,this.v3.set(1,len,1)))}
+      else{D.m.instanceMatrix.array.fill(0,d.i*16,d.i*16+16);Fk.hide(d.l)}}}
+  point(A,r,b,G,o){const F=Fk.F,D=F.D,k=(r*F.w+A.k*Fk.W1)*4+b*12;return o.set(D[k]*G[0]+D[k+1]*G[1]+D[k+2]*G[2]+D[k+3],D[k+4]*G[0]+D[k+5]*G[1]+D[k+6]*G[2]+D[k+7],D[k+8]*G[0]+D[k+9]*G[1]+D[k+10]*G[2]+D[k+11])}
+  hang(it,M,A,r,b,G){const h=this.point(A,r,b,G,this.ve??=new THREE.Vector3);it.o.setMatrixAt(it.i,this.T3.copy(M).multiply((this.L4??=new THREE.Matrix4).makeTranslation(h.x,h.y,h.z+.02)))}
   // ---- trams and trains
   chain(kind){const W=this.w.w.rails;{const L=W.filter(r=>r.k==kind&&r.p.length>1).map(r=>r.p),out=[],used=new Set;const len=p=>p.reduce((s,q,i)=>i?s+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0);
       const ord=L.map((p,i)=>[len(p),i]).sort((a,b)=>b[0]-a[0]);for(const[,i]of ord){if(used.has(i))continue;used.add(i);let c=[...L[i]];for(let side=0;side<2;side++){for(;;){const e=c[c.length-1],b=c[c.length-2],h=Math.atan2(e[1]-b[1],e[0]-b[0]);let best=null;L.forEach((p,j)=>{if(used.has(j))return;for(const q of[p,[...p].reverse()]){if(Math.hypot(q[0][0]-e[0],q[0][1]-e[1])>1)continue;let d=Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])-h;d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));if(d<.5&&(!best||d<best[0]))best=[d,j,q]}});if(!best)break;used.add(best[1]);c.push(...best[2].slice(1))}c.reverse()}const l=len(c);if(l>600)out.push({p:c,l})}return out}}
@@ -46,22 +59,29 @@ export class Life{
     this.traf.update(dt,p);
     // pedestrians
     const PF=e=>({pedestrian:1,footway:1,path:1}[e.y.h])||e.d&&e.y.h!='secondary',po=q=>e=>e.d?q.sd*(e.y.w/2+1.25+(e.y.cl||e.y.cr?2:0)):q.off*Math.min(1,e.y.w/5),n=this.NP*dens,sb=this.ped.filter(q=>q.on&&q.st);
-    for(let i=0;i<this.NP;i++){const q=this.ped[i],m=this.pm[q.f];if(!q.on&&i<n&&R()<.2){q.off=(R()-.5)*3.4;q.sd=R()<.5?1:-1;q.st=0;this.spawn(q,e=>PF(e)&&(e.y.h=='pedestrian'||R()<.35),po(q),p.boot?4:38,150);q.v=q.v0=.95+R()*.42;q.la=1.6;
-        const o=this.ped[i+1];if(q.on&&i+1<n&&!o.on&&q.e.y.h=='pedestrian'&&q.e.y.w>4&&R()<.3){ // two people stopping to talk, at the side of the street
-          this.at(q.e,q.s,q.sd*q.e.y.w*.3,q);const a=R()*6.28,r=.42+R()*.08,X=q.tx,Z=q.tz,ok=[1,-1].every(k=>!w.solid(X+Math.cos(a)*r*k*1.6,Z-Math.sin(a)*r*k*1.6));if(ok){for(const[u,k]of[[q,1],[o,-1]]){u.on=u.st=1;u.v=u.v0=0;u.x=X-Math.cos(a)*r*k;u.z=Z+Math.sin(a)*r*k;u.a=a+(k<0?Math.PI:0)+(R()-.5)*.5}}}}
-      if(q.on&&q.st){if(Math.hypot(q.x-this.px,q.z-this.pz)>165)q.on=0}
+    this.dt=dt;this.v3??=new THREE.Vector3;this.up0??=new THREE.Vector3(0,1,0);const near=(q,i,r)=>{for(let j=i%27;j<this.NP;j++){const o=this.ped[j];if(o!==q&&o.on&&o.f==q.f&&Math.abs(o.x-q.x)+Math.abs(o.z-q.z)<r)return 1}return 0},bn=this.bn??=[];if(!((this.bt=(this.bt||0)+1)%90))this.bn=(w.w.props.bench||[]).filter(b=>!b.q&&Math.hypot(b[0]-p.x,b[2]-p.z)<140);
+    for(let i=0;i<this.NP;i++){const q=this.ped[i],m=q.A.m;if(!q.on&&i<n&&R()<.2&&!(q.A.kid&&R()<.9)){q.off=(R()-.5)*3.4;q.sd=R()<.5?1:-1;q.st=0;q.ld=null;this.spawn(q,e=>PF(e)&&(e.y.h=='pedestrian'||R()<.35),po(q),p.boot?4:38,150);if(q.on&&near(q,i,16))q.on=0;const S=q.A.cs[q.wc];q.v=q.v0=S.str/S.dur*q.h*q.sp;q.la=1.6;
+        const o=this.ped[i+1],ps=q.on&&q.e.y.h=='pedestrian'&&q.e.y.w>4,r=R();if(q.on&&i+1<n&&!o.on&&ps&&r<.26&&!q.pram){ // two people stopping to talk, at the side of the street
+          this.at(q.e,q.s,q.sd*q.e.y.w*.3,q);const a=R()*6.28,r=.5+R()*.1,X=q.tx,Z=q.tz,ok=[1,-1].every(k=>!w.solid(X+Math.cos(a)*r*k*1.6,Z-Math.sin(a)*r*k*1.6));if(ok){const pt=R()*9;for(const[u,k]of[[q,1],[o,-1]]){u.on=u.st=1;u.v=u.v0=0;u.ld=null;u.pt=pt;u.ro=k>0?1:0;u.x=X-Math.cos(a)*r*k;u.z=Z+Math.sin(a)*r*k;u.a=a+(k<0?Math.PI:0)+(R()-.5)*.4}}}
+        else if(q.on&&ps&&r<.38&&!q.pram){this.at(q.e,q.s,q.sd*q.e.y.w*.34,q);if(!w.solid(q.tx,q.tz)){q.x=q.tx;q.z=q.tz;q.st=!q.A.kid&&R()<.55?2:3;q.v=q.v0=0;q.a+=q.sd*Math.PI/2*(R()<.7?1:-1)+(R()-.5)}}
+        else if(q.on&&i+1<n&&!o.on&&!q.pram&&(o.A.kid?R()<.9:R()<.3)){Object.assign(o,{on:1,st:0,ld:q,e:q.e,s:q.s,n:null,la:1.6,v:q.v,v0:q.v0,off:q.off,sd:q.sd,x:q.x,z:q.z,a:q.a,sl:(R()<.5?-1:1)*(.62+R()*.1)*(q.dog?-1:1),wc:o.wc});if(q.dog)o.sl=-Math.abs(o.sl)}
+        else if(!p.boot&&bn.length&&!q.A.kid&&!q.pram&&R()<.12){const b=bn[R()*bn.length|0];this.sitAt(q,b,n)}}
+      if(!q.on0&&q.on)q.yw=0;if(!q.on)q.on0=0;
+      if(q.on&&q.ld){const l=q.ld;if(!l.on||l.ld||l.st)q.ld=null;else{let k=q.sl,X,Z,t=0;for(;t<3;t++){X=l.x+Math.sin(l.a)*k-Math.cos(l.a)*.12*(t+1)*(t+1);Z=l.z+Math.cos(l.a)*k+Math.sin(l.a)*.12*(t+1)*(t+1);if(!w.solid(X,Z))break;k=t?0:-k*.6}const g=Math.min(1,dt*3.5),ox=q.x,oz=q.z;q.x+=(X-q.x)*g+(l.mx||0)*(1-g);q.z+=(Z-q.z)*g+(l.mz||0)*(1-g);q.a=l.a;q.e=l.e;q.s=l.s;q.n=null;q.off=l.off;q.sd=l.sd;q.v=q.v0=l.v;const S=q.A.cs[q.wc];q.ph+=((q.x-ox)*Math.cos(q.a)-(q.z-oz)*Math.sin(q.a))/(S.str*q.h)}}
+      else if(q.on&&q.st){if(Math.hypot(q.x-this.px,q.z-this.pz)>165){q.on=0;if(q.bn)q.bn=q.bn.q=null}}
       else if(q.on){const dx=q.x-p.x,dz=q.z-p.z,D=Math.hypot(dx,dz);let tv=q.v0;if(D<5&&Math.abs(p.v)>.5){const s=dx*pf[1]-dz*pf[0];if(dx*pf[0]+dz*pf[1]>-.5&&Math.abs(s)<1.5){const k=dt*1.9*Math.sign(s||1),X=q.x+pf[1]*k,Z=q.z-pf[0]*k;if(!w.solid(X,Z)){q.x=X;q.z=Z}}}for(const o of sb){const X=q.x-o.x,Z=q.z-o.z,D=Math.hypot(X,Z);if(D<1&&D>.01){const k=dt*1.4*(1.1-D)/D,sx=-Z,sz=X,g=sx*Math.cos(q.a)-sz*Math.sin(q.a)>0?1:-1,nx=q.x+(X+sx*g*.6)*k,nz=q.z+(Z+sz*g*.6)*k;if(!w.solid(nx,nz)){q.x=nx;q.z=nz}}}q.v+=(tv-q.v)*dt*3;
-        const ox=q.x,oz=q.z;this.drive(q,dt,PF,po(q),165);if(w.solid(q.x,q.z)){if(w.solid(ox,oz)){q.bad=(q.bad||0)+dt;if(q.bad>.8)q.on=q.bad=0}else{q.x=ox;q.z=oz;q.off*=.9;q.bad=(q.bad||0)+dt;if(q.bad>2)q.on=q.bad=0}}
+        const ox=q.x,oz=q.z;this.drive(q,dt,PF,po(q),165);if(w.solid(q.x,q.z)){if(w.solid(ox,oz)){q.bad=(q.bad||0)+dt;if(q.bad>.8)q.on=q.bad=0}else{q.x=ox;q.z=oz;q.off*=.9;q.bad=(q.bad||0)+dt;if(q.bad>2)q.on=q.bad=0}}q.mx=q.x-ox;q.mz=q.z-oz;
         // the phase follows the distance really covered, so feet do not slide
-        const mv=(q.x-ox)*Math.cos(q.a)-(q.z-oz)*Math.sin(q.a);q.L=.52+.48*q.v;q.ph+=mv/(q.L*q.h)}
-      if(q.on){d.position.set(q.x,w.gy(q.x,q.z),q.z);d.rotation.set(0,q.a,0);d.scale.setScalar(q.h);this.gait(q,m)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix)}
-    for(const m of this.pm){m.instanceMatrix.needsUpdate=true;for(const k of['jA','jB','jC','jH'])m[k].needsUpdate=true}
+        const mv=q.mx*Math.cos(q.a)-q.mz*Math.sin(q.a);q.ph+=mv/(q.A.cs[q.wc].str*q.h);if(q.dog)q.dog.ph+=mv/.62}
+      if(q.on){d.position.set(q.x,w.gy(q.x,q.z),q.z);d.rotation.set(0,q.a,0);d.scale.setScalar(q.h);this.gait(q,m,p)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix);if(q.back||q.tote||q.fone||q.pram||q.dog||q.on&&q.st==2)this.wear(q,d.matrix)}
     // cyclists
     const CF=e=>e.y.h=='cycleway'||e.d||e.y.h=='pedestrian'&&R()<.3,co=e=>e.d?(e.y.cl||e.y.cr?e.y.w/2+1:Math.max(.9,e.y.w/2-.8)):Math.min(.7,e.y.w/4);
     this.cyc.forEach((q,i)=>{if(!q.on&&R()<.08){this.spawn(q,e=>CF(e)&&(e.y.h=='cycleway'||e.y.cl||e.y.cr||R()<.3),co,p.boot?14:60,190);q.v=q.v0=4+R()*2.4;q.la=2.6;q.lean=q.pitch=q.roll=0;q.ped=R()*6;q.st=0}
       if(q.on){let tv=q.v0*(1-Math.min(.5,Math.abs(q.dq||0)));const fx=Math.cos(q.a),fz=-Math.sin(q.a);for(const o of[p,...this.cyc])if(o!==q&&(o===p||o.on)){const dx=o.x-q.x,dz=o.z-q.z,f=dx*fx+dz*fz;if(f>0&&f<5&&Math.abs(-dx*fz+dz*fx)<.9)tv=Math.min(tv,Math.max(0,f-2))}q.v+=(tv-q.v)*dt*2;const a0=q.a;this.drive(q,dt,CF,co,210);const yr=Math.atan2(Math.sin(q.a-a0),Math.cos(q.a-a0))/Math.max(dt,1e-3);q.st+=(Math.max(-.4,Math.min(.4,Math.atan(yr*1.1/Math.max(q.v,1))))-q.st)*dt*6;q.lean+=(Math.atan(q.v*yr/9.8)*.7-q.lean)*dt*5;q.roll+=q.v*dt/.34;q.ped+=q.v*dt*1.15;q.y=w.gy(q.x,q.z);if(w.solid(q.x,q.z)){q.bad=(q.bad||0)+dt;if(q.bad>.5)q.on=q.bad=0}else q.bad=0;q.wait=q.v<.4?(q.wait||0)+dt:0;if(q.wait>12)q.on=0}
       if(q.on)this.r.pose(i+1,q,false);else this.r.hide(i+1)});
     this.r.flush()}
+  // someone sitting on a free bench
+  sitAt(q,b,n){if(b.q)return;const D=Math.hypot(b[0]-this.px,b[2]-this.pz);if(D>150||D<25)return;b.q=q;q.bn=b;const a=b[3],k=(R()<.5?-1:1)*.42;q.on=1;q.st=4;q.c=-1;q.v=q.v0=0;q.ld=null;q.a=a;q.x=b[0]+Math.sin(a)*k;q.z=b[2]+Math.cos(a)*k}
   hitPlayer(p){if(p.kind=='heli')return null; // soft collisions with people and vehicles
     {const h=this.traf.hit(p);if(h)return h}
     for(const q of this.ped)if(q.on){const dx=p.x-q.x,dz=p.z-q.z,D=Math.hypot(dx,dz);if(D<.5)return[dx/D||1,dz/D||0]}

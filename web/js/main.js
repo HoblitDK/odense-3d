@@ -3,6 +3,7 @@ import {make,M,U,tex,lampAll,bounce} from './materials.js';
 import {World,gz} from './world.js';
 import {Bike,Pilot,Riders} from './bike.js';
 import {Life} from './life.js';
+import * as Fk from './folk.js';Fk.load().catch(()=>{});
 import {Audio} from './audio.js';
 import {Post} from './post.js';
 import {Crowd,view,simplify,low} from './lod.js';
@@ -91,7 +92,7 @@ function camera(dt){const b=bike;if(!drag){lookT-=dt;if(lookT<0){look[0]*=1-Math
 function shadow(now){const alt=bike.kind=='heli'&&!bike.fix?bike.alt||0:0,A=mode==1?bike.a+look[0]:(cs?cs.a:bike.a)+look[0];sun.update(bike.x,bike.y,bike.z,Math.cos(A),Math.sin(A),alt,E.L,now)}
 // ---------- what to draw ----------
 // people, cars, bicycles and trams live in meshes with one slot each; only the ones in view are copied into the meshes that are drawn
-function crowd(){for(const o of[...S.children]){if(!o.isInstancedMesh||o.proxy||crowds.seen.has(o))continue;const g=o.geometry,n=o.instanceMatrix.count,rk=Object.entries(riders.m).find(e=>e[1]===o)?.[0];let p={r:7};if(o===life.beam)p={r:12};else if(g.userData.veh)p=g.userData.veh;else if(g.attributes.skn)p=rk?{r:2,to:40,to2:85,mid:simplify(g,.035),low:simplify(g,.09),far:260}:{r:1.4,to:40,to2:85,mid:simplify(g,.055),low:simplify(g,.11),far:260};else if(rk)p={r:2,to:30,low:low[rk]?.(),far:260};const c=new Crowd(S,o,p);crowds.push(c);if(o===life.beam)crowds.beam=c}}
+function crowd(){for(const o of[...S.children]){if(!o.isInstancedMesh||o.proxy||crowds.seen.has(o))continue;const g=o.geometry,n=o.instanceMatrix.count,rk=Object.entries(riders.m).find(e=>e[1]===o)?.[0];let p={r:7};if(o===life.beam)p={r:12};else if(g.userData.veh)p=g.userData.veh;else if(g.lod)p={r:1.4,to:13,to2:42,mid:g.lod[0],low:g.lod[1],far:260};else if(o.acc)p={r:1.2,far:110};else if(rk)p={r:2,to:30,low:low[rk]?.(),far:260};const c=new Crowd(S,o,p);crowds.push(c);if(o===life.beam)crowds.beam=c}}
 function cull(){cam.updateMatrixWorld();W.refresh(cam);view.set(cam,2);for(const c of crowds)c.refresh(W.k)}
 // ---------- picture quality ----------
 // 0 best ... 5 lightest: resolution goes down first, then contact shadows, bloom and grass
@@ -124,7 +125,7 @@ async function boot(){try{make();stat('Henter kortet',.05);await W.meta();stat('
   const ks=Object.keys(W.w.tiles),dist=(k,p)=>{const[i,j]=k.split('_').map(Number);return Math.hypot(W.x0+(i+.5)*128-p[0],-(W.n0+(j+.5)*128)-p[1])};const s1=[bike.x,bike.z],near=ks.filter(k=>dist(k,s1)<270).sort((a,b)=>dist(a,s1)-dist(b,s1)),NEAR=760;
   let n=0;const pool=async(L,c,cb)=>{let i=0;await Promise.all([...Array(c)].map(async()=>{while(i<L.length){const k=L[i++];await W.loadTile(k).catch(e=>console.error(k,e));cb?.()}}))};
   W.props();quality(startLevel());stat('Planter træer',.3);const poolL=async(L,c)=>{let i=0;await Promise.all([...Array(c)].map(async()=>{while(i<L.length){const k=L[i++];await W.loadLow(k).catch(e=>console.error(k,e))}}))},low0=ks.filter(k=>dist(k,s1)<620);await Promise.all([pool(near,5,()=>stat('Bygger gader og huse',.3+.55*(++n/near.length))),poolL(low0,3)]);
-  const had=new Set(S.children);crowds.seen=had;riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);crowd();V.bike=bike;V.walk=new Walk(W,S);V.car=new Drive(W,S);V.heli=new Heli(W,S);V.car.life=life;V.car.all=V.heli.all=Object.values(V);lampAll(S);light(true);W.update(bike.x,bike.z,bike.y);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
+  const had=new Set(S.children);crowds.seen=had;await Fk.ready(S,lev>2);riders=new Riders(S,14,W);bike.boot=true;life=new Life(S,W,riders);crowd();V.bike=bike;V.walk=new Walk(W,S);V.car=new Drive(W,S);V.heli=new Heli(W,S);V.car.life=life;V.car.all=V.heli.all=Object.values(V);lampAll(S);light(true);W.update(bike.x,bike.z,bike.y);for(let i=0;i<40;i++)life.update(.05,bike,dens);bike.boot=false;stat('Klar',.95);tick(.016);stat('Klar. '+((performance.now()-T0)/1000).toFixed(1)+' sekunder',1);window.T_READY=(performance.now()-T0)/1000;$('#go').hidden=false;requestAnimationFrame(frame);
   await new Promise(a=>setTimeout(a,60));const at=()=>ready?[bike.x,bike.z]:s1,lows=new Set(ks.filter(k=>!low0.includes(k)));
   // the rest of the city as distant copies, nearest first, at the same time as the full tiles close by
   const far=Promise.all([0,1,2].map(async()=>{while(lows.size){const P=at();let m=1e9,q;for(const k of lows){const d=dist(k,P);if(d<m){m=d;q=k}}lows.delete(q);await W.loadLow(q).catch(e=>console.error(q,e));if(m>900&&!Q.has('shot'))await new Promise(a=>setTimeout(a,25))}}));

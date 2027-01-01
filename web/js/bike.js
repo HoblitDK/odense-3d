@@ -1,7 +1,7 @@
 // Cycling physics (no rendering, also used by the robot test) and the instanced rider system
 import * as THREE from 'three';
 import * as Md from './models.js';
-import * as Pp from './people.js';
+import * as Fk from './folk.js';
 export class Bike{
   constructor(w){this.w=w;this.x=0;this.z=0;this.a=0;this.v=0;this.st=0;this.lean=0;this.y=0;this.pitch=0;this.roll=0;this.ped=0;this.hit=0;this.odo=0;this.cad=0}
   place(x,z,a){const f=this.free(x,z);this.x=f[0];this.z=f[1];this.a=a;this.v=0;this.st=0;this.y=this.w.gy(this.x,this.z)}
@@ -39,29 +39,39 @@ export class Pilot{constructor(b,pts){this.b=b;this.p=pts;const c=this.c=[0];for
     return{s:Math.max(-1,Math.min(1,d*2.1)),f:v>top+.3?0:1,b:v>top+1.2,sp:false}}}
 const V=THREE.Vector3,up=new V(0,1,0);
 export class Riders{ // all cyclists share instanced parts; legs and arms are solved each frame
-  constructor(scene,N,w){this.N=N;const bm=w.bm,K=Pp.riderParts(),G={wheel:[Md.wheel(),bm,2],frame:[Md.frame(),bm,1,1],det:[Md.bikeDet(),bm,1],fork:[Md.fork(),bm,1],crank:[Md.crank(),bm,1]};
-    this.m={};const c=new THREE.Color(),F=[0x3f79ad,0x1c1f21,0x7a2420,0xcfcfca,0x35553f,0xb07a2a];
-    for(const k in G){const[g,mat,n,t]=G[k],m=new THREE.InstancedMesh(g,mat,n*N);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;if(t)for(let i=0;i<N;i++)m.setColorAt(i,c.setHex(F[i%6]));m.n=n;this.m[k]=m;scene.add(m)}
-    // body parts: [top, legs, skin, hair], [helmet, shoes, straps, style]
-    const J=[0x46503c,0x2c4058,0x7c3431,0xa79f8e,0x2a2d31,0x9a7c42,0x56707c,0x5f4358],T=[0x2b313b,0x3b4859,0x24262a,0x5f5748],S=[0xd9a98a,0xe0b698,0xc99474,0x8a5b40],H=[0x3d2a1e,0x1b1512,0x9c7a4c,0x66402a,0x85807a],HE=[0xd8d8d4,0x23262a,0x3c5566,0x8c8f90,0x6d7a5a];
-    for(const k in K){const n=/thigh|shin|foot|arm/.test(k)?2:1,m=Pp.instanced(K[k],n*N,scene);m.n=n;this.m[k]=m;for(let i=0;i<N;i++)for(let j=0;j<n;j++){const q=i*n+j;m.ca.setXYZW(q,J[i*3%8],T[i%4],S[i*5%7%4],i*5%7%4==3?H[1]:H[i*3%5]);m.cb.setXYZW(q,HE[i%5],[0x2a2724,0xb9b6ae,0x4b3526][i%3],0x1a1b1d,i%3==2?8:0);m.jH.setXYZW(q,0,0,i%3==1&&i?2:1,0)}}
+  constructor(scene,N,w){this.N=N;const bm=w.bm,F=Fk.F,lm=new THREE.MeshBasicMaterial({vertexColors:true}),G={wheel:[Md.wheel(),bm,3],frame:[Md.frame(),bm,1,1],det:[Md.bikeDet(),bm,1],fork:[Md.fork(),bm,1],fork2:[Md.fork(1),bm,1],cargo:[Md.cargo(),bm,1],crank:[Md.crank(),bm,1],lights:[Md.lights(),lm,1]};lm.color.setScalar(1.6);
+    this.m={};const c=new THREE.Color(),P=[0x3f79ad,0x1c1f21,0x7a2420,0xcfcfca,0x35553f,0xb07a2a,0x14161a,0x5b7f86];
+    for(const k in G){const[g,mat,n,t]=G[k],m=new THREE.InstancedMesh(g,mat,n*N);m.castShadow=m.receiveShadow=k!='lights';m.frustumCulled=false;if(t)for(let i=0;i<N;i++)m.setColorAt(i,c.setHex(P[i*3%8]));m.n=n;m.instanceMatrix.array.fill(0);this.m[k]=m;scene.add(m)}
+    // who rides: body, kind of bicycle (0 basket, 1 bare, 2 child seat, 3 cargo), helmet, upright or leaning
+    const W='male_adult_02 female_adult_09 male_adult_07 female_adult_04 male_adult_20 female_adult_14 male_adult_14 female_adult_05 male_adult_04 business_female_02 male_adult_03 female_adult_07 male_adult_07 female_adult_09'.split(' '),KD=[0,0,1,2,1,0,0,3,1,0,0,0,3,2],HE=[0x2b3640,0xd8d8d4,0x23262a,0x3c5566,0x8c8f90,0x7c4a3c,0x6d7a5a];
+    this.b=[...Array(N)].map((_,i)=>{const A=F.by[W[i%14]],s=Fk.slot(A),kd=KD[i%14],q={A,s,kd,P:new Fk.Pose(A),ln:kd==1?.3+(i%3)*.06:.14+(i%4)*.03,t0:i*7.3};Fk.dress(A,A.m,s,i?{bag:kd==1&&i%4==0?1:0}:{top:0x2f4a5e,hair:0x3a291d,bag:0});A.m.jB.setX(s,-1);A.m.jB.setY(s,1);if(i%5!=1&&i%5!=4)q.he=Fk.item('helmet',HE[i%7]);if(kd==1&&i%4==0)q.back=Fk.item('back',0x2a2f38);
+      if(kd==2){q.seat=Fk.item('kidseat',0x3a3f46);const B=q.kid=F.by[i%2?'male_child_01':'female_child_01'];q.ks=Fk.slot(B);Fk.dress(B,B.m,q.ks);B.m.jB.setX(q.ks,-1);const P=q.kp=new Fk.Pose(B);this.sitKid(P,B);B.m.jA.setXYZW(q.ks,P.row,P.row,0,0);q.kh=Fk.item('helmet',[0xd46a7e,0x4b8aa8][i%2])}return q});
     this.O=new THREE.Object3D();this.O.rotation.order='YZX';this.M=new THREE.Matrix4();this.L=new THREE.Matrix4();this.q=new THREE.Quaternion();this.zero=new THREE.Matrix4().makeScale(0,0,0)}
   set(k,i,j,pos,q,s=1){this.L.compose(pos,q,this.sv??=new V(1,1,1));this.L.premultiply(this.M);this.m[k].setMatrixAt(i*this.m[k].n+j,this.L)}
-  limb(k,i,j,a,b,fx){ // orient -y axis from a to b, keep +x towards fx
-    const y=this.t1??=new V,x=this.t2??=new V,z=this.t3??=new V,m=this.t4??=new THREE.Matrix4();y.subVectors(a,b).normalize();x.copy(fx).addScaledVector(y,-fx.dot(y)).normalize();z.crossVectors(x,y);m.makeBasis(x,y,z);this.set(k,i,j,a,this.q.setFromRotationMatrix(m))}
-  ik(a,b,l1,l2,hint,out){const d=Math.min(a.distanceTo(b),l1+l2-.002),c=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-c*c)),u=this.u??=new V,v=this.v2??=new V;u.subVectors(b,a).normalize();v.copy(hint).addScaledVector(u,-hint.dot(u)).normalize();return out.copy(a).addScaledVector(u,c).addScaledVector(v,h)}
-  park(i,s){this.pose(i,s,false);for(const k in this.m)if(!/^(wheel|frame|det|fork|crank)$/.test(k)){const m=this.m[k];for(let j=0;j<m.n;j++)m.setMatrixAt(i*m.n+j,this.zero)}} // the bicycle alone
-  hide(i){for(const k in this.m){const m=this.m[k];for(let j=0;j<m.n;j++)m.setMatrixAt(i*m.n+j,this.zero)}}
-  pose(i,s,fpv){const O=this.O,I=this.I??=new THREE.Quaternion(),q=new THREE.Quaternion(),p=new V,E=new THREE.Euler();O.position.set(s.x,s.y,s.z);O.rotation.set(-s.lean,s.a,s.pitch);O.updateMatrix();this.M.copy(O.matrix);
+  park(i,s){this.pose(i,s,false);this.bare(i)} // the bicycle alone
+  bare(i){const q=this.b[i],z=(m,k)=>m.instanceMatrix.array.fill(0,k*16,k*16+16);z(q.A.m,q.s);Fk.hide(q.he);Fk.hide(q.back);Fk.hide(q.seat);Fk.hide(q.kh);if(q.kid)z(q.kid.m,q.ks)}
+  hide(i){for(const k in this.m){const m=this.m[k];for(let j=0;j<m.n;j++)m.setMatrixAt(i*m.n+j,this.zero)}this.bare(i)}
+  // a child strapped in behind the saddle
+  sitKid(P,B){for(let i=0;i<22;i++)Fk.turn(P.d[i],0,0,0);P.p[0].copy(B.rp[0]);Fk.turn(P.d[0],0,0,.12);for(let i=1;i<22;i++){const s=i>13?1:0,j=i<6?i:(i-6)%8+6,z=s?1:-1;if(j<6)Fk.turn(P.d[i],0,0,.1);P.joint(i);if(j==6)P.d[i].copy(P.d[3]);if(j==10){const h=P.p[i],a=new V(h.x+.34,h.y-.33,h.z+z*.05);P.two(i,a,new V(.7,1,z*.2));P.joint(i+1);P.joint(i+2);Fk.turn(P.d[i+2],0,0,-.1)}if(j==13)P.d[i].copy(P.d[i-1]);if(j==7){const h=P.p[i];P.two(i,new V(h.x+.26,h.y-.28,h.z-z*.02),new V(-.6,-.7,z*.6));P.d[i+2].copy(P.d[i+1])}}for(const i of[7,15]){P.joint(i+1);P.joint(i+2)}P.done()}
+  pose(i,s,fpv){const O=this.O,I=this.I??=new THREE.Quaternion(),q=this.qa??=new THREE.Quaternion(),q2=this.qb??=new THREE.Quaternion(),p=this.pa??=new V,E=this.ea??=new THREE.Euler(),b=this.b[i],cg=b.kd==3;O.position.set(s.x,s.y,s.z);O.rotation.set(cg?0:-s.lean,s.a,s.pitch);O.updateMatrix();this.M.copy(O.matrix);
     // wheels, frame, fork
-    this.set('wheel',i,0,p.set(-.52,Md.WR,0),q.setFromEuler(E.set(0,0,-s.roll)));const st=s.st*1.0,sq=new THREE.Quaternion().setFromEuler(E.set(0,st,0)),hub=new V(.18,0,0).applyQuaternion(sq);this.set('wheel',i,1,p.set(.4+hub.x,Md.WR,hub.z),q.copy(sq).multiply(new THREE.Quaternion().setFromEuler(E.set(0,0,-s.roll))));
-    this.set('frame',i,0,p.set(0,0,0),I.identity());this.set('det',i,0,p,I);this.set('fork',i,0,p.set(.4,0,0),sq);this.set('crank',i,0,p.set(-.06,.3,0),q.setFromEuler(E.set(0,0,-s.ped)));
-    const hip=new V(-.2,1.06,0),ln=fpv?.1:.16,sway=Math.sin(s.ped)*.012;this.set('hips',i,0,p.set(-.2,1.06,sway),q.setFromEuler(E.set(0,0,-.1)));
-    const tq=new THREE.Quaternion().setFromEuler(E.set(sway*2,0,-ln)),sh=new V(0,.458,0).applyQuaternion(tq).add(new V(-.19,1.1,0));this.set('torso',i,0,p.set(-.19,1.1,0),tq);const hp=new V(-.004,.555,0).applyQuaternion(tq).add(p);const hq=q.setFromEuler(E.set(0,st*.5,-.03));
-    if(fpv)for(const k of['head','torso'])this.m[k].setMatrixAt(i,this.zero);else this.set('head',i,0,hp,hq);
-    const fx=new V(1,0,0),kn=new V,el=new V;for(let j=0;j<2;j++){const z=j?-1:1,a=s.ped+(j?Math.PI:0),pd=new V(-.06+Math.cos(a)*.17,.3-Math.sin(a)*.17,z*.13),an=new V(pd.x-.075,pd.y+.115+Math.sin(a)*.012,pd.z),h=new V(-.19,1.03,z*.095);
-      this.ik(h,an,.43,.415,fx,kn);this.limb('thigh',i,j,h,kn,fx);this.limb('shin',i,j,kn,an,fx);this.set('foot',i,j,p.set(an.x+.02,an.y-.055,an.z),q.setFromEuler(E.set(0,0,-.12-Math.cos(a)*.12)));
-      // hands lie diagonally on the swept-back grips, wrists behind them, elbows low and a little out
-      const g=new V(-.245,1.066,z*.287).applyQuaternion(sq).add(new V(.4,0,0)),yw=st-z*.62,hd=q.setFromEuler(E.set(0,yw,.1)),wr=new V(-.098,.02,0).applyQuaternion(hd).add(g),S=fpv?new V(-.33,1.38,z*.2):new V(sh.x,sh.y,z*.172);this.set(j?'handL':'handR',i,0,g,hd);
-      this.ik(S,wr,.3,.27,new V(-.35,-.8,z*.5),el);this.limb('uarm',i,j,S,el,fx);this.limb('farm',i,j,el,wr,fx)}}
+    const st=s.st,sq=(this.sq??=new THREE.Quaternion()).setFromEuler(E.set(0,st,0)),hub=this.hb??=new V,Z=this.zero;this.set('wheel',i,0,p.set(-.52,Md.WR,0),q.setFromEuler(E.set(0,0,-s.roll)));q2.copy(q);q.copy(sq).multiply(q2);
+    if(cg)for(const j of[1,2]){hub.set(.6,0,j==1?-.37:.37).applyQuaternion(sq);this.set('wheel',i,j,p.set(.4+hub.x-.02,Md.WR,hub.z),q)}else{hub.set(.18,0,0).applyQuaternion(sq);this.set('wheel',i,1,p.set(.4+hub.x,Md.WR,hub.z),q);this.m.wheel.setMatrixAt(i*3+2,Z)}
+    I.identity();this.set('frame',i,0,p.set(0,0,0),I);this.set('det',i,0,p,I);p.set(.4,0,0);for(const[k,on]of[['fork',b.kd==0],['fork2',b.kd==1||b.kd==2],['cargo',cg]])if(on)this.set(k,i,0,p,sq);else this.m[k].setMatrixAt(i,Z);
+    this.set('lights',i,0,p.set(0,0,0),I);this.set('crank',i,0,p.set(-.06,.3,0),q.setFromEuler(E.set(0,0,-s.ped)));
+    this.body(i,b,s,fpv,sq)}
+  // the rider: hips on the saddle, feet on the pedals with working ankles, hands round the grips
+  body(i,b,s,fpv,sq){const P=b.P,A=b.A,r=A.rp,T=Fk.turn,ln=fpv?.12:b.ln,a=s.ped,sw=Math.sin(a),U=b.t0+(s.odo||0)*.1+s.x*.05,f=A.leg/.8,t1=this.t1??=new V,t2=this.t2??=new V,t3=this.t3??=new V,ql=this.ql??=new THREE.Quaternion;
+    P.p[0].set(-.2,Math.min(1.075,.3+.755*f),sw*.012);T(P.d[0],sw*.035,0,-.1-ln*.35);for(let k=1;k<6;k++){P.joint(k);if(k<4)T(P.d[k],-sw*.03*k/3*1.3,-s.st*.12*k/3,-.1-ln*(.35+.25*k));else T(P.d[k],0,s.st*.35,k==4?-.16-ln*.55:-.03-ln*.1)}
+    for(const h of[0,1]){const z=h?1:-1,c=6+h*8,th=10+h*8,A1=a+(h?0:Math.PI),ca=Math.cos(A1),sa=Math.sin(A1);P.joint(c);P.d[c].copy(P.d[3]);P.joint(c+1);if(fpv)P.p[c+1].set(-.34,1.37,z*.2);
+      // arms
+      t1.set(-.235,1.066,z*.285).applyQuaternion(sq);t1.x+=.4;t2.set(.47,.02,-z*.88).applyQuaternion(sq);P.hold(h,t1,t2,t3.set(-.45,-.8,z*.55));
+      // legs: the ball of the foot stays on the pedal, the heel drops in the push and lifts on the way up
+      P.joint(th);const ft=-.2+.2*Math.cos(A1-.35)-.1*(sa>0?sa:0);T(ql,0,-z*.06,ft);t1.copy(r[th+2]).sub(r[th+3]);t1.y+=.006;t1.applyQuaternion(ql);t1.x+=-.06+ca*.17;t1.y+=.3-sa*.17+.022;t1.z+=z*.125;P.two(th,t1,t2.set(1,.15,z*(A.fem?.02:.1)));P.d[th+2].copy(ql);P.joint(th+3);P.d[th+3].setFromAxisAngle(this.az??=new V(0,0,1),Math.max(-.1,ft*.35)*.9)}
+    P.done();A.m.jB.setY(b.s,fpv?2:1); // in first person only arms, legs and hips are drawn
+    const m=A.m;m.setMatrixAt(b.s,this.M);const yw=i?.45*Math.sin(U*1.3)*Math.max(0,Math.sin(U*.7)):0;m.jA.setXYZW(b.s,P.row,P.row,0,fpv?0:yw+s.st*.3);
+    const L=this.hl??=new THREE.Matrix4;if(b.he)if(fpv)Fk.hide(b.he);else this.cap(b.he,this.M,A,P,L,yw+s.st*.3);
+    if(b.back)Fk.onBone(b.back,this.M,A,P.row,3,L.makeTranslation(A.back+.012,r[3].y-.035,0),1);
+    if(b.seat){L.makeTranslation(-.5,.83,0);b.seat.o.setMatrixAt(b.seat.i,(this.ks??=new THREE.Matrix4).multiplyMatrices(this.M,L));const B=b.kid;L.makeTranslation(-.5,.83+.1*.78-b.kp.p[0].y*.78,0).scale(t1.setScalar(.78));this.ks.multiplyMatrices(this.M,L);B.m.setMatrixAt(b.ks,this.ks);this.cap(b.kh,this.ks,B,b.kp,L,0)}}
+  cap(it,M,A,P,L,yw){const h=A.hd;L.makeTranslation(h[0]+.004,h[1]-.088,0).multiply((this.cs??=new THREE.Matrix4).makeScale(h[2]+.022,.108,h[3]+.02));if(yw){const n=P.A.rp[4],c=this.cy??=new THREE.Matrix4;c.makeTranslation(n.x,0,0).multiply(this.cz??=new THREE.Matrix4);this.cz.makeRotationY(yw);c.makeTranslation(n.x,0,0).multiply(this.cz).multiply(this.cw??=new THREE.Matrix4);this.cw.makeTranslation(-n.x,0,0);c.makeTranslation(n.x,0,0).multiply(this.cz).multiply(this.cw);L.premultiply(c)}Fk.onBone(it,M,A,P.row,5,L,1)}
   flush(){for(const k in this.m)this.m[k].instanceMatrix.needsUpdate=true}}
