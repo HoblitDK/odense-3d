@@ -16,7 +16,7 @@ def make(osm):
     import landmarks
     from surfaces import W,DRIVE,width
     U=lambda a:unary_union([p for p in a if p is not None and not p.is_empty]) if a else Polygon()
-    land=[];bd=[];rd=[];no=[A_BOX.buffer(5),B_BOX.buffer(5)]
+    land=[];bd=[];rd=[];no=[A_BOX.buffer(5)]+[poly_of(o).buffer(5) for o in osm if o['id']==564680096 and o['type']!='node'] # the old town and the real outline of Gartnerbyen
     for o in osm:
         t=o['t'];h=t.get('highway')
         if 'g' in o and h in W and 'tunnel' not in t: rd.append(LineString(o['g']).buffer(width(t)/2+(4.2 if h in DRIVE and h!='service' else 1.3),quad_segs=3))
@@ -76,6 +76,16 @@ def make(osm):
                 for _ in range(min(60,int(z.area/260))):
                     a=(rr.uniform(x0,x1),rr.uniform(y0,y1))
                     if z.buffer(-2).contains(Point(a)): tree(i,a,out,rr);cnt['tree']+=1
+        rest=free.difference(op.buffer(.3)).difference(p.boundary.buffer(4.6)) if lu!='industrial' else Polygon()
+        for q in polys(rest.buffer(-2.6,quad_segs=2).buffer(2.4,quad_segs=2)): # left-over corners
+            if q.area<70: continue
+            rr=rng(int(q.centroid.x)*7+int(q.centroid.y));u=rr.random()
+            if u<.45:
+                obj(i,q.simplify(.15),{'landuse':'grass','est':'1','yard':'1'},out);cnt['corner']+=1;z=q.buffer(-1.6);x0,y0,x1,y1=q.bounds
+                for _ in range(min(40,int(q.area/70))):
+                    a=(rr.uniform(x0,x1),rr.uniform(y0,y1))
+                    if z.contains(Point(a)): tree(i,a,out,rr);cnt['tree']+=1
+            elif u<.85: obj(i,q,{'amenity':'parking','est':'1'},out);cnt['parking']+=1
     print('yards',dict(cnt));return out
 def objects(osm):
     import glob

@@ -83,6 +83,20 @@ class Props:
                         for y in np.arange(max(b,N0),min(d,N1),5.5):
                             q=(x+R.uniform(-2.7,2.7),y+R.uniform(-2.7,2.7));dn=.5+.5*math.sin(x*.07+math.sin(y*.05)*2)*math.cos(y*.061)
                             if R.random()<.12+.5*dn and inside(*q,2) and p.contains(Point(q)) and s.free(q,.9): s.put('bush',q,R.random()*6.28,R.uniform(.45,1.25),R.randrange(3)) if R.random()<.45 else s.put('grassy',q,R.random()*6.28,R.uniform(.5,1.1),3)
+        # planting along the foot of larger buildings where they stand in grass: ESTIMATED
+        for b in s.bld.bs:
+            if b.p.area<220 or b.core or A_BOX.contains(Point(b.c)) or B_BOX.contains(Point(b.c)) or not inside(*b.c,8): continue
+            rr=random.Random(b.id)
+            if rr.random()<.25: continue
+            l=b.p.buffer(1.25,join_style='mitre').exterior if b.p.geom_type=='Polygon' else None
+            if l is None: continue
+            x=rr.uniform(0,6);low=rr.random()<.5;v=rr.randrange(3)
+            while x<l.length-2:
+                n=rr.uniform(4,13)
+                for d in np.arange(x,min(x+n,l.length),.95 if low else 1.25):
+                    q=np.array(l.interpolate(d).coords[0])
+                    if not s.G.near_hard(q,.75) and s.free(q,.35): s.put('bush',q,rr.random()*6.28,rr.uniform(.35,.55) if low else rr.uniform(.6,.95),v if rr.random()<.8 else rr.randrange(3))
+                x+=n+rr.uniform(3,12)
         # gardens: private trees and bushes around detached houses (estimated)
         for b in s.bld.bs:
             k=b.t.get('building')
@@ -275,25 +289,47 @@ class Props:
                     if k in tiles: tiles[k].box('granite',p,d,(-d[1],d[0]),.4,w,z-.5,z+.12,(196,192,184))
     def parking(s,tiles):
         ps=[poly_of(o) for o in s.osm if o['t'].get('amenity')=='parking' and o['t'].get('parking','surface') in('surface','street_side','lane') and o['type']!='node' and 'building' not in o['t']]
-        aisle=unary_union([w['l'].buffer(w['w']/2-.3 if w['h']=='service' else 1.9 if w['h'] in DRIVE else 1.25) for w in s.g.ride]);shapely.prepare(aisle);done=[]
+        aisle=unary_union([w['l'].buffer(w['w']/2-.3 if w['h']=='service' else 1.9 if w['h'] in DRIVE else 1.25) for w in s.g.ride]);shapely.prepare(aisle);done={}
+        svc=[w for w in s.g.ride if w['h']=='service'];st_=STRtree([w['l'] for w in svc])
+        def bay(m,u,v,q):
+            st=Polygon([m+u*a*1.2+v*b*2.45 for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]);c=(int(m[0]//6),int(m[1]//6))
+            if not q.contains(st) or aisle.intersects(st.buffer(-.3)) or not s.free(m,1,False): return
+            if any(st.buffer(-.2).intersects(o) for i in(-1,0,1) for j in(-1,0,1) for o in done.get((c[0]+i,c[1]+j),())): return
+            done.setdefault(c,[]).append(st)
+            for k in(-1.25,1.25): s.paintg(tiles,m+u*k-v*2.4,m+u*k+v*2.4)
+            if R.random()<.55:
+                a=math.atan2(v[1],v[0])+(math.pi if R.random()<.5 else 0);k_=R.randrange(64)
+                if s.put('car',m,a,v=k_): s.solid.append(st.buffer(-.15))
         for p in ps:
             if p is None: continue
             for q in polys(p):
                 if not AREA_IN.contains(q): continue
                 from buildings import obb
                 c,u,v,L,W,_=obb(q);shapely.prepare(q)
-                rows=[-W/2+2.6] if W<9 else [-W/2+2.6,W/2-2.6]+([0-2.6,2.6] if W>32 else [])
+                rows=[-W/2+2.6] if W<9 else [-W/2+2.6,W/2-2.6]
+                if W>=27:
+                    r=-W/2+2.6+11.3
+                    while r+5.1+11<W/2-2.6: rows+=[r,r+5.1];r+=16.4
+                    if r+6.5<W/2-2.6-5: rows.append(r)
+                big=q.buffer(.6);ways=[svc[i]for i in st_.query(q,predicate='intersects')] if W>=12 else [];near=[]
+                for w in ways: # rows on both sides of the mapped aisles
+                    for g_ in getattr(w['l'].intersection(q),'geoms',[w['l'].intersection(q)]):
+                        if g_.geom_type!='LineString' or g_.length<5: continue
+                        near.append(g_)
+                        for a_,b_ in zip(np.array(g_.coords)[:-1],np.array(g_.coords)[1:]):
+                            l=np.linalg.norm(b_-a_)
+                            if l<5: continue
+                            uu=(b_-a_)/l;vv=np.array([-uu[1],uu[0]])
+                            for sg in(-1,1):
+                                for k in np.arange(1.3,l-1.2,2.5): bay(a_+uu*k+vv*sg*(w['w']/2+2.5),uu,vv*sg,big)
+                near=unary_union(near) if near else None
                 if W<3.4: # parallel parking
                     for k in np.arange(-L/2+3,L/2-2.5,6): s.car(c+u*k,math.atan2(u[1],u[0]),q,aisle)
                     continue
                 for r in rows:
                     for k in np.arange(-L/2+1.3,L/2-1.2,2.5):
-                        m=c+u*k+v*r;st=Polygon([m+u*a*1.2+v*b*2.45 for a,b in((-1,-1),(1,-1),(1,1),(-1,1))])
-                        if q.buffer(.6).contains(st) and not aisle.intersects(st.buffer(-.3)) and s.free(m,1,False):
-                            s.paintg(tiles,m-u*1.25-v*2.4,m-u*1.25+v*2.4)
-                            if R.random()<.55:
-                                a=math.atan2(v[1],v[0])+(math.pi if R.random()<.5 else 0);k_=R.randrange(64)
-                                if s.put('car',m,a,v=k_): s.solid.append(st.buffer(-.15))
+                        m=c+u*k+v*r
+                        if near is None or near.distance(Point(m))>13: bay(m,u,v,big)
     def paintg(s,tiles,a,b):
         k=tkey(a)
         if k not in tiles: return

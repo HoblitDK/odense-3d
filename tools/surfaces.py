@@ -163,7 +163,7 @@ class Ground:
         return z
     def mesh(g,tiles,detail):
         """adds ground to tiles: dict (i,j)->Mesh"""
-        t0=time.time();TINT={'grass':(255,255,255),'concrete':(196,194,188)}
+        t0=time.time();TINT={'grass':(255,255,255),'concrete':(196,194,188),'wood':(176,152,124)}
         for mat,lift,poly in g.out:
             for dk in(False,True):
                 P=poly.intersection(g.deckU) if dk else poly.difference(g.deckU)

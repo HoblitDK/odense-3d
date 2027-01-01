@@ -101,7 +101,7 @@ function std(name,size,o={}){const m=new THREE.MeshStandardMaterial({vertexColor
   m.envMapIntensity=o.env??1;if(o.po){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-4}return patch(m,o)}
 const AS=`{float n1=vn(vW.xz*.045+3.),n2_=vn(vW.xz*.31+11.),fw=exp(-length(vW-cameraPosition)*.035);
  vec2 pc=vW.xz/vec2(7.3,5.1)+vec2(n1*.15),pi_=floor(pc),pf=fract(pc);float ph=h21(pi_),ps=.12+.3*fract(ph*7.),pq=max(abs(pf.x-.5)/ps,abs(pf.y-.5)/(.5-ps*.6));
- float pat=step(.72,ph)*(1.-smoothstep(.98,1.0,pq)),seam=step(.72,ph)*smoothstep(.96,.99,pq)*(1.-smoothstep(1.,1.035,pq));
+ float pat=step(.9,ph)*.8*(1.-smoothstep(.98,1.0,pq)),seam=step(.9,ph)*.55*smoothstep(.96,.99,pq)*(1.-smoothstep(1.,1.035,pq));
  float ck=abs(vn(vW.xz*.55)+.45*vn(vW.xz*2.3+5.)-.72),cr=(1.-smoothstep(.0,.014,ck))*smoothstep(.5,.62,vn(vW.xz*.07+20.))*fw;
  float st=smoothstep(.68,.86,vn(vW.xz*.62+31.))*.16+smoothstep(.72,.8,vn(vW.xz*2.1+9.))*.1*fw;
  diffuseColor.rgb*=(.9+.24*n1)*(1.-.16*pat)*(1.-.45*seam*fw)*(1.-.22*cr)*(1.-st);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.04,.93),smoothstep(.45,.8,n2_));}`,SL=`{float fw=exp(-length(vW-cameraPosition)*.045),n1=vn(vW.xz*.06+3.);float st=smoothstep(.6,.85,vn(vW.xz*.55+41.))*.2+smoothstep(.66,.8,vn(vW.xz*1.9+9.))*.12;
