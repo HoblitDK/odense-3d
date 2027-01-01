@@ -92,18 +92,7 @@ export function vehicle(len,H,W,cMain,cBand,tram){const b=[],g=[];const h=len/2;
   for(let x=-h+(tram?2:2.4);x<h-1;x+=tram?6.4:len*.52)for(const z of[-1,1])g.push(col(new THREE.CylinderGeometry(tram?.3:.48,tram?.3:.48,.25,16).rotateX(Math.PI/2).translate(x,tram?.32:.48,z*(W/2-.1)),0x101112));
   return merge([...b,...g])}
 // ---------- people (shader-animated) ---------- faces +x ; attribute 'part': x=limb id, y=pivot height, z=colour slot
-export function person(female){const G=[],add=(g,limb,piv,slot,piv2=0)=>{g=clean(g);const n=g.attributes.position.count,a=new Float32Array(n*4);for(let i=0;i<n;i++)a.set([limb,piv,slot,piv2],i*4);g.setAttribute('part',new THREE.BufferAttribute(a,4));G.push(g)};
-  const sh=female?.17:.205,hp=female?.165:.155,wa=female?.118:.142;const sk=0xffffff;
-  add(loft([[.86,.1,hp,0],[.97,.115,hp*1.02,-.005],[1.1,.095,wa,0],[1.27,.118,sh*.88,.008],[1.4,.105,sh,0],[1.455,.075,sh*.72,-.005],[1.48,.05,.06,-.005]],'y',sk,14),0,0,1);
-  if(female||true)add(loft([[female?.72:.8,.13,hp*1.1,0],[.9,.125,hp*1.1,0],[1.1,.105,wa*1.12,0]],'y',0xf4f4f4,14),0,0,1);
-  add(cyl(.05,.047,.12,0,1.5,0,sk,8),0,0,3);
-  add(loft([[1.53,.03,.03,.01],[1.545,.07,.055,.02],[1.6,.09,.07,.01],[1.67,.1,.078,0],[1.73,.09,.07,-.005],[1.765,.045,.035,-.005]],'y',sk,12),0,0,3);add(ell(.018,.022,.014,.1,1.625,0,sk,6),0,0,3);for(const s of[-1,1]){add(ell(.012,.011,.016,.088,1.655,s*.032,0xf4f4f4,6),0,0,1.0);add(ell(.008,.009,.009,.098,1.655,s*.031,0x443322,6),0,0,5);add(box(.01,.007,.034,.092,1.677,s*.033,0xffffff),0,0,4);add(ell(.018,.03,.012,0,1.64,s*.083,sk,6),0,0,3)}add(box(.008,.008,.045,.088,1.585,0,0x9a5a50),0,0,3);add(tube([[.06,1.47,-.05],[.085,1.43,0],[.06,1.47,.05]],.018,0xd8d8d8,5,6),0,0,1);
-  add(loft(female?[[1.44,.04,.07,-.085],[1.56,.06,.09,-.06],[1.68,.085,.094,-.028],[1.75,.095,.082,-.014],[1.79,.05,.04,-.012]]:[[1.62,.05,.07,-.055],[1.69,.085,.088,-.022],[1.75,.096,.08,-.01],[1.79,.05,.04,-.01]],'y',sk,12),0,0,4);
-  for(const s of[-1,1]){const z=s*.085,l=s>0?1:2;
-    add(loft([[.48,.056,.053,.005,z],[.66,.07,.066,0,z],[.88,.084,.08,-.005,z]],'y',sk,10),l,.9,2);add(loft([[.07,.04,.038,-.01,z],[.3,.056,.05,-.012,z],[.5,.055,.052,.004,z]],'y',sk,10),l+2,.9,2,.49);
-    add(loft([[-.085,.03,.032,.045,z],[-.02,.045,.042,.045,z],[.1,.03,.044,.032,z],[.175,.018,.034,.022,z]],'x',sk,8),l+2,.9,5,.49);
-    const az=s*(sh+.035);add(loft([[1.12,.038,.036,0,az],[1.3,.047,.044,0,az-.004*s],[1.43,.05,.046,0,az-.02*s]],'y',sk,8),l+4,1.41,1);add(loft([[.88,.027,.025,.015,az],[1.0,.034,.032,.008,az],[1.14,.038,.036,0,az]],'y',sk,8),l+6,1.41,1,1.13);add(ell(.034,.055,.024,.02,.83,az,sk,7),l+6,1.41,3,1.13)}
-  const g=mergeGeometries(G);return g}
+export {figure as person} from './people.js'; // static figure for statues
 // ---------- bicycle parts (wheelbase 1.1, rear hub at x=-.52, front at .58, wheel r .34) ----------
 export const WR=.34;
 export function wheel(){const a=[col(new THREE.TorusGeometry(WR-.018,.019,8,40),0x17181a),col(new THREE.TorusGeometry(WR-.045,.011,6,40),0xc4c8ca),cyl(.022,.022,.09,0,0,0,0x999999,8).rotateX(Math.PI/2)];for(let i=0;i<18;i++){const t=i/18*6.283,z=i%2?.03:-.03;a.push(rod([Math.cos(t+.5)*.02,Math.sin(t+.5)*.02,z],[Math.cos(t)*(WR-.05),Math.sin(t)*(WR-.05),0],.0013,0xbfc3c5,3))}return merge(a)}

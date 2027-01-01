@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {M,U,tex,patchMat} from './materials.js';
+import {M,U,tex,patchMat,lampMap} from './materials.js';
 import * as Md from './models.js';
 export const gz=async(u,n=3)=>{let r;try{r=await fetch(u)}catch(e){if(n){await new Promise(a=>setTimeout(a,400));return gz(u,n-1)}throw e}if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const plant=m=>patchMat(m,{plant:1,frag:f=>f.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')});
@@ -44,6 +44,7 @@ export class World{
     for(const p of P.lamp||[]){const o=p[5]?0:1.1;this.lamps.push([p[0]+Math.cos(p[3])*o,p[1]+(p[5]?4.1:5.7),p[2]-Math.sin(p[3])*o,p[5]])}
     const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d'),gr=x.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.42)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
     this.pool=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),color:0xffb566,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});
+    lampMap(this.lamps,(x,z)=>this.gy(x,z));
     this.inst(this.lamps.map(l=>[l[0],this.gy(l[0],l[2])+.06,l[2],0,l[3]?10:14,0]),[[new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),this.pool]],500,{cast:false});
     // trees
     const near=72;for(let k=0;k<4;k++){const L=(P.tree||[]).filter(p=>p[5]==k),t=tex(`leaf${k}.png`,true,false);const lm=(near)=>patchMat(new THREE.MeshStandardMaterial({map:t,vertexColors:true,alphaTest:.42,side:2,roughness:.95,envMapIntensity:.75}),{leaf:1,near,vert:s=>s.replace('#include <begin_vertex>',`#include <begin_vertex>\n float sw=sin(uTime*1.3+position.x*1.7+position.y)*.035+sin(uTime*2.7+position.z*3.)*.018;transformed.x+=sw;transformed.z+=sw*.7;`).replace('#include <common>','#include <common>\nuniform float uTime;'),
