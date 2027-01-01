@@ -8,8 +8,10 @@ EXT=box(X0,N0,X1,N1)
 def _gfix():
     import common;H=common._H
     for a,b,c,d in((-1052,-1038,11,28),(-1036,-1022,16,31),(-1142,-1116,-121,-101),(-1130,-1118,-102,-90),(-1138,-1124,-164,-149),(-1039,-1024,-171,-149),(-934,-922,-158,-145),(-1083,-1073,-145,-131),(-1076,-1060,34,54),(-960,-946,71,79)): common._patch(H,a,b,c,d)
-    j0,j1=-262-common.GN,-199-common.GN;i0=-969-common.GX;n=-957+969
-    for k in range(1,n+1): H[j0:j1,i0+k]=H[j0:j1,i0]
+    j0,j1=-262-common.GN,-199-common.GN;i0=-969-common.GX;jm=-241-common.GN
+    for k in range(1,28): # up to the wall of the block, which steps back 10 m at n -241
+        H[j0:jm,i0+k]=H[j0:jm,i0]
+        if k<20: H[jm:j1,i0+k]=H[jm:j1,i0]
 _gfix()
 CORE=Polygon([(330,-330),(330,120),(560,330),(900,420),(1260,420),(1260,-60),(1215,-190),(1060,-330),(640,-360)]) # paved old town
 W={'motorway':11,'secondary':8.5,'tertiary':7,'residential':6.2,'unclassified':6.2,'living_street':5.2,'service':4,'secondary_link':4.5,'tertiary_link':4.5,'pedestrian':5,'cycleway':2.6,'footway':2.2,'path':1.8,'track':3,'bridleway':2}

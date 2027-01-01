@@ -163,6 +163,12 @@ def site(osm,ways,L,table):
         q=p.buffer(pad) if pad else p
         return not busy.hit(q) and free.contains(q)
     def obj(k,p,ang=0,**o): O.append(dict(k=k,p=(float(p[0]),float(p[1])),a=float(ang),**o))
+    plant=U([poly_of(o) for o in osm if o['type']!='node' and o['t'].get('natural')=='shrubbery' and B_BOX.contains(poly_of(o))]) # mapped shrub beds win over the parking area around them
+    if not plant.is_empty:
+        L['parking'][:]=[p.difference(plant) if p.intersects(plant) else p for p in L['parking']];S.append(('soil',plant))
+    for h in H.values(): # paved corners below the corner balconies
+        for e,f in zip(h.E,h.E[1:]+h.E[:1]) if h.trek else ():
+            if e['d'][0]*f['d'][1]-e['d'][1]*f['d'][0]<-.5: c=f['a'];g=Polygon([c,c-e['d']*3.3,c-e['d']*3.3+f['d']*3.4,c+f['d']*3.4]).intersection(free);S.append(('slab',g));busy.append(g)
     for h in H.values(): # entrance paths to the nearest mapped path
         for e,x,t in h.ents:
             w=.75 if h.row else 1.15;c=e['a']+e['d']*x
@@ -614,6 +620,14 @@ def props(s,tiles,tkey):
         elif k=='wtree': s.put('tree',p,a,o['sc'],2,lift=.05,solid=.2)
         elif k=='rock':
             c=o['sc'];g=[R.uniform(140,175)]*3;M.box('granite',p,d,n,c,c*.7,z-.25,z+c*.28,g);M.box('granite',p+d*c*.08,d,n,c*.7,c*.45,z+c*.28,z+c*.42,g)
+    for p,lv in s.g.waterlv: # earth edge between the lawn and the water of the basin
+        if B_BOX.contains(p):
+            c=np.array(shapely.segmentize(shapely.geometry.polygon.orient(p,1).exterior,1.5).coords)
+            for a,b in zip(c,c[1:]):
+                t=tkey(a)
+                if t in tiles:
+                    za,zb=max(h_(a),lv)+.11,max(h_(b),lv)+.11
+                    tiles[t].quad('soil',(*b,lv-.5),(*a,lv-.5),(*a,za),(*b,zb),(215,210,200));tiles[t].quad('soil',(*a,lv-.5),(*b,lv-.5),(*b,zb),(*a,za),(215,210,200))
     # bicycles in the mapped sheds
     for b in s.bld.bs:
         if KIND.get(b.sid)=='shed' and B_BOX.contains(Point(b.c)):
