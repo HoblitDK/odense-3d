@@ -36,7 +36,7 @@ def main():
     rt=[]
     for a,b in zip(STOPS,STOPS[1:]): rt+=path(near(a),near(b))[(1 if rt else 0):]
     route=[pts[i] for i in rt];log(f'route {LineString(route).length:.0f} m')
-    keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=7
+    keys=[(i,j) for i in range(NI) for j in range(NJ)];cnt=collections.Counter(tkey(b.c) for b in bd.bs if b.hero);keys.sort(key=lambda k:-cnt[k]);n=int(os.environ.get("ODM_JOBS",7))
     ex=cf.ProcessPoolExecutor(n);fut=[ex.submit(work,([k],route)) for k in keys]
     gt={k:Mesh() for k in keys};hero=unary_union([A_BOX,B_BOX,LineString(route).buffer(40)]);g.mesh(gt,hero);log('ground')
     P=props.Props(osm,g,bd);P.run(gt);log('props '+str({k:len(v) for k,v in P.I.items()}))

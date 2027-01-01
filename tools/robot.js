@@ -1,5 +1,5 @@
-const P=G.W.w.pts,W=G.W.w.ways.filter(y=>!/steps|corridor|construction|proposed|motorway|trunk/.test(y.h)),d=1/30,bad=[];let n=0,km=0,T9=performance.now();const part=PART,of=OF;
+const P=G.W.w.pts,W=G.W.w.ways.filter(y=>!/steps|corridor|construction|proposed|motorway|trunk/.test(y.h)),d=1/30,bad=[];let doors=0,n=0,km=0,T9=performance.now();const part=PART,of=OF;
 for(let i=part;i<W.length;i+=of){const y=W[i];for(const pts of y.p.map(k=>P[k]).reduce((o,p)=>{Math.abs(p[0])<1394&&Math.abs(p[1])<514?o.at(-1).push(p):o.at(-1).length&&o.push([]);return o},[[]])){if(pts.length<2)continue;let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);if(L<6)continue;const Q=[pts[0]];for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k],l=Math.hypot(a[0]-b[0],a[1]-b[1]),m=Math.ceil(l/4);for(let j=1;j<=m;j++)Q.push([a[0]+(b[0]-a[0])*j/m,a[1]+(b[1]-a[1])*j/m])}
  const b=new G.Bike(G.W);b.place(Q[0][0],Q[0][1],Math.atan2(-(Q[1][1]-Q[0][1]),Q[1][0]-Q[0][0]));const p=new G.Pilot(b,Q);let t=0,st=0,lim=L/1.2+12,res=Math.hypot(b.x-Q[0][0],b.z-Q[0][1])>2.5?'start':null;while(!p.done&&t<lim){b.step(d,p.input(d));t+=d;st=Math.abs(b.v)<.4?st+d:0;if(st>3){res='stuck';break}}
- if(!p.done&&!res)res='slow';n++;km+=L/1000;if(res)bad.push([res,Math.round(b.x),Math.round(-b.z),y.n||'',y.h,Math.round(L),y.w])}}
-return JSON.stringify({n,km:+km.toFixed(1),sec:Math.round((performance.now()-T9)/1000),bad});
+ const E=Q.at(-1);if(res=='stuck'&&Math.hypot(b.x-E[0],b.z-E[1])<3.2){res=null;doors++}if(!p.done&&!res)res='slow';n++;km+=L/1000;if(res)bad.push([res,Math.round(b.x),Math.round(-b.z),y.n||'',y.h,Math.round(L),y.w])}}
+return JSON.stringify({n,doors,km:+km.toFixed(1),sec:Math.round((performance.now()-T9)/1000),bad});

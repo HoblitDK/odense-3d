@@ -89,9 +89,14 @@ def load(osm,ground):
     for b in out:
         for k in b.parts: k.f=b.f;attrs(k,ground,b)
     return out
+MAIN={'Vestergade','Nedergade','Overgade','Kongensgade','Overstræde','Klingenberg','Jernbanegade','Albani Torv','Albanigade','Skulkenborg','Claus Bergs Gade','Gråbrødre Plads','Pantheonsgade'}
+def main_streets(g):
+    """strip along the shopping streets where facades get real openings"""
+    if not hasattr(g,'mainst'): g.mainst=unary_union([w['l'].buffer(13) for w in g.ways if w['t'].get('name') in MAIN]).intersection(box(500,-420,1330,420));shapely.prepare(g.mainst)
+    return g.mainst
 def attrs(b,ground,parent=None):
     t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y)
-    b.hero=A_BOX.contains(c) or B_BOX.contains(c)
+    b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and b.p.intersects(main_streets(ground))
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
     if b.zhi-b.z>1.5: b.z=float(np.percentile(z,25))
@@ -166,7 +171,8 @@ def attrs(b,ground,parent=None):
     if b.gart and rs=='gabled': b.rm='tile';rc=rc or (88,78,76)
     b.rc=rc or {'tile':r.choice([(190,98,66),(178,86,58),(200,110,74),(150,84,66)]),'slate':r.choice([(110,112,116),(128,126,124),(92,90,92)]),'copper':(130,170,150),'metalroof':(120,126,130),'felt':r.choice([(88,88,90),(104,102,100)]),'glassroof':(170,190,196)}[b.rm]
     if berg: b.rm='tile';b.pitch=math.radians(38);b.rc=(170,92,68)
-    b.core=core;landmarks.override(b,parent)
+    b.core=core;b.sacral=(parent or b).t.get('building') in('church','cathedral');landmarks.override(b,parent)
+    if b.wm=='brick' and not b.gart: b.wc=tuple(int(.68*v+.32*w) for v,w in zip(b.wc,(226,182,150))) # fired clay is lighter and less red than the map colours
 from surfaces import CORE as CORE_P
 # ---------- roofs as minimum of planes ----------
 def planes_for(p,rs,rise,pitch,axis=None):

@@ -230,7 +230,7 @@ class Props:
             m.quad(mat,(*(a-n),za+h),(*(b-n),zb+h),(*(b+n),zb+h),(*(a+n),za+h),col)
             m.quad(mat,(*(a+n),za-.1),(*(a-n),za-.1),(*(a-n),za+h),(*(a+n),za+h),col);m.quad(mat,(*(b-n),zb-.1),(*(b+n),zb-.1),(*(b+n),zb+h),(*(b-n),zb+h),col)
     def hedges(s,tiles):
-        big=unary_union([w['l'].buffer(w['w']/2+.25) for w in s.g.ways if w['h']!='steps'])
+        big=unary_union([w['l'].buffer(max(w['w']/2+.3,1.5)) for w in s.g.ways if w['h']!='steps'])
         for o in s.osm:
             b=o['t'].get('barrier')
             if b not in('hedge','fence','wall','retaining_wall') or 'g' not in o: continue

@@ -24,7 +24,7 @@ function patch(m,o={}){
       vec3 gl=mix(vec3(.035,.045,.055),vec3(.16,.2,.24),h21(id+floor(vW.xz*.05)));gl=mix(gl,vec3(.72,.72,.69),fr);gl*=1.-sh;
       diffuseColor.rgb=mix(diffuseColor.rgb,gl,inn);wg=inn*(1.-fr);
       float r=h21(id*1.7+floor(vW.xz*.037));wem=step(r,uLit*.55)*vec3(1.,.72,.4)*(.35+.9*h21(id+3.))*uNight*wg*1.1;}`)
-      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.12,wg);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.12,wg);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,normalize(vNormal)*(gl_FrontFacing?1.:-1.),wg));').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=wem;');
     if(o.inst)s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       // glass with a cheap room behind it
       vec3 wem=vec3(0.);{vec3 V=normalize(vW-cameraPosition);vec3 N=normalize(vI.xyz);vec3 X=vec3(N.z,0.,-N.x);float vz=max(-dot(V,N),.12);vec2 o=vec2(dot(V,X),V.y)/vz;vec2 p=(vQ-vec2(.0,.0))*vS;p.x*=1.;

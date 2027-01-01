@@ -50,7 +50,31 @@ def museum(s,b,M,hero):
     for k,h in zip(sorted(b.parts,key=lambda k:-k.p.area),H): pavilion(s,M,k.p,G,h,hero,k.id%997)
     for q in polys(b.p.difference(U.buffer(.2)).buffer(-.4).buffer(.4)):
         if q.area>15: pavilion(s,M,Polygon(q.exterior),G,4.1,hero,7,False)
-CUSTOM={MUSEUM:museum}
+CATH=124203862
+def cathedral(s,b,M,hero):
+    """the map's measured parts plus west portal, lancets, string courses and clock (details estimated)"""
+    del CUSTOM[CATH]
+    try: s.build(b,M,hero)
+    finally: CUSTOM[CATH]=cathedral
+    if not hero: return
+    tw=[k for k in b.parts if k.id==379841217]
+    if not tw: return
+    c=np.array(shapely.minimum_rotated_rectangle(tw[0].p).exterior.coords);G=b.z;BR=(206,140,110);LT=(214,204,186)
+    for a,e in zip(c,c[1:]):
+        L=np.linalg.norm(e-a);d=(e-a)/L;n=np.array([d[1],-d[0]]);m=(a+e)/2
+        if (m+n-np.array(tw[0].p.centroid.coords[0]))@n<0: n=-n
+        west=n[0]<-.8
+        for z in(G+13,G+19.5,G+27,G+34.5): M.box('brick',m+n*.06,d,n,L+.3,.3,z,z+.35,BR)
+        def lancet(x,z,w,h,mat,col,o):
+            pts=[(-w/2,z),(w/2,z),(w/2,z+h-w*.866)]+[(-w/2+math.sqrt(max(w*w-(w*.866*t)**2,0)),z+h-w*.866*(1-t)) for t in(.25,.5,.75)]+[(0,z+h)]+[(w/2-math.sqrt(max(w*w-(w*.866*t)**2,0)),z+h-w*.866*(1-t)) for t in(.75,.5,.25)]+[(-w/2,z+h-w*.866)]
+            v,f=tri(Polygon(pts));P=np.array([(*(m+d*(x+q[0])+n*o),q[1]) for q in v]);M.add(mat,P,f,v,col);M.add(mat,P,np.asarray(f)[:,::-1],v,col)
+        for x in(-L*.27,0,L*.27): lancet(x,G+28.2,1.25,5.2,'brick',(150,88,66),.05);lancet(x,G+28.4,.85,4.6,'wood',(70,62,54),.09)
+        for x in(-L*.2,L*.2): lancet(x,G+20.6,1.5,5.2,'brick',(178,112,86),.05)
+        if west:
+            for i,(w,h) in enumerate([(4.4,6.6),(3.8,6.1),(3.2,5.6)]): lancet(0,G-.1,w,h,'brick',[(150,86,64),(198,130,100),(140,80,60)][i],.1+i*.05)
+            lancet(0,G-.1,2.6,5.0,'wood',(84,58,40),.3);M.box('granite',m+n*.9,d,n,4.6,1.8,G-.5,G+.14,(190,186,178))
+            for x in(-.62,0,.62): M.box('metal',m+d*x+n*.33,d,n,.05,.04,G+.1,G+4,(40,36,32))
+CUSTOM={MUSEUM:museum,CATH:cathedral}
 def override(b,parent):
     """fixed facts about single buildings, from photos with a free licence and general references"""
     pid=parent.id if parent else b.id
@@ -60,4 +84,6 @@ def override(b,parent):
         b.wc=(168,92,72);b.rc=b.rc if b.id!=pid else (90,94,104)
         if b.id in RAAD_OLD: b.raad=True;b.cfg=(3.4,1.7,2.9,1.1,8,(88,64,50),.32);b.L=max(2,round(b.eave/4.6));b.fh=b.g=(b.eave-.35)/b.L
     t=(parent or b).t
-    if t.get('building') in('church','cathedral') and 'Domkirke' in str(t.get('name'))+str(t.get('alt_name'))+str(t.get('official_name')) or pid==124203862: b.wc=(164,98,76) if b.wm=='brick' else b.wc
+    if t.get('building') in('church','cathedral') and 'Domkirke' in str(t.get('name'))+str(t.get('alt_name'))+str(t.get('official_name')) or pid==CATH:
+        if parent is None or t.get('building:material')!='copper' and b.t.get('building:material')!='copper': b.wm='brick';b.wc=(168,96,70)
+        b.style='b1900'
