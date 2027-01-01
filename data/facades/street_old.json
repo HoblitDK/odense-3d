@@ -1,0 +1,3585 @@
+[
+ {
+  "street": "Ramsherred",
+  "what": "paving",
+  "from": [
+   1090,
+   252
+  ],
+  "to": [
+   1138,
+   278
+  ],
+  "value": "setts",
+  "col": [
+   146,
+   136,
+   130
+  ],
+  "note": "grey and reddish granite setts in rows; gutter and edge strips of round cobbles; kerb of long granite slabs",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_stad_2022_6.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Ramsherred",
+  "what": "plant",
+  "from": [
+   1096,
+   260
+  ],
+  "to": [
+   1130,
+   279
+  ],
+  "value": "hollyhock",
+  "n": 10,
+  "note": "hollyhocks and bushes along the north house walls",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Ramsherred",
+  "what": "lamp",
+  "at": [
+   1094,
+   257
+  ],
+  "value": "post_modern",
+  "note": "slender grey double tube post, wide flat cone head",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_102.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Ramsherred",
+  "what": "lamp",
+  "at": [
+   1142,
+   279
+  ],
+  "value": "post_modern",
+  "note": "same cone lamp at the corner with Claus Bergs Gade",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Ramsherred",
+  "what": "pot",
+  "at": [
+   1139,
+   283
+  ],
+  "value": "blue glazed pot",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Ramsherred",
+  "what": "paving",
+  "at": [
+   1149,
+   284
+  ],
+  "value": "setts",
+  "col": [
+   140,
+   132,
+   124
+  ],
+  "note": "fan pattern at the junction with Claus Bergs Gade, low speed ramp",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "paving",
+  "from": [
+   990,
+   190
+  ],
+  "to": [
+   1062,
+   243
+  ],
+  "value": "setts",
+  "col": [
+   152,
+   142,
+   132
+  ],
+  "note": "carriageway setts, wide side strip of large round field stones, granite slab lines",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "pot",
+  "at": [
+   1042,
+   233
+  ],
+  "value": "large dark steel bowl, 2.2 m wide, grasses",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "pot",
+  "at": [
+   1052,
+   241
+  ],
+  "value": "large dark steel bowl, flowers",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "tree",
+  "at": [
+   1073,
+   252
+  ],
+  "value": "round",
+  "h": 7,
+  "note": "clipped ball lime tree in front of the inn, lights in winter",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_2,_Odense_stad_2022_4.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "pot",
+  "from": [
+   1066,
+   249
+  ],
+  "to": [
+   1080,
+   252
+  ],
+  "value": "square rust coloured steel boxes with lavender",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_2,_Odense_stad_2022_4.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "seating",
+  "at": [
+   1068,
+   249
+  ],
+  "value": "cafe tables with red checked cloths, rattan chairs",
+  "n": 8,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_34,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "awning",
+  "at": [
+   1063,
+   250
+  ],
+  "value": "red and white stripes",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_34,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "bench",
+  "at": [
+   1061,
+   249
+  ],
+  "value": "black iron bench",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_34,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "lamp",
+  "at": [
+   1077,
+   249
+  ],
+  "value": "post_modern",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Kvarteret.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "bin",
+  "at": [
+   1050,
+   243
+  ],
+  "value": "black slatted bin",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_34,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "paving",
+  "from": [
+   1086,
+   245
+  ],
+  "to": [
+   1122,
+   170
+  ],
+  "value": "setts",
+  "col": [
+   150,
+   138,
+   128
+  ],
+  "note": "setts in rows, cobble edge strips, granite slab path on the west side",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_stad_2022_5.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "lamp",
+  "at": [
+   1091,
+   238
+  ],
+  "value": "post_modern",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_stad_2022_5.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "bin",
+  "at": [
+   1090,
+   237
+  ],
+  "value": "black slatted bin",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_stad_2022_5.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "paving",
+  "from": [
+   1135,
+   262
+  ],
+  "to": [
+   1162,
+   120
+  ],
+  "value": "setts",
+  "col": [
+   160,
+   152,
+   144
+  ],
+  "note": "granite setts, cobble edge strips",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2023.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "plant",
+  "from": [
+   1140,
+   257
+  ],
+  "to": [
+   1147,
+   238
+  ],
+  "value": "hollyhock and roses",
+  "n": 8,
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2023.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "fence",
+  "from": [
+   1135,
+   266
+  ],
+  "to": [
+   1140,
+   262
+  ],
+  "value": "grey upright metal boards, 1.8 m",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "lamp",
+  "at": [
+   1134,
+   263
+  ],
+  "value": "post_modern",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "lamp",
+  "at": [
+   1166,
+   156
+  ],
+  "value": "post_old",
+  "note": "black post with flat cone head",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "other",
+  "at": [
+   1164,
+   153
+  ],
+  "value": "decorated square cast iron manhole cover",
+  "source": "https://commons.wikimedia.org/wiki/File:Br%C3%B8ndd%C3%A6ksel_i_H.C._Andersen_Kvarteret.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "paving",
+  "from": [
+   1140,
+   30
+  ],
+  "to": [
+   1190,
+   -30
+  ],
+  "value": "setts",
+  "col": [
+   142,
+   142,
+   142
+  ],
+  "note": "grey granite setts, granite kerb slabs",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "plant",
+  "from": [
+   1160,
+   4
+  ],
+  "to": [
+   1175,
+   -12
+  ],
+  "value": "hollyhock",
+  "n": 6,
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "plant",
+  "from": [
+   1180,
+   -20
+  ],
+  "to": [
+   1186,
+   -26
+  ],
+  "value": "climbing roses",
+  "n": 5,
+  "source": "https://commons.wikimedia.org/wiki/File:P%C3%A5skestr%C3%A6de_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "lamp",
+  "at": [
+   1163,
+   0
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de_-_Odense,_Denmark_-_August_18,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "lamp",
+  "at": [
+   1176,
+   -16
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Paaskestræde",
+  "what": "sign",
+  "at": [
+   1134,
+   42
+  ],
+  "value": "bronze floor plate, The Workhouse, set in setts and yellow brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Fattigg%C3%A5rden_tavle,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Adelgade",
+  "what": "paving",
+  "from": [
+   1112,
+   12
+  ],
+  "to": [
+   1142,
+   20
+  ],
+  "value": "setts",
+  "col": [
+   140,
+   136,
+   130
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Adelgade_8-10,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Adelgade",
+  "what": "paving",
+  "from": [
+   1105,
+   0
+  ],
+  "to": [
+   1130,
+   12
+  ],
+  "value": "setts",
+  "col": [
+   138,
+   126,
+   112
+  ],
+  "note": "brown setts, yellow brick footway",
+  "source": "https://commons.wikimedia.org/wiki/File:Sankt_Albani_Skole,_Odense_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "paving",
+  "from": [
+   1140,
+   67
+  ],
+  "to": [
+   1300,
+   62
+  ],
+  "value": "setts",
+  "col": [
+   134,
+   134,
+   134
+  ],
+  "note": "grey setts in rows",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "paving",
+  "from": [
+   1150,
+   71
+  ],
+  "to": [
+   1300,
+   68
+  ],
+  "value": "brick",
+  "col": [
+   190,
+   144,
+   110
+  ],
+  "note": "footway of yellow red clinker",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_14_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "bench",
+  "at": [
+   1197,
+   72
+  ],
+  "value": "wooden bench on iron legs",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_14_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "bench",
+  "at": [
+   1191,
+   73
+  ],
+  "value": "white cross-back bench",
+  "source": "https://commons.wikimedia.org/wiki/File:Studiestuen.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "plant",
+  "from": [
+   1194,
+   73
+  ],
+  "to": [
+   1206,
+   72
+  ],
+  "value": "hollyhock",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_14_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "plant",
+  "at": [
+   1184,
+   72
+  ],
+  "value": "red hollyhocks",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "lamp",
+  "at": [
+   1222,
+   62
+  ],
+  "value": "post_old",
+  "note": "black post, glass cone under a wide flat hat",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio_-_morten.kaplak.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "lamp",
+  "at": [
+   1208,
+   62
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio_-_morten.kaplak_(1).jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "tree",
+  "at": [
+   1215,
+   58
+  ],
+  "value": "round",
+  "h": 11,
+  "note": "large tree on the south side",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "awning",
+  "at": [
+   1152,
+   68
+  ],
+  "value": "green",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "pot",
+  "at": [
+   1287,
+   67
+  ],
+  "value": "box ball in clay pot",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_34_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "flag",
+  "at": [
+   1250,
+   70
+  ],
+  "value": "Danish flag and green hand cart outside Kramboden",
+  "source": "https://commons.wikimedia.org/wiki/File:Kramboden_i_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "other",
+  "from": [
+   1215,
+   62
+  ],
+  "to": [
+   1245,
+   62
+  ],
+  "value": "flea market stalls on summer market days",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio_-_morten.kaplak.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "paving",
+  "from": [
+   1100,
+   80
+  ],
+  "to": [
+   1180,
+   108
+  ],
+  "value": "setts",
+  "col": [
+   144,
+   136,
+   130
+  ],
+  "note": "setts in the road, brown brick cycle path, clinker footway",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "lamp",
+  "at": [
+   1140,
+   90
+  ],
+  "value": "post_old",
+  "note": "dark green post, glass cone under flat hat",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "seating",
+  "from": [
+   1136,
+   86
+  ],
+  "to": [
+   1152,
+   92
+  ],
+  "value": "dark cafe chairs and small tables",
+  "n": 8,
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_23,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "flag",
+  "at": [
+   1143,
+   86
+  ],
+  "value": "two slanting flag poles on the front",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "rack",
+  "at": [
+   1268,
+   158
+  ],
+  "value": "bikes along the wall",
+  "n": 6,
+  "source": "https://commons.wikimedia.org/wiki/File:Museum_Odense_Facade,_Overgade_46,_Odense.jpg",
+  "by": "Dan Andreasen",
+  "lic": "CC0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "paving",
+  "from": [
+   1260,
+   146
+  ],
+  "to": [
+   1310,
+   160
+  ],
+  "value": "setts",
+  "col": [
+   128,
+   126,
+   122
+  ],
+  "note": "slab strip in a cobbled footway on both sides",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden_(Museum)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "lamp",
+  "at": [
+   1292,
+   148
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden_(Museum)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "flag",
+  "at": [
+   1263,
+   158
+  ],
+  "value": "Danish flag at the gate",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden_(Museum)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Møntestræde",
+  "what": "paving",
+  "from": [
+   1287,
+   160
+  ],
+  "to": [
+   1283,
+   215
+  ],
+  "value": "setts",
+  "col": [
+   140,
+   134,
+   128
+  ],
+  "note": "narrow lane, setts with cobble edges",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8ntestr%C3%A6de_2014a.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Møntergården",
+  "what": "paving",
+  "at": [
+   1272,
+   180
+  ],
+  "value": "cobble",
+  "col": [
+   176,
+   166,
+   158
+  ],
+  "note": "courtyard of round field stones",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden.jpg",
+  "by": "Koburg",
+  "lic": "CC BY-SA 3.0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "street": "Møntergården",
+  "what": "tree",
+  "at": [
+   1272,
+   182
+  ],
+  "value": "round",
+  "n": 2,
+  "h": 12,
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden.jpg",
+  "by": "Koburg",
+  "lic": "CC BY-SA 3.0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Stræde",
+  "what": "lamp",
+  "at": [
+   1241,
+   246
+  ],
+  "value": "post_old",
+  "note": "black cast iron post with six sided lantern",
+  "source": "https://commons.wikimedia.org/wiki/File:Sortebr%C3%B8dre_Str%C3%A6de_5D.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Stræde",
+  "what": "lamp",
+  "at": [
+   1229,
+   237
+  ],
+  "value": "post_old",
+  "note": "black cast iron post with six sided lantern",
+  "source": "https://commons.wikimedia.org/wiki/File:Sortebr%C3%B8dre_Str%C3%A6de_5C.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Stræde",
+  "what": "paving",
+  "from": [
+   1215,
+   236
+  ],
+  "to": [
+   1290,
+   268
+  ],
+  "value": "setts",
+  "col": [
+   128,
+   114,
+   106
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Sortebr%C3%B8dre_Str%C3%A6de_5D.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Stræde",
+  "what": "tree",
+  "from": [
+   1262,
+   268
+  ],
+  "to": [
+   1290,
+   280
+  ],
+  "value": "round",
+  "n": 4,
+  "h": 10,
+  "source": "https://commons.wikimedia.org/wiki/File:Hovedbygning_TID.jpg",
+  "by": "Mstauersboel",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "art",
+  "at": [
+   1232,
+   247
+  ],
+  "value": "bronze: H.C. Andersen in top hat and cloak sitting on a curved bench",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersenstatue_ved_Comwell,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "art",
+  "at": [
+   1226,
+   246
+  ],
+  "value": "bronze: half figure of H.C. Andersen rising from the paving",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersenstatue_ved_Comwell,_Odense_2.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "paving",
+  "at": [
+   1228,
+   246
+  ],
+  "value": "setts",
+  "col": [
+   168,
+   154,
+   146
+  ],
+  "note": "mixed red and grey granite setts in fans",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersenstatue_ved_Comwell,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "tree",
+  "at": [
+   1178,
+   246
+  ],
+  "value": "round",
+  "h": 9,
+  "source": "https://commons.wikimedia.org/wiki/File:Radisson_SAS_HC_Andersen_Hotel,_Odense,_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "paving",
+  "at": [
+   1180,
+   240
+  ],
+  "value": "setts",
+  "col": [
+   150,
+   146,
+   142
+  ],
+  "note": "fan pattern in front of the hotel",
+  "source": "https://commons.wikimedia.org/wiki/File:Radisson_SAS_HC_Andersen_Hotel,_Odense,_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "pot",
+  "at": [
+   1190,
+   246
+  ],
+  "value": "barrels and pots with box balls",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:Radisson_SAS_HC_Andersen_Hotel,_Odense,_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "flag",
+  "at": [
+   1215,
+   262
+  ],
+  "value": "flag poles",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:CasinoOdense-DSC_5300_small.png",
+  "by": "Jens V. Sigersted",
+  "lic": "CC BY-SA 4.0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "paving",
+  "from": [
+   1214,
+   185
+  ],
+  "to": [
+   1228,
+   150
+  ],
+  "value": "setts",
+  "col": [
+   150,
+   146,
+   138
+  ],
+  "note": "footway: two granite slab strips in small setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Claus_Bergs_Gade_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "tree",
+  "at": [
+   1236,
+   142
+  ],
+  "value": "round",
+  "n": 2,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Claus_Bergs_Gade_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "medium"
+ },
+ {
+  "street": "Hans Mules Gade",
+  "what": "tree",
+  "from": [
+   1225,
+   275
+  ],
+  "to": [
+   1278,
+   266
+  ],
+  "value": "round",
+  "n": 10,
+  "h": 10,
+  "note": "row of lime trees in front of the hotel car park",
+  "source": "https://commons.wikimedia.org/wiki/File:Comwell_Odense_Hotel_og_Casino.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Mules Gade",
+  "what": "lamp",
+  "at": [
+   1283,
+   262
+  ],
+  "value": "post_modern",
+  "note": "double post with big cone head",
+  "source": "https://commons.wikimedia.org/wiki/File:Comwell_Odense_Hotel_og_Casino.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Mules Gade",
+  "what": "paving",
+  "from": [
+   1290,
+   255
+  ],
+  "to": [
+   1320,
+   290
+  ],
+  "value": "brick",
+  "col": [
+   206,
+   166,
+   118
+  ],
+  "note": "yellow clinker footway",
+  "source": "https://commons.wikimedia.org/wiki/File:City_Hotel_Nattergalen_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Mules Gade",
+  "what": "paving",
+  "from": [
+   1290,
+   290
+  ],
+  "to": [
+   1312,
+   200
+  ],
+  "value": "asphalt",
+  "note": "bus lane marking BUS",
+  "source": "https://commons.wikimedia.org/wiki/File:Fynbus_line_35_on_Hans_Mules_Gade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Odeon",
+  "what": "other",
+  "at": [
+   1120,
+   300
+  ],
+  "value": "white metal theatre: big slanting white box, upright white fins over a dark glass entrance, large white letters, grey brick base to the east, gold sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Odeon_Odense_Entre.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "street": "Odeon",
+  "what": "paving",
+  "at": [
+   1150,
+   290
+  ],
+  "value": "brick",
+  "col": [
+   168,
+   122,
+   104
+  ],
+  "note": "red brown clinker square with strips of setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Odeon_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Odeon",
+  "what": "bench",
+  "at": [
+   1158,
+   287
+  ],
+  "value": "round pale concrete and wood bench",
+  "source": "https://commons.wikimedia.org/wiki/File:Odeon_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Odeon",
+  "what": "lamp",
+  "at": [
+   1146,
+   290
+  ],
+  "value": "post_modern",
+  "note": "tall dark mast with several black spot lights",
+  "source": "https://commons.wikimedia.org/wiki/File:Odeon_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Odeon",
+  "what": "sign",
+  "at": [
+   1135,
+   294
+  ],
+  "value": "red post box",
+  "source": "https://commons.wikimedia.org/wiki/File:Odeon_Odense_Entre.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Hotel Odeon",
+  "what": "tree",
+  "at": [
+   1055,
+   300
+  ],
+  "value": "narrow",
+  "n": 5,
+  "h": 8,
+  "source": "https://commons.wikimedia.org/wiki/File:Hotel_Odeon.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Hotel Odeon",
+  "what": "bench",
+  "from": [
+   1060,
+   303
+  ],
+  "to": [
+   1070,
+   308
+  ],
+  "value": "long curved brick seat with planting",
+  "source": "https://commons.wikimedia.org/wiki/File:Hotel_Odeon.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Hotel Odeon",
+  "what": "plant",
+  "from": [
+   1060,
+   305
+  ],
+  "to": [
+   1080,
+   314
+  ],
+  "value": "climbing plants on wires up the ground floor",
+  "n": 5,
+  "source": "https://commons.wikimedia.org/wiki/File:Hotel_Odeon.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Hotel Odeon",
+  "what": "rack",
+  "at": [
+   1072,
+   305
+  ],
+  "value": "bike racks",
+  "source": "https://commons.wikimedia.org/wiki/File:Hotel_Odeon.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "flag",
+  "at": [
+   1136,
+   308
+  ],
+  "value": "white flag poles in front of Odense Koncerthus",
+  "n": 5,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Koncerthus_202403.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "lamp",
+  "at": [
+   1143,
+   310
+  ],
+  "value": "post_old",
+  "note": "black post with several round glass globes",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Koncerthus_202403.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "paving",
+  "at": [
+   1136,
+   304
+  ],
+  "value": "setts",
+  "col": [
+   150,
+   142,
+   132
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Koncerthus_202403.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Claus Bergs Gade",
+  "what": "other",
+  "at": [
+   1140,
+   325
+  ],
+  "value": "Odense Koncerthus: low dark building, sloping black louvre roof front with concrete edge, dark glass doors, gold letters",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Koncerthus_202403.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Carl Nielsens Kvarter",
+  "what": "paving",
+  "from": [
+   1002,
+   200
+  ],
+  "to": [
+   1008,
+   300
+  ],
+  "value": "slab",
+  "col": [
+   214,
+   184,
+   128
+  ],
+  "note": "yellow concrete slabs and bricks also between the tram rails, dark ribbed stones as warning edge, grey granite line",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Carl Nielsens Kvarter",
+  "what": "tree",
+  "from": [
+   982,
+   238
+  ],
+  "to": [
+   990,
+   256
+  ],
+  "value": "round",
+  "n": 3,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Carl_Nielsens_Kvarter.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Carl Nielsens Kvarter",
+  "what": "bench",
+  "from": [
+   984,
+   236
+  ],
+  "to": [
+   990,
+   246
+  ],
+  "value": "dark wood bench on steel",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Carl_Nielsens_Kvarter.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "street": "Carl Nielsens Kvarter",
+  "what": "rack",
+  "from": [
+   990,
+   258
+  ],
+  "to": [
+   994,
+   285
+  ],
+  "value": "thin dark upright bike stands",
+  "n": 14,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Carl Nielsens Kvarter",
+  "what": "art",
+  "at": [
+   999,
+   206
+  ],
+  "value": "tram mast wrapped with a dark twisted relief",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "from": [
+   1030,
+   150
+  ],
+  "to": [
+   1005,
+   172
+  ],
+  "value": "brick",
+  "col": [
+   120,
+   106,
+   116
+  ],
+  "note": "curved bike path of dark purple clinker with upright brick edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "from": [
+   1020,
+   152
+  ],
+  "to": [
+   1012,
+   165
+  ],
+  "value": "hornbeam trees trained in flat hedges, 3 m",
+  "n": 12,
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "lamp",
+  "at": [
+   1022,
+   158
+  ],
+  "value": "post_modern",
+  "note": "dark post with black bell head on an arm",
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "other",
+  "from": [
+   1010,
+   140
+  ],
+  "to": [
+   1000,
+   190
+  ],
+  "value": "tram track in grass",
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "tree",
+  "at": [
+   1052,
+   182
+  ],
+  "value": "birch, narrow",
+  "n": 6,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Huis.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "fence",
+  "from": [
+   1050,
+   190
+  ],
+  "to": [
+   1075,
+   180
+  ],
+  "value": "thin upright metal rail on the roof edge with yellow autumn shrubs",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Huis.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "at": [
+   1050,
+   184
+  ],
+  "value": "gravel",
+  "col": [
+   150,
+   112,
+   84
+  ],
+  "note": "brown gravel path between high clipped yew hedges",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Huis.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "paving",
+  "from": [
+   905,
+   205
+  ],
+  "to": [
+   980,
+   118
+  ],
+  "value": "brick",
+  "col": [
+   186,
+   154,
+   116
+  ],
+  "note": "yellow, red and grey clinker in large zigzag herringbone",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "paving",
+  "from": [
+   936,
+   180
+  ],
+  "to": [
+   950,
+   166
+  ],
+  "value": "brick",
+  "col": [
+   206,
+   164,
+   104
+  ],
+  "note": "zigzag of yellow clinker with dark lines, strip of small setts by the wall",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8drene_G%C3%A5rd_202403_(4).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "lamp",
+  "from": [
+   915,
+   198
+  ],
+  "to": [
+   955,
+   150
+  ],
+  "value": "hanging",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "flag",
+  "from": [
+   918,
+   196
+  ],
+  "to": [
+   945,
+   168
+  ],
+  "value": "line of small flags across the street",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "fence",
+  "from": [
+   893,
+   255
+  ],
+  "to": [
+   885,
+   275
+  ],
+  "value": "clipped hedge round the churchyard car park",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8drehj%C3%A6lpens_Genbrug_N%C3%B8rregade_Odense.jpg",
+  "by": "Hjart",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "fence",
+  "from": [
+   905,
+   305
+  ],
+  "to": [
+   918,
+   318
+  ],
+  "value": "black iron railing with granite posts",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_42,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "paving",
+  "from": [
+   905,
+   255
+  ],
+  "to": [
+   930,
+   320
+  ],
+  "value": "asphalt",
+  "note": "road asphalt, footway yellow red clinker",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_42,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Oluf Bagers Plads",
+  "what": "paving",
+  "at": [
+   968,
+   190
+  ],
+  "value": "cobble",
+  "col": [
+   146,
+   136,
+   128
+  ],
+  "note": "field stones with crossing paths of small setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8dreneg%C3%A5rd,_Odense_2022.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Oluf Bagers Plads",
+  "what": "bench",
+  "from": [
+   952,
+   186
+  ],
+  "to": [
+   960,
+   194
+  ],
+  "value": "weathered teak bench",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_29_baghus_2019_(Odense).jpg",
+  "by": "Paul Arps from The Netherlands",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Oluf Bagers Plads",
+  "what": "other",
+  "at": [
+   955,
+   192
+  ],
+  "value": "back building of Oluf Bagers Moedrene Gaard: timber frame 3 floors, red brick panels with pale joints, black beams, two jetties with V shaped panels, green grey windows, dark brown doors, red tile roof",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_29_baghus_2019_(Odense).jpg",
+  "by": "Paul Arps from The Netherlands",
+  "lic": "CC BY 2.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "Oluf Bagers Plads",
+  "what": "other",
+  "at": [
+   970,
+   207
+  ],
+  "value": "next to it: yellow warehouse, plaster ground floor with arched windows, red brown timber frame above, 3 floors, hoist gable with green shutters, red tile",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8dreneg%C3%A5rd,_Odense_2022.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Oluf Bagers Plads",
+  "what": "seating",
+  "at": [
+   974,
+   203
+  ],
+  "value": "cafe with dark parasols and plant boxes",
+  "n": 5,
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8dreneg%C3%A5rd,_Odense_2022.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "paving",
+  "from": [
+   890,
+   -45
+  ],
+  "to": [
+   945,
+   -115
+  ],
+  "value": "setts",
+  "col": [
+   128,
+   124,
+   120
+  ],
+  "note": "grey setts in bands, smooth slab strips, round bollards along the road",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "pot",
+  "from": [
+   915,
+   -90
+  ],
+  "to": [
+   940,
+   -75
+  ],
+  "value": "dark square planters with shrubs",
+  "n": 5,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_r%C3%A5dhus.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "pot",
+  "from": [
+   905,
+   -50
+  ],
+  "to": [
+   930,
+   -95
+  ],
+  "value": "large dark bowls with flowers",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:Denmark-Odense_City_Hall.jpg",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "art",
+  "at": [
+   906,
+   -58
+  ],
+  "value": "large dark bronze reclining figure, 7 m long, low",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus_2024.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "art",
+  "at": [
+   930,
+   -98
+  ],
+  "value": "dark steel sculpture of angular frames on legs, about 5 m",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_r%C3%A5dhus.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "other",
+  "at": [
+   905,
+   -40
+  ],
+  "value": "round kiosk with white tent shaped roof and wooden counter",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus_2024.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "seating",
+  "from": [
+   912,
+   -47
+  ],
+  "to": [
+   925,
+   -58
+  ],
+  "value": "cafe tables with parasols and green boxes in front of City Hall",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus_2024.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "bench",
+  "from": [
+   929,
+   -52
+  ],
+  "to": [
+   937,
+   -64
+  ],
+  "value": "long wooden slat benches along the City Hall wall",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Denmark_2016-11-27_(30758048763).jpg",
+  "by": "Guillaume Baviere from Uppsala, Sweden",
+  "lic": "CC BY-SA 2.0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "lamp",
+  "at": [
+   929,
+   -70
+  ],
+  "value": "post_old",
+  "n": 2,
+  "note": "black cast iron lanterns beside the City Hall door",
+  "source": "https://commons.wikimedia.org/wiki/File:Detail_fa%C3%A7ade_Town_Hall_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "flag",
+  "at": [
+   928,
+   -70
+  ],
+  "value": "flag poles in front and on both turrets of City Hall",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus_2016-11-27_(2).jpg",
+  "by": "Guillaume Baviere from Uppsala, Sweden",
+  "lic": "CC BY-SA 2.0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "lamp",
+  "at": [
+   942,
+   -95
+  ],
+  "value": "post_modern",
+  "note": "tall dark post with flat disc head",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "tree",
+  "at": [
+   955,
+   -90
+  ],
+  "value": "round",
+  "n": 2,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_R%C3%A5dhus.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Flakhaven",
+  "what": "art",
+  "at": [
+   1004,
+   -38
+  ],
+  "value": "pale ceramic lion with blue mane on a shelf, wall of red ribbed tiles, east side of City Hall",
+  "source": "https://commons.wikimedia.org/wiki/File:L%C3%B8ve_Odense_r%C3%A5dhus.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "art",
+  "at": [
+   1028,
+   -168
+  ],
+  "value": "green bronze standing H.C. Andersen on a pale red granite base, about 4 m in all",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Hans_Christian_Andersen_at_Odense.JPG",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "tree",
+  "at": [
+   1012,
+   -148
+  ],
+  "value": "weeping willow",
+  "h": 14,
+  "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Hans_Christian_Andersen_at_Odense.JPG",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "medium"
+ },
+ {
+  "street": "Eventyrhaven",
+  "what": "other",
+  "at": [
+   1000,
+   -190
+  ],
+  "value": "large sloping lawn",
+  "source": "https://commons.wikimedia.org/wiki/File:St_Canute%27s_Abbey_(Historiens_Hus).jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "plant",
+  "at": [
+   966,
+   -210
+  ],
+  "value": "herb garden: low clipped box hedges in squares, brick paths, round stone basin in the middle, yews",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense-Dom-Kreuzgang.jpg",
+  "by": "Helge Klaus Rieder",
+  "lic": "CC0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterhaven",
+  "what": "fence",
+  "from": [
+   950,
+   -228
+  ],
+  "to": [
+   995,
+   -226
+  ],
+  "value": "clipped hedge, 2 m",
+  "source": "https://commons.wikimedia.org/wiki/File:Sankt_Knud_cathedral_side_view_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "paving",
+  "from": [
+   1015,
+   -60
+  ],
+  "to": [
+   1070,
+   -50
+  ],
+  "value": "slab",
+  "col": [
+   150,
+   132,
+   126
+  ],
+  "note": "grey and red brown stones in checks, steel edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "tree",
+  "from": [
+   1045,
+   -72
+  ],
+  "to": [
+   1068,
+   -62
+  ],
+  "value": "narrow",
+  "n": 8,
+  "h": 6,
+  "note": "young trees in lawn",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "sign",
+  "at": [
+   1040,
+   -66
+  ],
+  "value": "purple P sign for the underground car park Odense City",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "other",
+  "at": [
+   1012,
+   -42
+  ],
+  "value": "car park ramp opening in the west end of the new block",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "bench",
+  "at": [
+   1030,
+   -58
+  ],
+  "value": "pale stone blocks with wooden seats",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "tree",
+  "at": [
+   1095,
+   -45
+  ],
+  "value": "round",
+  "h": 12,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Sankt_Albani_Kirke_(Saint_Alban%27s_Church)_in_2024.jpg",
+  "by": "Steve Morgan (of Portland, Oregon, USA)",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "paving",
+  "at": [
+   1078,
+   -28
+  ],
+  "value": "slab",
+  "col": [
+   196,
+   160,
+   140
+  ],
+  "note": "red and pale chequer slabs in front of the church, granite steps",
+  "source": "https://commons.wikimedia.org/wiki/File:Sankt_Albani_kerk_2022.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "other",
+  "from": [
+   1060,
+   15
+  ],
+  "to": [
+   1072,
+   -12
+  ],
+  "value": "tram stop Albani Torv: dark platform edge, black railing, yellow brick platform, small black shelter, black masts",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Albani_Torv_Station_04.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "bench",
+  "at": [
+   1064,
+   6
+  ],
+  "value": "grey slatted bench with back",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Albani_Torv_Station_04.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "paving",
+  "at": [
+   1010,
+   18
+  ],
+  "value": "slab",
+  "col": [
+   170,
+   160,
+   150
+  ],
+  "note": "mixed grey, brown and pale stone slabs in rows",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Postorkester.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "tree",
+  "at": [
+   1005,
+   22
+  ],
+  "value": "narrow",
+  "n": 2,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Postorkester.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Fisketorvet",
+  "what": "other",
+  "at": [
+   1020,
+   75
+  ],
+  "value": "office tower, 12 floors, mosaic of blue green slate slabs in different shades with narrow window bands, flat roof, McDonalds in the ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:BG_Bank_Odense.jpg",
+  "by": "Henrik Sendelbach",
+  "lic": "CC BY-SA 3.0",
+  "date": "2006",
+  "conf": "medium"
+ },
+ {
+  "street": "Albanigade",
+  "what": "other",
+  "from": [
+   1100,
+   -75
+  ],
+  "to": [
+   1340,
+   -300
+  ],
+  "value": "tram track in grass in the middle, pale granite kerbs",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Albanigade_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Albanigade",
+  "what": "fence",
+  "from": [
+   1230,
+   -170
+  ],
+  "to": [
+   1262,
+   -188
+  ],
+  "value": "low white brick wall in front of the lodge",
+  "source": "https://commons.wikimedia.org/wiki/File:Provinsiallogen.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Albanigade",
+  "what": "lamp",
+  "from": [
+   1150,
+   -105
+  ],
+  "to": [
+   1300,
+   -250
+  ],
+  "value": "post_modern",
+  "n": 8,
+  "note": "dark round posts with small flat white heads, tram wires between",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_p%C3%A5_Albanibroen_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Albanibroen",
+  "what": "fence",
+  "from": [
+   1135,
+   -95
+  ],
+  "to": [
+   1180,
+   -140
+  ],
+  "value": "grey steel railing with upright bars on concrete edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_on_Albanibroen.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Albanibroen",
+  "what": "other",
+  "at": [
+   1160,
+   -110
+  ],
+  "value": "underside: white concrete beams on round pillars by the river, slab path",
+  "source": "https://commons.wikimedia.org/wiki/File:Koncert_under_Albanigadebroen.JPG",
+  "by": "Kristianbang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Albanigade",
+  "what": "plant",
+  "from": [
+   1310,
+   -250
+  ],
+  "to": [
+   1345,
+   -280
+  ],
+  "value": "clipped hedges before the court house",
+  "source": "https://commons.wikimedia.org/wiki/File:Retten_i_Odense.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Asylgade",
+  "what": "other",
+  "at": [
+   880,
+   145
+  ],
+  "value": "car park with about 20 cars, setts island, hedge and trees round it",
+  "source": "https://commons.wikimedia.org/wiki/File:Asylgade_Marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Asylgade",
+  "what": "sign",
+  "at": [
+   876,
+   137
+  ],
+  "value": "round dark advertising column with dome",
+  "n": 1,
+  "source": "https://commons.wikimedia.org/wiki/File:Asylgade_Marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Asylgade",
+  "what": "bollard",
+  "from": [
+   868,
+   132
+  ],
+  "to": [
+   884,
+   142
+  ],
+  "value": "dark round bollards",
+  "n": 8,
+  "source": "https://commons.wikimedia.org/wiki/File:Asylgade_Marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterbakken",
+  "what": "lamp",
+  "from": [
+   915,
+   -320
+  ],
+  "to": [
+   945,
+   -290
+  ],
+  "value": "hanging",
+  "source": "https://commons.wikimedia.org/wiki/File:Klosterbakken_i_marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterbakken",
+  "what": "paving",
+  "from": [
+   920,
+   -335
+  ],
+  "to": [
+   900,
+   -250
+  ],
+  "value": "asphalt",
+  "note": "footway red yellow clinker, granite posts along the park",
+  "source": "https://commons.wikimedia.org/wiki/File:Klosterbakken_i_marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Klosterbakken",
+  "what": "other",
+  "at": [
+   968,
+   -238
+  ],
+  "value": "round stepped wooden terrace with steel railing, gravel round it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cafe_Siesta_Odense.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Munkemøllestræde",
+  "what": "paving",
+  "from": [
+   878,
+   -240
+  ],
+  "to": [
+   880,
+   -205
+  ],
+  "value": "asphalt",
+  "note": "footway small setts with granite kerb, granite steps",
+  "source": "https://commons.wikimedia.org/wiki/File:151_Odense_H.C._Childhood_Home_II.jpg",
+  "by": "Greger Ravik",
+  "lic": "CC BY 2.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "paving",
+  "at": [
+   1150,
+   -45
+  ],
+  "value": "cobble",
+  "col": [
+   190,
+   172,
+   146
+  ],
+  "note": "courtyard of field stones with a path of setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrukloster_202403_(3).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "fence",
+  "from": [
+   1165,
+   -85
+  ],
+  "to": [
+   1185,
+   -70
+  ],
+  "value": "field stone wall 0.6 m and clipped hedge",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrokloster.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "paving",
+  "from": [
+   1090,
+   -45
+  ],
+  "to": [
+   1125,
+   -75
+  ],
+  "value": "brick",
+  "col": [
+   206,
+   160,
+   122
+  ],
+  "note": "yellow clinker between the tram rails, red white chequer paving beside",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_08.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Albani Torv",
+  "what": "fence",
+  "from": [
+   1105,
+   -60
+  ],
+  "to": [
+   1130,
+   -85
+  ],
+  "value": "black steel railing at the river stairs",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_08.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Albanigade",
+  "what": "paving",
+  "from": [
+   1335,
+   -300
+  ],
+  "to": [
+   1360,
+   -325
+  ],
+  "value": "slab",
+  "col": [
+   176,
+   174,
+   166
+  ],
+  "note": "tram track in pale concrete slabs at the crossing",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Albanigade_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Albanigade",
+  "what": "other",
+  "from": [
+   1340,
+   -300
+  ],
+  "to": [
+   1400,
+   -380
+  ],
+  "value": "tram track with concrete grid and thin grass",
+  "source": "https://commons.wikimedia.org/wiki/File:Tracks_on_Albanigade_03.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "lamp",
+  "at": [
+   1110,
+   190
+  ],
+  "value": "wall",
+  "note": "cone lamp on the pink house",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "plant",
+  "from": [
+   1099,
+   203
+  ],
+  "to": [
+   1093,
+   222
+  ],
+  "value": "hollyhock and climbing roses",
+  "n": 6,
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "street": "Bangs Boder",
+  "what": "lamp",
+  "at": [
+   1108,
+   211
+  ],
+  "value": "post_modern",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "sign",
+  "at": [
+   1192,
+   72
+  ],
+  "value": "black chalk board and book boxes outside Studiestuen",
+  "source": "https://commons.wikimedia.org/wiki/File:StudieStuen_gr%C3%A5_2019-11-10.jpg",
+  "by": "Inc",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "lamp",
+  "at": [
+   1012,
+   178
+  ],
+  "value": "post_modern",
+  "note": "tall dark mast with black spot lights",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_09.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "tree",
+  "from": [
+   1020,
+   160
+  ],
+  "to": [
+   1045,
+   172
+  ],
+  "value": "narrow",
+  "n": 5,
+  "h": 9,
+  "note": "light conifer-like young trees",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_11.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "from": [
+   1022,
+   158
+  ],
+  "to": [
+   1042,
+   166
+  ],
+  "value": "beds with lavender and blue catmint in gravel",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_11.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "from": [
+   1005,
+   140
+  ],
+  "to": [
+   1030,
+   120
+  ],
+  "value": "setts",
+  "col": [
+   176,
+   168,
+   164
+  ],
+  "note": "pale setts where the path crosses the tram",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_11.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Torvegade",
+  "what": "paving",
+  "from": [
+   1035,
+   105
+  ],
+  "to": [
+   1055,
+   20
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   160,
+   128
+  ],
+  "note": "yellow clinker footway and tram track, granite edge",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_10.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Torvegade",
+  "what": "tree",
+  "from": [
+   1046,
+   86
+  ],
+  "to": [
+   1056,
+   40
+  ],
+  "value": "narrow",
+  "n": 3,
+  "h": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_2022_10.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "other",
+  "at": [
+   1055,
+   240
+  ],
+  "value": "decorated iron manhole cover with H.C. Andersen profile in pink and grey field stones",
+  "source": "https://commons.wikimedia.org/wiki/File:Kloakd%C3%A6ksel_Hans_Christian_Andersen_Odense_2024-07-16_yj.jpg",
+  "by": "Fyrtaarn",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "street": "Hans Jensens Stræde",
+  "what": "plant",
+  "from": [
+   976,
+   183
+  ],
+  "to": [
+   990,
+   192
+  ],
+  "value": "climbing roses",
+  "n": 7,
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Straede_Odense_2.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "pot",
+  "from": [
+   1136,
+   86
+  ],
+  "to": [
+   1150,
+   91
+  ],
+  "value": "small trees in pots at the inn door",
+  "n": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_gamle_bygade.JPG",
+  "by": "Knirk Saxo",
+  "lic": "CC BY-SA 3.0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "lamp",
+  "at": [
+   1203,
+   122
+  ],
+  "value": "post_old",
+  "note": "dark green post, glass cone",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "lamp",
+  "at": [
+   1216,
+   128
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "paving",
+  "from": [
+   1185,
+   118
+  ],
+  "to": [
+   1225,
+   135
+  ],
+  "value": "setts",
+  "col": [
+   146,
+   132,
+   126
+  ],
+  "note": "footway: clinker with granite slabs",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "other",
+  "at": [
+   1143,
+   -38
+  ],
+  "value": "double granite stair with black iron railings over an arched cellar door",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrukloster_202403_(4).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "bench",
+  "at": [
+   1149,
+   -36
+  ],
+  "value": "dark green slatted bench",
+  "n": 2,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrukloster_202403_(4).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "lamp",
+  "at": [
+   1145,
+   -44
+  ],
+  "value": "post_old",
+  "source": "https://commons.wikimedia.org/wiki/File:Brick_Facade_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "tree",
+  "at": [
+   1138,
+   -48
+  ],
+  "value": "round",
+  "n": 1,
+  "h": 15,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrukloster_202403_(1).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Jomfruklosteret",
+  "what": "paving",
+  "at": [
+   1120,
+   -50
+  ],
+  "value": "gravel",
+  "col": [
+   190,
+   164,
+   128
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrukloster_202403_(1).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "art",
+  "at": [
+   1183,
+   210
+  ],
+  "value": "cone shaped mosaic spiral in blue and red, about 4 m, on a round stepped granite base",
+  "n": 1,
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "tree",
+  "from": [
+   1166,
+   222
+  ],
+  "to": [
+   1200,
+   232
+  ],
+  "value": "round",
+  "n": 10,
+  "h": 7,
+  "note": "rows of clipped lime trees along the edges",
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "bench",
+  "from": [
+   1168,
+   220
+  ],
+  "to": [
+   1198,
+   229
+  ],
+  "value": "dark red or brown slatted bench with back under the trees",
+  "n": 5,
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "lamp",
+  "at": [
+   1196,
+   226
+  ],
+  "value": "post_old",
+  "n": 2,
+  "note": "black post, glass cone under wide flat hat",
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "bin",
+  "at": [
+   1190,
+   226
+  ],
+  "value": "black slatted bin",
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "paving",
+  "from": [
+   1165,
+   190
+  ],
+  "to": [
+   1205,
+   230
+  ],
+  "value": "setts",
+  "col": [
+   176,
+   166,
+   158
+  ],
+  "note": "pale reddish grey setts, slab strips",
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "other",
+  "at": [
+   1185,
+   212
+  ],
+  "value": "market stalls with green and white awnings on market days",
+  "source": "https://www.visitodense.com/gronttorvet-traditional-lunch-pub-gdk613091",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "seating",
+  "at": [
+   1197,
+   201
+  ],
+  "value": "inn tables, green checked cloths, rattan chairs, white cross fences, closed cream parasols",
+  "n": 10,
+  "source": "https://www.visitodense.com/gronttorvet-traditional-lunch-pub-gdk613091",
+  "conf": "high"
+ },
+ {
+  "street": "Sortebrødre Torv",
+  "what": "awning",
+  "at": [
+   1199,
+   197
+  ],
+  "value": "dark green",
+  "n": 6,
+  "source": "https://www.visitodense.com/gronttorvet-traditional-lunch-pub-gdk613091",
+  "conf": "high"
+ },
+ {
+  "street": "Overstræde",
+  "what": "lamp",
+  "from": [
+   1142,
+   250
+  ],
+  "to": [
+   1158,
+   205
+  ],
+  "value": "wall",
+  "n": 3,
+  "note": "cone lamps on the houses",
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "medium"
+ },
+ {
+  "street": "Overstræde",
+  "what": "plant",
+  "from": [
+   1140,
+   257
+  ],
+  "to": [
+   1146,
+   240
+  ],
+  "value": "pink and white hollyhocks",
+  "n": 6,
+  "source": "https://www.visitodense.com/old-town-odense-gdk700262",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "seating",
+  "from": [
+   1196,
+   72
+  ],
+  "to": [
+   1204,
+   71
+  ],
+  "value": "wooden folding tables and chairs",
+  "n": 3,
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "bench",
+  "at": [
+   1217,
+   70
+  ],
+  "value": "grey wood bench",
+  "n": 2,
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "high"
+ },
+ {
+  "street": "Nedergade",
+  "what": "pot",
+  "from": [
+   1212,
+   70
+  ],
+  "to": [
+   1224,
+   70
+  ],
+  "value": "small trees in clay pots",
+  "n": 4,
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "tree",
+  "from": [
+   1095,
+   72
+  ],
+  "to": [
+   1132,
+   86
+  ],
+  "value": "round",
+  "n": 7,
+  "h": 9,
+  "note": "trees on both sides west of the fork with Nedergade",
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/overgade-a-street-with-viking-roots-gdk1151650",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "rack",
+  "from": [
+   1100,
+   76
+  ],
+  "to": [
+   1135,
+   90
+  ],
+  "value": "long rows of bikes on both sides",
+  "n": 40,
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/overgade-a-street-with-viking-roots-gdk1151650",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "lamp",
+  "from": [
+   1080,
+   58
+  ],
+  "to": [
+   1135,
+   82
+  ],
+  "value": "hanging",
+  "n": 3,
+  "note": "square lanterns on wires",
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/overgade-a-street-with-viking-roots-gdk1151650",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "paving",
+  "from": [
+   1070,
+   50
+  ],
+  "to": [
+   1135,
+   80
+  ],
+  "value": "setts",
+  "col": [
+   160,
+   158,
+   154
+  ],
+  "note": "grey setts with a line of white studs",
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/overgade-a-street-with-viking-roots-gdk1151650",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "seating",
+  "at": [
+   1128,
+   78
+  ],
+  "value": "rattan cafe chairs and round tables in front of Skjolden",
+  "n": 8,
+  "source": "https://www.visitodense.com/nelles-coffee-wine-overgade-gdk953023",
+  "conf": "high"
+ },
+ {
+  "street": "Overgade",
+  "what": "bollard",
+  "from": [
+   1122,
+   74
+  ],
+  "to": [
+   1130,
+   82
+  ],
+  "value": "dark round posts",
+  "n": 4,
+  "source": "https://www.visitodense.com/nelles-coffee-wine-overgade-gdk953023",
+  "conf": "high"
+ },
+ {
+  "street": "Nørregade",
+  "what": "art",
+  "at": [
+   945,
+   318
+  ],
+  "value": "abstract mural on a whole house end: dark blue, lilac, orange and red shapes",
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/mural-by-emily-gernild-gdk1153075",
+  "conf": "medium"
+ },
+ {
+  "street": "Frue Kirkestræde",
+  "what": "tree",
+  "at": [
+   1385,
+   120
+  ],
+  "value": "weeping",
+  "n": 2,
+  "h": 14,
+  "note": "big weeping trees beside the church",
+  "source": "https://www.visitodense.com/vor-frue-church-odense-gdk613138",
+  "conf": "medium"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "plant",
+  "at": [
+   1040,
+   170
+  ],
+  "value": "bed with lavender, catmint, blue cranesbill and feather grass",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_stad_2022_1.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "lamp",
+  "at": [
+   1036,
+   168
+  ],
+  "value": "post_modern",
+  "note": "low dark bollard light 1 m",
+  "n": 4,
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_stad_2022_1.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "at": [
+   1036,
+   165
+  ],
+  "value": "setts",
+  "col": [
+   176,
+   156,
+   146
+  ],
+  "note": "reused pink and grey setts",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_stad_2022_1.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "tree",
+  "at": [
+   1058,
+   185
+  ],
+  "value": "round",
+  "n": 6,
+  "h": 5,
+  "note": "young leafy trees and yews in the sunken garden",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_stad_2022_2.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "street": "H.C. Andersen Haven",
+  "what": "paving",
+  "at": [
+   1070,
+   222
+  ],
+  "value": "setts",
+  "note": "curved setts path edged with yellow gravel between wooden museum walls and a white plaster wall with tiles on top",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_stad_2022_3.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ }
+]

@@ -41,11 +41,14 @@ def attach(bs,osm):
 RGB=lambda v:tuple(int(min(255,max(0,c))) for c in v)
 # a colour read from a daylight picture -> the tint that gives that colour in the map's light (the wall textures darken and saturate)
 LIFT={'brick':.6,'timber':.62,'plaster':.78,'concrete':.8,'cladding':.62,'wood':.75}
-def lift(v,g): return RGB([255*(max(0,c)/255)**g for c in v])
+def lift(v,g):
+    c=[255*(max(0,c)/255)**g for c in v];m=sum(c)/3;s=(max(c)-min(c))/max(max(c),1);k=1-.5*max(0,s-.4)/.55 # strong paint: the map's light makes it stronger still
+    return RGB([m+(q-m)*k for q in c])
 def finish(b):
     """colours, materials and details, after the rules have guessed theirs"""
     e=getattr(b,'fact',None)
-    if not e: return
+    import landmarks
+    if not e or b.id in landmarks.CUSTOM or getattr(b,'sacral',False): return # landmarks have their own, closer description
     if e.get('wall') in('plaster','brick','concrete','cladding','wood'): b.wm=e['wall']
     if e.get('wc'): b.wc=lift(e['wc'],LIFT.get(e.get('wall') or b.wm,.75))
     if e.get('rm') in('tile','slate','felt','copper','metalroof') and (b.rs!='flat' or e['rm'] in('felt','copper','metalroof')):

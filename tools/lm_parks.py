@@ -328,7 +328,7 @@ def shores(k):
             d=np.diff(c,axis=0);d/=np.maximum(np.linalg.norm(d,axis=1,keepdims=True),1e-6);n=np.c_[-d[:,1],d[:,0]]*sg;v=n+np.roll(n,1,0);v=np.r_[v,v[:1]];v/=np.maximum(np.linalg.norm(v,axis=1,keepdims=True),.7);zt=P.g.h(c[:,0],c[:,1],True)+.1;wd=np.clip((zt-z)*1.15,.5,2.4);f=c+v*wd[:,None]
             for i in range(len(c)-1):
                 m=(c[i]+c[i+1])/2
-                if not inside(*m,1) or CORE.contains(Point(m)) or hb.contains(Point(m)) or not gr.contains(Point(m-n[i]*.5)) or P.g.deckU.distance(Point(m))<1.5: continue
+                if not inside(*m,1) or hb.contains(Point(m)) or not gr.contains(Point(m-n[i]*.5)) or P.g.deckU.distance(Point(m))<1.5: continue
                 q=Polygon([c[i],c[i+1],f[i+1],f[i]])
                 if not q.is_valid or not pb.contains(q): continue
                 M=k.M(m,True)

@@ -1,0 +1,4400 @@
+[
+ {
+  "adr": "Ramsherred 2",
+  "wall": "timber",
+  "wc": [
+   240,
+   226,
+   186
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   92,
+   52,
+   48
+  ],
+  "front": "inn Under Lindetraeet: pyramid roof at the corner, pale blue double doors, wrought iron hanging sign, red letter box",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_102.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 4",
+  "wall": "plaster",
+  "wc": [
+   236,
+   190,
+   72
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "white toothed cornice, door to the left, 4 windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_102.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 6",
+  "wall": "plaster",
+  "wc": [
+   214,
+   124,
+   100
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "white door to the left, white band between floors, slate clad side of the raised upper floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_2.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 10",
+  "wall": "plaster",
+  "wc": [
+   238,
+   240,
+   242
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "rows of close set windows, white door, band between floors",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_2.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Ramsherred 12",
+   "Ramsherred 14"
+  ],
+  "wall": "plaster",
+  "wc": [
+   198,
+   218,
+   188
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   52,
+   68,
+   58
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "dark green windows and door, white bands",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 16",
+  "wall": "plaster",
+  "wc": [
+   240,
+   208,
+   184
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "rust": true,
+  "front": "white door, framed panels under upper windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 18",
+  "wall": "plaster",
+  "wc": [
+   206,
+   220,
+   232
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "rust": true,
+  "front": "strong blue door, grooved pale blue ground floor, diamond panels",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_2024_N_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 20",
+  "wall": "plaster",
+  "wc": [
+   220,
+   208,
+   192
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   150,
+   52,
+   46
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "rust": true,
+  "front": "dark red windows and door, grooved ground floor, white heavy cornice",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "osm": 1000002474286,
+  "wall": "plaster",
+  "wc": [
+   222,
+   208,
+   180
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "low house between no 20 and the orange corner house",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_-_Odense,_Denmark_-_August_17,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Ramsherred 22",
+   "Claus Bergs Gade 18"
+  ],
+  "wall": "plaster",
+  "wc": [
+   204,
+   108,
+   60
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange corner house, hipped end towards Claus Bergs Gade, orange chimney",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 1",
+  "wall": "plaster",
+  "wc": [
+   216,
+   206,
+   196
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "corner with Bangs Boder, white panelled door, zinc dormer, bell cast gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_stad_2022_6.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 3",
+  "wall": "plaster",
+  "wc": [
+   222,
+   156,
+   74
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange, white door to the right",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_stad_2022_6.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 5",
+  "wall": "plaster",
+  "wc": [
+   238,
+   238,
+   238
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   44,
+   54,
+   48
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "dark green door to the left, 3 dark windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_104.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 7",
+  "wall": "plaster",
+  "wc": [
+   236,
+   206,
+   130
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "yellow, white door, white band",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_104.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Ramsherred 9",
+  "wall": "plaster",
+  "wc": [
+   236,
+   234,
+   228
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   60,
+   66,
+   62
+  ],
+  "front": "white, timber frame visible in the grey gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense_stad_2022_6.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Ramsherred 11",
+  "wall": "plaster",
+  "wc": [
+   168,
+   66,
+   52
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "low red house with dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_-_Odense,_Denmark_-_August_17,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Ramsherred 13",
+   "Ramsherred 15"
+  ],
+  "wall": "plaster",
+  "wc": [
+   214,
+   214,
+   210
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "two houses: no 13 pale grey, 2 floors with relief panels; no 15 white, 1 floor and dormer, corner of Overstraede",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Ramsherred 17",
+   "Ramsherred 19"
+  ],
+  "wall": "plaster",
+  "wc": [
+   228,
+   208,
+   208
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "two houses: no 19 pale pink with blank gable to Claus Bergs Gade and green door, no 17 yellow-orange",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsherred,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Hans Jensens Stræde 1",
+  "wall": "timber",
+  "wc": [
+   196,
+   214,
+   172
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   134,
+   58,
+   48
+  ],
+  "win": [
+   90,
+   62,
+   56
+  ],
+  "beam": [
+   236,
+   236,
+   232
+  ],
+  "front": "long low wing: pale green panels, white beams, white diamond pattern door, small black wall lanterns; behind it a pale green 3 floor house",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_1,_Odense_2026.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "osm": 600154753896,
+  "wall": "plaster",
+  "wc": [
+   232,
+   234,
+   236
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   48,
+   42,
+   40
+  ],
+  "dent": true,
+  "front": "old forge: white, big dark iron workshop windows with arched tops",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 20",
+  "wall": "plaster",
+  "wc": [
+   232,
+   166,
+   66
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange-yellow, big white and brown street gable dormer, roses in iron racks",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Hans Jensens Stræde 22",
+   "Hans Jensens Stræde 24"
+  ],
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   234
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   92,
+   98,
+   70
+  ],
+  "kvist": true,
+  "front": "white with olive green windows and door",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Hans Jensens Stræde 26",
+   "Hans Jensens Stræde 28"
+  ],
+  "wall": "plaster",
+  "wc": [
+   238,
+   208,
+   122
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "left half yellow, right part dark grey (118,122,124) with green-grey door and white toothed cornice",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_30-26.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 30",
+  "wall": "plaster",
+  "wc": [
+   204,
+   66,
+   48
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "red brickwork painted, toothed cornice (2014; rose red in 2024)",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_30-26.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 32",
+  "wall": "plaster",
+  "wc": [
+   220,
+   206,
+   182
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "front": "beige, white cornice and frames",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de,_Odense_1.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 34",
+  "wall": "plaster",
+  "wc": [
+   244,
+   232,
+   164
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   204,
+   112,
+   62
+  ],
+  "win": [
+   60,
+   50,
+   46
+  ],
+  "quoin": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "restaurant with gable to the street: pale yellow, white corner stones, red and white striped awnings, black bench, iron sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Str%C3%A6de_34,_Odense.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Hans Jensens Stræde 45"
+  ],
+  "osm": 822368659,
+  "wall": "timber",
+  "wc": [
+   236,
+   204,
+   116
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   160,
+   82,
+   58
+  ],
+  "win": [
+   160,
+   160,
+   148
+  ],
+  "beam": [
+   228,
+   194,
+   110
+  ],
+  "front": "H.C. Andersens birthplace: yellow over panels and beams, black door and plinth, grey windows, yellow chimney, stone plaque",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersen_Kvarteret.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "H.C. Andersen Haven 1"
+  ],
+  "osm": 912530995,
+  "wall": "wood",
+  "wc": [
+   178,
+   118,
+   74
+  ],
+  "floors": 1,
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   120,
+   128,
+   78
+  ],
+  "win": [
+   90,
+   84,
+   78
+  ],
+  "front": "H.C. Andersens Hus museum: round and curved volumes, upright larch/fir glulam columns with glass between, thin grey metal roof edge, green roofs with planting, sunken garden",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Huis.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 2",
+  "wall": "plaster",
+  "wc": [
+   192,
+   92,
+   74
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "red, white door, white toothed cornice, dormer with tile roof, gable with 3 windows to the north",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_-_Odense,_Denmark_-_August_18,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 4",
+  "wall": "plaster",
+  "wc": [
+   222,
+   160,
+   48
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "ochre yellow, white door, white band and toothed cornice",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_-_Odense,_Denmark_-_August_18,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Overstræde 15",
+  "wall": "plaster",
+  "wc": [
+   208,
+   122,
+   82
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   136,
+   96,
+   82
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange, white door to the left, hollyhocks along the wall",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2023.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Overstræde 13",
+  "wall": "timber",
+  "wc": [
+   186,
+   166,
+   124
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   126,
+   84,
+   70
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   120,
+   112,
+   96
+  ],
+  "front": "yellow-grey brick panels, grey beams, upper floor windows in a row; brown north gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2023.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Overstræde 11",
+  "wall": "timber",
+  "wc": [
+   218,
+   170,
+   78
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   150,
+   110,
+   60
+  ],
+  "front": "low, yellow with darker beams",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de,_Odense_2023.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overstræde 5"
+  ],
+  "wall": "plaster",
+  "wc": [
+   204,
+   98,
+   66
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   150,
+   66,
+   54
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "orange red, low eaves",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overstræde 1C"
+  ],
+  "wall": "plaster",
+  "wc": [
+   240,
+   226,
+   178
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "cream, two dormers with pointed tile roofs, white door",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Overstræde 1B",
+  "wall": "plaster",
+  "wc": [
+   232,
+   230,
+   226
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "white, small zinc dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Overstræde 1A",
+  "wall": "plaster",
+  "wc": [
+   238,
+   238,
+   238
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "white house with high blank gable above its neighbour",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overgade 23"
+  ],
+  "osm": 2162460,
+  "wall": "timber",
+  "wc": [
+   238,
+   208,
+   146
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   98,
+   70
+  ],
+  "win": [
+   132,
+   54,
+   52
+  ],
+  "beam": [
+   92,
+   80,
+   68
+  ],
+  "year": 1683,
+  "front": "Den Gamle Kro 1683: cream panels with the figures 1-6-8-3, jetty on carved brown-red beam ends, ground floor raw red brick, lead glass windows, two flag poles, dragon lanterns, cafe chairs (one house in a larger block)",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 25",
+  "osm": 2162460,
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   240
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "white, two green-edged dormers, high ground floor windows, slate clad west gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": "Overgade 27",
+  "wall": "brick",
+  "wc": [
+   206,
+   104,
+   76
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange red front with pairs of round arched windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Den_Gamle_Kro,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overgade 52",
+   "Overgade 52B"
+  ],
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   230
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "white, dark framed shop fronts, corner cut off at Moentestraede, white timber frame upper floor at the corner",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8nterg%C3%A5rden_(Museum)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "adr": "Møntestræde 2",
+  "osm": 476124534,
+  "wall": "timber",
+  "wc": [
+   206,
+   120,
+   72
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   150,
+   100,
+   78
+  ],
+  "beam": [
+   44,
+   44,
+   44
+  ],
+  "front": "Oesterbyes Gaard: orange brick panels in patterns, black carved beams, leaded windows, arched oak door with iron, field stone plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8ntestr%C3%A6de_2014a.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Møntestræde 1E"
+  ],
+  "osm": 18821515,
+  "wall": "plaster",
+  "wc": [
+   224,
+   150,
+   66
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   120,
+   52,
+   48
+  ],
+  "front": "orange yellow, dark red windows, big dark red gate under small tile roof",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8ntestr%C3%A6de_2014b.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": "Sortebrødre Stræde 5C",
+  "osm": 154753893,
+  "wall": "timber",
+  "wc": [
+   232,
+   232,
+   228
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   132,
+   78,
+   62
+  ],
+  "win": [
+   130,
+   136,
+   140
+  ],
+  "beam": [
+   222,
+   222,
+   218
+  ],
+  "front": "all white timber frame, two grey-blue arched gates at the ends, fan carvings on the jetty",
+  "source": "https://commons.wikimedia.org/wiki/File:Sortebr%C3%B8dre_Str%C3%A6de_5C.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Sortebrødre Stræde 5D",
+  "osm": 1367289919,
+  "wall": "timber",
+  "wc": [
+   234,
+   200,
+   110
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   130,
+   80,
+   64
+  ],
+  "win": [
+   80,
+   64,
+   54
+  ],
+  "beam": [
+   78,
+   50,
+   42
+  ],
+  "front": "yellow panels, carved fans, arched herringbone oak gate to the right",
+  "source": "https://commons.wikimedia.org/wiki/File:Sortebr%C3%B8dre_Str%C3%A6de_5D.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Sortebrødre Stræde 9",
+  "osm": 456446066,
+  "wall": "cladding",
+  "wc": [
+   52,
+   54,
+   60
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   70,
+   72,
+   78
+  ],
+  "year": 2013,
+  "front": "museum TID 2013: row of dark grey boxes of different height with large ochre (222,160,60) and dark red (122,48,50) panels, glass strips on top and between",
+  "source": "https://commons.wikimedia.org/wiki/File:Udstillingsbygning_M%C3%B8nterg%C3%A5rden.jpg",
+  "by": "Mstauersboel",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": "Claus Bergs Gade 1",
+  "wall": "timber",
+  "wc": [
+   236,
+   196,
+   84
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   44,
+   40,
+   38
+  ],
+  "front": "yellow panels, black beams, stepped group of 2 and 3 floors going down to the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Claus_Bergs_Gade_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "medium"
+ },
+ {
+  "adr": "Claus Bergs Gade 5A",
+  "wall": "plaster",
+  "wc": [
+   236,
+   186,
+   62
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "strong yellow, blank gable with small white windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Claus_Bergs_Gade_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "medium"
+ },
+ {
+  "adr": "Claus Bergs Gade 7",
+  "osm": 117635128,
+  "wall": "brick",
+  "wc": [
+   172,
+   92,
+   68
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   60,
+   56,
+   54
+  ],
+  "front": "Comwell H.C. Andersen: red brown brick, low entrance hall with long glass roof strip, bronze columns, black window frames; 3 floor wing behind",
+  "source": "https://commons.wikimedia.org/wiki/File:Radisson_SAS_HC_Andersen_Hotel,_Odense,_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 14",
+  "wall": "timber",
+  "wc": [
+   146,
+   44,
+   44
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   192,
+   108,
+   84
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   132,
+   38,
+   40
+  ],
+  "front": "panels and beams dark red, light green doors (one rounded rococo, one chevron), benches, hollyhocks",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_14_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 12",
+  "wall": "timber",
+  "wc": [
+   206,
+   140,
+   118
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   150,
+   84,
+   70
+  ],
+  "front": "Studiestuen: grey shop front with white pilasters, blue door no 12, white bench; 2nd floor salmon panels with red brown beams",
+  "source": "https://commons.wikimedia.org/wiki/File:Studiestuen.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 10",
+  "wall": "plaster",
+  "wc": [
+   188,
+   192,
+   194
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "rust": true,
+  "dent": true,
+  "front": "grey, ground floor in rough blocks, iron hanging sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 8",
+  "wall": "plaster",
+  "wc": [
+   204,
+   206,
+   206
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale grey, big windows, dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nedergade 16",
+  "wall": "plaster",
+  "wc": [
+   176,
+   184,
+   164
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "rust": true,
+  "dent": true,
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "grey green with white grooved ground floor, basement, steps to the door; white in 2023",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio_-_morten.kaplak_(1).jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 24",
+  "wall": "timber",
+  "wc": [
+   238,
+   236,
+   232
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   98,
+   76
+  ],
+  "win": [
+   96,
+   48,
+   42
+  ],
+  "beam": [
+   98,
+   46,
+   42
+  ],
+  "front": "Kramboden: white panels, dark red brown beams, strongly leaning, small panes, carriage gate to the right, hand cart, Danish flag",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_24_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 22",
+  "wall": "plaster",
+  "wc": [
+   240,
+   234,
+   200
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "cream in older picture, white with dark green shop front in 2023",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_(Market%27s_day)_-_panoramio_-_morten.kaplak.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 34",
+  "osm": 161429784,
+  "wall": "timber",
+  "wc": [
+   158,
+   42,
+   40
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   108,
+   84
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   140,
+   34,
+   34
+  ],
+  "front": "red panels and beams, slight jetty, stone steps, two box balls in pots; neighbour no 32 pale pink plaster 3 floors with black barber shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_34_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 36",
+  "osm": 362039604,
+  "wall": "brick",
+  "wc": [
+   178,
+   164,
+   140
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   204,
+   116,
+   84
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "year": 1804,
+  "front": "Lahns Stiftelse: yellow-grey brick, white windows, plain blank gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_34_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Paaskestræde 8"
+  ],
+  "osm": 161429796,
+  "wall": "plaster",
+  "wc": [
+   222,
+   214,
+   206
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   196,
+   118,
+   88
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "row of small houses in different colours instead of one block: 8-10 grey white, 12 salmon (236,184,150), 14 pale pink (232,198,182) with dormers, 16 white, 18 pale yellow; roof windows and dormers, hollyhocks",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Paaskestræde 3",
+  "wall": "plaster",
+  "wc": [
+   226,
+   162,
+   76
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   60,
+   56,
+   54
+  ],
+  "kvist": true,
+  "front": "ochre yellow, dark windows with white sills, tall street dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de_-_Odense,_Denmark_-_August_18,_2021.jpg",
+  "by": "Giorgio Galeotti",
+  "lic": "CC BY 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Paaskestræde 1G",
+  "wall": "timber",
+  "wc": [
+   240,
+   240,
+   234
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   120,
+   98,
+   70
+  ],
+  "beam": [
+   112,
+   52,
+   54
+  ],
+  "front": "the old poorhouse: white panels, dark red brown beams with carved fans, olive brown windows, plaque",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de_1G,_Odense_2024_front.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Paaskestræde 1",
+   "Paaskestræde 1D"
+  ],
+  "wall": "timber",
+  "wc": [
+   226,
+   168,
+   66
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   184,
+   92,
+   64
+  ],
+  "win": [
+   130,
+   124,
+   110
+  ],
+  "beam": [
+   218,
+   160,
+   64
+  ],
+  "front": "yellow over panels and beams, grey windows, grey doors with steps, black plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de,_Odense_2008.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "high"
+ },
+ {
+  "adr": "Paaskestræde 1E",
+  "wall": "timber",
+  "wc": [
+   226,
+   168,
+   66
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   184,
+   92,
+   64
+  ],
+  "win": [
+   130,
+   124,
+   110
+  ],
+  "beam": [
+   218,
+   160,
+   64
+  ],
+  "front": "yellow painted over, olive gate with small roof",
+  "source": "https://commons.wikimedia.org/wiki/File:Paaskestr%C3%A6de,_Odense_2008.jpg",
+  "by": "morten.kaplak",
+  "lic": "CC BY-SA 3.0",
+  "date": "2008",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Adelgade 10"
+  ],
+  "wall": "plaster",
+  "wc": [
+   228,
+   168,
+   62
+  ],
+  "floors": 2,
+  "roof": "half-hipped",
+  "rm": "tile",
+  "rc": [
+   186,
+   112,
+   80
+  ],
+  "win": [
+   112,
+   100,
+   90
+  ],
+  "front": "corner with cut corner, yellow, dark plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:Adelgade_8-10,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Adelgade 8"
+  ],
+  "wall": "timber",
+  "wc": [
+   228,
+   170,
+   66
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   112,
+   80
+  ],
+  "win": [
+   112,
+   100,
+   90
+  ],
+  "beam": [
+   110,
+   58,
+   50
+  ],
+  "front": "yellow panels, dark red brown beams upstairs, plaster ground floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Adelgade_8-10,_Odense_2024.jpg",
+  "by": "JakobHosp",
+  "lic": "CC BY 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Adelgade 3",
+   "Adelgade 5",
+   "Adelgade 7"
+  ],
+  "osm": 154800180,
+  "wall": "plaster",
+  "wc": [
+   176,
+   180,
+   186
+  ],
+  "floors": 3,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   72,
+   76,
+   80
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "ped": true,
+  "front": "Sct Albani Skole: grey plaster over basement, white window frames with cornices, roof windows, white end wall with upright letters",
+  "source": "https://commons.wikimedia.org/wiki/File:Sankt_Albani_Skole,_Odense_DK.jpg",
+  "by": "danand",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": "Adelgade 1",
+  "osm": 117633625,
+  "wall": "brick",
+  "wc": [
+   160,
+   92,
+   70
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   196,
+   92,
+   58
+  ],
+  "front": "Sankt Albani Kirke: stepped pinnacled gable, tower at the right front with tall brown grey metal spire, small ridge spire, round arched porch with mosaic and grey granite, oak doors",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Sankt_Albani_Kirke_(Saint_Alban%27s_Church)_in_2024.jpg",
+  "by": "Steve Morgan (of Portland, Oregon, USA)",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Dronning Christines Plads 1",
+  "osm": 124203862,
+  "wall": "brick",
+  "wc": [
+   164,
+   106,
+   84
+  ],
+  "roof": "gabled",
+  "rm": "metalroof",
+  "rc": [
+   186,
+   190,
+   192
+  ],
+  "front": "Sankt Knuds Kirke: lead grey nave roof, dark grey low aisle roofs, stepped east gable, west tower with dark slate and lead spire, clock",
+  "source": "https://commons.wikimedia.org/wiki/File:Sankt_Knud_cathedral_side_view_Odense_Denmark.jpg",
+  "by": "Jebulon",
+  "lic": "CC0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Klosterbakken 2"
+  ],
+  "osm": 124203875,
+  "wall": "brick",
+  "wc": [
+   168,
+   104,
+   84
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   196,
+   100,
+   64
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "Sankt Knuds Kloster: red brick with stepped gables, chapel gable with blind arches, orange yellow plaster wing (214,132,52) with small gable towards the park",
+  "source": "https://commons.wikimedia.org/wiki/File:St_Canute%27s_Abbey_(Historiens_Hus).jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Flakhaven 2"
+  ],
+  "osm": 87551335,
+  "wall": "brick",
+  "wc": [
+   170,
+   88,
+   62
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "City Hall: ground floor of pale grey stone blocks (200,198,192), pairs of pointed windows, battlements with green copper caps, sandstone middle bay with clock, balcony, coat of arms and three bronze figures, higher middle part with corner turrets; newer red brick wing to the east",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_r%C3%A5dhus.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Munkemøllestræde 3",
+  "osm": 161173752,
+  "wall": "timber",
+  "wc": [
+   240,
+   212,
+   150
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   168,
+   92,
+   70
+  ],
+  "win": [
+   72,
+   84,
+   82
+  ],
+  "beam": [
+   38,
+   38,
+   38
+  ],
+  "front": "childhood home: pale yellow panels, black beams, two dark brown doors with granite steps, two yellow chimneys",
+  "source": "https://commons.wikimedia.org/wiki/File:H.C._Andersens_Barndomshjemmet2.JPG",
+  "by": "Ipigott",
+  "lic": "Public domain",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "adr": "Horsetorvet 8D",
+  "wall": "plaster",
+  "wc": [
+   238,
+   204,
+   112
+  ],
+  "floors": 1,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   172,
+   88,
+   66
+  ],
+  "win": [
+   60,
+   60,
+   56
+  ],
+  "front": "yellow corner house, half timbered yard wall with black gate beside it",
+  "source": "https://commons.wikimedia.org/wiki/File:Denmark-odense-hans_christian_andersen-childhood_home.jpg",
+  "by": "Kåre Thor Olsen",
+  "lic": "CC BY-SA 3.0",
+  "date": "2007",
+  "conf": "medium"
+ },
+ {
+  "adr": "Albani Torv 6",
+  "osm": 148202521,
+  "wall": "brick",
+  "wc": [
+   186,
+   118,
+   98
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   98,
+   70
+  ],
+  "win": [
+   70,
+   74,
+   72
+  ],
+  "front": "Odense Adelige Jomfrukloster: old red brick, stepped gables; low wing of red timber frame (150,44,42) with hipped tile roof to the east, field stone wall",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Adelige_Jomfrokloster.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Albanigade 28",
+  "osm": 18196234,
+  "wall": "brick",
+  "wc": [
+   160,
+   88,
+   68
+  ],
+  "floors": 4,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   206,
+   104,
+   66
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "court house: symmetrical, high middle gable with pyramid tile roof, arched door, hedges in front",
+  "source": "https://commons.wikimedia.org/wiki/File:Retten_i_Odense.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Albanigade 16",
+  "osm": 333040954,
+  "wall": "brick",
+  "wc": [
+   142,
+   100,
+   80
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   104,
+   104,
+   106
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   206,
+   202,
+   190
+  ],
+  "front": "lodge: middle gable with big arched windows in white sandstone frames, round arched door, red brick side wing, low white brick wall to the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Provinsiallogen.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Albanigade 20",
+  "osm": 276462625,
+  "wall": "brick",
+  "wc": [
+   166,
+   76,
+   56
+  ],
+  "floors": 2,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   50,
+   50,
+   50
+  ],
+  "front": "Albani brewery: long blank red brick wall, round arched dark windows at ground level, small square windows above, steel letters, painted tree sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Bryggerierne.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Albani Torv 5B",
+   "Albani Torv 5C"
+  ],
+  "wall": "plaster",
+  "wc": [
+   232,
+   216,
+   166
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "pale yellow with regular white windows, shop awnings",
+  "source": "https://commons.wikimedia.org/wiki/File:Albanigade_roadworks,_2016.jpg",
+  "by": "Kevin.B",
+  "lic": "CC BY-SA 4.0",
+  "date": "2016",
+  "conf": "medium"
+ },
+ {
+  "adr": "Albani Torv 8",
+  "osm": 12383198,
+  "wall": "brick",
+  "wc": [
+   136,
+   78,
+   62
+  ],
+  "floors": 6,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   60,
+   58,
+   58
+  ],
+  "front": "new block: red and dark brown brick parts, top floors set back in cream panels, dark glass ground floor, car park entrance in the west end",
+  "source": "https://commons.wikimedia.org/wiki/File:Albani_Torv.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Overgade 13",
+   "Torvegade 1"
+  ],
+  "osm": 148202529,
+  "wall": "concrete",
+  "wc": [
+   206,
+   208,
+   200
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   188,
+   192,
+   188
+  ],
+  "front": "1960s office: bands of windows and pale panels, thin upright strips, recessed shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Albani_Torv_Station_04.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klosterbakken 11",
+  "osm": 153974870,
+  "wall": "brick",
+  "wc": [
+   196,
+   172,
+   126
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   100,
+   90,
+   84
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "Baptist church: yellow brick, tall windows, square stair tower with pyramid roof, blue grey relief with crosses at the corner",
+  "source": "https://commons.wikimedia.org/wiki/File:Baptistkirken_i_Odense.jpg",
+  "by": "Baptistkirken i Odense",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "high"
+ },
+ {
+  "adr": "Klosterbakken 5",
+  "osm": 194280454,
+  "wall": "brick",
+  "wc": [
+   132,
+   76,
+   62
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "front": "swimming baths: red brown brick, upright neon sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Klosterbakken_i_marts.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Klosterbakken 6",
+  "osm": 305717016,
+  "wall": "plaster",
+  "wc": [
+   236,
+   208,
+   124
+  ],
+  "floors": 1,
+  "rm": "tile",
+  "rc": [
+   190,
+   96,
+   66
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "Cafe Siesta: low yellow garden building against the slope, row of small slit windows, round wooden terrace with steel posts",
+  "source": "https://commons.wikimedia.org/wiki/File:Cafe_Siesta_Odense.jpg",
+  "by": "Emelie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Nørregade 29",
+  "wall": "brick",
+  "wc": [
+   172,
+   76,
+   48
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   200,
+   108,
+   72
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "Oluf Bagers Moedrene Gaard: red washed brick, tall shop windows with small panes, white classical door frame with black and gold tablet, small bay with pediment above",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8drene_G%C3%A5rd_202403_(5).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "osm": 1600002067444,
+  "wall": "brick",
+  "wc": [
+   172,
+   76,
+   48
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   200,
+   108,
+   72
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "north part of the same red front",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8drene_G%C3%A5rd_202403_(5).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Nørregade 27",
+  "wall": "plaster",
+  "wc": [
+   236,
+   238,
+   242
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "white, arched gateway",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8drene_G%C3%A5rd_202403_(5).jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nørregade 37",
+  "wall": "plaster",
+  "wc": [
+   212,
+   206,
+   194
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "ped": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "grey beige, green-grey shop fronts, small gables over the windows",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Nørregade 35",
+  "wall": "plaster",
+  "wc": [
+   240,
+   210,
+   104
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   60,
+   62,
+   60
+  ],
+  "front": "yellow with dark windows",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Nørregade 33",
+  "wall": "plaster",
+  "wc": [
+   138,
+   44,
+   58
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "dark red with white window bands, dark shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nørregade 31A",
+  "wall": "plaster",
+  "wc": [
+   232,
+   230,
+   222
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale, street gables on the roof",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade,_Odense_stad_2022_9.jpg",
+  "by": "Smiley.toerist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nørregade 42",
+  "wall": "brick",
+  "wc": [
+   152,
+   104,
+   78
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   140,
+   80,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "late medieval brick house, blind arches in the gable, arched windows, chimney on the gable top",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_42,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Nørregade 40",
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   240
+  ],
+  "floors": 3,
+  "win": [
+   222,
+   214,
+   190
+  ],
+  "front": "white, two shop windows, black plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8drehj%C3%A6lpens_Genbrug_N%C3%B8rregade_Odense.jpg",
+  "by": "Hjart",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": "Sankt Hans Plads 2",
+  "osm": 144375816,
+  "wall": "brick",
+  "wc": [
+   168,
+   96,
+   72
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   196,
+   100,
+   64
+  ],
+  "front": "Sct. Hans Kirke: gothic red brick, stepped gables with pointed blind arches and round openings",
+  "source": "https://commons.wikimedia.org/wiki/File:M%C3%B8drehj%C3%A6lpens_Genbrug_N%C3%B8rregade_Odense.jpg",
+  "by": "Hjart",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": "Oluf Bagers Plads 6",
+  "wall": "brick",
+  "wc": [
+   206,
+   160,
+   124
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   96,
+   72
+  ],
+  "win": [
+   70,
+   68,
+   66
+  ],
+  "front": "new pale yellow-red brick with diamond pattern, arches at ground level, box dormers, Le Klint shop",
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Oluf Bagers Plads 2",
+  "wall": "plaster",
+  "wc": [
+   196,
+   62,
+   48
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "small red house with steep dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Cykelstien_ved_H.C._Andersens_Hus.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Gravene 8"
+  ],
+  "wall": "brick",
+  "wc": [
+   150,
+   86,
+   60
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   70,
+   72,
+   74
+  ],
+  "win": [
+   48,
+   62,
+   54
+  ],
+  "front": "corner of Asylgade: brown and yellow brick, wooden dark green bay over the corner door, steps, grey plinth, pizza restaurant",
+  "source": "https://commons.wikimedia.org/wiki/File:House_in_Asylgade.jpg",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "osm": 100531675800,
+  "wall": "cladding",
+  "wc": [
+   190,
+   178,
+   158
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "new block in grey beige clay shingles and brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "osm": 200531675800,
+  "wall": "cladding",
+  "wc": [
+   190,
+   178,
+   158
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "new block in grey beige clay shingles and brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "osm": 300531675800,
+  "wall": "cladding",
+  "wc": [
+   190,
+   178,
+   158
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "new block in grey beige clay shingles and brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "osm": 400531675800,
+  "wall": "cladding",
+  "wc": [
+   190,
+   178,
+   158
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "new block in grey beige clay shingles and brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "osm": 500531675800,
+  "wall": "cladding",
+  "wc": [
+   190,
+   178,
+   158
+  ],
+  "floors": 4,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "new block in grey beige clay shingles and brick",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "medium"
+ },
+ {
+  "osm": 100531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 200531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 300531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 400531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 500531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 600531675802,
+  "wall": "cladding",
+  "wc": [
+   196,
+   186,
+   164
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   74,
+   70,
+   66
+  ],
+  "front": "curved new block in large pale clay shingles, upper floors hang out over a set-back glass ground floor, sunk balconies with glass",
+  "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2020",
+  "conf": "high"
+ },
+ {
+  "osm": 100148202514,
+  "wall": "brick",
+  "wc": [
+   176,
+   98,
+   74
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   70,
+   84,
+   92
+  ],
+  "front": "red brick with patterned bond, steep gables to the street, dark frames, solar panels, grey metal and glass joints",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "osm": 200148202514,
+  "wall": "brick",
+  "wc": [
+   176,
+   98,
+   74
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   70,
+   84,
+   92
+  ],
+  "front": "red brick with patterned bond, steep gables to the street, dark frames, solar panels, grey metal and glass joints",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "osm": 300148202514,
+  "wall": "brick",
+  "wc": [
+   176,
+   98,
+   74
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   70,
+   84,
+   92
+  ],
+  "front": "red brick with patterned bond, steep gables to the street, dark frames, solar panels, grey metal and glass joints",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "osm": 400148202514,
+  "wall": "brick",
+  "wc": [
+   176,
+   98,
+   74
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   70,
+   84,
+   92
+  ],
+  "front": "red brick with patterned bond, steep gables to the street, dark frames, solar panels, grey metal and glass joints",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "osm": 500148202514,
+  "wall": "brick",
+  "wc": [
+   176,
+   98,
+   74
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   194,
+   98,
+   68
+  ],
+  "win": [
+   70,
+   84,
+   92
+  ],
+  "front": "red brick with patterned bond, steep gables to the street, dark frames, solar panels, grey metal and glass joints",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Letbane_at_Carl_Nielsens_Kvarter_02.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Mules Gade 1",
+  "osm": 5676485,
+  "wall": "cladding",
+  "wc": [
+   92,
+   86,
+   80
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   230,
+   230,
+   228
+  ],
+  "front": "police station: dark brown-grey slabs, each window in a raised white frame, white upright strips, double black entrance",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Politi.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Mules Gade 5",
+  "osm": 164489574,
+  "wall": "brick",
+  "wc": [
+   228,
+   200,
+   152
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   92,
+   66
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "City Hotel Nattergalen: pale yellow brick, white panels between windows, round dormers, tall fin with letters, battlement end",
+  "source": "https://commons.wikimedia.org/wiki/File:City_Hotel_Nattergalen_01.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Hans Jensens Stræde 8",
+   "Oluf Bagers Plads 2B"
+  ],
+  "wall": "plaster",
+  "wc": [
+   236,
+   230,
+   212
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   70,
+   84,
+   80
+  ],
+  "dent": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "cream white, toothed cornice, dark green windows, white high gable to the west",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Straede_Odense_2.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 6",
+  "wall": "plaster",
+  "wc": [
+   206,
+   212,
+   212
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale grey, two zinc dormers, white door, red climbing roses along the wall",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Straede_Odense_2.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 4",
+  "wall": "plaster",
+  "wc": [
+   226,
+   172,
+   76
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "ochre yellow, white door and high white windows, zinc dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Hans_Jensens_Straede_Odense_2.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Hans Jensens Stræde 2",
+  "wall": "timber",
+  "wc": [
+   232,
+   178,
+   76
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   58,
+   54,
+   50
+  ],
+  "front": "yellow panels, black beams, white windows (yard side)",
+  "source": "https://commons.wikimedia.org/wiki/File:Oluf_Bagers_M%C3%B8dreneg%C3%A5rd,_Odense_2022.jpg",
+  "by": "MPhernambucq",
+  "lic": "CC BY-SA 3.0",
+  "date": "2022",
+  "conf": "medium"
+ },
+ {
+  "adr": "Bangs Boder 6",
+  "wall": "timber",
+  "wc": [
+   176,
+   150,
+   126
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   120,
+   92,
+   76
+  ],
+  "front": "pale brown panels, brown beams, white windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "medium"
+ },
+ {
+  "adr": "Bangs Boder 10",
+  "wall": "plaster",
+  "wc": [
+   226,
+   216,
+   196
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "low, pale, two dark dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "medium"
+ },
+ {
+  "adr": "Bangs Boder 22",
+  "wall": "plaster",
+  "wc": [
+   226,
+   224,
+   226
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   112,
+   76,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "white with high white gable",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "medium"
+ },
+ {
+  "adr": "Bangs Boder 21",
+  "wall": "plaster",
+  "wc": [
+   204,
+   72,
+   52
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   168,
+   84,
+   66
+  ],
+  "win": [
+   70,
+   84,
+   70
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "red, dark green windows and door",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 19",
+  "wall": "plaster",
+  "wc": [
+   230,
+   200,
+   202
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "pale pink, white band",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 15",
+  "wall": "plaster",
+  "wc": [
+   214,
+   104,
+   70
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   120,
+   150,
+   104
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "orange, green windows, bright green door, raised upper part with green windows, white dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 13",
+  "wall": "plaster",
+  "wc": [
+   204,
+   190,
+   134
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   140,
+   54,
+   44
+  ],
+  "kvist": true,
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "olive yellow, red brown windows, red door, tile roofed dormer",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "high"
+ },
+ {
+  "adr": "Bangs Boder 11",
+  "wall": "plaster",
+  "wc": [
+   228,
+   222,
+   236
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   196,
+   214,
+   214
+  ],
+  "dent": true,
+  "front": "whitish lilac, white cornice, pale blue windows, hollyhocks",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_107.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Bangs Boder 9"
+  ],
+  "wall": "plaster",
+  "wc": [
+   212,
+   62,
+   44
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   56,
+   74,
+   92
+  ],
+  "front": "strong red, dark blue windows and door",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_107.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": "Bangs Boder 7",
+  "wall": "plaster",
+  "wc": [
+   236,
+   192,
+   70
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "yellow ground floor, dark upper part",
+  "source": "https://commons.wikimedia.org/wiki/File:Bangs_Boder,_Odense_109.jpg",
+  "by": "FrDr",
+  "lic": "CC BY-SA 4.0",
+  "date": "2014",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overgade 21A"
+  ],
+  "osm": 2162460,
+  "wall": "plaster",
+  "wc": [
+   240,
+   216,
+   152
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "pale yellow, two white dormers, tall green double door and green high windows; next house to the west grey white, 3 floors",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_gamle_bygade.JPG",
+  "by": "Knirk Saxo",
+  "lic": "CC BY-SA 3.0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Overgade 28A",
+   "Overgade 28B"
+  ],
+  "wall": "plaster",
+  "wc": [
+   238,
+   232,
+   212
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   204,
+   96,
+   60
+  ],
+  "win": [
+   60,
+   58,
+   54
+  ],
+  "kvist": true,
+  "front": "white corner house, door in the cut corner under small pediment, blank gable, 3 rounded dormers, grey plinth with basement windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_28_A-D.jpg",
+  "by": "Kulturstyrelsen",
+  "lic": "CC0",
+  "date": "2010",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 30",
+  "wall": "plaster",
+  "wc": [
+   242,
+   236,
+   206
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   206,
+   94,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "cream with faintly visible timber frame, white door with steps, basement shop",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Overgade 32",
+   "Overgade 32A",
+   "Overgade 32B"
+  ],
+  "wall": "timber",
+  "wc": [
+   176,
+   104,
+   80
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   206,
+   94,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   56,
+   40,
+   38
+  ],
+  "kvist": true,
+  "front": "red brick panels, black brown beams, big white small-paned windows, dark blue door, carriage gate to the right, 3 white dormers",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 34",
+  "wall": "plaster",
+  "wc": [
+   240,
+   208,
+   138
+  ],
+  "floors": 3,
+  "rm": "tile",
+  "rc": [
+   190,
+   96,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "yellow, third floor set back behind grey metal band, arched and square shop windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 36",
+  "wall": "timber",
+  "wc": [
+   214,
+   160,
+   90
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   92,
+   62
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   90,
+   60,
+   50
+  ],
+  "kvist": true,
+  "front": "yellow brown panels with dark beams, gable dormer, shop front with green signs",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overgade 38"
+  ],
+  "wall": "plaster",
+  "wc": [
+   236,
+   238,
+   242
+  ],
+  "floors": 2,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "white",
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_32,_Odense_2014b.jpg",
+  "by": "Alf van Beem",
+  "lic": "CC0",
+  "date": "2013",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nedergade 26",
+  "wall": "plaster",
+  "wc": [
+   238,
+   240,
+   242
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   206,
+   128,
+   96
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "plain white plaster in 2023 (white panels with brown beams in 2012), dark shop front, roof windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_24_Odense.jpg",
+  "by": "Edelmauswaldgeist",
+  "lic": "CC BY-SA 4.0",
+  "date": "2023",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 28",
+  "wall": "timber",
+  "wc": [
+   230,
+   186,
+   90
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   190,
+   98,
+   68
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "beam": [
+   86,
+   60,
+   44
+  ],
+  "front": "yellow panels, dark brown beams",
+  "source": "https://commons.wikimedia.org/wiki/File:Nedergade_in_Odense.jpg",
+  "by": "Bo Jessen",
+  "lic": "CC0",
+  "date": "2012",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Brogade 2",
+   "Brogade 4"
+  ],
+  "osm": 189530586,
+  "wall": "plaster",
+  "wc": [
+   112,
+   114,
+   120
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   104,
+   106,
+   110
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "front": "dark grey, white windows, white double door, wide zinc dormers; next house red brick with arched windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Brogade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2026",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Albanigade 42",
+   "Albanigade 52"
+  ],
+  "wall": "brick",
+  "wc": [
+   206,
+   180,
+   124
+  ],
+  "floors": 8,
+  "roof": "flat",
+  "rm": "felt",
+  "win": [
+   60,
+   64,
+   70
+  ],
+  "front": "slab block: yellow upright brick strips between dark windows, dark brown end wall; low yellow brick supermarket in front with red signs",
+  "source": "https://commons.wikimedia.org/wiki/File:Albanigade_no_42-52.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2021",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Overgade 21B",
+   "Nedergade 2"
+  ],
+  "osm": 2162460,
+  "wall": "plaster",
+  "wc": [
+   222,
+   228,
+   232
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "Skjolden, corner of Overgade and Nedergade: pale grey blue plaster, cut corner front with big arch and name over the door, arched side windows, French doors, rattan cafe chairs, barrel",
+  "source": "https://www.visitodense.com/nelles-coffee-wine-overgade-gdk953023",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Overgade 19B",
+   "Overgade 19"
+  ],
+  "wall": "plaster",
+  "wc": [
+   216,
+   142,
+   62
+  ],
+  "floors": 2,
+  "win": [
+   120,
+   112,
+   98
+  ],
+  "front": "orange plaster, white band, shop windows with green grey frames",
+  "source": "https://www.visitodense.com/ln-int/charity-school-historical-building-gdk664944",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 1",
+  "wall": "brick",
+  "wc": [
+   192,
+   100,
+   66
+  ],
+  "front": "corner house in orange red brick, white classical capitals and bands, corner door with five steps, dark grey plinth; orange with white pilasters",
+  "source": "https://www.visitodense.com/ln-int/charity-school-historical-building-gdk664944",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 18",
+  "wall": "plaster",
+  "wc": [
+   240,
+   238,
+   230
+  ],
+  "floors": 2,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "Cafe Soelle: cream white, white shop front with two windows and door, white panelled garage door to the right, wooden benches, hanging flowers, small trees in pots",
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 20",
+  "wall": "plaster",
+  "wc": [
+   176,
+   182,
+   188
+  ],
+  "floors": 2,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "grey",
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "medium"
+ },
+ {
+  "adr": [
+   "Nedergade 9B"
+  ],
+  "wall": "plaster",
+  "wc": [
+   240,
+   240,
+   238
+  ],
+  "floors": 2,
+  "front": "plain white newer front with small square windows, wide gateway and black plinth",
+  "source": "https://www.visitodense.com/cafe-solle-gdk1125807",
+  "conf": "medium"
+ },
+ {
+  "adr": "Sortebrødre Torv 9",
+  "wall": "brick",
+  "wc": [
+   156,
+   92,
+   72
+  ],
+  "floors": 3,
+  "win": [
+   150,
+   176,
+   190
+  ],
+  "front": "Groenttorvet inn: red brown brick, grey plaster ground floor with pilasters, corner door with five steps, dark green awnings, pale blue windows, tables behind low white cross fences",
+  "source": "https://www.visitodense.com/gronttorvet-traditional-lunch-pub-gdk613091",
+  "conf": "high"
+ },
+ {
+  "adr": "Frue Kirkestræde 10",
+  "osm": 117634382,
+  "wall": "brick",
+  "wc": [
+   176,
+   100,
+   70
+  ],
+  "roof": "gabled",
+  "rm": "metalroof",
+  "rc": [
+   150,
+   152,
+   150
+  ],
+  "front": "Vor Frue Kirke: red brick, lead grey roof, stepped gables on transept and on the square west tower, clock",
+  "source": "https://www.visitodense.com/vor-frue-church-odense-gdk613138",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 29",
+  "wall": "plaster",
+  "wc": [
+   124,
+   40,
+   50
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "dark red, white windows, antique shop sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Overstr%C3%A6de.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "medium"
+ },
+ {
+  "adr": "Albanigade 33",
+  "osm": 16480763,
+  "wall": "plaster",
+  "wc": [
+   206,
+   208,
+   206
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "front": "pale grey, two big shop windows with brass frames, carriage gate with white door to the right; orange neighbour to the left (several houses in this block; dark grey shops further out)",
+  "source": "https://commons.wikimedia.org/wiki/File:Kirkens_Korsh%C3%A6r_Genbrug_Albanigade_Odense.jpg",
+  "by": "Hjart",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "medium"
+ },
+ {
+  "adr": "Nørregade 28",
+  "osm": 2143017,
+  "wall": "brick",
+  "wc": [
+   178,
+   108,
+   86
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "Cafe Fleuri: brick above, cream band with small bay, dark green wooden shop front, white bench and chairs (one of several houses in the block)",
+  "source": "https://www.visitdenmark.com/denmark/plan-your-trip/cafe-fleuri-gdk1042625",
+  "conf": "medium"
+ }
+]

@@ -129,7 +129,7 @@ def surf(osm):
     return [(m,p) for m,p in R if not p.is_empty]
 # coloured block paving: the setts texture with a tint. klinker = yellow-buff clinker of the station quarter, tegl, teglgul, teglgraa = red-brown, yellow and grey-brown brick of the shopping streets (all from photos)
 import ride,lod
-KL={'klinker':(226,206,180),'tegl':(196,136,112),'teglgul':(222,202,172),'teglgraa':(176,158,142)};ride.CL.update({k:5 for k in KL});_drape,_tints=Ground.drape,lod.tints
+KL={'klinker':(226,206,180),'tegl':(196,136,112),'teglgul':(222,202,172),'teglgraa':(176,158,142)};ride.CL.update({k:5 for k in KL});KL['setts']=(228,216,198);_drape,_tints=Ground.drape,lod.tints
 def drape(g,tiles,mat,*a):
     if mat not in KL: return _drape(g,tiles,mat,*a)
     T={k:Mesh() for k in tiles};_drape(g,T,'setts',*a)
