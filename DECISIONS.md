@@ -52,3 +52,4 @@ Tokens that other public websites carry in their page source were seen and delib
 - Gartnerbyen: every plot in the map has a building, so there is no construction site. Storey counts come mostly from local plans 8-811, 8-890 and 8-903. Brick colours, windows, balconies and yard furniture are ESTIMATED.
 - Trekloeveren: footprints and house numbers are mapped. Six storeys are supported by addresses in no. 2 and 4 and ESTIMATED in no. 6. Facades are ESTIMATED.
 - Old town: individual facades, colours, dormers and shop displays are ESTIMATED; shop names and addresses are mapped.
+- Beyond the detailed map lies a simple version of Odense, 7.2 x 5.1 km, for the view from the helicopter: mapped house outlines, roads, woods and water (OpenStreetMap) on measured terrain. House heights, colours, roof slopes and garden trees there are ESTIMATED. You can fly over it, but not land and get out.
