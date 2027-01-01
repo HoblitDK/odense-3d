@@ -4,14 +4,14 @@ import * as Md from './models.js';
 import * as Fk from './folk.js';
 export class Bike{
   constructor(w){this.w=w;this.x=0;this.z=0;this.a=0;this.v=0;this.st=0;this.lean=0;this.y=0;this.pitch=0;this.roll=0;this.ped=0;this.hit=0;this.odo=0;this.cad=0}
-  place(x,z,a){const f=this.free(x,z);this.x=f[0];this.z=f[1];this.a=a;this.v=0;this.st=0;this.y=this.w.gy(this.x,this.z)}
+  place(x,z,a,y){this.y=y;const f=this.free(x,z);this.x=f[0];this.z=f[1];this.a=a;this.v=0;this.st=0;this.y=this.w.gy(this.x,this.z,y)}
   free(x,z){for(let r=0;r<30;r+=.5)for(let i=0;i<12;i++){const a=i*.5236,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(!this.bad(X,Z,.55))return[X,Z]}return[x,z]}
-  bad(x,z,r=.28){const w=this.w;return w.solid(x,z)||w.solid(x+r,z)||w.solid(x-r,z)||w.solid(x,z+r)||w.solid(x,z-r)}
+  bad(x,z,r=.28){const w=this.w,y=this.y;return w.solid(x,z,y)||w.solid(x+r,z,y)||w.solid(x-r,z,y)||w.solid(x,z+r,y)||w.solid(x,z-r,y)}
   step(dt,i){ // i: {f:-1..1 throttle, s:-1..1 steer, b:brake, sp:sprint}; heading a: +x axis, z=-sin
     const top=i.sp?10.8:6.9,acc=i.f>0?(i.sp?2.4:1.7)*i.f*Math.max(0,1-this.v/top):0;let v=this.v+acc*dt;
     let sl=Math.sin(this.pitch)*3.2;if(i.f>0&&v<1.3)sl=Math.min(sl,acc*.72);v-=sl*dt; // steep ramps: get off and push
     v-=(.10+.006*v*v)*Math.sign(v)*dt;if(i.b||i.f<0&&v>.1)v=Math.max(0,v-(i.b?6.5:4)*dt);else if(i.f<0)v=Math.max(-1.4,v-1.5*dt);if(i.f<=0&&!i.b&&Math.abs(v)<.06)v=0;if(v>13)v=13;
-    const c=this.w.c(this.x,this.z);if(c==0||c==7){if(v>4.6)v-=3*dt}
+    const c=this.w.c(this.x,this.z,this.y);if(c==0||c==7){if(v>4.6)v-=3*dt}
     const ms=.62/(1+Math.abs(v)*.24),tgt=i.s*ms;this.st+=(tgt-this.st)*Math.min(1,dt*(6+2*Math.abs(tgt)<Math.abs(this.st)?9:6));
     const yr=v*Math.tan(this.st)/1.1;this.a+=yr*dt;const dx=Math.cos(this.a)*v*dt,dz=-Math.sin(this.a)*v*dt;let nx=this.x+dx,nz=this.z+dz;this.hit=Math.max(0,this.hit-dt);
     const fr=(x,z)=>this.bad(x+Math.cos(this.a)*.62,z-Math.sin(this.a)*.62)||this.bad(x-Math.cos(this.a)*.5,z+Math.sin(this.a)*.5,.2);
@@ -19,7 +19,7 @@ export class Bike{
       let ok=0;const h=Math.abs(v)*dt;for(const o of[.25,-.25,.55,-.55,.95,-.95,1.35,-1.35]){const a=this.a+o*Math.sign(v||1),X=this.x+Math.cos(a)*h*Math.cos(o)*Math.sign(v||1),Z=this.z-Math.sin(a)*h*Math.cos(o)*Math.sign(v||1);if(!fr(X,Z)){nx=X;nz=Z;this.a+=o*.16*Math.min(1,Math.abs(v));v*=1-Math.abs(o)*.06;ok=1;break}}
       if(!ok){if(this.bad(this.x,this.z)){const f=this.free(this.x,this.z);nx=f[0];nz=f[1]}else{nx=this.x;nz=this.z}if(Math.abs(v)>1.5)this.hit=.35;v*=Math.abs(v)>1.5?-.15:0}}
     this.odo+=Math.abs(v)*dt;this.x=nx;this.z=nz;this.v=v;this.acc=acc;
-    const ca=Math.cos(this.a),sa=Math.sin(this.a),yf=this.w.gy(nx+ca*.58,nz-sa*.58),yr2=this.w.gy(nx-ca*.52,nz+sa*.52),y=(yf*.52+yr2*.58)/1.1,k=Math.min(1,dt*16);this.y+=(y-this.y)*k;this.pitch+=(Math.atan2(yf-yr2,1.1)-this.pitch)*k;
+    const ca=Math.cos(this.a),sa=Math.sin(this.a),yf=this.w.gy(nx+ca*.58,nz-sa*.58,this.y),yr2=this.w.gy(nx-ca*.52,nz+sa*.52,this.y),y=(yf*.52+yr2*.58)/1.1,k=Math.min(1,dt*16);this.y+=(y-this.y)*k;this.pitch+=(Math.atan2(yf-yr2,1.1)-this.pitch)*k;
     const L=Math.atan(v*yr/9.81)*.85;this.lean+=(L-this.lean)*Math.min(1,dt*7);this.roll+=v*dt/Md.WR;const pd=i.f>0&&v>=0?1:0;this.cad+=((pd?Math.min(7.6,2.2+v*.78):0)-this.cad)*Math.min(1,dt*5);this.ped+=this.cad*dt}
 }
 // steering helper: follow a polyline. Aims at a point further along the line, nearer when the straight way there is not clear, and slows down for bends
@@ -28,7 +28,7 @@ export class Pilot{constructor(b,pts){this.b=b;this.p=pts;const c=this.c=[0];for
   project(s0,s1){const P=this.p,c=this.c,b=this.b;let m=1e9,r=s0;for(let i=s0==0?0:this.i;i<P.length-1;i++){if(c[i+1]<s0)continue;if(c[i]>s1)break;const A=P[i],B=P[i+1],dx=B[0]-A[0],dz=B[1]-A[1],L=c[i+1]-c[i]||1e-6;let t=Math.max(0,Math.min(1,((b.x-A[0])*dx+(b.z-A[1])*dz)/(L*L)));t=Math.max(s0,Math.min(s1,c[i]+t*L));const k=(t-c[i])/L,d=Math.hypot(A[0]+dx*k-b.x,A[1]+dz*k-b.z);if(d<m-1e-6){m=d;r=t}}return r}
   seek(s){this.s=s;while(this.i<this.p.length-2&&this.c[this.i+1]<s)this.i++}
   nearest(){this.i=0;this.s=0;this.seek(this.project(0,this.L))}
-  clear(x,z){const b=this.b,dx=x-b.x,dz=z-b.z,D=Math.hypot(dx,dz)||1,ux=dx/D,uz=dz/D;for(let t=.5;t<D+.3;t+=.45)for(const o of[-.42,0,.42])if(b.w.solid(b.x+ux*t-uz*o,b.z+uz*t+ux*o))return false;return true}
+  clear(x,z){const b=this.b,dx=x-b.x,dz=z-b.z,D=Math.hypot(dx,dz)||1,ux=dx/D,uz=dz/D;for(let t=.5;t<D+.3;t+=.45)for(const o of[-.42,0,.42])if(b.w.solid(b.x+ux*t-uz*o,b.z+uz*t+ux*o,b.y))return false;return true}
   input(dt,ahead=2.6){const b=this.b,v=Math.abs(b.v),la=ahead+v*.62;this.seek(this.project(this.s,this.s+4+v));let q,l=la;for(;;l-=.7){q=this.at(this.s+l);if(l<1.5||this.clear(q[0],q[1]))break}
     const E=this.p[this.p.length-1];if(this.L-this.s<Math.max(1.6,v*.35)&&Math.hypot(E[0]-b.x,E[1]-b.z)<Math.max(2.2,la*.6))this.done=true;
     let d=Math.atan2(-(q[1]-b.z),q[0]-b.x)-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));const sh=Math.abs(d);

@@ -154,6 +154,21 @@ def heights(bd):
         if flat and b.p.area>60: b.rs='flat'
         b.eave=e;b.L=max(1,min(b.L+1,round(e/3.3))) if b.L==1 and b.p.area>600 or b.style=='shed' else max(1,round(e/min(3.6,max(2.7,b.fh))));b.g=e/b.L if b.L==1 else min(b.g,e-2.4*(b.L-1));b.fh=(e-b.g)/max(1,b.L-1) if b.L>1 else e;n+=1
     print('heights from the height model',n)
+OWNTONE=('brick','plaster','concrete','cladding')
+def toned(s,b,T):
+    """hand-made buildings of the harbour: the colour of the main wall material is moved to the one in the slanted photos"""
+    import walls
+    if b.p.centroid.y<640 or b.p.area<150 or not walls.data(): return
+    R=[walls.data().get(walls.key(p,q)) for p,q,_ in walls.edges(s,b)];R=[r for r in R if r and r['cover']>.6 and r['sun'] and r['L']>4]
+    if not R or sum(r['L'] for r in R)<8: return
+    t=np.average([walls.paint(r) for r in R],axis=0,weights=[r['L'] for r in R]);best=None
+    for m in OWNTONE:
+        A=C=0
+        for P,F,N,uv,c,_ in T.m.get(m,[]):
+            ar=np.linalg.norm(np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]]),axis=1)*(abs(N[F[:,0],2])<.3);A=A+ar.sum();C=C+(c[F[:,0]]*ar[:,None]).sum(0)
+        if A>30 and (best is None or A>best[0]): best=(A,m,C/A)
+    if not best: return
+    k=1+.85*(np.clip(t/np.maximum(best[2],8),.5,1.8)-1);T.m[best[1]]=[(P,F,N,uv,np.clip(c*k,0,250),q) for P,F,N,uv,c,q in T.m[best[1]]]
 def photo_walls(bd):
     """real colours, floors, windows and doors where the slanted photos show them"""
     import walls
@@ -554,7 +569,8 @@ class Builder:
     def build(s,b,M,hero):
         """M: Mesh of the tile; hero: real openings, otherwise shader windows"""
         if b.id in landmarks.SKIPB: return
-        if b.id in landmarks.CUSTOM: landmarks.CUSTOM[b.id](s,b,M,hero);return
+        if b.id in landmarks.CUSTOM:
+            T=Mesh();landmarks.CUSTOM[b.id](s,b,T,hero);toned(s,b,T);M.extend(T);return
         if gartner.build(s,b,M,hero): return
         if b.gart and hero: b.gb=[]
         if b.t.get('building') in('roof','carport') and not b.parts: s.canopy(b,M,hero);return

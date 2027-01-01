@@ -56,6 +56,8 @@ class Props:
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
         s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
     def tree(s,p,t=None,sc=None,small=False):
+        import bridges
+        if bridges.no_tree(p[0],p[1],s.road): return
         t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
         elif 'betul' in g: v=2
@@ -160,7 +162,7 @@ class Props:
     def roads(s,tiles):
         nm={};s.lights=[]
         nodepos={}
-        drv=[w for w in s.g.ways if w['h'] in DRIVE or w['h'] in('cycleway','pedestrian','footway','path')]
+        drv=[w for w in s.g.ways if '_lo' not in w['t'] and (w['h'] in DRIVE or w['h'] in('cycleway','pedestrian','footway','path'))]
         nw={}
         for w in drv:
             for i,(nd,c) in enumerate(zip(w['nd'],w['l'].coords)): nw.setdefault(nd,[]).append((w,i))
@@ -177,7 +179,7 @@ class Props:
         s.paint=paint
         # junction nodes, keep dashes away
         J=[c for nd,l in nw.items() if sum((1 if i in(0,len(w['nd'])-1) else 2) for w,i in l if w['h'] in DRIVE and w['h']!='service')>2 for w,i in l[:1] for c in [w['l'].coords[i]]];jt=STRtree([Point(c) for c in J]) if J else None
-        for w in s.g.ways:
+        for w in (w for w in s.g.ways if '_lo' not in w['t']):
             h,l,t=w['h'],w.get('mid') or w['l'],w['t']
             if h in('secondary','tertiary') and w.get('mat')=='asphalt':
                 lanes=int(num(t.get('lanes'),2));off=[0] if t.get('oneway')!='yes' and lanes<=2 else [(k-lanes/2)*w['w']/lanes for k in range(1,lanes)]
@@ -234,12 +236,12 @@ class Props:
                         sp=p-sg*n*(W2+.5)
                         if s.free(sp,.15): s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.1,sep=3)
         # cycle symbols are instances
-        for w in s.g.ways:
+        for w in (w for w in s.g.ways if '_lo' not in w['t']):
             if w['h']=='cycleway' and w['l'].length>25:
                 for p,d,sd in along(w['l'],55,10): s.put('cyc',p,math.atan2(d[1],d[0]),lift=.092)
         # street names: signs at ends of named streets
         s.names=[];seen=set()
-        for w in s.g.ways:
+        for w in (w for w in s.g.ways if '_lo' not in w['t']):
             n=w['t'].get('name')
             if not n or w['h'] in('footway','path'): continue
             for e in(0,-1):
@@ -355,7 +357,7 @@ class Props:
             if b.style in('old','timber') and b.core and A_BOX.buffer(80).contains(Point(b.c)):
                 for p,d,_ in along(b.p.buffer(.24,join_style='mitre').exterior,1.5,.7):
                     if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
-        for w in s.g.ways:
+        for w in (w for w in s.g.ways if '_lo' not in w['t']):
             if w['h'] in('residential','tertiary','secondary','unclassified','living_street','primary') and not w['t'].get('bridge'):
                 for p,d,_ in along(w['l'],38,11): 
                     q=p+np.array([-d[1],d[0]])*R.uniform(-1.6,1.6)
@@ -371,7 +373,7 @@ def graph(g):
         for nd,c in zip(w['nd'],w['l'].coords):
             if nd not in ids: ids[nd]=len(pts);pts.append(c)
             idx.append(ids[nd])
-        t=w['t'];ways.append({'n':t.get('name',''),'h':w['h'],'w':round(w['w'],1),'p':idx,'o':1 if t.get('oneway')=='yes' else -1 if t.get('oneway')=='-1' else 0,'cl':1 if w.get('cy_left')=='track' else 0,'cr':1 if w.get('cy_right')=='track' else 0,'b':int(w['br'])})
+        t=w['t'];ways.append({'n':t.get('name',''),'h':w['h'],'w':round(w['w'],1),'p':idx,'o':1 if t.get('oneway')=='yes' else -1 if t.get('oneway')=='-1' else 0,'cl':1 if w.get('cy_left')=='track' else 0,'cr':1 if w.get('cy_right')=='track' else 0,'b':int(w['br']),**({'u':1} if '_lo' in t else {})})
         f={'cycleway':.8,'residential':1,'tertiary':1 if 'track' in(w.get('cy_left'),w.get('cy_right')) else 1.5,'living_street':1,'pedestrian':1.15,'service':1.6,'unclassified':1,'footway':2.2,'path':1.6,'secondary':1.5}.get(w['h'],1.5)
         for a,b in zip(idx,idx[1:]):
             d=math.dist(pts[a],pts[b])*f;adj.setdefault(a,[]).append((b,d));adj.setdefault(b,[]).append((a,d))

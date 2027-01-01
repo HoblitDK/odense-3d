@@ -2,6 +2,7 @@
 import re,os,numpy as np,shapely
 from common import *
 from surfaces import cells,EXT
+import bridges
 from meshio import Mesh,tri,write_glb
 from PIL import Image
 def tints():
@@ -37,7 +38,7 @@ def ground(g,keys):
     for (p,z),lv in zip(g.waterlv,g.wl):
         for k,c in cells(p.buffer(1.2).intersection(EXT),TILE):
             for q in (polys(c) if lv.t is None else [q for _,cc in cells(c,32) for q in polys(cc)]) if k in L else []: L[k].flat('water',q,z,(255,255,255),hf=lv)
-    D={k:Mesh() for k in keys};g.deckgeo(D)
+    D={k:Mesh() for k in keys};bridges.ground(g,L,True);g.deckgeo(D,True)
     for k in D: L[k].extend(D[k])
     return L
 T_=None

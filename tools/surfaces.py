@@ -1,5 +1,5 @@
 """Ground: classifies all land into surface polygons, drapes them on the terrain, adds kerbs, markings, rails, bridges, water."""
-import sys,time,math,numpy as np,shapely,kerbs
+import sys,time,math,numpy as np,shapely,kerbs,bridges
 KON=kerbs.on()
 from common import *
 from meshio import Mesh
@@ -18,6 +18,7 @@ def _mods():
     import landmarks
     for m in landmarks.load_mods():
         if hasattr(m,'terrain'): m.terrain()
+    bridges.terrain()
 CORE=Polygon([(330,-330),(330,120),(560,330),(900,420),(1260,420),(1260,-60),(1215,-190),(1060,-330),(640,-360)]) # paved old town
 W={'motorway':11,'secondary':8.5,'tertiary':7,'residential':6.2,'unclassified':6.2,'living_street':5.2,'service':4,'secondary_link':4.5,'tertiary_link':4.5,'pedestrian':5,'cycleway':2.6,'footway':2.2,'path':1.8,'track':3,'bridleway':2}
 DRIVE={'motorway','secondary','tertiary','residential','unclassified','living_street','service','secondary_link','tertiary_link'}
@@ -46,21 +47,21 @@ class Ground:
     def __init__(g,osm):
         import pickle,glob;_mods()
         import gartner;from buildings import GARTNER;gartner.seen(osm,GARTNER) # also needed when the ground comes from the cache
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','kerbs.py'),os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','kerbs.py'),bridges.__file__,os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
         g.build();os.makedirs(os.path.dirname(c),exist_ok=True);pickle.dump({**{k:v for k,v in g.__dict__.items() if k!='osm'},'src':src},open(c,'wb'));print('ground classes',round(time.time()-t0,1),'s')
     def build(g):
         L={k:[] for k in('water','rail','ballast','road','service','parking','cycle','walk')};mats={}
-        L['mat']={};g.ways=[];bridges=[]
+        L['mat']={};g.ways=[];brs=[]
         def put(mat,p):
             p=p.intersection(EXT)
             if not p.is_empty: L['mat'].setdefault(mat,[]).append(p)
-        land=[]
-        for o in g.osm:
-            t=o['t']
-            if 'building' in t or 'building:part' in t or t.get('tunnel') in('yes','culvert') or (num(t.get('layer'),0)<0 and 'highway' in t): continue
+        land=[];low=bridges.Low(L)
+        for o in bridges.split(g.osm):
+            t=o['t'];low(o)
+            if 'building' in t or 'building:part' in t or t.get('tunnel') in('yes','culvert') or (num(t.get('layer'),0)<0 and 'highway' in t and '_lo' not in t): continue
             if o['type']=='relation' or ('g' in o and len(o['g'])>3 and (o['g'][0]==o['g'][-1]).all()):
                 isarea=t.get('area')=='yes' or 'highway' not in t or o['type']=='relation'
                 p=poly_of(o) if isarea else None
@@ -84,7 +85,7 @@ class Ground:
             if not l.intersects(EXT): continue
             if 'highway' in t and t['highway'] in W:
                 h=t['highway'];w=width(t);br='bridge' in t;wl=w;mid=None;b=None
-                if KON and not br and h not in('steps','corridor','elevator') and not B_BOX.buffer(10).intersects(l): # the real edges where they are measured
+                if KON and not br and '_lo' not in t and h not in('steps','corridor','elevator') and not B_BOX.buffer(10).intersects(l): # the real edges where they are measured
                     ct=[2.1 if t.get('cycleway:'+sd,t.get('cycleway:both',t.get('cycleway','no')))=='track' else 0 for sd in('left','right')]
                     r=kerbs.strip(l,w,'road' if h in DRIVE else 'path',cut=ct)
                     if r:
@@ -96,7 +97,7 @@ class Ground:
                 b0=l.buffer(w/2,cap_style='round' if h in DRIVE else 'flat',join_style='round',quad_segs=6)
                 b=b0 if b is None else b if b.is_valid else b.buffer(0)
                 if h in('steps','corridor','elevator'): continue
-                if br: bridges.append(l.buffer(w/2+3.2,cap_style='flat'))
+                if br: brs.append(l.buffer(w/2+3.2,cap_style='flat'))
                 if h in DRIVE:
                     (L['service'] if h=='service' else L['road']).append(b)
                     g.ways[-1]['mat']=SURF.get(t.get('surface'),'asphalt')
@@ -115,18 +116,20 @@ class Ground:
             elif t.get('railway')=='rail': L['ballast'].append(l.buffer(2.3));L['rail'].append((l,'rail',t))
             elif t.get('railway')=='tram':
                 L['rail'].append((l,'tram',t))
-                if 'bridge' in t: bridges.append(l.buffer(2.8,cap_style='flat'))
+                if 'bridge' in t: brs.append(l.buffer(2.8,cap_style='flat'))
+        low()
         import gartner;from buildings import GARTNER;g.gsite=gartner.site(g.osm,g.ways,L,GARTNER)
         for m,p in g.gsite['surf']: put(m,p)
         import landmarks
         g.top=[(m,p) for q in landmarks.MODS if hasattr(q,'surf') for m,p in q.surf(g.osm)]
         U=lambda a: unary_union([p for p in a if not p.is_empty]).intersection(EXT) if a else Polygon()
-        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
+        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;road=bridges.closed(road,low);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
         g.decks=[]
-        for c in polys(unary_union([b.buffer(2.5) for b in bridges if b.intersects(EXT)])):
-            c=c.buffer(-2.5)
-            if c.is_empty: continue
+        for c in polys(unary_union([b.buffer(2.5) for b in brs if b.intersects(EXT)])):
+            c=c.buffer(-2.5);a0=c.area;c=c.difference(bridges.U_)
+            if c.is_empty or c.area<.5*a0: continue
+            if c.geom_type!='Polygon': c=max(polys(c),key=lambda q:q.area)
             r=c.minimum_rotated_rectangle;q=np.array(r.exterior.coords)[:4]
             # direction along ways, not along longest side
             dv=np.zeros(2)
@@ -137,7 +140,7 @@ class Ground:
             pts=np.concatenate([np.array(x.exterior.coords) for x in polys(c)]);s=pts@d;cen=np.array(c.centroid.coords[0]);nn=np.array([-d[1],d[0]])
             def end(s0,sg): return float(np.median([dtm(*(cen+d*(s0-cen@d+sg*k)+nn*o)) for k in(1,2.5,4) for o in(-2,0,2)]))
             s0,s1=s.min(),s.max();g.decks.append({'p':c,'d':d,'s0':s0,'s1':s1,'h0':end(s0,-1),'h1':end(s1,1)})
-        deckU=unary_union([d['p'] for d in g.decks]) if g.decks else Polygon();g.deckU=deckU
+        g.decks+=bridges.decks();deckU=unary_union([d['p'] for d in g.decks]) if g.decks else Polygon();g.deckU=deckU
         g.water=water;g.wl=[Level(p) for p in polys(water)];g.waterlv=[(p,l.z) for p,l in zip(polys(water),g.wl)]
         road_all=unary_union([road,serv,park])
         g.kerbroad=road
@@ -155,6 +158,7 @@ class Ground:
         for k in('tegl','teglgul','teglgraa','setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
             if k in M: take('asphalt2' if k=='asphalt' else k,M[k],.1)
         take('ballast',bal,.1)
+        for m,p in bridges.fill(): take(m,p,.1)
         land=[(a,m,p.intersection(EXT)) for a,m,p in sorted(land,key=lambda q:q[0]) if p.intersects(EXT)];tr=STRtree([p for _,_,p in land]);by={}
         for i,(a,m,p) in enumerate(land):
             sm=[land[j][2] for j in tr.query(p,predicate='intersects') if j<i]
@@ -162,15 +166,17 @@ class Ground:
             by.setdefault({'asphalt':'asphalt2'}.get(m,m),[]).append(q)
         for m in by: take(m,U(by[m]),.1)
         take('slab',CORE.intersection(EXT),.1);take('grass',EXT,.1)
-        g.out=out
+        g.out=out;bridges.finish(g,low)
     def h(g,x,n,deck=False):
         """visible ground height (without surface lift)"""
         x=np.atleast_1d(np.asarray(x,float));n=np.atleast_1d(np.asarray(n,float));z=dtm(x,n)
+        if not deck: z=bridges.gz(x,n,z)
         if deck:
             for d in g.decks:
                 if 'b' not in d: d['b']=d['p'].buffer(.05);shapely.prepare(d['b'])
                 a=d['b'].bounds;m=(x>a[0])&(x<a[2])&(n>a[1])&(n<a[3]);m[m]=shapely.contains_xy(d['b'],x[m],n[m])
-                if m.any(): s=np.clip((x[m]*d['d'][0]+n[m]*d['d'][1]-d['s0'])/(d['s1']-d['s0']),0,1);L=d['s1']-d['s0'];z[m]=d['h0']*(1-s)+d['h1']*s+np.sin(s*np.pi)*min(.35,L*.01)
+                if m.any() and 'st' in d: z[m]=bridges.SITES[d['st']].z(x[m],n[m])
+                elif m.any(): s=np.clip((x[m]*d['d'][0]+n[m]*d['d'][1]-d['s0'])/(d['s1']-d['s0']),0,1);L=d['s1']-d['s0'];z[m]=d['h0']*(1-s)+d['h1']*s+np.sin(s*np.pi)*min(.35,L*.01)
         return z
     def mesh(g,tiles,detail):
         """adds ground to tiles: dict (i,j)->Mesh"""
@@ -182,7 +188,7 @@ class Ground:
         # a strip just below the seam between fine and coarse ground, so that no light shows through the hairline
         for p in polys(detail.boundary.buffer(2.5).intersection(EXT).difference(unary_union([g.water,g.deckU]))): g.drape(tiles,'asphalt2',p,-.07,False,Polygon())
         # ground under decks
-        for p in polys(g.deckU.difference(g.water)): g.drape(tiles,'gravel',p,-.05,False,detail)
+        for p in polys(g.deckU.difference(unary_union([g.water,bridges.U_]))): g.drape(tiles,'gravel',p,-.05,False,detail)
         for (p,z),lv in zip(g.waterlv,g.wl):
             for (i,j),c in cells(p.buffer(1.2).intersection(EXT),TILE):
                 if (i,j) not in tiles: continue
@@ -194,7 +200,7 @@ class Ground:
                 for a,b,za,zb,ya,yb in zip(r,r[1:],zt,zt[1:],zw,zw[1:]):
                     k=tkey(a);
                     if k in tiles: tiles[k].quad('soil',(*a,ya-.6),(*b,yb-.6),(*b,max(zb,yb-.5)),(*a,max(za,ya-.5)),(255,246,214))
-        g.kerbs(tiles);g.deckgeo(tiles);g.railgeo(tiles);print('ground mesh',round(time.time()-t0,1),'s')
+        g.kerbs(tiles);[g.kerbs(tiles,r,k) for r,k in g.lowroad];bridges.ground(g,tiles);g.deckgeo(tiles);g.railgeo(tiles);print('ground mesh',round(time.time()-t0,1),'s')
     def drape(g,tiles,mat,P,lift,deck,detail):
         if P.is_empty: return
         for p in polys(P):
@@ -214,12 +220,12 @@ class Ground:
                     if lift==-.05: z=np.minimum(z,g.h(V[:,0],V[:,1],True)-.7) # the bank below a bridge stays below its deck
                     # analytic-ish smooth normals from the height field
                     e=.8;nx=(g.h(V[:,0]-e,V[:,1],deck)-g.h(V[:,0]+e,V[:,1],deck))/(2*e);ny=(g.h(V[:,0],V[:,1]-e,deck)-g.h(V[:,0],V[:,1]+e,deck))/(2*e)
-                    if deck: nx=ny=np.zeros(len(V))
+                    if deck: nx,ny=bridges.slope(V[:,0],V[:,1])
                     N=np.c_[nx,ny,np.ones(len(V))];N/=np.linalg.norm(N,axis=1,keepdims=True)
                     tiles[i,j].add(mat,np.c_[V,z],F,V,{'concrete':(196,194,188),'wood':(176,152,124)}.get(mat,(255,255,255)),N)
-    def kerbs(g,tiles):
+    def kerbs(g,tiles,low=None,site=0):
         """granite kerb along carriageways"""
-        col=(205,203,198);road=g.kerbroad.difference(g.water.difference(g.deckU))
+        col=(205,203,198);road=g.kerbroad.difference(g.water.difference(g.deckU)) if low is None else low;cut=EXT_B if low is None else bridges.SITES[site].D0.boundary
         rs=[r for p in polys(road) for r in [p.exterior]+list(p.interiors)]
         for r in rs:
             c=np.array(shapely.segmentize(LineString(r.coords),4).coords);c=c[np.r_[True,np.linalg.norm(np.diff(c,axis=0),axis=1)>.02]]
@@ -227,7 +233,7 @@ class Ground:
             # exterior ccw: road on the left; outward normal to the right
             d=np.diff(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);nr=np.c_[d[:,1],-d[:,0]]
             vn=nr+np.roll(nr,1,0);vn=np.r_[vn,vn[:1]];vn/=np.maximum(np.linalg.norm(vn,axis=1,keepdims=True),.5)
-            o=c+vn*.14;z=g.h(c[:,0],c[:,1],True);edge=shapely.distance(EXT_B,shapely.points(c))<.1
+            o=c+vn*.14;z=g.h(c[:,0],c[:,1],low is None);edge=shapely.distance(cut,shapely.points(c))<.1
             s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c,axis=0),axis=1))]
             for i in range(len(c)-1):
                 if edge[i] and edge[i+1]: continue
@@ -236,8 +242,10 @@ class Ground:
                 m=tiles[k];a,b,oa,ob=c[i],c[i+1],o[i],o[i+1];za,zb=z[i],z[i+1];u0,u1=s[i],s[i+1]
                 m.quad('granite',(*a,za-.05),(*b,zb-.05),(*b,zb+.125),(*a,za+.125),col,[(u0,0),(u1,0),(u1,.17),(u0,.17)])
                 m.quad('granite',(*a,za+.125),(*b,zb+.125),(*ob,zb+.115),(*oa,za+.115),col,[(u0,.17),(u1,.17),(u1,.31),(u0,.31)])
-    def deckgeo(g,tiles):
+    def deckgeo(g,tiles,far=False):
+        bridges.geometry(g,tiles,far)
         for d in g.decks:
+            if 'st' in d: continue
             L=d['s1']-d['s0']
             for p in polys(d['p']):
                 c=np.array(shapely.segmentize(LineString(p.exterior.coords),3).coords)
@@ -263,7 +271,7 @@ class Ground:
                 c=np.array(shapely.segmentize(s,2.5 if kind=='tram' else 5).coords);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);nr=np.c_[-d[:,1],d[:,0]]
                 if kind=='tram': top,w=.108,.055
                 else: top,w=.3,.07
-                z=g.h(c[:,0],c[:,1],kind=='tram')
+                z=g.h(c[:,0],c[:,1],(kind=='tram' or '_hi' in t) and '_lo' not in t)
                 if kind=='tram' : # level with road where in road
                     inr=shapely.contains_xy(g.kerbroad,c[:,0],c[:,1]);z=z-np.where(inr,.1,0)
                 for off in(-.7175,.7175):

@@ -17,17 +17,21 @@ export class World{
     const [w,h,cl]=await Promise.all([gz('data/world.glz').then(b=>JSON.parse(new TextDecoder().decode(b))),gz('data/height.glz'),gz('data/class.glz')]);
     this.w=w;[this.x0,this.x1,this.n0,this.n1]=w.extent;this.hm=new Int16Array(h);this.hw=(this.x1-this.x0)/2+1;this.hh=(this.n1-this.n0)/2+1;{const m=this.hm,n=this.hw;for(let j=0;j<this.hh;j++)for(let i=1,k=j*n+1;i<n;i++,k++)m[k]+=m[k-1]}
     // class map: 256 x 256 half-metre cells per map square; lower four bits class, upper two height of the paving above the terrain
-    this.cls=new Uint8Array(cl);this.ti=new Int16Array(w.ni*w.nj).fill(-1);Object.keys(w.tiles).forEach((k,q)=>{const[i,j]=k.split('_').map(Number);this.ti[j*w.ni+i]=q});
+    await this.levels();this.cls=new Uint8Array(cl);this.ti=new Int16Array(w.ni*w.nj).fill(-1);Object.keys(w.tiles).forEach((k,q)=>{const[i,j]=k.split('_').map(Number);this.ti[j*w.ni+i]=q});
     this.pg=await new GLTFLoader().loadAsync('data/windows.glb').then(g=>{const o={};g.scene.traverse(m=>{if(m.isMesh){let n=m.name.replace(/_\d+$/,'');if(!/^w\d/.test(n))n=m.parent.name;(o[n]??={})[m.material.name]=m.geometry}});return o})}
-  ht(x,z){const u=Math.min(Math.max((x-this.x0)/2,0),this.hw-1.001),v=Math.min(Math.max((-z-this.n0)/2,0),this.hh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,h=this.hm,w=this.hw,k=j*w+i;return((h[k]*(1-a)+h[k+1]*a)*(1-b)+(h[k+w]*(1-a)+h[k+w+1]*a)*b)/100}
+  // two levels at bridges and underpasses. y = height of who asks: the nearer level counts. Without y: the top on the bridge itself, the ground beside it
+  async levels(){this.lv=new Map();const b=await gz('data/low.glz').catch(()=>null);if(!b)return;const n=new DataView(b).getInt32(0,true);let o=4+n;for(const[i,j,w,h,name]of JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))){const k=w*h,z=new Int16Array(b.slice(o,o+k*2)),c=new Uint8Array(b,o+k*2,k),s=new Uint8Array(b,o+k*3,k);o+=k*4;for(let r=0;r<h;r++)for(let q=1;q<w;q++)z[r*w+q]+=z[r*w+q-1];const P={i,j,w,h,z,c,s,name};for(let a=i>>6;a<=i+w>>6;a++)for(let d=j>>6;d<=j+h>>6;d++){const e=d*4096+a;(this.lv.get(e)||this.lv.set(e,[]).get(e)).push(P)}}}
+  low(x,z,y){const i=Math.floor((x-this.x0)*2),j=Math.floor((-z-this.n0)*2),L=this.lv?.get((j>>6)*4096+(i>>6));if(!L)return null;for(const p of L){const a=i-p.i,b=j-p.j;if(a<0||b<0||a>=p.w||b>=p.h)continue;const k=b*p.w+a,v=p.z[k];if(v==-32768)continue;if(y===undefined?p.s[k]:Math.abs(y-this.top(x,z))<Math.abs(y-v/100)&&(p.s[k]||y-v/100>1.2))return null;this.lk=k;return p}return null}
+  ht(x,z,y){const p=this.low(x,z,y);if(!p)return this.top(x,z);const u=(x-this.x0)*2-p.i-.5,v=(-z-this.n0)*2-p.j-.5,i=Math.max(0,Math.min(p.w-2,Math.floor(u))),j=Math.max(0,Math.min(p.h-2,Math.floor(v))),a=Math.max(0,Math.min(1,u-i)),b=Math.max(0,Math.min(1,v-j)),k=j*p.w+i,f=p.z[this.lk],g=q=>p.z[q]==-32768?f:p.z[q];return((g(k)*(1-a)+g(k+1)*a)*(1-b)+(g(k+p.w)*(1-a)+g(k+p.w+1)*a)*b)/100}
+  top(x,z){const u=Math.min(Math.max((x-this.x0)/2,0),this.hw-1.001),v=Math.min(Math.max((-z-this.n0)/2,0),this.hh-1.001),i=u|0,j=v|0,a=u-i,b=v-j,h=this.hm,w=this.hw,k=j*w+i;return((h[k]*(1-a)+h[k+1]*a)*(1-b)+(h[k+w]*(1-a)+h[k+w+1]*a)*b)/100}
   at(x,z){const i=Math.floor((x-this.x0)*2),j=Math.floor((-z-this.n0)*2);if(i<0||j<0)return-1;const a=i>>8,b=j>>8;if(a>=this.w.ni||b>=this.w.nj)return-1;const t=this.ti[b*this.w.ni+a];return t<0?-1:t*65536+(255-(j&255))*256+(i&255)}
   // is the spot on the detailed map, at least m metres from its edge
   in(x,z,m=0){return m?this.at(x-m,z-m)>=0&&this.at(x+m,z-m)>=0&&this.at(x-m,z+m)>=0&&this.at(x+m,z+m)>=0:this.at(x,z)>=0}
-  c(x,z){const k=this.at(x,z);return k<0?9:this.cls[k]&15}
-  solid(x,z){const c=this.c(x,z);return c==9||c==12||c==8}
+  c(x,z,y){const p=this.low(x,z,y);if(p)return p.c[this.lk]&15;const k=this.at(x,z);return k<0?9:this.cls[k]&15}
+  solid(x,z,y){const c=this.c(x,z,y);return c==9||c==12||c==8}
   hard(x,z){return this.c(x,z)||this.lift(x,z)} // anything but bare ground
-  lift(x,z){const k=this.at(x,z);return k<0?.1:[0,.07,.1,.1][this.cls[k]>>6]}
-  gy(x,z){let l=0;for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])l+=this.lift(x+a,z+b);return this.ht(x,z)+l/4}
+  lift(x,z,y){const p=this.low(x,z,y);if(p)return[0,.07,.1,.1][p.c[this.lk]>>6];const k=this.at(x,z);return k<0?.1:[0,.07,.1,.1][this.cls[k]>>6]}
+  gy(x,z,y){let l=0;for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])l+=this.lift(x+a,z+b,y);return this.ht(x,z,y)+l/4}
   tile(k){let t=this.tiles.get(k);if(t)return t;t={k,g:new THREE.Group()};const[i,j]=k.split('_').map(Number),T=this.w.tile;t.box=[this.x0+i*T,-(this.n0+(j+1)*T),this.x0+(i+1)*T,-(this.n0+j*T)];this.tiles.set(k,t);this.s.add(t.g);return t}
   // the distant copy: one flat-coloured mesh (and water)
   async loadLow(k){const t=this.tile(k);if(t.lo||t.lw)return;t.lw=1;const g=await new GLTFLoader().parseAsync(await glz(`data/tiles/${k}.lod.glz`),'');M.lod??=patchMat(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),{win:1,macro:.14,frag:f=>f.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n diffuseColor.rgb*=1.-.3*uWet*step(.6,vWN.y);')});
@@ -48,7 +52,7 @@ export class World{
   // ---- instanced props ----
   inst(list,geos,far,o={}){ // list of [x,y,z,ang,scale,v]; geos: [[geo,mat,tint?]]; o.mid: nearer levels [[until, geos, shadow geos]]
     if(!list.length)return;const f=new Field(this.s,list,[...(o.mid||[]),[far,geos,o.sh]],{scale:far<1000&&!o.exact,...o});this.fields.push(f);return f}
-  props(){this.wins=new Windows(this.s,M.frame,M.glass,this.pg);const P=this.w.props;for(const k in P)if(k!='cover')for(const p of P[k]){const y=this.gy(p[0],p[2]);if(Math.abs(y-p[1])<.25)p[1]=y}const v=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.15}),g=k=>k&&k;this.vm=v;
+  props(){this.wins=new Windows(this.s,M.frame,M.glass,this.pg);const P=this.w.props;for(const k in P)if(k!='cover')for(const p of P[k]){const y=this.gy(p[0],p[2],p[1]);if(Math.abs(y-p[1])<.25)p[1]=y}const v=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.15}),g=k=>k&&k;this.vm=v;
     const by=(k,far,o)=>{const L=P[k]||[];const V=Md.props[k];V.forEach((geo,i)=>{if(geo){const q=L.filter(p=>p[5]%V.length==i);if(q.length)this.inst(q,[[geo,v]],far,o)}})};
     by('bench',170,{rot:Math.PI/2});for(const k of['bin','rack','picnic','bollard','table','busstop','play','signal','fountain'])by(k,k=='rack'||k=='bollard'||k=='table'?130:210);by('parasol',230);by('lamp',330,{keep:60});
     // statues: bronze figure on a plinth

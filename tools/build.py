@@ -2,7 +2,7 @@
 import sys,os,gzip,time,json,collections,pickle,concurrent.futures as cf,traceback
 import numpy as np
 from common import *
-import surfaces,buildings,props,ride,lod
+import surfaces,buildings,props,ride,lod,bridges
 from surfaces import Ground,tkey,cells
 from buildings import Builder,protos
 from meshio import Mesh,write_glb
@@ -67,11 +67,11 @@ def main():
     log(f'windows {sum(len(w) for w in wins.values())}')
     write_glb(OUT+'/windows.glb',{k:m.merged() for k,m in protos().items()},quant=False)
     # height grid, 2 m, cm
-    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);hz[shapely.distance(AREA,shapely.points(gx.ravel(),gn.ravel()))>12]=0;hq=np.diff(np.round(hz*100).astype(np.int16).reshape(gx.shape),axis=1,prepend=0).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
+    xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);bridges.nodes(gx.ravel(),gn.ravel(),hz);hz[shapely.distance(AREA,shapely.points(gx.ravel(),gn.ravel()))>12]=0;hq=np.diff(np.round(hz*100).astype(np.int16).reshape(gx.shape),axis=1,prepend=0).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
     import bounce;bounce.run(g,bd,P.I.get('tree',[]),OUT+'/light.glz');log('bounce light')
     # class map 0.5 m
     im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride])
-    a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
+    bridges.write(g,im,OUT+'/low.glz');a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
     W_=json.dumps({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))
     ex.shutdown()

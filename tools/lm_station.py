@@ -308,6 +308,7 @@ def platforms(P,near,far):
 # ---------- tracks: overhead line, yard ----------
 def overhead(P,near,far):
     """rust-red portal frames over the electrified tracks with contact and carrier wire. Spacing ESTIMATED 52 m"""
+    import bridges;zb=lambda p:bridges.up(p[0],p[1])   # on the railway bridge the frames stand on the deck
     g=geo();R=g['rail'];el=[l for l,t,i in R if t.get('electrified')=='contact_line' and l.length>25];allr=[l for l,t,i in R];u=np.array([math.cos(.064),math.sin(.064)]);v=np.array([-u[1],u[0]]);o=np.array([700.,565.]);wl=P.wl
     obc=poly_of(ob(27862489)).buffer(1.5);dk=g['deck'].buffer(2);rows=[]
     for x in np.arange(-252,420,52.):

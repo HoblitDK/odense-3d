@@ -10,7 +10,7 @@ SOUTH=box(-2460,-2100,440,-780)                     # south-west: hospital, ceme
 FULL=unary_union([FIRST,CENTRE,WEST,SOUTH])
 DONE=[FULL]                                         # everything is built; list fewer sections for a quick test
 import os
-if os.environ.get("ODM_AREA"): DONE=[box(*map(float,os.environ["ODM_AREA"].split(",")))]   # quick test build: ODM_AREA="x0,n0,x1,n1"
+if os.environ.get("ODM_AREA"): DONE=[box(*map(float,q.split(","))) for q in os.environ["ODM_AREA"].split(";")]   # quick test build: ODM_AREA="x0,n0,x1,n1", several boxes with ; between
 def tiles():
     """every square a built section touches, so the sections meet edge to edge with no gap between them (the owner asked for this)"""
     a=unary_union(DONE);o=[]

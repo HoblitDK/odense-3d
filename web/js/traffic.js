@@ -17,15 +17,16 @@ export class Traffic{
     this.rails(scene,w)}
   // a vehicle as a row of circles
   *dots(c){const r=c.hw,n=Math.max(2,Math.ceil(c.hl/r)),f=C(c.a),s=N(c.a);for(let i=0;i<n;i++){const o=(c.hl-r)*(i/(n-1)*2-1);yield[c.x+f*o,c.z-s*o,r]}const t=c.tail;if(t){const f=C(t.a),s=N(t.a);for(const o of[-2,0,2])yield[t.x+f*o,t.z-s*o,r]}}
-  gap(c,q){const far=c.hl+q.hl+(c.tail||q.tail?9:0)+4;if(Math.abs(c.x-q.x)>far||Math.abs(c.z-q.z)>far)return 9;let m=9;const B=[...this.dots(q)];for(const[x,z,r]of this.dots(c))for(const b of B)m=Math.min(m,Math.hypot(x-b[0],z-b[1])-r-b[2]);return m}
+  gap(c,q){if(Math.abs(c.y-q.y)>2.6)return 9; // on a bridge and under it
+    const far=c.hl+q.hl+(c.tail||q.tail?9:0)+4;if(Math.abs(c.x-q.x)>far||Math.abs(c.z-q.z)>far)return 9;let m=9;const B=[...this.dots(q)];for(const[x,z,r]of this.dots(c))for(const b of B)m=Math.min(m,Math.hypot(x-b[0],z-b[1])-r-b[2]);return m}
   seen(c){return Math.hypot(c.x-view.x,c.z-view.z)<170&&view.has(c.x,view.y-1,c.z,c.hl+3)}
   off(e){return e.y.o?0:Math.min(2.1,e.y.w/4)}
   lane(c,e,s,o){const L=this.L,A=L.P[e.a],B=L.P[e.b],ux=(B[0]-A[0])/e.L,uz=(B[1]-A[1])/e.L;let f=this.off(e);const px=A[0]+ux*s,pz=A[1]+uz*s;let k=0;
     // keep clear of cars parked at the kerb
     const gi=Math.floor((px-uz*f)/12),gj=Math.floor((pz+ux*f)/12);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of this.parked.get((gi+i)*4096+gj+j)||[]){const dx=p[0]-px,dz=p[2]-pz,u=dx*ux+dz*uz,l=-dx*uz+dz*ux;if(Math.abs(u)>4.2)continue;const al=Math.abs(C(p[3])*ux-N(p[3])*uz),need=c.hw+.35+(al>.7?.95:2.2);if(l>f-.2||l>0){if(l-f<need)k=Math.max(k,need-(l-f))}}
-    c.squeeze=k;f-=Math.min(k,3.6);if(!k&&f>.5){const W=this.w,sd=f+c.hw;if(W.solid(px-uz*sd,pz+ux*sd))f*=W.solid(px-uz*f,pz+ux*f)?0:.45}o.tx=px-uz*f;o.tz=pz+ux*f}
-  spawn(c,p){const L=this.L,big=c.k==3,F=big?e=>e.d&&(/tertiary|secondary/.test(e.y.h)||e.y.w>=6)&&e.L>12:e=>e.d&&e.L>7,q=L.pick(F,p.boot?25:95,300);if(!q)return;const[e,s]=q;if(!L.ok(e))return;const A=L.P[e.a],B=L.P[e.b];this.lane(c,e,s,c);if(c.squeeze>1.2)return;c.x=c.tx;c.z=c.tz;c.a=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(c.tail)this.trail(c,true);
-    if(this.w.solid(c.x,c.z)||!p.boot&&this.seen(c)||Math.hypot(c.x-p.x,c.z-p.z)<c.hl+8)return;for(const o of L.cars)if(o!==c&&o.on&&this.gap(c,o)<5)return;
+    c.squeeze=k;f-=Math.min(k,3.6);if(!k&&f>.5){const W=this.w,sd=f+c.hw;if(W.solid(px-uz*sd,pz+ux*sd,c.y))f*=W.solid(px-uz*f,pz+ux*f,c.y)?0:.45}o.tx=px-uz*f;o.tz=pz+ux*f}
+  spawn(c,p){const L=this.L,big=c.k==3,F=big?e=>e.d&&(/tertiary|secondary/.test(e.y.h)||e.y.w>=6)&&e.L>12:e=>e.d&&e.L>7,q=L.pick(F,p.boot?25:95,300);if(!q)return;const[e,s]=q;if(!L.ok(e))return;const A=L.P[e.a],B=L.P[e.b];c.y=e.y.u?-99:undefined;this.lane(c,e,s,c);if(c.squeeze>1.2)return;c.x=c.tx;c.z=c.tz;c.a=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);if(c.tail)this.trail(c,true);
+    if(this.w.solid(c.x,c.z,c.y)||!p.boot&&this.seen(c)||Math.hypot(c.x-p.x,c.z-p.z)<c.hl+8)return;for(const o of L.cars)if(o!==c&&o.on&&this.gap(c,o)<5)return;
     c.q=[e];c.e=e;c.s=s;c.on=1;c.v=5;c.vm=7.2+R()*4.3;c.st=c.acc=c.pi=c.ro=c.wait=0;c.sig=0;c.w0=R()*9}
   path(c,len){const L=this.L,f=c.k==3?e=>e.d&&e.y.h!='living_street':e=>e.d;let s=-c.s;for(const e of c.q)s+=e.L;while(s<len){const l=c.q.at(-1),on=q=>f(q)&&(L.adj.get(q.b)||[]).some(r=>r.b!=q.a&&f(r)&&L.ok(r)),n=L.next(l,on)||L.next(l,f)||(c.k==3?null:(L.adj.get(l.b)||[]).find(q=>q.b==l.a&&L.ok(q)));if(!n)break;c.q.push(n);s+=n.L}return s}
   trail(c,set){const t=c.tail,h=c.hl+.35,hx=c.x-C(c.a)*h,hz=c.z+N(c.a)*h,l=3.65,ax=-.3+0;if(set){t.a=c.a}else{ // the rear axle of the second part rolls towards the joint
@@ -51,17 +52,17 @@ export class Traffic{
     let g=c.s+3.4+c.wb*.35+v*.38,i=0;while(i<c.q.length-1&&g>c.q[i].L){g-=c.q[i].L;i++}this.lane(c,c.q[i],Math.min(g,c.q[i].L+2),c);const dx=c.tx-rx,dz=c.tz-rz,D=Math.hypot(dx,dz)||1,al=wrap(Math.atan2(-dz,dx)-c.a),st=cl(Math.atan(2*c.wb*N(al)/D),-.66,.66);c.sd=st;if(v>.05){const m=Math.atan(4*c.wb/Math.max(1,v*v));c.st+=cl(cl(st,-m,m)-c.st,-1.5*dt,1.5*dt)}
     const ox=c.x,oz=c.z,oa=c.a,yr=v*Math.tan(c.st)/c.wb;c.a=wrap(c.a+yr*dt);rx+=C(c.a)*v*dt;rz-=N(c.a)*v*dt;c.x=rx-C(c.a)*c.ra;c.z=rz+N(c.a)*c.ra;let t0;if(c.tail){t0={...c.tail};this.trail(c)}
     // never into another vehicle or the visitor
-    let bad=false;if(v>0){const P0={x:p.x,z:p.z,a:p.a||0,hl:p.kind=='car'?2.33:.95,hw:p.kind=='car'?.95:.4};for(const q of[...L.cars,P0]){if(q===c||q!==P0&&!q.on)continue;const g1=this.gap(c,q);if(g1<.12){const n={...c,x:ox,z:oz,a:oa,tail:t0||null};if(g1<this.gap(n,q)){bad=true;break}}}}
+    let bad=false;if(v>0){const P0={x:p.x,z:p.z,y:p.y,a:p.a||0,hl:p.kind=='car'?2.33:.95,hw:p.kind=='car'?.95:.4};for(const q of[...L.cars,P0]){if(q===c||q!==P0&&!q.on)continue;const g1=this.gap(c,q);if(g1<.12){const n={...c,x:ox,z:oz,a:oa,tail:t0||null};if(g1<this.gap(n,q)){bad=true;break}}}}
     if(bad){c.x=ox;c.z=oz;c.a=oa;if(t0)Object.assign(c.tail,t0);v=0;c.acc=0;c.wait+=dt}
     c.v=v;c.roll+=v*dt/c.r;c.pi+=(c.acc*.0065-c.pi)*ease(dt,6);c.ro+=(-v*yr*.0075-c.ro)*ease(dt,5);if(Math.hypot(c.x-p.x,c.z-p.z)>390)c.on=0}
-  pose(m,j,x,z,a,h1,h2,up=.01){const d=this.d,f=C(a),s=N(a),y1=this.ht(x+f*h1,z-s*h1),y2=this.ht(x+f*h2,z-s*h2),t=(y1-y2)/(h1-h2);d.position.set(x,y1-t*h1+up,z);d.rotation.order='YZX';d.rotation.set(0,a,Math.atan(t));d.scale.setScalar(1);d.updateMatrix();m.setMatrixAt(j,d.matrix)}
-  ht(x,z){const w=this.w;return w.edge&&!w.in(x,z)?w.edge.ht(x,z):w.ht(x,z)}
+  pose(m,j,x,z,a,h1,h2,up=.01,y){const d=this.d,f=C(a),s=N(a),y1=this.ht(x+f*h1,z-s*h1,y),y2=this.ht(x+f*h2,z-s*h2,y),t=(y1-y2)/(h1-h2);d.position.set(x,y1-t*h1+up,z);d.rotation.order='YZX';d.rotation.set(0,a,Math.atan(t));d.scale.setScalar(1);d.updateMatrix();m.setMatrixAt(j,d.matrix);return y1-t*h1}
+  ht(x,z,y){const w=this.w;return w.edge&&!w.in(x,z)?w.edge.ht(x,z):w.ht(x,z,y)}
   hide(m,j){this.d.scale.setScalar(0);this.d.updateMatrix();m.setMatrixAt(j,this.d.matrix)}
   state(m,j,roll,st,bits,pi=0,ro=0){m.geometry.attributes.iv.setXYZW(j,roll%6.28318,st,bits,0);m.geometry.attributes.ib.setXY(j,pi,ro)}
   update(dt,p){const L=this.L,beam=L.beam;
     for(const c of L.cars){if(!c.on){if(R()<.15)this.spawn(c,p)}else if(dt>1e-3)this.car(c,dt,p);
-      if(c.on){this.pose(c.m,c.j,c.x,c.z,c.a,c.ra+c.wb,c.ra);const b=1+(c.acc<-.45||c.v<.2?2:0)+(c.sig>0?4:c.sig<0?8:0);this.state(c.m,c.j,c.roll,c.st,b,c.pi,c.ro);const d=this.d;d.position.x+=C(c.a)*(c.hl-2);d.position.z-=N(c.a)*(c.hl-2);d.updateMatrix();beam.setMatrixAt(c.i,d.matrix);
-        const t=c.tail;if(t){if(t.rx===undefined)this.trail(c,true);this.pose(t.m,c.j,t.x,t.z,t.a,2,-2);this.state(t.m,c.j,c.roll,0,b,0,c.ro*.8);this.pose(this.bel,c.j,t.hx,t.hz,c.a+wrap(t.a-c.a)/2,.5,-.5)}}
+      if(c.on){c.y=this.pose(c.m,c.j,c.x,c.z,c.a,c.ra+c.wb,c.ra,undefined,c.y);const b=1+(c.acc<-.45||c.v<.2?2:0)+(c.sig>0?4:c.sig<0?8:0);this.state(c.m,c.j,c.roll,c.st,b,c.pi,c.ro);const d=this.d;d.position.x+=C(c.a)*(c.hl-2);d.position.z-=N(c.a)*(c.hl-2);d.updateMatrix();beam.setMatrixAt(c.i,d.matrix);
+        const t=c.tail;if(t){if(t.rx===undefined)this.trail(c,true);this.pose(t.m,c.j,t.x,t.z,t.a,2,-2,undefined,c.y);this.state(t.m,c.j,c.roll,0,b,0,c.ro*.8);this.pose(this.bel,c.j,t.hx,t.hz,c.a+wrap(t.a-c.a)/2,.5,-.5,undefined,c.y)}}
       else{this.hide(c.m,c.j);beam.setMatrixAt(c.i,this.d.matrix);if(c.tail){this.hide(c.tail.m,c.j);this.hide(this.bel,c.j)}}}
     beam.instanceMatrix.needsUpdate=true;this.bel.instanceMatrix.needsUpdate=true;this.trains(dt,p);for(const m of this.M){m.instanceMatrix.needsUpdate=true;for(const k of['iv','ib'])m.geometry.attributes[k].needsUpdate=true}}
   // ---- trams (five sections, about 33 m) and trains: every joint stays on the rail, so the sections bend with the curve
@@ -79,7 +80,7 @@ export class Traffic{
       const base=tram?.02:.28,J=[];T.u.forEach((u,i)=>{const last=i==T.u.length-1;let f=at(T.s+u.o0-(i==0?1.6:-T.g/2*(i?1:0)),A),fx=f.x,fz=f.z,r=at(T.s+u.o1+(last?1.6:-T.g/2),B),bx=r.x,bz=r.z;const D=Math.hypot(fx-bx,fz-bz),bad=D>u.hl*2+2||D<1,a=Math.atan2(-(fz-bz),fx-bx);
           // the cab sections hang on their joint
           const c=C(a),s=N(a);if(i==0){const k=u.hl+T.g/2;u.x=bx+c*k;u.z=bz-s*k}else if(last){const k=u.hl+T.g/2;u.x=fx-c*k;u.z=fz+s*k}else{u.x=(fx+bx)/2;u.z=(fz+bz)/2}u.a=a;u.bad=bad;if(!last)J.push([bx,bz,a,bad]);if(i)J[i-1].push(a);
-          if(bad)this.hide(u.m,u.i);else this.pose(u.m,u.i,u.x,u.z,a+(u.fl?Math.PI:0),u.hl*.8,-u.hl*.8,base);
+          if(bad)this.hide(u.m,u.i);else u.y=this.pose(u.m,u.i,u.x,u.z,a+(u.fl?Math.PI:0),u.hl*.8,-u.hl*.8,base,u.y);
           this.state(u.m,u.i,u.fl?-T.roll:T.roll,0,1+(u.fl&&u.cab?32:0)+(T.acc<-.4&&u.fl?2:0),0,0)});
       if(tram){jm=true;J.forEach((j,i)=>j[3]?this.hide(this.jt,T.j0+i):this.pose(this.jt,T.j0+i,j[0],j[1],j[2]+wrap(j[4]-j[2])/2,1,-1,base))}}
     if(jm)this.jt.instanceMatrix.needsUpdate=true}
