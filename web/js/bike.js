@@ -33,7 +33,7 @@ export class Riders{ // all cyclists share instanced parts; legs and arms are so
     for(const k in G){const[g,mat,n,t]=G[k],m=new THREE.InstancedMesh(g,mat,n*N);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;if(t)for(let i=0;i<N;i++)m.setColorAt(i,c.setHex(F[i%6]));m.n=n;this.m[k]=m;scene.add(m)}
     // body parts: [top, legs, skin, hair], [helmet, shoes, straps, style]
     const J=[0x46503c,0x2c4058,0x7c3431,0xa79f8e,0x2a2d31,0x9a7c42,0x56707c,0x5f4358],T=[0x2b313b,0x3b4859,0x24262a,0x5f5748],S=[0xd9a98a,0xe0b698,0xc99474,0x8a5b40],H=[0x3d2a1e,0x1b1512,0x9c7a4c,0x66402a,0x85807a],HE=[0xd8d8d4,0x23262a,0x3c5566,0x8c8f90,0x6d7a5a];
-    for(const k in K){const n=/thigh|shin|foot|arm/.test(k)?2:1,m=Pp.instanced(K[k],n*N,scene);m.n=n;this.m[k]=m;for(let i=0;i<N;i++)for(let j=0;j<n;j++){const q=i*n+j;m.ca.setXYZW(q,J[i*3%8],T[i%4],S[i*5%7%4],H[i*3%5]);m.cb.setXYZW(q,HE[i%5],[0x2a2724,0xb9b6ae,0x4b3526][i%3],0x1a1b1d,i%3==2?8:0);m.jH.setXYZW(q,0,0,i%3==1&&i?2:1,0)}}
+    for(const k in K){const n=/thigh|shin|foot|arm/.test(k)?2:1,m=Pp.instanced(K[k],n*N,scene);m.n=n;this.m[k]=m;for(let i=0;i<N;i++)for(let j=0;j<n;j++){const q=i*n+j;m.ca.setXYZW(q,J[i*3%8],T[i%4],S[i*5%7%4],i*5%7%4==3?H[1]:H[i*3%5]);m.cb.setXYZW(q,HE[i%5],[0x2a2724,0xb9b6ae,0x4b3526][i%3],0x1a1b1d,i%3==2?8:0);m.jH.setXYZW(q,0,0,i%3==1&&i?2:1,0)}}
     this.O=new THREE.Object3D();this.O.rotation.order='YZX';this.M=new THREE.Matrix4();this.L=new THREE.Matrix4();this.q=new THREE.Quaternion();this.zero=new THREE.Matrix4().makeScale(0,0,0)}
   set(k,i,j,pos,q,s=1){this.L.compose(pos,q,this.sv??=new V(1,1,1));this.L.premultiply(this.M);this.m[k].setMatrixAt(i*this.m[k].n+j,this.L)}
   limb(k,i,j,a,b,fx){ // orient -y axis from a to b, keep +x towards fx
