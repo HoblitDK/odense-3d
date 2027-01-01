@@ -63,3 +63,8 @@ Tokens that other public websites carry in their page source were seen and delib
 - The city is loaded in squares: full detail within about 760 m of the player, dropped again about 1 km away, distant copies for the rest. Class map, windows and minimap are kept per square.
 - Map data: OpenStreetMap for the larger box (the first version's file wins where both have an object), terrain 1 m from Danmarks Højdemodel, building register outlines for the whole area (details only exist for about 2,300 registered buildings; the rest take year and materials from tags and neighbours: ESTIMATED).
 - Landmarks live in `tools/lm_*.py` and are found by themselves, see `docs/JOBS.md`.
+- Ground that the map only calls industrial, commercial or retail gets green edges, parking fields and planting (`tools/yards.py`). Parking bays follow the mapped aisles. ESTIMATED.
+- Forests get a leaf floor with undergrowth; larger buildings in grass get shrubs along the walls. ESTIMATED.
+- Landmarks beyond the first version (station, Byens Bro, stadium, harbour, hospital, cemetery chapels): outlines and heights from the map and the terrain model, facades ESTIMATED because no free photos were used for most of them.
+- Byens Bro: the stairs to the platforms cannot be cycled, and trains stop on both sides of it. Three pier footways in the harbour and the ways inside the hospital's parking house are closed to the player.
+- Building files are now written per section (old town, Gartnerbyen, route, centre south, station, harbour, west, middle, south-west).

@@ -278,6 +278,7 @@ class Props:
                         k=tkey(p);z=float(s.g.h(*p,True)[0])
                         if k in tiles: tiles[k].box('metal',p,d,(-d[1],d[0]),.02,.02,z,z+(h or 1.2),(70,76,74))
                 else: s.strip(tiles,q,.35,h or 1.4,'brick',(160,104,84));s.strip(tiles,q,.45,.08,'granite',(190,186,180),h or 1.4)
+        rt_=STRtree([w['l'] for w in s.g.ride])
         for o in s.osm: # steps
             if o['t'].get('highway')=='steps' and 'g' in o:
                 l=LineString(o['g']);w=num(o['t'].get('width'),2)
@@ -285,7 +286,8 @@ class Props:
                 z0,z1=s.g.h([l.coords[0][0],l.coords[-1][0]],[l.coords[0][1],l.coords[-1][1]],True);n=max(2,int(l.length/.38))
                 if abs(z1-z0)<.3: continue
                 for p,d,sd in along(l,.38):
-                    k=tkey(p);z=z0+(z1-z0)*(sd/l.length)
+                    if any(s.g.ride[i]['l'].distance(Point(p))<s.g.ride[i]['w']/2+.15 for i in rt_.query(Point(p),predicate='dwithin',distance=6)): continue # never across a path
+                    k=tkey(p);z=z0+(z1-z0)*(sd/l.length);t_=float(s.g.h([p[0]],[p[1]],True)[0]);z=t_ if abs(t_-z)<1.3 else z
                     if k in tiles: tiles[k].box('granite',p,d,(-d[1],d[0]),.4,w,z-.5,z+.12,(196,192,184))
     def parking(s,tiles):
         ps=[poly_of(o) for o in s.osm if o['t'].get('amenity')=='parking' and o['t'].get('parking','surface') in('surface','street_side','lane') and o['type']!='node' and 'building' not in o['t']]

@@ -163,11 +163,13 @@ class Ground:
         return z
     def mesh(g,tiles,detail):
         """adds ground to tiles: dict (i,j)->Mesh"""
-        t0=time.time();TINT={'grass':(255,255,255),'concrete':(196,194,188),'wood':(176,152,124)}
+        t0=time.time()
         for mat,lift,poly in g.out:
             for dk in(False,True):
                 P=poly.intersection(g.deckU) if dk else poly.difference(g.deckU)
                 g.drape(tiles,mat,P,lift,dk,detail)
+        # a strip just below the seam between fine and coarse ground, so that no light shows through the hairline
+        for p in polys(detail.boundary.buffer(2.5).intersection(EXT).difference(unary_union([g.water,g.deckU]))): g.drape(tiles,'asphalt2',p,-.07,False,Polygon())
         # ground under decks
         for p in polys(g.deckU.difference(g.water)): g.drape(tiles,'gravel',p,-.05,False,detail)
         for (p,z),lv in zip(g.waterlv,g.wl):
@@ -198,12 +200,12 @@ class Ground:
                             V.append(v);F.append(f+n);n+=len(v)
                     if not V: continue
                     V=np.concatenate(V);F=np.concatenate(F);z=g.h(V[:,0],V[:,1],deck)+lift
-                    if lift<0: z=np.minimum(z,g.h(V[:,0],V[:,1],True)-.7) # the bank below a bridge stays below its deck
+                    if lift==-.05: z=np.minimum(z,g.h(V[:,0],V[:,1],True)-.7) # the bank below a bridge stays below its deck
                     # analytic-ish smooth normals from the height field
                     e=.8;nx=(g.h(V[:,0]-e,V[:,1],deck)-g.h(V[:,0]+e,V[:,1],deck))/(2*e);ny=(g.h(V[:,0],V[:,1]-e,deck)-g.h(V[:,0],V[:,1]+e,deck))/(2*e)
                     if deck: nx=ny=np.zeros(len(V))
                     N=np.c_[nx,ny,np.ones(len(V))];N/=np.linalg.norm(N,axis=1,keepdims=True)
-                    tiles[i,j].add(mat,np.c_[V,z],F,V,(255,255,255),N)
+                    tiles[i,j].add(mat,np.c_[V,z],F,V,{'concrete':(196,194,188),'wood':(176,152,124)}.get(mat,(255,255,255)),N)
     def kerbs(g,tiles):
         """granite kerb along carriageways"""
         col=(205,203,198);road=g.kerbroad.difference(g.water.difference(g.deckU))

@@ -1,6 +1,6 @@
 # Odense 3D
 
-Cycle through Odense, Denmark in a web browser: from Gartnerbyen in Bolbro to the cathedral and H.C. Andersens Hus.
+Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the harbour and the station to the cathedral, H.C. Andersens Hus, Gartnerbyen, the stadium and the hospital. You can also walk, drive or fly a helicopter.
 
 **This is work in progress.** It is made from open data with Python and [Three.js](https://threejs.org/). No Google Maps data is used.
 

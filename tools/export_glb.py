@@ -44,46 +44,53 @@ def write(path,M):
     with open(path,'wb') as f: f.write(struct.pack('<III',0x46546C67,2,28+len(j)+off)+struct.pack('<II',len(j),0x4E4F534A)+j+struct.pack('<II',off,0x004E4942));[f.write(b) for b in bufs]
     return sum(len(v[4]) for v in M.values())
 _T=None
+NAMES=('A_old_town','B_gartnerbyen','C_route','centre_south','station','harbour','west','middle','south_west')
+SEC=((3,30,-860,1300,-420),(4,30,420,1300,860),(5,30,860,1300,1900),(6,-1910,-780,-590,890),(7,-590,420,30,890),(7,-590,-780,30,-420),(8,-2460,-2100,440,-780))
+def sec(x,n):
+    q=np.full(len(x),2)
+    for i,a,b,c,d in SEC: q[(x>=a)&(x<=c)&(n>=b)&(n<=d)]=i
+    return q
 def area(x,n):
-    """0 A, 1 B, 2 the rest; whole buildings stay together"""
+    """number in NAMES: 0 A, 1 B, then the sections of the larger area; whole buildings stay together"""
     global _T
     if _T is None:
         from build import setup
-        bs=[b for b in setup()[2].bs];_T=STRtree([b.p for b in bs]),np.array([0 if A_BOX.contains(Point(b.c)) else 1 if B_BOX.contains(Point(b.c)) else 2 for b in bs])
-    q=np.full(len(x),2)
+        bs=[b for b in setup()[2].bs];_T=STRtree([b.p for b in bs]),np.array([0 if A_BOX.contains(Point(b.c)) else 1 if B_BOX.contains(Point(b.c)) else sec(np.array([b.c[0]]),np.array([b.c[1]]))[0] for b in bs])
+    q=sec(x,n)
     for i,b in enumerate((A_BOX,B_BOX)): a=b.bounds;q[(x>=a[0])&(x<=a[2])&(n>=a[1])&(n<=a[3])]=i
     i,j=_T[0].query_nearest(shapely.points(x,n),max_distance=2.5,all_matches=False);q[i]=_T[1][j];return q
 def main():
-    os.makedirs(ROOT+'/export',exist_ok=True);R=[{},{},{}]
+    os.makedirs(ROOT+'/export',exist_ok=True);R=[{} for _ in NAMES];wl=[]
     def add(k,m,P,N,uv,C,F):
         if len(F): R[k].setdefault(m,[]).append((P,N,uv,C,F))
     for fn in sorted(f for f in glob.glob(W+'data/tiles/*.glz') if not f.endswith('.lod.glz')): # not the distant copies
-        t=read(fn)
+        t=read(fn);d=read_glz(fn);wl.append(np.frombuffer(d[struct.unpack('<I',d[8:12])[0]:],np.float32).reshape(-1,12))
         for g in('hero','base'):
             for m,P,N,uv,C,F in t.get(g,[]):
                 c=P[F].mean(1);q=area(c[:,0],-c[:,2])
-                for k in range(3):
+                for k in np.unique(q):
                     f=F[q==k]
                     if len(f): u,i=np.unique(f,return_inverse=True);add(k,m,P[u],N[u],uv[u],C[u],i.reshape(-1,3))
-    pr=read(W+'data/windows.glb');w=np.frombuffer(gzip.decompress(open(W+'data/windows.glz','rb').read()),np.float32).reshape(-1,12).astype(float);q=area(w[:,0],-w[:,2])
+    pr=read(W+'data/windows.glb');w=np.concatenate(wl).astype(float);q=area(w[:,0],-w[:,2])
     lin=lambda c:np.clip(c,0,1)**2.2;gp=np.array([[-.5,0,.012],[.5,0,.012],[.5,1,.012],[-.5,1,.012]]);gf=np.array([[0,1,2],[0,2,3]])
     for ty in np.unique(w[:,7]).astype(int):
         for m,P,N,uv,C,F in pr.get(f'w{ty}',[]) or pr.get(str(ty),[]):
             if m=='glass': continue
-            for k in range(3):
+            for k in range(len(NAMES)):
                 a=w[(w[:,7]==ty)&(q==k)]
                 if len(a): inst(add,k,'frame',P,N,uv,F,a,a[:,5:7],a[:,1],C[None]*lin(a[:,8:11])[:,None])
-        for k in range(3):
+        for k in range(len(NAMES)):
             a=w[(w[:,7]==ty)&(q==k)]
             if ty==9 or not len(a): continue
             s=a[:,5:7].copy();y=a[:,1].copy()
             if ty==5: y+=s[:,1]*.72;s[:,1]*=.28
             inst(add,k,'glass',gp,np.tile([0,0,1.],(4,1)),gp[:,:2],gf,a,s,y,np.broadcast_to(np.array([.03,.04,.05]),(len(a),4,3)))
-    for k,nm in enumerate(('A_old_town','B_gartnerbyen','C_route_and_rest')):
+    for k,nm in enumerate(NAMES):
+        if not R[k]: continue
         M={}
         for m,L in R[k].items():
             o=np.cumsum([0]+[len(l[0]) for l in L]);M[m]=[np.concatenate([l[i] for l in L]) for i in range(4)]+[np.concatenate([l[4]+b for l,b in zip(L,o)])]
-        p=f'{ROOT}/export/buildings_{nm}.glb';t=write(p,M);print(nm,t,'triangles',round(os.path.getsize(p)/1e6,1),'MB',len(M),'materials')
+        p=f'{ROOT}/export/buildings_{nm}.glb';t=write(p,M);R[k]=None;print(nm,t,'triangles',round(os.path.getsize(p)/1e6,1),'MB',len(M),'materials')
 def inst(add,k,m,P,N,uv,F,a,s,y,C):
     nx,nz=a[:,3],a[:,4];l=np.hypot(nx,nz);nx,nz=nx/l,nz/l;X=P[None]*np.c_[s,np.ones(len(a))][:,None]
     rot=lambda V:np.stack([V[...,0]*nz[:,None]+V[...,2]*nx[:,None],V[...,1],-V[...,0]*nx[:,None]+V[...,2]*nz[:,None]],-1)

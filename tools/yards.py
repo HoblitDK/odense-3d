@@ -86,6 +86,10 @@ def make(osm):
                     a=(rr.uniform(x0,x1),rr.uniform(y0,y1))
                     if z.contains(Point(a)): tree(i,a,out,rr);cnt['tree']+=1
             elif u<.85: obj(i,q,{'amenity':'parking','est':'1'},out);cnt['parking']+=1
+    for o in list(out): # lamps along the edge of the added car parks
+        if o['t'].get('amenity')=='parking' and 'g' in o:
+            l=LineString(o['g'])
+            for x in np.arange(6,l.length-10,38): q=l.interpolate(x).coords[0];i[0]-=1;out.append({'id':i[0],'type':'node','t':{'highway':'street_lamp','est':'1'},'p':(float(q[0]),float(q[1]))});cnt['lamp']+=1
     print('yards',dict(cnt));return out
 def objects(osm):
     import glob
