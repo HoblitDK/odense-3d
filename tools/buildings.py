@@ -3,7 +3,7 @@ import json,math,re,random,numpy as np,shapely
 from common import *
 from meshio import Mesh,tri
 from surfaces import tkey
-import landmarks,gartner,homes,ride
+import landmarks,gartner,homes,ride,facts
 from landmarks import bx,trim,lancet
 OLDQ=Polygon([(1018,214),(1030,208),(1066,226),(1088,232),(1120,246),(1128,292),(1018,292)])
 BERG=box(1094,185,1165,320)
@@ -100,6 +100,7 @@ def load(osm,ground):
         if b not in kn and kn:
             c=b.p.centroid;ii=sorted(kt.query(c.buffer(90)),key=lambda i:kn[i].p.centroid.distance(c))[:3]
             if len(ii): b.ny=float(np.median([num(kn[i].f['Opførelsesår']) for i in ii]))
+    facts.attach(out,osm)
     homes.sort(out,osm,CORE_P)
     for b in out: attrs(b,ground)
     for b in out:
@@ -194,9 +195,13 @@ def attrs(b,ground,parent=None):
     berg=BERG.contains(c) and b.year is None and kind=='yes' and a>60 and not lv and not oldq and not u and not rest
     if berg: y=1984
     if t.get('building:material')=='timber_framing': wall='Bindingsværk'
+    fa=getattr(b,'fact',None) or {} # what a picture shows wins over the rules
+    if fa.get('year') and not b.gart: y=b.year=fa['year'];b.est=False
     oldrow=(oldq or u and not u['main']) and b.year is None and not small_(a,kind)
     if oldrow and y<1850 and (rq.random()<.45 or u and u['adr'] in TIMBER) or u and u['adr'] in TIMBER: wall='Bindingsværk' # ESTIMATED which houses show their timber frame; a few have timber outbuildings in the register
     small=a<45 and not u or kind in('shed','garage','carport','greenhouse','allotment_house','roof')
+    if fa.get('wall')=='timber': wall='Bindingsværk'
+    elif fa.get('wall'): wall=''
     if 'Binding' in wall: b.style='timber'
     elif b.gart: b.style='gartner'
     elif small: b.style='shed'
@@ -220,6 +225,7 @@ def attrs(b,ground,parent=None):
         elif 'etage' in use or kind in('apartments','residential'): L=3 if y<1960 else 4
         elif core: L=2 if y<1870 or a<120 else 3
         else: L=1 if a<160 else 2
+    if fa.get('floors') and not b.gart: L=fa['floors']
     b.L=max(1,int(round(L)));FH={'timber':2.55,'old':2.85,'b1900':3.25,'func':2.85,'m70':3.1,'new':3.15,'gartner':3.0,'shed':2.4}[b.style]
     if u: FH*=rq.uniform(.95,1.08)
     b.fh=FH;b.g=FH+(.5 if core and b.style in('b1900','new','m70') else 0);eave=b.g+FH*(b.L-1)+.35
@@ -238,6 +244,7 @@ def attrs(b,ground,parent=None):
         else: rs='gabled'
         o=obb(b.p)
         if rs=='gabled' and not u and o and o[4]>19 and o[5]>.5 and b.p.area>500 : rs='mansard'
+    if fa.get('roof') and not b.gart: rs={'gable':'gabled','hip':'hipped'}.get(fa['roof'],fa['roof'])
     b.rs=rs;b.pitch=math.radians({'timber':47,'old':46,'b1900':44,'func':38,'m70':27,'new':30,'gartner':36,'shed':18}[b.style])
     if 'Fibercement' in roof and b.style in('func','m70'): b.pitch=math.radians(26)
     b.rise=num(t.get('roof:height'))
@@ -271,6 +278,7 @@ def attrs(b,ground,parent=None):
     b.core=core;b.sacral=(parent or b).t.get('building') in('church','cathedral');landmarks.override(b,parent)
     if b.wm=='brick' and not b.gart: b.wc=tuple(int(.68*v+.32*w) for v,w in zip(b.wc,(226,182,150))) # fired clay is lighter and less red than the map colours
     if parent is None and getattr(b,'ty',None): homes.dress(b,hexc)
+    if fa: facts.finish(b)
 from surfaces import CORE as CORE_P
 # ---------- roofs as minimum of planes ----------
 def planes_for(p,rs,rise,pitch,axis=None):
