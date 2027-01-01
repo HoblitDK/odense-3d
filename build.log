@@ -1,8 +1,0 @@
-ground classes 19.8 s
- 21.1s route 3163 m
-ground mesh 21.8 s
- 42.9s ground
- 94.2s props {'tree': 3153, 'bush': 2070, 'busstop': 35, 'rack': 873, 'pbike': 666, 'bin': 110, 'statue': 62, 'play': 38, 'fountain': 5, 'bench': 227, 'lamp': 1841, 'picnic': 58, 'table': 473, 'parasol': 230, 'signal': 121, 'sign': 140, 'cyc': 243, 'car': 1700, 'grassy': 9939, 'holly': 1066, 'bed': 51, 'pot': 129, 'cover': 989}
- 97.3s tiles 41.0 MB, errors 0, tris ground/hero/far/base [843099, 1941291, 89063, 156311]
- 97.4s windows 50629
- 99.2s done
