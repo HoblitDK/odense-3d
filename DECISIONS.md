@@ -57,3 +57,9 @@ Tokens that other public websites carry in their page source were seen and delib
 ## Larger area, asked for by the user on 2027-01-01
 - The user outlined three joined rectangles on a picture. In local metres (east, north), good to about 30-50 m: west x -1910..30, n -780..890; centre and harbour x 30..1300, n -780..1860; south-west x -2460..440, n -2100..-780. About 10 km². All of it gets full detail. The picture is used only for the outline.
 - Built in sections outwards from the cathedral and Gartnerbyen. Each section is published when it works.
+
+### Larger area: how it is built (2027-01-01)
+- The three rectangles on the owner's picture are one joined area (`tools/area.py`): every 128 m square they touch is built, 712 squares, 11.7 km2, no gaps between the parts. Checked: one shape, no holes.
+- The city is loaded in squares: full detail within about 760 m of the player, dropped again about 1 km away, distant copies for the rest. Class map, windows and minimap are kept per square.
+- Map data: OpenStreetMap for the larger box (the first version's file wins where both have an object), terrain 1 m from Danmarks Højdemodel, building register outlines for the whole area (details only exist for about 2,300 registered buildings; the rest take year and materials from tags and neighbours: ESTIMATED).
+- Landmarks live in `tools/lm_*.py` and are found by themselves, see `docs/JOBS.md`.
