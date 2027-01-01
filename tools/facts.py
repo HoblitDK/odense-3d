@@ -8,9 +8,11 @@ def load_facts():
     global _F
     if _F is None:
         _F={}
-        for fn in sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))):
-            for e in json.load(open(fn,encoding='utf8')):
-                for a in [e['adr']] if isinstance(e['adr'],str) else e['adr']: _F.setdefault(norm(a),e)
+        L=[e for fn in sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))) if not os.path.basename(fn).startswith('street_') for e in json.load(open(fn,encoding='utf8'))]
+        L.sort(key=lambda e:e.get('conf')!='high') # surest source first
+        for e in L:
+                q=e.get('adr') or []
+                for a in [q] if isinstance(q,str) else q: _F.setdefault(norm(a),e)
                 if e.get('osm'): _F.setdefault(int(e['osm']),e)
     return _F
 def attach(bs,osm):
@@ -24,18 +26,33 @@ def attach(bs,osm):
         if not getattr(b,'rest',False): K+=[norm(b.t.get('addr:street','')+b.t.get('addr:housenumber',''))]+[A[i][1] for i in t.query(b.p.buffer(1.2),predicate='intersects')]+([b.id] if b.id<10**11 else [])
         for k in K:
             if k in F: b.fact=F[k];USED[k]=b.id;break
+    # an address point just outside its house: the nearest house without an entry, at most 14 m away
+    L=[b for b in bs if b.fact is None and b.p.area>40 and not getattr(b,'rest',False) and b.t.get('building') not in('shed','garage','carport')]
+    if F and L:
+        q=STRtree([b.p for b in L])
+        for p,k in A:
+            if k in F and k not in USED:
+                i=q.query_nearest(Point(p),max_distance=14)
+                if len(i) and L[i[0]].fact is None: L[i[0]].fact=F[k];USED[k]=L[i[0]].id
 RGB=lambda v:tuple(int(min(255,max(0,c))) for c in v)
+# a colour read from a daylight picture -> the tint that gives that colour in the map's light (the wall textures darken and saturate)
+LIFT={'brick':.6,'timber':.62,'plaster':.78,'concrete':.8,'cladding':.85,'wood':.75}
+def lift(v,g): return RGB([255*(max(0,c)/255)**g for c in v])
 def finish(b):
     """colours, materials and details, after the rules have guessed theirs"""
     e=getattr(b,'fact',None)
     if not e: return
     if e.get('wall') in('plaster','brick','concrete','cladding','wood'): b.wm=e['wall']
-    if e.get('wc'): b.wc=RGB(e['wc'])
+    if e.get('wc'): b.wc=lift(e['wc'],LIFT.get(e.get('wall') or b.wm,.75))
     if e.get('rm') in('tile','slate','felt','copper','metalroof') and (b.rs!='flat' or e['rm'] in('felt','copper','metalroof')):
         if e['rm']!=b.rm and not e.get('rc'): b.rc={'tile':(188,100,70),'slate':(110,112,116),'felt':(96,95,95),'copper':(130,170,150),'metalroof':(120,126,130)}[e['rm']]
         b.rm=e['rm']
-    if e.get('rc'): b.rc=RGB(e['rc'])
-    if e.get('win'): b.fac['win']=RGB(e['win'])
+    if e.get('rc'): b.rc=lift(e['rc'],.85)
+    if e.get('win'): b.fac['win']=RGB(e['win']);b.fac['seen']=True
+    if e.get('beam'): b.beam=RGB(e['beam'])
+    if getattr(b,'ty',None): # suburban house types set their own height and roof
+        if e.get('floors') and int(e['floors'])!=b.L: b.L=int(e['floors']);b.eave=b.g+b.fh*(b.L-1)+.35
+        if e.get('roof'): b.rs=e['roof']
     if e.get('light'): b.fac['light']=RGB(e['light'])
     for k in('rust','quoin','dent','ped','kvist'):
         if k in e: b.fac[k]=bool(e[k])

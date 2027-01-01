@@ -1,0 +1,559 @@
+[
+ {
+  "adr": "Kongensgade 57",
+  "wall": "plaster",
+  "wc": [
+   150,
+   156,
+   172
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   150,
+   82,
+   60
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "quoin": true,
+  "dent": true,
+  "ped": true,
+  "front": "full glass shop front in dark frames, white bay window above",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 55",
+  "wall": "plaster",
+  "wc": [
+   226,
+   212,
+   160
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   104,
+   92,
+   80
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "cream, tall windows, glass shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 53",
+  "wall": "plaster",
+  "wc": [
+   232,
+   230,
+   224
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   110,
+   72,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 51",
+  "wall": "brick",
+  "wc": [
+   140,
+   98,
+   80
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 59",
+  "wall": "plaster",
+  "wc": [
+   232,
+   232,
+   232
+  ],
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   172,
+   84,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 22",
+  "wall": "cladding",
+  "wc": [
+   186,
+   188,
+   190
+  ],
+  "floors": 3,
+  "roof": "flat",
+  "win": [
+   120,
+   124,
+   128
+  ],
+  "front": "ribbon windows in grey metal, long glass shop front",
+  "source": "https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "high"
+ },
+ {
+  "adr": "Kongensgade 20",
+  "wall": "plaster",
+  "wc": [
+   222,
+   222,
+   204
+  ],
+  "floors": 3,
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "medium"
+ },
+ {
+  "adr": "Kongensgade 24",
+  "wall": "plaster",
+  "wc": [
+   196,
+   188,
+   182
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   214,
+   208,
+   202
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg",
+  "by": "Leif Jørgensen",
+  "lic": "CC BY-SA 4.0",
+  "date": "2019",
+  "conf": "medium"
+ },
+ {
+  "adr": "Overgade 46",
+  "wall": "plaster",
+  "wc": [
+   214,
+   206,
+   168
+  ],
+  "floors": 3,
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   78,
+   80,
+   84
+  ],
+  "win": [
+   206,
+   208,
+   208
+  ],
+  "light": [
+   150,
+   156,
+   156
+  ],
+  "ped": true,
+  "dent": true,
+  "front": "museum entrance with dark door to the right, grey plinth",
+  "source": "https://commons.wikimedia.org/wiki/File:Museum_Odense_Facade,_Overgade_46,_Odense.jpg",
+  "by": "Dan Andreasen",
+  "lic": "CC0",
+  "date": "2022",
+  "conf": "high"
+ },
+ {
+  "adr": "Overgade 48",
+  "wall": "timber",
+  "wc": [
+   156,
+   66,
+   48
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   186,
+   96,
+   62
+  ],
+  "win": [
+   130,
+   50,
+   38
+  ],
+  "front": "red painted timber frame and red brick, bay on the upper floor",
+  "source": "https://commons.wikimedia.org/wiki/File:Museum_Odense_Facade,_Overgade_46,_Odense.jpg",
+  "by": "Dan Andreasen",
+  "lic": "CC0",
+  "date": "2022",
+  "conf": "high",
+  "beam": [
+   126,
+   46,
+   34
+  ]
+ },
+ {
+  "adr": "Overgade 54",
+  "wall": "plaster",
+  "wc": [
+   236,
+   236,
+   238
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   170,
+   84,
+   60
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "dent": true,
+  "kvist": true,
+  "source": "https://commons.wikimedia.org/wiki/File:Overgade_54,_Odense_2015.jpg",
+  "by": "BillyDK",
+  "lic": "CC BY-SA 3.0",
+  "date": "2015",
+  "conf": "high",
+  "osm": 137230785
+ },
+ {
+  "adr": "Nørregade 42",
+  "wall": "brick",
+  "wc": [
+   142,
+   92,
+   72
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   128,
+   72,
+   54
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "medieval brick house with stepped niches in the gable",
+  "source": "https://commons.wikimedia.org/wiki/File:N%C3%B8rregade_42,_Odense.jpg",
+  "by": "Toxophilus",
+  "lic": "CC BY-SA 4.0",
+  "date": "2024",
+  "conf": "high"
+ },
+ {
+  "adr": [
+   "Flakhaven 1",
+   "Flakhaven 1B",
+   "Flakhaven 1C",
+   "Flakhaven 1D",
+   "Flakhaven 1E"
+  ],
+  "wall": "brick",
+  "wc": [
+   128,
+   72,
+   60
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "copper",
+  "rc": [
+   138,
+   172,
+   156
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "front": "bank with arched ground floor windows",
+  "source": "https://commons.wikimedia.org/wiki/File:Danske_bank_Odense_20160312_0092_(25603543950).jpg",
+  "by": "Johan Wessman / News Oresund",
+  "lic": "CC BY 2.0",
+  "date": "2016",
+  "conf": "high"
+ },
+ {
+  "adr": "Østre Stationsvej 24",
+  "wall": "brick",
+  "wc": [
+   142,
+   62,
+   50
+  ],
+  "floors": 5,
+  "roof": "mansard",
+  "rm": "slate",
+  "rc": [
+   52,
+   54,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "light": [
+   236,
+   234,
+   228
+  ],
+  "rust": true,
+  "dent": true,
+  "kvist": true,
+  "front": "hotel with arches on the ground floor and a corner tower",
+  "source": "https://commons.wikimedia.org/wiki/File:Odense_Plaza_Hotel.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high",
+  "osm": 148220672
+ },
+ {
+  "adr": "Østre Stationsvej 35",
+  "wall": "brick",
+  "wc": [
+   150,
+   106,
+   86
+  ],
+  "floors": 2,
+  "roof": "hipped",
+  "rm": "tile",
+  "rc": [
+   56,
+   57,
+   60
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Musikhuset_Posten_2012.JPG",
+  "by": "Danand",
+  "lic": "CC0",
+  "date": "2012",
+  "conf": "high",
+  "osm": 161080412
+ },
+ {
+  "adr": "Filosofgangen 30",
+  "wall": "concrete",
+  "wc": [
+   150,
+   146,
+   138
+  ],
+  "floors": 1,
+  "roof": "flat",
+  "win": [
+   90,
+   90,
+   90
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Kunstbygningen_Filosoffen.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Nedergade 23",
+  "wall": "timber",
+  "wc": [
+   232,
+   228,
+   216
+  ],
+  "floors": 2,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   164,
+   88,
+   62
+  ],
+  "win": [
+   92,
+   64,
+   46
+  ],
+  "front": "small panes, jetty over the street",
+  "source": "https://commons.wikimedia.org/wiki/File:Kramboden_i_Odense.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY 4.0",
+  "date": "2025",
+  "conf": "medium",
+  "beam": [
+   84,
+   54,
+   42
+  ]
+ },
+ {
+  "adr": [
+   "Carl Nielsens Kvarter 55",
+   "Carl Nielsens Kvarter 57",
+   "Carl Nielsens Kvarter 59"
+  ],
+  "wall": "brick",
+  "wc": [
+   178,
+   100,
+   84
+  ],
+  "floors": 5,
+  "roof": "flat",
+  "win": [
+   38,
+   36,
+   36
+  ],
+  "front": "dark glass ground floor with climbing plants",
+  "source": "https://commons.wikimedia.org/wiki/File:Hotel_Odeon.jpg",
+  "by": "Charlie Graven",
+  "lic": "CC BY-SA 4.0",
+  "date": "2025",
+  "conf": "high"
+ },
+ {
+  "adr": "Vindegade 65",
+  "wall": "plaster",
+  "wc": [
+   62,
+   68,
+   80
+  ],
+  "floors": 1,
+  "roof": "gabled",
+  "rm": "tile",
+  "rc": [
+   178,
+   88,
+   58
+  ],
+  "win": [
+   236,
+   234,
+   228
+  ],
+  "kvist": true,
+  "source": "https://commons.wikimedia.org/wiki/File:Jazzhus_Dexter_i_Vindegade.JPG",
+  "by": "Kristian Bang",
+  "lic": "CC0",
+  "date": "2015",
+  "conf": "high"
+ },
+ {
+  "adr": "Vestergade 44",
+  "wall": "plaster",
+  "wc": [
+   206,
+   182,
+   168
+  ],
+  "roof": "flat",
+  "win": [
+   70,
+   62,
+   58
+  ],
+  "front": "dark ground floor with white awnings",
+  "source": "https://commons.wikimedia.org/wiki/File:Grupes_hj%C3%B8rne_-_panoramio.jpg",
+  "by": "Ralf Skjerning",
+  "lic": "CC BY-SA 3.0",
+  "date": "4 Ma",
+  "conf": "medium"
+ }
+]

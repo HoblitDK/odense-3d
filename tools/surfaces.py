@@ -20,7 +20,7 @@ def _mods():
 CORE=Polygon([(330,-330),(330,120),(560,330),(900,420),(1260,420),(1260,-60),(1215,-190),(1060,-330),(640,-360)]) # paved old town
 W={'motorway':11,'secondary':8.5,'tertiary':7,'residential':6.2,'unclassified':6.2,'living_street':5.2,'service':4,'secondary_link':4.5,'tertiary_link':4.5,'pedestrian':5,'cycleway':2.6,'footway':2.2,'path':1.8,'track':3,'bridleway':2}
 DRIVE={'motorway','secondary','tertiary','residential','unclassified','living_street','service','secondary_link','tertiary_link'}
-SURF={'asphalt':'asphalt','paving_stones':'slab','sett':'setts','cobblestone':'cobble','unhewn_cobblestone':'cobble','concrete':'concrete','concrete:plates':'concrete','fine_gravel':'gravel','gravel':'gravel','compacted':'gravel','pebblestone':'gravel','unpaved':'gravel','dirt':'gravel','ground':'gravel','grass':'grass','wood':'wood','metal':'concrete'}
+SURF={'asphalt':'asphalt','bricks':'tegl','brick':'tegl','clay':'gravel','paving_stones':'slab','sett':'setts','cobblestone':'cobble','unhewn_cobblestone':'cobble','concrete':'concrete','concrete:plates':'concrete','fine_gravel':'gravel','gravel':'gravel','compacted':'gravel','pebblestone':'gravel','unpaved':'gravel','dirt':'gravel','ground':'gravel','grass':'grass','wood':'wood','metal':'concrete'}
 def width(t):
     h=t['highway'];w=num(t.get('width'))
     if w and 1<w<20: return w
@@ -141,7 +141,7 @@ class Ground:
         for k in [k for k in M if k.endswith('_road')]: take(k[:-5],M[k].intersection(road),0)
         take('asphalt',road,0);take('asphalt2',serv.difference(CORE) if 0 else serv,.1)
         take('cycle',cyc,.07);take('slab',walk,.1);take('asphalt2',park,.1)
-        for k in('setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
+        for k in('tegl','setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
             if k in M: take('asphalt2' if k=='asphalt' else k,M[k],.1)
         take('ballast',bal,.1)
         land=[(a,m,p.intersection(EXT)) for a,m,p in sorted(land,key=lambda q:q[0]) if p.intersects(EXT)];tr=STRtree([p for _,_,p in land]);by={}

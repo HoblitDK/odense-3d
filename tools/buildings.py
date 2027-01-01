@@ -171,7 +171,8 @@ def main_streets(g):
 TIMBER={'BANGSBODER6','BANGSBODER15','RAMSHERRED10','OVERSTRÆDE11','NEDERGADE5','VESTERGADE59'}
 def small_(a,kind): return a<30 or kind in('shed','garage','carport','greenhouse','roof')
 def attrs(b,ground,parent=None):
-    t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y)
+    t,f,r=b.t,b.f,rng(b.id);a=b.p.area;c=b.p.centroid;b.c=(c.x,c.y);fa=getattr(b,'fact',None) or {}
+    if getattr(b,'ty',None) and (any(fa.get(k) for k in('dent','ped','quoin','rust')) or (fa.get('floors') or 0)>3): b.ty=None # the picture shows a town house, not one of the suburban types
     b.hero=A_BOX.contains(c) or B_BOX.contains(c) or a>25 and t.get('building') not in('shed','garage','garages','carport','greenhouse','roof') or b.p.intersects(main_streets(ground)) and a>25
     b.gart=b.sid in GARTNER and B_BOX.contains(c) and b.t.get('building') not in('shed',)
     xy=np.array(b.p.exterior.coords);z=dtm(xy[:,0],xy[:,1]);b.z=float(z.min());b.zhi=float(z.max())
@@ -200,6 +201,7 @@ def attrs(b,ground,parent=None):
     oldrow=(oldq or u and not u['main']) and b.year is None and not small_(a,kind)
     if oldrow and y<1850 and (rq.random()<.45 or u and u['adr'] in TIMBER) or u and u['adr'] in TIMBER: wall='Bindingsværk' # ESTIMATED which houses show their timber frame; a few have timber outbuildings in the register
     small=a<45 and not u or kind in('shed','garage','carport','greenhouse','allotment_house','roof')
+    if y>=1932 and not fa.get('year') and any(fa.get(k) for k in('dent','ped','quoin','rust')): y=1900 # ornament seen in the picture
     if fa.get('wall')=='timber': wall='Bindingsværk'
     elif fa.get('wall'): wall=''
     if 'Binding' in wall: b.style='timber'
@@ -694,8 +696,8 @@ class Builder:
         cfg=getattr(b,'cfg',None) or cfg;raad=getattr(b,'raad',False);plain=getattr(b,'plain',False)
         bay,ww,wh,sill,ty,fc,rec=cfg
         fac=b.fac;un=getattr(b,'unit',None);holes=[];WC=tuple(min(255,v*1.06+6) for v in col)
-        if st=='b1900' and not raad: fc=fac['win']
-        if st in('old','timber') and not plain: fc=rng(b.id+5).choice([(244,242,236),(244,242,236),(52,84,70),(120,48,42),(70,96,112)])
+        if (st=='b1900' or fac.get('seen')) and not raad: fc=fac['win']
+        if st in('old','timber') and not plain: fc=fac['win'] if fac.get('seen') else rng(b.id+5).choice([(244,242,236),(244,242,236),(52,84,70),(120,48,42),(70,96,112)])
         if church:
             nb=max(1,int(L/4.2));gy=G+min(3.2,b.eave*.3);gh=min((E-gy)*.72,9)
             q(0,L,z0,G+.9,'granite',(176,170,160))

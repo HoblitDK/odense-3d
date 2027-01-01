@@ -127,16 +127,16 @@ def surf(osm):
     east=bed.intersection(box(862,540,1130,620)).difference(unary_union([l.buffer(3.4) for l,t,i in g['rail']]));R.append(('grass',east))
     R.append(('ballast',bed.difference(unary_union([*g['plat'],dk.buffer(0),east,north,sq]))))
     return [(m,p) for m,p in R if not p.is_empty]
-# yellow-buff clinker paving of the station quarter (photos): the setts texture with a warm tint
+# coloured block paving: the setts texture with a tint. klinker = yellow-buff clinker of the station quarter, tegl = red-brown brick of the shopping streets (both from photos)
 import ride,lod
-ride.CL['klinker']=5;KL=(226,206,180);_drape,_tints=Ground.drape,lod.tints
+KL={'klinker':(226,206,180),'tegl':(196,136,112)};ride.CL.update({k:5 for k in KL});_drape,_tints=Ground.drape,lod.tints
 def drape(g,tiles,mat,*a):
-    if mat!='klinker': return _drape(g,tiles,mat,*a)
+    if mat not in KL: return _drape(g,tiles,mat,*a)
     T={k:Mesh() for k in tiles};_drape(g,T,'setts',*a)
     for k,m in T.items():
-        for c in m.m.get('setts',()): tiles[k].m.setdefault('setts',[]).append((*c[:4],np.broadcast_to(np.array(KL,float),c[4].shape),c[5]))
+        for c in m.m.get('setts',()): tiles[k].m.setdefault('setts',[]).append((*c[:4],np.broadcast_to(np.array(KL[mat],float),c[4].shape),c[5]))
 def tints():
-    o=_tints();o['klinker']=o['setts']*(np.array(KL)/255)**2.2;return o
+    o=_tints();o.update({k:o['setts']*(np.array(v)/255)**2.2 for k,v in KL.items()});return o
 Ground.drape,lod.tints=drape,tints
 # ---------- drawing helpers ----------
 def tube(M,mat,c,z0,z1,r0,r1,k,col,top=True):

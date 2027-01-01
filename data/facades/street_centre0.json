@@ -1,0 +1,47 @@
+[
+ {
+  "street": "Kongensgade",
+  "what": "paving",
+  "from": [
+   560,
+   -110
+  ],
+  "to": [
+   430,
+   105
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   136,
+   112
+  ],
+  "note": "brown brick, lighter at the northern end",
+  "date": "2019-2024",
+  "source": "https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg",
+  "lic": "CC BY-SA 4.0",
+  "conf": "high"
+ },
+ {
+  "street": "Vestergade",
+  "what": "paving",
+  "from": [
+   790,
+   -95
+  ],
+  "to": [
+   690,
+   -165
+  ],
+  "value": "brick",
+  "col": [
+   196,
+   136,
+   112
+  ],
+  "date": "2014",
+  "source": "https://commons.wikimedia.org/wiki/File:Grupes_hj%C3%B8rne_-_panoramio.jpg",
+  "lic": "CC BY-SA 3.0",
+  "conf": "high"
+ }
+]
