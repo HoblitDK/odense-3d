@@ -38,7 +38,8 @@ export class World{
   in(x,z,m=0){return m?this.at(x-m,z-m)>=0&&this.at(x+m,z-m)>=0&&this.at(x-m,z+m)>=0&&this.at(x+m,z+m)>=0:this.at(x,z)>=0}
   c(x,z,y){const p=this.low(x,z,y);if(p)return p.c[this.lk]&15;const k=this.at(x,z);return k<0?9:this.cls[k]&15}
   solid(x,z,y){const c=this.c(x,z,y);return c==9||c==12||c==8}
-  hard(x,z){return this.c(x,z)||this.lift(x,z)} // anything but bare ground
+  hard(x,z){return this.c(x,z)}
+  earth(x,z){const k=this.at(x,z);return k<0?0:this.cls[k]&48} // 16 flower bed, 32 forest floor // anything but bare ground
   lift(x,z,y){const p=this.low(x,z,y);if(p)return[0,.07,.1,.1][p.c[this.lk]>>6];const k=this.at(x,z);return k<0?.1:[0,.07,.1,.1][this.cls[k]>>6]}
   gy(x,z,y){let l=0;for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])l+=this.lift(x+a,z+b,y);return this.ht(x,z,y)+l/4}
   tile(k){let t=this.tiles.get(k);if(t)return t;t={k,g:new THREE.Group()};const[i,j]=k.split('_').map(Number),T=this.w.tile;t.box=[this.x0+i*T,-(this.n0+(j+1)*T),this.x0+(i+1)*T,-(this.n0+j*T)];this.tiles.set(k,t);this.s.add(t.g);return t}
