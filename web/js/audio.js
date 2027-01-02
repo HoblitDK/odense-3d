@@ -8,6 +8,7 @@ export class Audio{
   set(p,v,t=.15){p.setTargetAtTime(v,this.c.currentTime,t)}
   tone(f,t0,dur,g,type='sine',f2){const c=this.c,o=c.createOscillator(),G=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);G.gain.setValueAtTime(0,t0);G.gain.linearRampToValueAtTime(g,t0+.006);G.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(G).connect(this.m);o.start(t0);o.stop(t0+dur+.02)}
   bell(){if(!this.c)return;const t=this.c.currentTime;for(const k of[0,.13]){this.tone(2350,t+k,.9,.13);this.tone(3920,t+k,.55,.06);this.tone(5610,t+k,.3,.03)}}
+  horn(){if(!this.c||!this.on)return;const t=this.c.currentTime;this.tone(415,t,.42,.10,'sawtooth');this.tone(523,t,.42,.08,'sawtooth')}
   thud(){if(this.c)this.tone(130,this.c.currentTime,.18,.3,'triangle',50)}
   chime(){const t=this.c.currentTime;[659,523,587,392].forEach((f,i)=>{this.tone(f,t+i*.6,1.9,.05);this.tone(f*2.76,t+i*.6,1,.014)})}
   update(dt,b,env){if(!this.c)return;const v=Math.abs(b.v),s=(x,y,t)=>this.set(x.G.gain,this.on?y:0,t);s(this.wind,Math.min(.16,v*v*.0016));this.set(this.wind.F.frequency,380+v*45);const rough={5:1.9,6:2.2,7:2,4:1.15}[env.cls]||1;s(this.tyre,Math.min(.14,v*.0085*rough*(1+env.wet*.8)));this.set(this.tyre.F.frequency,(env.wet>.3?2300:1000)+v*70/rough);s(this.rain,env.rain*.13);s(this.rain2,env.rain*.07);s(this.city,env.under?.035:.10*(1-.45*env.night));s(this.tram,Math.max(0,1-env.tram/45)**2*.5*env.tv);s(this.car,Math.max(0,1-env.car/28)**2*.32);

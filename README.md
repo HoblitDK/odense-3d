@@ -15,10 +15,11 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 | 1 2 3 4 | bicycle, on foot, car, helicopter |
 | W A S D or arrows | move and steer |
 | E / Q | helicopter up / down |
-| Shift / Space | faster / brake (jump on foot, up in the helicopter) |
-| C, N, R | camera, time of day, rain |
-| G, J | ride the route by itself, jump to another place |
-| B, M, H | bell, sound, help |
+| Shift / Space | faster / brake (jump on foot, up in the helicopter; pause in a tour) |
+| K, T, V, F | map and route, tours, time and weather, photo |
+| C, R, M, U | camera, rain, sound, full screen |
+| L, X, O, H, N | copy a link to the spot, report a fault, data map, help, news |
+| B, Esc | bell or horn, close |
 
 ## Measured, estimated and missing
 **Measured:** outlines, road edges, traffic islands, roofs and terrain (GeoDanmark and the Danish height model), trees on the official map, and windows, doors and wall colours on more than 10,000 houses (slanted aerial photos from 2025).

@@ -1,5 +1,13 @@
 # Versions
 
+## 1.8.1, 2 January 2027
+- New interface, for phone and computer: start page, menus, map, tours, time and weather, photo, report a fault, help. Phone back gesture closes what is on top. Old links still work
+- A notice on the start page: unofficial hobby model, not everything matches reality
+- Address search (stays in the browser), start in front of the door, and a route by bicycle, on foot or by car with arrows
+- City map with search, photo function, new flight tour past four landmarks, take over the steering during a tour
+- Better grass, more light from lamps and under trees
+- Starting another tour or jumping from inside the underground car park no longer leaves the city black
+
 ## 1.8, 2 January 2027
 - Light version for phones (first out in 1.7.1): smaller textures and fewer people, cars and plants. In an emulated iPhone the graphics memory went from 1,328 to 222 MB. The owner has tried it on an iPhone 14: it works
 - Doors, shop windows and ground-floor windows follow the ground outside. Openings more than 15 cm below it fell from 6,850 to 1,083; the rest are on the list for 1.9

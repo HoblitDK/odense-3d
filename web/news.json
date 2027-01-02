@@ -1,19 +1,34 @@
 {
-  "version": "1.8",
+  "version": "1.8.1",
   "date": "2027-01-02",
-  "featured": "bike",
+  "featured": "byen",
   "news": [
-    "Kortet kører på telefon i en let udgave, som selv bliver lettere, hvis telefonen lukker siden.",
-    "Gågaderne er gået igennem butik for butik: 294 butikker og tomme lokaler med skilte, vinduer og farver.",
-    "Filosofgangen er bygget i hånden: broen, øen, stemmeværket, trapperne, de røde både og fem huse.",
-    "Døre, butiksruder og vinduer følger nu jorden uden for huset, også på skrå gader. Før sad tusinder af dem for dybt.",
-    "Markiserne flimrer ikke længere, og løse dele, der hang i luften, er fjernet eller sat ned på jorden.",
-    "Over 11.000 tilskuere på stadion. De rejser sig ved skud, jubler ved mål og laver bølgen.",
-    "Biler, cykler og folk går sjældnere i stå, og rundturene er nu én lang bevægelse uden stop.",
-    "P-kælderen hakker ikke længere, og Datakortet er blevet et fladt kort, du kan zoome i.",
-    "Kortet åbner i fuld skærm, når du trykker på start. Tryk Esc eller Forlad fuld skærm for at komme ud."
+    "Helt ny forside og nye menuer, tegnet til både telefon og computer.",
+    "Skriv din adresse, og start ude foran døren.",
+    "Et rigtigt bykort: søg et sted, og få vist vej på cykel, til fods eller i bil.",
+    "Fotofunktion: vælg zoom og tidspunkt, og gem eller del billedet.",
+    "Ny flyvetur: Vis mig byen, med Domkirken, H.C. Andersens Hus, banegården og havnen.",
+    "Styr selv midt i en tur, og lad kortet køre videre for dig bagefter.",
+    "Menuerne bliver mørke om aftenen, og uret kan følge klokken i Odense.",
+    "Græsset er blevet bedre, og der er mere lys fra lamper og under træer.",
+    "Byen bliver ikke længere sort, når du skifter tur nede i P-kælderen."
   ],
   "history": [
+    {
+      "version": "1.8",
+      "date": "2027-01-02",
+      "news": [
+        "Kortet kører på telefon i en let udgave, som selv bliver lettere, hvis telefonen lukker siden.",
+        "Gågaderne er gået igennem butik for butik: 294 butikker og tomme lokaler med skilte, vinduer og farver.",
+        "Filosofgangen er bygget i hånden: broen, øen, stemmeværket, trapperne, de røde både og fem huse.",
+        "Døre, butiksruder og vinduer følger nu jorden uden for huset, også på skrå gader. Før sad tusinder af dem for dybt.",
+        "Markiserne flimrer ikke længere, og løse dele, der hang i luften, er fjernet eller sat ned på jorden.",
+        "Over 11.000 tilskuere på stadion. De rejser sig ved skud, jubler ved mål og laver bølgen.",
+        "Biler, cykler og folk går sjældnere i stå, og rundturene er nu én lang bevægelse uden stop.",
+        "P-kælderen hakker ikke længere, og Datakortet er blevet et fladt kort, du kan zoome i.",
+        "Kortet åbner i fuld skærm, når du trykker på start. Tryk Esc eller Forlad fuld skærm for at komme ud."
+      ]
+    },
     {
       "version": "1.7.1",
       "date": "2027-01-02",
@@ -112,176 +127,250 @@
     }
   ],
   "tours": {
-    "bike": [
-      {
-        "x": 880,
-        "n": -52,
-        "look": [
-          858,
-          -66,
-          3
-        ],
-        "title": "Vestergade",
-        "text": "Hver butik er sat på sin rigtige plads med skilt, vinduer og farve.",
-        "seconds": 9
-      },
-      {
-        "x": 742,
-        "n": -118,
-        "look": [
-          752,
-          -108,
-          3
-        ],
-        "title": "Midt på Vestergade",
-        "text": "Jack & Jones, PIECES og H&M. Mange skilte er tegnet efter billeder fra gaden.",
-        "seconds": 9
-      },
-      {
-        "x": 618,
-        "n": -212,
-        "look": [
-          600,
-          -226,
-          3
-        ],
-        "title": "Vestergades ende",
-        "text": "Herfra drejer turen op ad Kongensgade.",
-        "seconds": 8
-      },
-      {
-        "x": 505,
-        "n": -20,
-        "look": [
-          480,
-          20,
-          3
-        ],
-        "title": "Kongensgade",
-        "text": "Også de tomme lokaler er med. De har gardiner i vinduet og intet skilt.",
-        "seconds": 9
-      }
-    ],
-    "walk": [
-      {
-        "x": 513,
-        "n": -378,
-        "look": [
-          505,
-          -392,
-          4
-        ],
-        "title": "Filosofgangen, bagsiden",
-        "text": "En bruger meldte fejl her. Nu er husene bygget i hånden efter billeder.",
-        "seconds": 9
-      },
-      {
-        "x": 488,
-        "n": -452,
-        "look": [
-          503,
-          -478,
-          1
-        ],
-        "title": "Åen ved Munke Mose",
-        "text": "Trapperne, de røde både og øen med piletræet ligger, hvor de ligger i byen.",
-        "seconds": 9
-      },
-      {
-        "x": 506,
-        "n": -481,
-        "look": [
-          520,
-          -470,
-          0
-        ],
-        "title": "Broen over Saabyes Stryg",
-        "text": "Træbroen har fået sit dæk og sine rækværker. Vandet falder fra det høje til det lave løb.",
-        "seconds": 10
-      }
-    ],
-    "car": [
-      {
-        "x": 640,
-        "n": 455,
-        "look": [
-          700,
-          466,
-          2.5
-        ],
-        "title": "Letbanen",
-        "text": "De nye letbanetog kører på skinnerne ved siden af vejen.",
-        "seconds": 12,
-        "tram": true
-      },
-      {
-        "x": 900,
-        "n": 542,
-        "look": [
-          960,
-          556,
-          6
-        ],
-        "title": "Banegården",
-        "text": "Her mødes letbane, busser og tog.",
-        "seconds": 8
-      },
-      {
-        "x": 1235,
-        "n": 360,
-        "look": [
-          1262,
-          322,
-          2
-        ],
-        "title": "Hans Mules Gade",
-        "text": "Kantsten, hække og hegn følger vejen.",
-        "seconds": 7
-      },
-      {
-        "x": 1320,
-        "n": 195,
-        "look": [
-          1334,
-          150,
-          4
-        ],
-        "title": "Mod Overgade",
-        "text": "Taget på hvert hus har sin målte form og farve.",
-        "seconds": 8
-      }
-    ],
-    "heli": [
-      {
-        "x": -1400,
-        "n": 180,
-        "h": 30,
-        "look": [
-          -1495,
-          87,
-          9
-        ],
-        "title": "Kamp på stadion",
-        "text": "Over 11.000 tilskuere følger kampen. De rejser sig, når der bliver skudt.",
-        "seconds": 12
-      },
-      {
-        "x": -1555,
-        "n": 150,
-        "h": 34,
-        "look": [
-          -1480,
-          70,
-          9
-        ],
-        "title": "Tribunerne",
-        "text": "Ved mål jubler de, og ind imellem løber bølgen hele vejen rundt.",
-        "seconds": 12
-      }
-    ],
+    "byen": {
+      "vehicle": "heli",
+      "name": "Vis mig byen",
+      "stops": [
+        {
+          "x": 905,
+          "n": -215,
+          "h": 48,
+          "look": [
+            948,
+            -112,
+            24
+          ],
+          "title": "Domkirken",
+          "text": "Sankt Knuds Kirke er byens domkirke. Her ligger Knud den Hellige, som blev dræbt i Odense i 1086.",
+          "seconds": 11
+        },
+        {
+          "x": 965,
+          "n": 60,
+          "h": 42,
+          "look": [
+            1040,
+            175,
+            5
+          ],
+          "title": "H.C. Andersens Hus",
+          "text": "Museet om digteren, som blev født i Odense i 1805. Haverne og de runde bygninger åbnede i 2021.",
+          "seconds": 11
+        },
+        {
+          "x": 840,
+          "n": 380,
+          "h": 42,
+          "look": [
+            770,
+            470,
+            8
+          ],
+          "title": "Banegården",
+          "text": "Tog, busser og letbane mødes her.",
+          "seconds": 9
+        },
+        {
+          "x": 640,
+          "n": 1000,
+          "h": 44,
+          "look": [
+            560,
+            1130,
+            4
+          ],
+          "title": "Havnen",
+          "text": "Den gamle industrihavn har i dag boliger, kontorer og et havnebad.",
+          "seconds": 11
+        }
+      ]
+    },
+    "bike": {
+      "vehicle": "bike",
+      "name": "Gennem Vestergade",
+      "stops": [
+        {
+          "x": 880,
+          "n": -52,
+          "look": [
+            858,
+            -66,
+            3
+          ],
+          "title": "Vestergade",
+          "text": "Hver butik er sat på sin rigtige plads med skilt, vinduer og farve.",
+          "seconds": 9
+        },
+        {
+          "x": 742,
+          "n": -118,
+          "look": [
+            752,
+            -108,
+            3
+          ],
+          "title": "Midt på Vestergade",
+          "text": "Jack & Jones, PIECES og H&M. Mange skilte er tegnet efter billeder fra gaden.",
+          "seconds": 9
+        },
+        {
+          "x": 618,
+          "n": -212,
+          "look": [
+            600,
+            -226,
+            3
+          ],
+          "title": "Vestergades ende",
+          "text": "Herfra drejer turen op ad Kongensgade.",
+          "seconds": 8
+        },
+        {
+          "x": 505,
+          "n": -20,
+          "look": [
+            480,
+            20,
+            3
+          ],
+          "title": "Kongensgade",
+          "text": "Også de tomme lokaler er med. De har gardiner i vinduet og intet skilt.",
+          "seconds": 9
+        }
+      ]
+    },
+    "walk": {
+      "vehicle": "walk",
+      "name": "Broen ved Filosofgangen",
+      "stops": [
+        {
+          "x": 513,
+          "n": -378,
+          "look": [
+            505,
+            -392,
+            4
+          ],
+          "title": "Filosofgangen, bagsiden",
+          "text": "En bruger meldte fejl her. Nu er husene bygget i hånden efter billeder.",
+          "seconds": 9
+        },
+        {
+          "x": 488,
+          "n": -452,
+          "look": [
+            503,
+            -478,
+            1
+          ],
+          "title": "Åen ved Munke Mose",
+          "text": "Trapperne, de røde både og øen med piletræet ligger, hvor de ligger i byen.",
+          "seconds": 9
+        },
+        {
+          "x": 506,
+          "n": -481,
+          "look": [
+            520,
+            -470,
+            0
+          ],
+          "title": "Broen over Saabyes Stryg",
+          "text": "Træbroen har fået sit dæk og sine rækværker. Vandet falder fra det høje til det lave løb.",
+          "seconds": 10
+        }
+      ]
+    },
+    "car": {
+      "vehicle": "car",
+      "name": "Gennem byen i bil",
+      "stops": [
+        {
+          "x": 640,
+          "n": 455,
+          "look": [
+            700,
+            466,
+            2.5
+          ],
+          "title": "Letbanen",
+          "text": "De nye letbanetog kører på skinnerne ved siden af vejen.",
+          "seconds": 12,
+          "tram": true
+        },
+        {
+          "x": 900,
+          "n": 542,
+          "look": [
+            960,
+            556,
+            6
+          ],
+          "title": "Banegården",
+          "text": "Her mødes letbane, busser og tog.",
+          "seconds": 8
+        },
+        {
+          "x": 1235,
+          "n": 360,
+          "look": [
+            1262,
+            322,
+            2
+          ],
+          "title": "Hans Mules Gade",
+          "text": "Kantsten, hække og hegn følger vejen.",
+          "seconds": 7
+        },
+        {
+          "x": 1320,
+          "n": 195,
+          "look": [
+            1334,
+            150,
+            4
+          ],
+          "title": "Mod Overgade",
+          "text": "Taget på hvert hus har sin målte form og farve.",
+          "seconds": 8
+        }
+      ]
+    },
+    "heli": {
+      "vehicle": "heli",
+      "name": "Kamp på stadion",
+      "stops": [
+        {
+          "x": -1400,
+          "n": 180,
+          "h": 30,
+          "look": [
+            -1495,
+            87,
+            9
+          ],
+          "title": "Kamp på stadion",
+          "text": "Over 11.000 tilskuere følger kampen. De rejser sig, når der bliver skudt.",
+          "seconds": 12
+        },
+        {
+          "x": -1555,
+          "n": 150,
+          "h": 34,
+          "look": [
+            -1480,
+            70,
+            9
+          ],
+          "title": "Tribunerne",
+          "text": "Ved mål jubler de, og ind imellem løber bølgen hele vejen rundt.",
+          "seconds": 12
+        }
+      ]
+    },
     "aften": {
       "vehicle": "bike",
-      "name": "Aften på cykel",
+      "name": "Aften i gågaderne",
       "stops": [
         {
           "x": 985,
@@ -356,7 +445,7 @@
     },
     "pkaelder": {
       "vehicle": "car",
-      "name": "P-kælderen i bil",
+      "name": "Ned i P-kælderen",
       "stops": [
         {
           "x": 1117.9,

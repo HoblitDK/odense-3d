@@ -2,6 +2,7 @@
 let D,P;
 const nm=s=>s.toLowerCase().replace(/aa/g,'å').replace(/é|è/g,'e').replace(/[.,]/g,' ').replace(/\b(5\d{3}|odense)( [cmnsøv]{1,2})?\b/g,' ').replace(/\s+/g,' ').trim(),lo=s=>s.replace(/å/g,'a').replace(/ø/g,'o').replace(/æ/g,'ae');
 export const load=()=>P??=fetch('data/addr.glz').then(r=>{if(!r.ok)throw Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()}).then(j=>D=j.map(r=>({s:r[0],pc:r[1],k:nm(r[0]),n:r.slice(2)}))).catch(e=>{P=null;throw e});
+export const ready=()=>!!D;
 /** up to n hits: {label, sub, x, z, a}. A street without a number gives the house in its middle. */
 export function find(text,n=7){const q=nm(text);if(!D||q.length<2)return[];const m=q.match(/^(.*?)\s*(\d+\s*[a-zæøå]?)?$/),st=m[1]||q,no=(m[2]||'').replace(/\s/g,'').toUpperCase(),f=lo(st),H=[];
   for(const d of D){const k=lo(d.k),i=k.indexOf(f);let s=d.k==st?0:k==f?1:i==0?2:i>0&&k[i-1]==' '?3:i>0?4:near(k,f)?5:9;if(s<9)H.push([s,d])}

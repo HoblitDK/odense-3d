@@ -4,7 +4,7 @@ import gzip,json,os,re,sys
 web=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else 'web');data=os.path.abspath(sys.argv[2] if len(sys.argv)>2 else os.path.join(web,'data'))
 def size(p):
     b=open(p,'rb').read();return len(gzip.compress(b,6)) if p.endswith(('.js','.css','.html','.json')) else len(b)
-need={'index.html','css/ui.css','news.json'}|({'signs.json'} if os.path.exists(os.path.join(web,'signs.json')) else set());todo=['js/main.js'];V={'three':'vendor/three.module.min.js'}
+need={'index.html','css/ui.css','css/overpass.woff2','start/map.webp','news.json'}|({'signs.json'} if os.path.exists(os.path.join(web,'signs.json')) else set());todo=['js/main.js'];V={'three':'vendor/three.module.min.js'}
 while todo: # everything main.js imports at once (not what it loads later)
     p=todo.pop()
     if p in need or not os.path.exists(os.path.join(web,p)):continue

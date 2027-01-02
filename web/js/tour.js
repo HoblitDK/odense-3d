@@ -55,20 +55,20 @@ class Arc{constructor(S,g){const c=this.q=new THREE.CatmullRomCurve3(S.map(s=>ne
   pt(s){return this.q.getPointAt(cl(s/this.L,0,1))}at(s){const p=this.pt(s);return[p.x,p.z]}dir(s,h){const a=this.at(Math.max(0,Math.min(this.L-2*h,s-h))),b=this.at(Math.min(this.L,Math.max(2*h,s+h)));return Math.atan2(-(b[1]-a[1]),b[0]-a[0])}top(){return K.heli.v}
   near(x,z,a=0){let m=1e9,r=a;for(let s=a;s<=this.L;s+=8){const p=this.at(s),d=Math.hypot(p[0]-x,p[1]-z);if(d<m){m=d;r=s}}return[r,m]}}
 // ---------- the tour ----------
-const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild},HUD=()=>document.querySelector('#hud'),VB={bike:'Cykel',walk:'Gå',car:'Bil',heli:'Helikopter'};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 let fadeEl;const fadeTo=(v,t)=>{fadeEl??=document.body.appendChild(el('<div id="tfade"><p></p></div>'));fadeEl.style.opacity=v;fadeEl.style.visibility=v>.01?'visible':'hidden';if(t!==undefined)fadeEl.firstChild.textContent=t};
 export class Tour{
   constructor(G,kind,auto,stops,done){Object.assign(this,{G,kind,auto,S:stops,done,k:0,s:0,v:0,lat:0,hold:0,wait:0,w:0,pause:false,fade:1,on:true,t:0,log:[]});this.q=K[kind];
-    const h=G.V.heli;if(G.bike===h&&kind!='heli'){h.place(h.x,h.z,h.a);h.alt=0;h.out=false}G.ride(kind);if(auto)G.say('',0);this.b=G.bike;
+    const h=G.V.heli;if(G.bike===h&&kind!='heli'){h.place(h.x,h.z,h.a);h.alt=0;h.out=false}G.ride(kind);if(auto)G.say('',0);this.b=G.bike;if(this.b.w.lay){this.b.w.lay=0;if(kind=='car')this.b.life=G.life}
     if(kind=='heli')this.L=new Arc(stops,(x,z)=>this.gr(x,z));else{this.way=new Way(G,kind);this.L=this.way.route(stops)}
     this.put(this.L.stops[0]);fadeTo(1,'Henter '+stops[0].title);this.f={to:0,wait:1,t0:performance.now()};this.env(stops[0],true);this.ui();this.arrive(0);if(auto)this.hold=0}
   gr(x,z){const W=this.G.W;return W.in(x,z)||!W.edge?W.ht(x,z):W.edge.ht(x,z)}
   // ---- what the visitor sees
-  ui(){const H=HUD();H.classList.add('tour');this.card=H.appendChild(el('<section id="tcard" aria-live="polite"><small></small><h2></h2><p></p><div id="tnext" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z"/></svg><span></span></div><i><u></u></i></section>'));this.bar=H.appendChild(el('<nav id="tbar" aria-label="Rundtur"><button data-t="steer"></button><button data-t="pause">Pause</button><button data-t="next">Næste sted</button><button data-t="end">Afslut</button></nav>'));
-    this.bar.onclick=e=>{const k=e.target.dataset?.t;if(k){if(k=='pause')this.pauseSet(!this.pause);else this[k]();e.target.blur()}};this.guide();this.mode()}
-  mode(){const H=HUD();H.classList.toggle('auto',this.auto);this.bar.children[0].textContent=this.auto?'Overtag styringen':'Kør for mig';this.bar.children[1].hidden=!this.auto;this.pause=false;this.bar.children[1].textContent='Pause';this.card.classList.toggle('self',!this.auto);if(this.i!==undefined)this.show(this.hold>0)}
-  text(){const s=this.S[this.i],c=this.card.children;c[0].textContent=`${VB[this.kind]}, sted ${this.i+1} af ${this.S.length}`;c[1].textContent=s.title;c[2].textContent=s.text;this.show(true)}
-  show(v){this.card.classList.toggle('away',!v&&this.auto);this.card.classList.toggle('brief',!v)}
+  ui(){this.full=true;this.guide();this.mode()}
+  mode(){this.pause=false;this.show(this.full);this.G.ui.tour(this)}
+  text(){this.show(true)}
+  // full: with the text about the place, otherwise only the name and the buttons
+  show(v){if(v===this.full&&this.i===this.shown&&this.auto===this.wasauto)return;this.full=v;this.shown=this.i;this.wasauto=this.auto;this.G.ui.tour(this)}
   // hour and weather of a stop; the visitor's own come back when the tour ends
   env(s,now){const E=this.G.E;this.own??={h:E.h,rt:E.rt};if(s.time!=null){this.hr=s.time;this.hs=Math.max(.035,Math.abs(s.time-E.h)/60);if(now){E.h=this.hr;this.G.light(true)}}if(s.rain!=null){E.rt=s.rain;if(now)E.rain=E.rt}if(s.time!=null||s.rain!=null||s.wet!=null)this.wet=s.wet?1:0;if(now&&(this.wet||E.rt))this.G.U.wet.value=1;
     if(now&&s.time!=null){const G=this.G;this.cold=G.hold=true;Promise.race([G.warm(),new Promise(a=>setTimeout(a,12000))]).finally(()=>{this.cold=G.hold=false})}} // night needs other graphics programs: built behind the dark screen
@@ -77,15 +77,15 @@ export class Tour{
   steer(){if(this.f)return;if(this.auto){this.auto=false;this.mode();this.release();this.G.say(this.kind=='heli'?'Du styrer nu. Flyv mod den gule søjle.':'Du styrer nu. Følg den gule linje.',3500)}else{this.auto=true;this.cy=undefined;this.mode();const[s,d]=this.L.near(this.b.x,this.b.z,Math.max(0,this.L.stops[this.i]-this.q.see-3)),e=Math.abs(wrap(this.L.dir(s,1)-this.b.a));this.hold=0;if(this.kind=='heli'&&d<60||d<2&&e<.5&&s>this.s-60){this.s=s;this.v=Math.max(0,this.b.v);this.lat=0;this.off=[this.b.x-this.L.at(s)[0],this.b.z-this.L.at(s)[1]];if(this.kind=='heli')this.y=this.b.y}else this.jump(Math.min(s,this.L.stops[this.k]??this.L.L))}}
   // hand the vehicle over with the speed it has
   release(){const b=this.b;b.v=this.v;if(this.kind=='heli'){b.v=Math.max(0,this.v*C(wrap(this.L.dir(this.s,4)-b.a)));b.vy=0;b.air=true}this.L2=null}
-  pauseSet(v){this.pause=v;this.bar.children[1].textContent=v?'Fortsæt':'Pause'}
+  pauseSet(v){this.pause=v;this.G.ui.tour(this)}
   next(){if(this.f)return;if(this.pause)this.pauseSet(false);if(this.k>=this.S.length){this.finish();return}const t=this.L.stops[this.k],a=this.L.stops[this.k-1];this.jump(Math.max((a+t)/2,t-this.q.lead,this.auto&&this.hold<=0&&t-this.s<this.q.lead*1.5?t-.5:0))}
   jump(s){this.f={to:1,run:()=>{this.hold=0;this.show(false);this.put(s);this.f={to:0,wait:1,t0:performance.now()}}}}
   end(){this.stop();this.G.say('Turen er slut. Du styrer selv.',3000)}
   finish(){if(!this.on)return;this.stop();this.done?.(this)}
-  stop(){if(!this.on)return;if(this.auto&&this.G.bike===this.b)this.release();this.on=false;this.auto=false;{const o=this.own,E=this.G.E;if(o&&(o.h!=E.h||o.rt!=E.rt)){E.h=o.h;E.rt=o.rt;this.G.light(true)}}fadeTo(0,'');this.f=null;this.card.remove();this.bar.remove();HUD().classList.remove('tour','auto');for(const m of this.gd||[]){m.removeFromParent();m.geometry.dispose()}this.gd=null}
+  stop(){if(!this.on)return;if(this.auto&&this.G.bike===this.b)this.release();this.on=false;this.auto=false;{const o=this.own,E=this.G.E;if(o&&(o.h!=E.h||o.rt!=E.rt)){E.h=o.h;E.rt=o.rt;this.G.light(true)}}fadeTo(0,'');this.f=null;this.G.ui.tour(null);for(const m of this.gd||[]){m.removeFromParent();m.geometry.dispose()}this.gd=null}
   key(k){ // true: the key was for the tour
-    if(k=='p'&&this.auto){this.bar.children[1].click();return true}if(k=='escape'){this.end();return true}if(k=='enter'&&document.activeElement?.tagName!='BUTTON'){this.next();return true}
-    if(this.auto&&!this.f&&(/^(w|a|s|d| |arrow(up|down|left|right))$/.test(k)||this.kind=='heli'&&/^[eq]$/.test(k)))this.steer();return false}
+    if(k=='p'&&this.auto){this.pauseSet(!this.pause);return true}if(k=='enter'&&document.activeElement?.tagName!='BUTTON'){this.next();return true}
+    if(this.auto&&!this.f&&(/^(w|a|s|d|arrow(up|down|left|right))$/.test(k)&&!this.G.ui.busy()||this.kind=='heli'&&/^[eq]$/.test(k)))this.steer();return false}
   // ---- moving by itself
   put(s){const L=this.L,b=this.b;this.s=cl(s,0,L.L);this.v=0;this.lat=this.lt=0;this.off=null;this.cy=undefined;this.wait=0;this.L2=null;const p=L.at(this.s);b.x=p[0];b.z=p[1];b.v=b.st=0;b.a=L.dir(this.s,this.q.hd||6);b.pitch=b.roll2=0;if(b.lean!==undefined)b.lean=0;
     if(this.kind=='heli'){b.y=this.y=L.pt(this.s).y;b.air=true;b.rpm=1;b.vy=b.side=0;b.alt=b.y-this.gr(b.x,b.z);this.ya=b.a;this.yr=0}else b.y=L.y(this.s)??this.G.W.gy(b.x,b.z);this.G.W.update(b.x,b.z,b.y)}
@@ -145,14 +145,14 @@ export class Tour{
     const hel=this.kind=='heli',R=hel?8:.7,H=hel?170:16,a=document.createElement('canvas');a.width=4;a.height=64;const y=a.getContext('2d'),gr=y.createLinearGradient(0,0,0,64);gr.addColorStop(0,'#fff0');gr.addColorStop(1,'#ffff');y.fillStyle=gr;y.fillRect(0,0,4,64);const b=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H,36,1,true).translate(0,H/2,0),M({map:new THREE.CanvasTexture(a),opacity:.5}));this.gd=[r,b];for(const m of this.gd){m.frustumCulled=false;m.visible=false;m.renderOrder=5;this.G.S.add(m)}}
   ribbon(L,s0,s1){const g=this.gd[0].geometry,p=g.attributes.position,u=g.attributes.uv,W=this.G.W,n=90,e=Math.min(s1,s0+80),w=this.kind=='car'?.5:.28;for(let i=0;i<n;i++){const s=s0+(e-s0)*i/(n-1),q=L.at(s),h=L.dir(s,1);for(const k of[0,1]){const o=k?w:-w,x=q[0]+N(h)*o,z=q[1]+C(h)*o;p.setXYZ(i*2+k,x,(L.y(s)??W.gy(x,z))+.07,z);u.setXY(i*2+k,k,s/(w*3.4))}}p.needsUpdate=u.needsUpdate=true}
   // the line to the next stop when the visitor steers; a new way is found when they leave it
-  tick(dt){if(!this.on)return;const b=this.b,c=this.card.children,bar=c[4].firstChild;
-    if(this.auto){bar.style.width=this.s/this.L.L*100+'%';c[3].hidden=true;for(const m of this.gd)m.visible=false;return}
-    if(this.hold>0){this.hold-=dt;if(this.hold<=0){if(this.k>=this.S.length){this.finish();return}this.show(false)}}bar.style.width='0';
-    const S=this.S[this.k];for(const m of this.gd)m.visible=!!S;c[3].hidden=!S;if(!S)return;const hel=this.kind=='heli';let to,m;
+  tick(dt){if(!this.on)return;const b=this.b,bar=this.pb??=document.querySelector('#tour .bar i');
+    if(this.auto){const q=(this.s/this.L.L*100).toFixed(1);if(q!=this.pq)bar.style.width=(this.pq=q)+'%';for(const m of this.gd)m.visible=false;return}
+    if(this.hold>0){this.hold-=dt;if(this.hold<=0){if(this.k>=this.S.length){this.finish();return}this.show(false)}}
+    const S=this.S[this.k];for(const m of this.gd)m.visible=!!S;if(!S)return;const hel=this.kind=='heli';let to,m;
     if(hel){to=[S.x,-S.n];m=Math.hypot(to[0]-b.x,to[1]-b.z)}
     else{this.tl=(this.tl||0)-dt;if(!this.L2||this.tl<=0&&this.d2>(this.kind=='car'?12:8)&&this.hold<=this.h0-2){this.tl=2;this.L2=this.from(S);this.s2=0;this.sr=-99}const L=this.L2;if(!L)return;const[s,d]=L.near(b.x,b.z,Math.max(0,this.s2-12),this.s2+30);this.s2=s;this.d2=d;m=L.L-s;to=L.at(Math.min(L.L,s+(this.kind=='car'?22:10)));if(Math.abs(s-this.sr)>1.5){this.sr=s;this.ribbon(L,s+(this.kind=='car'?3:1.2),L.L)}if(!calm)this.tx.offset.y-=dt*.9}
     const B=this.gd[1],e=hel?[S.x,-S.n]:this.L2.at(this.L2.L);B.position.set(e[0],this.gr(e[0],e[1]),e[1]);B.material.opacity=.4*ss(hel?40:5,hel?140:22,m);
-    c[3].firstChild.style.transform=`rotate(${-wrap(Math.atan2(-(to[1]-b.z),to[0]-b.x)-b.a-this.G.look[0])*57.3}deg)`;const t=`${m<20?Math.round(m):Math.round(m/10)*10} m til ${S.title}`;if(t!=this.tt)c[3].lastChild.textContent=this.tt=t;
+    {const g=wrap(Math.atan2(-(to[1]-b.z),to[0]-b.x)-b.a-this.G.look[0])*57.3;this.G.ui.arrow(`${m<20?Math.round(m):Math.round(m/10)*10} m`,'Til '+S.title,Math.round(-g/5)*5)}
     if(m<this.q.near)this.arrive(this.k)}
   from(S){const b=this.b,w=this.way,a=w.snap(b.x,b.z);for(const q of a){const A=w.P[q.e.a],B=w.P[q.e.b];q.g=C(wrap(Math.atan2(-(B[1]-A[1]),B[0]-A[0])-b.a))<-.3?this.kind=='car'?60:12:0}const q=w.leg(a,w.snap(S.x,-S.n));if(!q)return null;const P=w.P,p=[{x:b.x,z:b.z,o:0}];
     const seg=(x0,z0,x1,z1,o)=>{const l=Math.hypot(x1-x0,z1-z0),n=Math.ceil(l);for(let i=1;i<=n;i++)p.push({x:x0+(x1-x0)*i/n,z:z0+(z1-z0)*i/n,o})};q.l.forEach((e,j)=>{const A=P[e.a],B=P[e.b],t0=j?0:q.s.t,t1=j==q.l.length-1?q.t:1,f=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],o=this.kind=='car'&&!e.y.o?Math.min(1.9,e.y.w/4):.5,s=f(t0),d=f(t1);if(!j){const l=Math.hypot(s[0]-b.x,s[1]-b.z);if(l>4)seg(b.x,b.z,...s,0)}seg(...s,...d,o)});

@@ -175,6 +175,15 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - `tools/settle.py` runs after every build: what does not hang together with ground or house is removed, objects are set down on the surface below. Large roof letters are left alone.
 - Bridges are measured with `tools/spans.py`. Result for 1.8: 23 of 176 ways have a step of more than 12 cm (25 cm on tracks), most of them where deck and ground meet. Repair is planned for 1.9 (`FAULTS.md`).
 
+## Version 1.8.1 (2 January 2027)
+- The new interface is published alone, ahead of 1.9. It uses the city data of 1.8 plus an address file.
+- Only what exists is shown: kayak, tram driving, the festival and planned buildings come into the menus when they are built.
+- "The clock as in Odense now" follows the time only. Live weather is planned for 3.0.
+- The city map picture (`web/start/map.webp`) is drawn from the data of 1.8 and has to be drawn again when the city changes.
+- A car that is sent to a place where cars may not go starts on the nearest street where it fits, up to about 80 m away for addresses on pedestrian streets.
+- Icons: Lucide (ISC). Font: Overpass (OFL). Both licences are in `web/licenses`.
+- NOT TESTED on a real iPhone, only in a browser set up as one.
+
 ## Version 1.9 (2 January 2027)
 - Every bridge has a 3 m landing at both ends: the deck height runs into the ground there, so no corner of the road is pulled down to the street below.
 - Foot bridges are as wide as their path (they were 6 m wider). Surface from the map, otherwise timber for paths. Timber railings are ESTIMATED. Boardwalks on dry land lie on the ground.
