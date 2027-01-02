@@ -689,7 +689,7 @@ class Builder:
                 if hero: homes.roofbits(s,b,M,q,P,E,q.area>=max(k.area for k,_ in pcs)-.01,r)
                 continue
             # ridge tiles, chimneys, dormers
-            if len(P)>=2 and b.rs in('gabled','half-hipped','hipped') and not (b.part and b.minh>0) and b.style!='shed':
+            if len(P)>=2 and math.hypot(*P[0][:2])>.05 and b.rs in('gabled','half-hipped','hipped') and not (b.part and b.minh>0) and b.style!='shed':
                 o=obb(q);v2=np.array([-P[0][0],-P[0][1]]);v2=unit(v2);ax=np.array([-v2[1],v2[0]]);c=np.array(q.centroid.coords[0]);qq=np.array(q.exterior.coords);lo,hi=(qq@ax).min(),(qq@ax).max();sl=math.hypot(P[0][0],P[0][1])
                 # ridge position on v2
                 rv=(P[0][2]-P[1][2])/(2*sl) ;rh=P[0][2]-sl*rv

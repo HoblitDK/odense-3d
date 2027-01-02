@@ -26,9 +26,35 @@ class Props:
         if road and s.road.intersects(P.buffer(r*.6)) or s.rb.intersects(P.buffer(.3)): return False
         if water and s.water.contains(P): return False
         return True
+    STREET=('car','cover','drain','signal','cyc','pbike','grassy','fountain') # these may stand on the carriageway
+    def aside(s,k,p,r):
+        """a thing in the carriageway or on a path moves to the nearest edge, or is left out (None). Traffic islands keep their trees: the ground there is not road.
+        Measured trees are the tops of crowns, and a crown leans out over the street; lamps and signs are off by a metre or two in the sources"""
+        if not hasattr(s,'cw'):
+            ROADS={'residential','tertiary','secondary','primary','unclassified','secondary_link','tertiary_link','living_street','service'};A=[];s.ck=[];s.moved={}
+            for w in s.g.ways:
+                h=w['h']
+                if w['l'].length<.5 or 'tunnel' in w['t'] and w['t']['tunnel']!='no': continue
+                if h in ROADS: A.append(w['l'].buffer(max(1,w['w']/2+(0 if h=='service' else .4))));s.ck.append(1)
+                elif h in('cycleway','footway','path','track'): A.append(w['l'].buffer(max(.6,min(w['w'],2.6)/2-.1)));s.ck.append(0)
+            s.ca=A;s.cw=STRtree(A)
+        P=Point(p);i=s.cw.query(P,predicate='intersects');hit=[j for j in i if not s.ck[j] or s.road.contains(P)]
+        if not hit: return p
+        d=s.moved.setdefault(k,[0,0]);d[1]+=1
+        if k not in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'): return None
+        U=unary_union([s.ca[j].intersection(s.road.intersection(P.buffer(9))) if s.ck[j] else s.ca[j] for j in s.cw.query(P.buffer(6),predicate='intersects')]);B=U.boundary
+        if U.is_empty or B.is_empty: return p
+        q=np.array(shapely.ops.nearest_points(B,P)[0].coords[0]);o=q-np.array(p,float);e=np.linalg.norm(o)
+        if e>4.6: return None
+        q=q+(o/e if e>1e-6 else np.zeros(2))*(r+.12);Q=Point(q)
+        if U.contains(Q) or len(s.bt.query(Q.buffer(r),predicate='intersects')): return None
+        d[0]+=1;d[1]-=1;return tuple(q)
     def put(s,k,p,ang=0,sc=1,v=0,lift=.1,solid=0,sep=0,z=None,cr=None):
         """ang: heading of local +x axis, math angle in (x,n)"""
         if k=='tree' and s.real and not s.sure and not B_BOX.contains(Point(p)): return False # trees are measured: none are invented
+        if k not in s.STREET:
+            p=s.aside(k,p,max(solid,.25))
+            if p is None: return False
         if solid or k=='rack':
             m=.85+(solid or .4)
             for _ in range(3): # never block a street or path: trees, lamps and statues move aside, other things are left out
@@ -55,7 +81,7 @@ class Props:
     def run(s,tiles):
         from scipy.spatial import cKDTree
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
-        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run()
+        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}))
     # kinds drawn by web/js/plants.js: 0 maple 1 lime 2 birch 3 spruce 4 horse chestnut 5 beech 6 plane 7 oak 8 willow 9 small garden tree 10 pollarded lime
     GEN=[('ace',0),('til',1),('betul',2),('aesc',4),('fag',5),('carp',5),('plat',6),('quer',7),('sali',8),('pop',2),('frax',0),('ulm',1),('prun',9),('mal',9),('pyr',9),('sorb',9),('crat',9),('magn',9),('rob',0),('aln',2)]
     def kind(s,p,sc):

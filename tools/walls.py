@@ -236,7 +236,12 @@ def edges(bd,b):
 _D=None
 def data():
     global _D
-    if _D is None: _D=pickle.load(open(FILE,'rb')) if os.path.exists(FILE) and not os.environ.get('ODM_OLD') else {}
+    if _D is None:
+        _D=pickle.load(open(FILE,'rb')) if os.path.exists(FILE) and not os.environ.get('ODM_OLD') else {}
+        # a wall that faces the sun can still lie in the shadow of a tree or a neighbour: dark and bluish light in the photo
+        for r in _D.values():
+            c=r['col']
+            if r['sun'] and sum(c)<380 and c[0]<.9*c[2]: r['sun']=False;r['cast']=True
     return _D
 def tidy(r):
     """measured openings -> rows of equal windows [(z0, h, [(middle, width, door)])]. None: not sure enough, the rules decide; []: surely a blank wall"""

@@ -199,6 +199,23 @@ def order(P):
             if min(a,c)>.15 and u@v<-.9*a*c and (b is None or min(a,c)*(1 if max(a,c)<1.35 else .3)>b[0]): b=(min(a,c)*(1 if max(a,c)<1.35 else .3),j,i)
     return ([P[b[1]],P[b[2]]]+[p for k,p in enumerate(P) if k not in b[1:]],True) if b else (P,False)
 def steep(P): return max(math.hypot(a,b) for a,b,_ in P)
+def lifted(R,z,ring):
+    """planes that dive under the eave of a real house (fitted to a bush, a lean-to or the yard beside it) are turned about their top edge, so that every wall keeps at least door height"""
+    H=[]
+    for p,P,_ in R:
+        q=np.array(shapely.segmentize(p.exterior,.6).coords);on=shapely.distance(ring,shapely.points(q))<.15;H+=list(model(P,q[on][:,0],q[on][:,1])-z)
+    if not H or min(H)>1.95: return R
+    lim=max(2.15,.6*float(np.percentile(H,25)));o=[]
+    for p,P,e in R:
+        q=np.array(shapely.segmentize(p.exterior,.4).coords);i=p.representative_point();q=np.vstack([q,[i.x,i.y]]);V=np.array([a*q[:,0]+w*q[:,1]+c for a,w,c in P]);m=V.argmin(0);N=[]
+        for k,(a,w,c) in enumerate(P):
+            h=V[k][m==k]-z
+            if not len(h) or h.min()>=lim-.2: N.append((a,w,c));continue
+            t=float(h.max())
+            if t<lim+.25: N.append((0.,0.,z+max(lim,float(np.median(h)))));continue
+            f=(t-lim)/(t-float(h.min()));N.append((a*f,w*f,(t+z)*(1-f)+c*f))
+        o.append((p,N,e))
+    return o
 def apply(b,obb,split):
     """measured roof on a building: pieces relative to the eave, eave height, kind. False when the height model does not fit"""
     k=key(b.p)
@@ -212,6 +229,8 @@ def apply(b,obb,split):
     err=float(np.median(np.concatenate(D))) if D else 9 # half of the points: trees, dormers and chimneys may stick out
     if err>.45 or A<.9*b.p.area: return False
     xy=np.array(b.p.exterior.coords);z=b.z;lo=[]
+    if b.p.area>45 and b.style!='shed' and b.t.get('building') not in('garage','garages','carport','shed','roof','greenhouse'): R=lifted(R,z,b.p.exterior)
+    if b.p.area>45 and max(steep(P) for _,P,_ in R)>1.85: return False # steeper than 61 degrees: the fit followed a wall or a tree, the rules make a better roof
     for p,P,_ in R:
         q=np.array(p.exterior.coords);h=model(P,q[:,0],q[:,1]);on=np.array([b.p.exterior.distance(Point(w))<.15 for w in q]);lo+=list(h[on] if on.any() else h)
     E=float(np.percentile(lo,4))
