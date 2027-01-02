@@ -1,5 +1,11 @@
 # Versions
 
+## 1.8.4, 2 January 2027
+- Helicopter: in the air the player was placed 100 km away for the traffic, so every car was out of range, was taken away and put somewhere else many times a second (measured as over 110 km/h). Traffic now counts from the real place and only stops giving way to the helicopter. Cyclists are there in the air too, and nothing appears or disappears in view (`work/fart.py`, `work/fart2.py`)
+- The map starts on Byens Bro. Shared links still open at their own place
+- Cyclists ride round somebody who stands still; before they queued behind the player for up to 70 s (`work/bro2.py`)
+- No grass through single holes in a bridge deck. Moss on cobbles only in the joints
+
 ## 1.8.3, 2 January 2027
 - The new grass of 1.8.1 was worked out again in every picture while moving (25 ms or more by lawns). Each patch is now worked out once, a few per picture. Hedges the same
 - Fewer stutters on the way into the underground car park: its light picture has the same size as the city's, so no graphics programs have to be rebuilt

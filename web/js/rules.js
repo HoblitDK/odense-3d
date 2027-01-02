@@ -53,7 +53,7 @@ export class Rules{
   way(x,z,y){const w=this.w;const c=w.c(x,z,y);return c==3?2:w.lift(x,z,y)==0&&c!=9&&c!=8?1:0}
   fill(p){const g=this.g,L=this.L;g.clear();for(const q of L.ped)if(q.on)g.add(q.x,q.z,.27,PED,q);for(const q of L.cyc)if(q.on){const c=C(q.a)*.55,s=N(q.a)*.55;g.add(q.x+c,q.z-s,.34,CYC,q);g.add(q.x-c,q.z+s,.34,CYC,q)}
     for(const q of L.cars)if(q.on){const D=H(q.x-p.x,q.z-p.z)<190?L.traf.body(q):L.traf.dl(q);for(let i=0;i<D.length;i++)g.add(D[i][0],D[i][1],D[i][2],CAR,q)}for(const T of L.tr)for(const u of T.u)if(u.x!==undefined&&!u.bad&&H(u.x-p.x,u.z-p.z)<400)for(let o=-u.hl+1;o<=u.hl;o+=2)g.add(u.x+C(u.a)*o,u.z-N(u.a)*o,1.4,TRAM,T);
-    if(p.x<9e4){if(p.kind=='car')for(const o of[-1.4,0,1.4])g.add(p.x+C(p.a)*o,p.z-N(p.a)*o,1,ME,p);else if(p.kind=='walk')g.add(p.x,p.z,.3,ME,p);else if(p.kind!='heli')for(const o of[-.5,.55])g.add(p.x+C(p.a)*o,p.z-N(p.a)*o,.34,ME,p);else g.add(p.x,p.z,2.4,ME,p)}}
+    if(!p.up){if(p.kind=='car')for(const o of[-1.4,0,1.4])g.add(p.x+C(p.a)*o,p.z-N(p.a)*o,1,ME,p);else if(p.kind=='walk')g.add(p.x,p.z,.3,ME,p);else if(p.kind!='heli')for(const o of[-.5,.55])g.add(p.x+C(p.a)*o,p.z-N(p.a)*o,.34,ME,p);else g.add(p.x,p.z,2.4,ME,p)}}
   begin(dt,p){this.fr++;this.sig.step(dt);for(const X of this.X)if(X.of!=this.fr-1&&X.on.length)X.on.length=0;
     // trams ask for green in time
     for(const T of this.L.tr){T.stop=1e9;if(T.kind!='tram'||!T.c.jx)continue;const l=T.c.l,S=((T.s%l)+l)%l;for(const q of T.c.jx){const a=q.s0-S-3,b=q.s1-S+T.len+2;if(b<0||a>125||T.w>4)continue;this.sig.ask(q.j,q.g);if(a>-1&&this.sig.car(q.j,q.g)!=2)T.stop=Math.min(T.stop,Math.max(0,a-1))}}
@@ -109,14 +109,18 @@ export class Rules{
     let g=q.s+2+q.v*.28,i=0;while(i<q.q.length-1&&g>q.q[i].L){g-=q.q[i].L;i++}const e=q.q[i],A=P[e.a],B=P[e.b],ux=(B[0]-A[0])/e.L,uz=(B[1]-A[1])/e.L;g=Math.min(g,e.L+1);let o=this.cyo(e);if(e.d&&!e.cy)o-=Math.min(o-.3,L.traf.parked_(A[0]+ux*g,A[1]+uz*g,ux,uz,o,.42,.35));
     if(e.d)for(let k=0;k<7;k++){const f=o-k*.4,x=A[0]+ux*g-uz*f,z=A[1]+uz*g+ux*f;if(f<.5)break;if(this.way(x,z,q.y)){o=f;break}} // never up on the pavement
     q.of=q.of===undefined?o:q.of+cl(o-q.of,-.8*dt,.8*dt);if(Math.abs(q.of-o)>2.2)q.of=o;let dg=q.dg||0,want=0;
-    const fx=C(q.a),fz=-N(q.a),rx=-fz,rz=fx;let fo=null,fk=-1;const gh=q.gh>0;if(gh)q.gh-=dt;
+    const fx=C(q.a),fz=-N(q.a),rx=-fz,rz=fx;let fo=null,fk=-1,wide=0;const gh=q.gh>0;if(gh)q.gh-=dt;
+    if(q.wd)q.wd=Math.max(0,q.wd-dt);
     for(const n of G.near(q.x+fx*4.5,q.z+fz*4.5,5.5)){const k=G.k[n],O=G.o[n];if(O===q||gh&&(k==PED||k==CYC)&&Math.abs(O.v||0)<2)continue;const dx=G.x[n]-q.x,dz=G.z[n]-q.z,f=dx*fx+dz*fz;if(f<.2||f>9.5)continue;const l=dx*rx+dz*rz,r=G.r[n],ov=(k==PED?(O.vx||0)*fx+(O.vz||0)*fz:(O.v||0)*C((O.a||0)-q.a)),os=k==PED?(O.vx||0)*rx+(O.vz||0)*rz:-(O.v||0)*N((O.a||0)-q.a),tc=cl((f-.9-r)/Math.max(.6,q.v-ov),0,2.5),lc=l+os*tc*.8,need=.36+r;
       if(Math.min(Math.abs(l),Math.abs(lc))>need+.12)continue;if(k==CAR&&ov>q.v&&f>1.5)continue;
-      const gap=f-.95-r,s=Math.max(0,ov);if(Math.abs(l)<need+.05||Math.abs(lc)<need){const vs=gap<.35?0:Math.sqrt(s*s+2*2.2*(gap-.35));if(vs<tv){tv=vs;q.why='behind '+k;fo=O;fk=k}}
+      const gap=f-.95-r,s=Math.max(0,ov);
+      // somebody stands still in the way: swing out to the side that is free all the way past
+      if((k==ME||k==CYC)&&Math.abs(O.v||0)<.4&&!(O.law||O.why=='red'||O.why=='yellow'||O.why=='tram')){const free=sd=>{for(let u=-.5;u<f+1.8;u+=.7){const a=sd*(need+.3)+Math.min(Math.max(l,-.6),.6),x=q.x+fx*(f>u?Math.max(u,0):u)+rx*a,z=q.z+fz*(f>u?Math.max(u,0):u)+rz*a;if(u>f*.4&&w.solid(x,z,q.y))return false}for(const m of G.near(q.x+fx*f+rx*(l+sd*(need+.3)),q.z+fz*f+rz*(l+sd*(need+.3)),1.2))if(G.o[m]!==O&&G.o[m]!==q)return false;return true};const s0=q.ws||(lc>=0?-1:1),sd=q.wd>0?q.ws:free(s0)?s0:free(-s0)?-s0:0;if(sd){q.ws=sd;q.wd=1.2;wide=1;want=dg+(l+sd*(need+.35));if(gap>-.3)tv=Math.min(tv,Math.max(1.5,Math.min(tv,2.6)));continue}}
+      if(Math.abs(l)<need+.05||Math.abs(lc)<need){const vs=gap<.35?0:Math.sqrt(s*s+2*2.2*(gap-.35));if(vs<tv){tv=vs;q.why='behind '+k;fo=O;fk=k}}
       if(gap<6&&(k==PED||k==ME||k==CYC&&ov<q.v*.6))want+=(lc>=0?-1:1)*Math.max(0,need+.3-Math.abs(lc))}
-    q.dg=dg+=(cl(want,-.75,.75)-dg)*ease(dt,want?3:1.2);const f=q.of+dg,tx=A[0]+ux*g-uz*f,tz=A[1]+uz*g+ux*f,D=H(tx-q.x,tz-q.z),t=wrap(Math.atan2(-(tz-q.z),tx-q.x)-q.a);if(D>12){q.on=0;return}
+    q.dg=dg+=(cl(want,wide||q.wd>0?-2.2:-.75,wide||q.wd>0?2.2:.75)-dg)*ease(dt,want?3:q.wd>0?.25:1.2);const f=q.of+dg,tx=A[0]+ux*g-uz*f,tz=A[1]+uz*g+ux*f,D=H(tx-q.x,tz-q.z),t=wrap(Math.atan2(-(tz-q.z),tx-q.x)-q.a);if(D>12){q.on=0;return}
     if(Math.abs(t)>.5)tv=Math.min(tv,Math.max(1.4,3.4-Math.abs(t)*1.6));q.v+=cl(tv-q.v,-(tv<.4?4.5:3)*dt,1.1*dt);if(q.v<.05&&tv<.2)q.v=0;
-    const a0=q.a,mr=q.v<.3?q.v*1.5:Math.min(1.9,q.v*1.1),ka=2*N(t)/Math.max(1,D)*q.v;q.a=wrap(q.a+cl(ka*1.25,-mr,mr)*dt);let nx=q.x+C(q.a)*q.v*dt,nz=q.z-N(q.a)*q.v*dt;
+    const a0=q.a,mr=wide?Math.max(.5,Math.min(2.4,q.v*1.5)):q.v<.3?q.v*1.5:Math.min(1.9,q.v*1.1),ka=2*N(t)/Math.max(1,D)*q.v;q.a=wrap(q.a+cl(ka*1.25,-mr,mr)*dt);let nx=q.x+C(q.a)*q.v*dt,nz=q.z-N(q.a)*q.v*dt;
     if(q.v>0&&this.touch(q,CYC,nx,nz,.34,q.a,.03,gh?2:0)){q.a=a0;nx=q.x;nz=q.z;q.v*=.3;q.tc=(q.tc||0)+dt}else q.tc=0;q.x=nx;q.z=nz;
     const yr=wrap(q.a-a0)/Math.max(dt,1e-3);q.st+=(cl(Math.atan(yr*1.1/Math.max(q.v,1)),-.4,.4)-q.st)*ease(dt,6);q.lean+=(Math.atan(q.v*yr/9.8)*.7-q.lean)*ease(dt,5);q.roll+=q.v*dt/.34;q.ped+=q.v*dt*1.15;q.y=w.gy(q.x,q.z,q.y);
     q.bad=w.solid(q.x,q.z,q.y)?(q.bad||0)+dt:0;if(q.bad>.5){q.on=q.bad=0;return}q.wait=q.v<.25?(q.wait||0)+dt:0;q.law=q.v<1.5&&(q.why=='red'||q.why=='yellow'||q.why=='tram'||fo&&fo.law&&(fo.v||0)<1)?1:0;q.hu=q.v<.3&&!q.law?(q.hu||0)+dt:Math.max(0,(q.hu||0)-dt*2);if(q.hu>2.5&&!(q.gh>0)){q.gh=2.2;q.v=Math.max(q.v,.6)}if(q.hu>5&&!this.L.traf.vis(q)){q.on=0;return}const V=!this.L.traf.seen({x:q.x,z:q.z,y:q.y,hl:1});if(q.wait>(V?16:q.why=='red'||q.why=='yellow'?80:35)||q.tc>6)q.on=0;if(H(q.x-p.x,q.z-p.z)>215)q.on=0}

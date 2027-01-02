@@ -1,8 +1,11 @@
 {
-  "version": "1.8.3",
+  "version": "1.8.4",
   "date": "2027-01-02",
   "featured": "byen",
   "news": [
+    "Helikopter: biler og cykler kører nu i normal fart under dig, og de forsvinder ikke længere.",
+    "Kortet starter nu på Byens Bro.",
+    "Cyklister kører uden om dig, når du holder stille, i stedet for at hænge fast i kø.",
     "Helt ny forside og nye menuer, tegnet til både telefon og computer.",
     "Skriv din adresse, og start ude foran døren.",
     "Et rigtigt bykort: søg et sted, og få vist vej på cykel, til fods eller i bil.",

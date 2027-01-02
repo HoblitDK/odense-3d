@@ -32,7 +32,7 @@ Br('Cykelbro over Møllemarksvej',[(-1526.3,457.2),(-1496.8,444.6)],[(-1525,459.
 Br('Zoobroen (syd)',[(-25.4,-2176.8),(22.4,-2165.4)],[(-29.2,-2174.8),(21.9,-2162.4)],(4,44),piers=[(19.5,'col',.5,2),(30,'col',.5,2)],th=.6,eb=.4,cant=.5,col=LGT,rail='pipe',rc=ZNK,top='wood',prof=[(0,8.9),(2,9.3),(8,10),(14,10.4),(22,10.6),(28,10.6),(36,10.2),(43,9.7),(49,9.3)]), # second pier row E
 Br('Jernbanen over Gustav Johannsens Vej',[(-220.6,-2139.9),(-209.6,-2164.6)],[(-211.2,-2136.3),(-200.1,-2160.8)],('c',8.5),H=4.3,arch=1.9,col=DRK,top='ballast'),
 T('Viadukt Jernbanen, 2,2 m',(-239.2,-2101.3),(-228.3,-2096.1),6.8,2.35,((-240.8,-2097.6),(-237.5,-2104.9)),((-230,-2092.4),(-226.6,-2099.8)),col=GRY,inside=GRY,rail='pipe',rc=ZNK,wings=[[(-244,-2098.9,13.1),(-240.8,-2097.6,14.9)],[(-237.5,-2104.9,14.9),(-239.7,-2106,13.6)],[(-227.8,-2091.3,13.6),(-230,-2092.4,15.1)],[(-226.6,-2099.8,15.2),(-224.3,-2099,13.8)]]), # room height from the sign 2.2 m
-Br('Tietgens Allé over Odense Å',[(-73,-1686),(-39.7,-1685.2)],[(-68.1,-1644.2),(-32.3,-1650.4)],(2,31.5),th=1.,eb=.7,cant=.8,col=LGT,rail='pipe',rc=BLK,top='slab',below=0), # the two narrow light gaps between cycle deck and road deck are closed here
+Br('Tietgens Allé over Odense Å',[(-73,-1686),(-39.7,-1685.2)],[(-68.1,-1644.2),(-32.3,-1650.4)],(2,31.5),th=1.,eb=.7,cant=.8,col=LGT,rail='pipe',rc=BLK,top='slab',below=0,lw=6.), # the two narrow light gaps between cycle deck and road deck are closed here
 Br('Gangbro over Kløvermosevej',[(-388.5,-1684),(-385.3,-1643.4)],[(-385.3,-1685.1),(-382.7,-1644.4)],(8,34),piers=[(10.7,'col',.35,2),(31.4,'col',.35,2)],th=.45,col=BLU,rail='truss',rc=BLU,top='wood',prof=[(0,15.85),(8,16.2),(18,16.5),(28,16.2),(34,15.9),(41,15.6)]),
 T('Stitunnel under Søndre Boulevard',(26.85,-1207.3),(-.7,-1188.5),4.2,2.7,((25.7,-1209.5),(28,-1205.2)),((4.8,-1179.1),(-6.1,-1197.9)),col=LGT,inside=LGT,wings=[[(30.7,-1214.2,9),(25.7,-1209.5,11.6)],[(28,-1205.2,12),(34.8,-1207.3,9)]],close=17), # room E; two light wells between the carriageways are measured but closed here
 Br('Åløkke Allé over banen',[(-394.8,378.2),(-389.2,459.1)],[(-370.2,388.1),(-364,472.8)],(12,62),piers=[(22,'col',.8,4),(35,'col',.8,4),(48,'col',.8,4)],th=1.1,eb=.7,cant=1.2,col=GRY,rail='pipe',rc=BLK,top='slab'), # piers E
@@ -56,7 +56,7 @@ Br('Jernbanen over Thomas B. Thriges Gade',[(1057.4,588.8),(1098.7,594.9)],[(105
 cross=lambda a,b:a[0]*b[1]-a[1]*b[0]
 class Site:
     def __init__(s,k,d):
-        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,under_=(),lift=None,dl=None,prof=None,close=0,below=1,gaps=None,col2=None),**d)
+        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,under_=(),lift=None,lw=3.,dl=None,prof=None,close=0,below=1,gaps=None,col2=None),**d)
         s.A=np.array(s.A,float);s.B=np.array(s.B,float);s.ea=s.A[1]-s.A[0];s.L=float(np.linalg.norm(s.ea));s.ea/=s.L;s.D0=Polygon([*s.A,*s.B[::-1]]).buffer(0);s.D=s.D0
         s.holes=[list(Polygon(h).buffer(-.5,join_style='mitre').exterior.coords)[:-1] for h in s.holes]
         for h in s.holes: s.D=s.D.difference(Polygon(h).buffer(0))
@@ -278,7 +278,7 @@ EXT_=lambda:AREA
 def landing(s):
     """the strip right outside both ends of a deck. It belongs to the deck, so that no corner of the roadway is taken down to the street below"""
     if not hasattr(s,'la'):
-        ea,eb=s.A[1]-s.A[0],s.B[1]-s.B[0];ea,eb=ea/np.linalg.norm(ea)*LANDW,eb/np.linalg.norm(eb)*LANDW
+        ea,eb=s.A[1]-s.A[0],s.B[1]-s.B[0];ea,eb=ea/np.linalg.norm(ea)*s.lw,eb/np.linalg.norm(eb)*s.lw
         s.la=unary_union([Polygon([s.A[0],s.B[0],s.B[0]-eb,s.A[0]-ea]).buffer(0),Polygon([s.A[1],s.B[1],s.B[1]+eb,s.A[1]+ea]).buffer(0)]).difference(unary_union([q.D0 for q in SITES if q is not s]))
     return s.la
 LANDW=3.
@@ -286,7 +286,7 @@ def topz(s,x,n):
     """top of the deck; on the landing it runs into the ground"""
     z=s.z(x,n);d=shapely.distance(s.D0,shapely.points(x,n));m=d>1e-3
     if np.any(m): # aims at the ground at the far edge of the landing: close to the deck the 1 m grid still holds the drop at the river or the street
-        w=np.clip(1-d[m]/LANDW,0,1);w=w*w*(3-2*w);z=np.array(z,float);u=s.loc(x[m],n[m])[0];k=np.where(u<s.L/2,-1,1)*np.maximum(LANDW+.3-d[m],0);z[m]=z[m]*w+gz(x[m]+s.ea[0]*k,n[m]+s.ea[1]*k)*(1-w)
+        w=np.clip(1-d[m]/s.lw,0,1);w=w*w*(3-2*w);z=np.array(z,float);u=s.loc(x[m],n[m])[0];k=np.where(u<s.L/2,-1,1)*np.maximum(s.lw+.3-d[m],0);z[m]=z[m]*w+gz(x[m]+s.ea[0]*k,n[m]+s.ea[1]*k)*(1-w)
     return z
 def decks(): return [{'p':unary_union([s.D,landing(s)]).intersection(AREA),'st':s.k,'d':s.ea,'s0':0,'s1':s.L} for s in SITES if s.D.intersects(AREA)]
 def fill(): return [(s.top,s.D) for s in SITES if s.top and s.D.intersects(AREA)]

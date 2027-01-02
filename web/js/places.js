@@ -2,6 +2,7 @@
 export const MAP=new Image,MX=-2552,MZ=-1912,MW=3968,MH=4096;MAP.src='start/map.webp'+(window.STAMP?'?v='+STAMP:'');
 // a: heading the visitor gets there; without it the place is put on the nearest street. img: picture on the start page
 export const PLACES=[
+ {id:'bro',t:'Byens Bro',s:'Ved banegården',p:[576.8,-500.8],a:6.004,img:'bro'},
  {id:'dom',t:'Domkirken',s:'Indre by',p:[948,112],img:'dom'},
  {id:'hca',t:'H.C. Andersens Hus',kort:'H.C. Andersen',s:'Indre by',p:[1012,-170],img:'hca'},
  {id:'rt',t:'Rådhuset',s:'Flakhaven',p:[930,55],img:'rt'},

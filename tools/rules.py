@@ -37,7 +37,7 @@ def run(bd,W,faults,out='work/rules.json',road=None,beds=(),laid=None):
         if m:
             top=max(float(np.min([a*x+w*n+k for a,w,k in P],0).max()) for p,P in m for x,n in [np.array(p.exterior.coords).T])+b.eave
             if top>60: R['higher than measured'].append(q+(round(top,1),))
-    B=[b for b in bd.bs if b.p.area>30 and not b.minh and not b.part];t=shapely.STRtree([b.p for b in B])
+    B=[b for b in bd.bs if b.p.area>30 and not b.minh and (not b.part or not hasattr(b,'parent'))];t=shapely.STRtree([b.p for b in B])
     for i,j in t.query([b.p for b in B],predicate='intersects').T:
         if i<j and B[i].p.intersection(B[j].p).area>.35*min(B[i].p.area,B[j].p.area): c=B[i].p.centroid;R['overlapping houses'].append((B[i].id,*xy((c.x,c.y)),B[j].id))
     R['things in the road']=things(W,road,beds,laid);bad=[k for k in LIMIT if len(R[k])>LIMIT[k]]

@@ -4,7 +4,7 @@ import sys,os,json,gzip,struct,glob,collections,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from loose import tile,meshes,dots
 from meshio import unpack,pack
-KEEP=('frame',)
+KEEP=('frame',);HARD={'tree','holly','busstop','bin','statue','bench','fountain','lamp','picnic','table','parasol','signal','sign','rack','pbike','bed','pot','cab','bollard','cyc'}
 def cut(path,parts):
     d=bytearray(gzip.open(path).read());n=struct.unpack('<I',d[12:16])[0];g=json.loads(bytes(d[20:20+n]));o=28+n;tail=struct.unpack('<I',d[8:12])[0];c=0;B=[]
     for q in parts: x,nn,y=q['at'];B.append(q)
@@ -36,7 +36,7 @@ def main(D,J=3):
     W=json.loads(gzip.open(D+'/world.glz').read());P=collections.defaultdict(list)
     for k,L in W['props'].items():
         for p in L or []: P[(int((p[0]-X0)//TILE),int((-p[2]-N0)//TILE))].append((k,p))
-    down=[];up=[]
+    down=[];up=[];gone=[];solid_=[(k,p) for k,L in W['props'].items() for p in L or [] if k in HARD];ct=cKDTree(np.array([(p[0],p[2]) for _,p in solid_])) if solid_ else None;near_=lambda p:[solid_[i] for i in ct.query_ball_point((p[0],p[2]),2.4)] if ct else []
     for (i,j),L in P.items():
         f=f'{D}/tiles/{i}_{j}.glz'
         if not os.path.exists(f): continue
@@ -45,6 +45,19 @@ def main(D,J=3):
         x=np.array([p[:3] for _,p in L],float);t=cKDTree(x[:,[0,2]]) if len(x) else None
         # height of every triangle straight below each object
         order=np.argsort(lo[:,0]);
+        # a parked car with a railing, a wall, a tree or a lamp through it is taken away
+        So=[P_[F] for nm,mat,P_,F in meshes(f) if not nm.startswith('ground') and mat not in('leaf','hedge','paint','water')];So=np.concatenate(So) if So else np.zeros((0,3,3))
+        for k,p in L:
+            if k!='car': continue
+            c_,s_=np.cos(p[3]),np.sin(p[3]);loc=lambda X:((X[...,0]-p[0])*c_-(X[...,2]-p[2])*s_,(X[...,0]-p[0])*s_+(X[...,2]-p[2])*c_)
+            m=(So[...,0].min(1)<p[0]+2.3)&(So[...,0].max(1)>p[0]-2.3)&(So[...,2].min(1)<p[2]+2.3)&(So[...,2].max(1)>p[2]-2.3)&(So[...,1].max(1)>p[1]+.5)&(So[...,1].min(1)<p[1]+1.1);v=So[m];hit_=False
+            if len(v): # points along the edges and in the middle of each triangle
+                q=np.concatenate([v[:,i]*(1-t_)+v[:,(i+1)%3]*t_ for i in range(3) for t_ in(0,.25,.5,.75)]+[v.mean(1)]);u_,w_=loc(q);hit_=bool(((np.abs(u_)<1.95)&(np.abs(w_)<.7)&(q[:,1]>p[1]+.35)&(q[:,1]<p[1]+1.3)).any())
+            if not hit_:
+                for a_,r in near_(p):
+                    u_,w_=loc(np.array(r[:3],float))
+                    if abs(u_)<2. and abs(w_)<.75: hit_=True;break
+            if hit_: gone.append(id(p))
         for (k,p),(a,y,c) in zip(L,x):
             m=(lo[:,0]<=a)&(hi[:,0]>=a)&(lo[:,2]<=c)&(hi[:,2]>=c)&(lo[:,1]<=y+.5);v=V[m]
             if len(v):
@@ -58,6 +71,7 @@ def main(D,J=3):
             if not len(v): continue
             e1,e2=v[:,1]-v[:,0],v[:,2]-v[:,0];dt=e1[:,0]*e2[:,2]-e1[:,2]*e2[:,0];ok=np.abs(dt)>1e-6;v,e1,e2,dt=v[ok],e1[ok],e2[ok],dt[ok];ra,rc=a-v[:,0,0],c-v[:,0,2];s=(ra*e2[:,2]-rc*e2[:,0])/dt;u=(e1[:,0]*rc-e1[:,2]*ra)/dt;k_=(s>=-1e-3)&(u>=-1e-3)&(s+u<=1.001);z=v[:,0,1]+s*e1[:,1]+u*e2[:,1];z=z[k_]
             if len(z) and not (np.abs(z-y)<.18).any() and ((z>y)&(z<y+2)).any(): q=z[(z>y)&(z<y+2)].min();up.append((k,round(float(q-y),2)));p[1]=round(float(q),2)
-    print('objects lifted',len(up),collections.Counter(k for k,_ in up),sorted(up,key=lambda q:-q[1])[:5]);print('objects set down',len(down),collections.Counter(k for k,_ in down));o=json.dumps(W,separators=(',',':')).encode()
-    if down or up: open(D+'/world.glz','wb').write(gzip.compress(o,9,mtime=0))
+    if gone: g_=set(gone);W['props']['car']=[p for p in W['props']['car'] if id(p) not in g_]
+    print('cars with something through them',len(gone));print('objects lifted',len(up),collections.Counter(k for k,_ in up),sorted(up,key=lambda q:-q[1])[:5]);print('objects set down',len(down),collections.Counter(k for k,_ in down));o=json.dumps(W,separators=(',',':')).encode()
+    if down or up or gone: open(D+'/world.glz','wb').write(gzip.compress(o,9,mtime=0))
 if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else 'web/data',int(sys.argv[2]) if len(sys.argv)>2 else 3)

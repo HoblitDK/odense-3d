@@ -7,6 +7,7 @@ MUSEUM=912530995;BIRTH=822368659;CHILD=161173752
 RAAD_OLD={380725476,381204087,380725472,380725474}   # the 1883 wing of City Hall, facing Flakhaven
 NAMED={BIRTH,CHILD,87551335,124203875}|RAAD_OLD # keep their own outline when the measured ones are put in
 KEEP={12383197,12383198,148202529}   # large modern buildings that stay whole when blocks are split into houses
+OWNPARTS={383044598,383044599} # drawn tower parts with a hand-made model: the house around them still takes the measured outline (known here because outlines.py runs before the lm_ files are read)
 def bx(M,mat,c,ax,ay,sx,sy,z0,z1,col,bottom=False):
     """Mesh.box for any axis order: a left-handed pair (wall direction, outward normal) would turn the faces inside out"""
     M.box(mat,c,ax,ay if ax[0]*ay[1]-ax[1]*ay[0]>0 else (-ay[0],-ay[1]),sx,sy,z0,z1,col,bottom)
@@ -114,10 +115,10 @@ def override(b,parent):
 # surf(osm)        -> [(material, polygon)]  ground surfaces put on top of the mapped ones
 # terrain()        -> changes common._H (the height grid) before anything is built
 # extra(P,near,far)   props.Props after its own run; near/far: dict (i,j)->Mesh, near is seen to 260 m, far also in the distant copy
-MODS=[];OPEN=set();SKIPB=set();GEO=set() # GEO: hand-made buildings that take the measured outline
+MODS=[];OPEN=set();SKIPB=set();SHAPE={};GEO=set() # GEO: hand-made buildings that take the measured outline
 def load_mods():
     import glob,importlib
     if MODS: return MODS
     for f in sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))):
-        m=importlib.import_module(os.path.basename(f)[:-3]);MODS.append(m);CUSTOM.update(getattr(m,'CUSTOM',{}));OPEN.update(getattr(m,'OPEN',()));SKIPB.update(getattr(m,'SKIP',()));GEO.update(getattr(m,'GEO',()))
+        m=importlib.import_module(os.path.basename(f)[:-3]);MODS.append(m);CUSTOM.update(getattr(m,'CUSTOM',{}));OPEN.update(getattr(m,'OPEN',()));SKIPB.update(getattr(m,'SKIP',()));GEO.update(getattr(m,'GEO',()));SHAPE.update(getattr(m,'SHAPE',{}))
     return MODS

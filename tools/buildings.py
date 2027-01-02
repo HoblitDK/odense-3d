@@ -60,6 +60,7 @@ def load(osm,ground):
         t=o['t']
         if o['type']=='node' or not('building' in t or 'building:part' in t) or t.get('building') in('no',): continue
         p=poly_of(o)
+        if o['id'] in landmarks.SHAPE: p=Polygon(landmarks.SHAPE[o['id']])
         if p is None or not inside(p.centroid.x,p.centroid.y): continue
         for k,q in enumerate(polys(p)):
             q=q.simplify(.06)
@@ -127,9 +128,20 @@ def load(osm,ground):
     # outlines fully described by parts are replaced
     tp=STRtree([b.p for b in parts]) if parts else None
     for b in out:
-        ks=[parts[i] for i in (tp.query(b.p) if tp else ()) if parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
+        ks=[parts[i] for i in (tp.query(b.p) if tp else ()) if parts[i].id not in landmarks.CUSTOM and parts[i].id not in landmarks.SKIPB and parts[i].p.intersection(b.p).area>.6*parts[i].p.area]
         b.parts=[k for k in ks if 'height' in k.t or 'building:levels' in k.t];b.covered=unary_union([k.p for k in b.parts]).area/b.p.area if b.parts else 0
         for k in b.parts: k.parent=b
+    free=[k for k in parts if not hasattr(k,'parent') and k.id not in landmarks.SKIPB and ('height' in k.t or 'building:levels' in k.t) and not num(k.t.get('min_height'),0)];ft=STRtree([k.p for k in free]) if free else None;nw=[] # a tower that is only drawn as a part is cut out of the small houses around it
+    for b in out:
+        h=[free[i] for i in (ft.query(b.p) if ft else ()) if free[i].p.intersection(b.p).area>3] if b.id not in landmarks.CUSTOM else []
+        if h:
+            q=[g for g in polys(b.p.difference(unary_union([k.p for k in h]).buffer(.5 if any(k.id in landmarks.CUSTOM for k in h) else .03,join_style='mitre')).buffer(-.3,join_style='mitre').buffer(.3,join_style='mitre')) if g.area>12]
+            print('tower cut out of',b.id,round(b.p.area),'->',[round(g.area) for g in q])
+            if not q: continue
+            b.p=shapely.geometry.polygon.orient(max(q,key=lambda g:g.area).simplify(.05),1)
+        nw.append(b)
+    for k in free: k.parts=[];k.covered=0;k.unit=None;k.rest=False
+    out=nw+[k for k in free if k.id in landmarks.CUSTOM]
     kn=[b for b in out if num(b.f.get('Opførelsesår'))];kt=STRtree([b.p.centroid for b in kn])
     for b in out:
         b.ny=None

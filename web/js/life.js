@@ -57,7 +57,7 @@ export class Life{
       const ord=L.map((p,i)=>[len(p),i]).sort((a,b)=>b[0]-a[0]);for(const[,i]of ord){if(used.has(i))continue;used.add(i);let c=[...L[i]];for(let side=0;side<2;side++){for(;;){const e=c[c.length-1],b=c[c.length-2],h=Math.atan2(e[1]-b[1],e[0]-b[0]);let best=null;L.forEach((p,j)=>{if(used.has(j))return;for(const q of[p,[...p].reverse()]){if(Math.hypot(q[0][0]-e[0],q[0][1]-e[1])>1)continue;let d=Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])-h;d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));if(d<.5&&(!best||d<best[0]))best=[d,j,q]}});if(!best)break;used.add(best[1]);c.push(...best[2].slice(1))}c.reverse()}const l=len(c);if(l>600)out.push({p:c,l})}return out}}
   onchain(c,s,o){s=((s%c.l)+c.l)%c.l;const a=c.a;let i=0,j=a.length-1;while(j-i>1){const m=i+j>>1;a[m]<=s?i=m:j=m}const k=(s-a[i])/(a[j]-a[i]||1);o.x=c.p[i][0]+(c.p[j][0]-c.p[i][0])*k;o.z=c.p[i][1]+(c.p[j][1]-c.p[i][1])*k;return o}
   // ---- per frame
-  update(dt,p,dens){this.px=p.x;this.pz=p.z;if(p.kind=='heli'&&p.alt>3.5)p={...p,x:1e5,z:1e5,v:0};const d=this.D??=new THREE.Object3D(),w=this.w,ru=this.ru,cs=ru&&p.x<9e4;
+  update(dt,p,dens){this.px=p.x;this.pz=p.z;if(p.kind=='heli'&&p.alt>3.5)p={...p,up:1,v:0}; /* in the air nobody gives way to the player, but distances are still counted from there */const d=this.D??=new THREE.Object3D(),w=this.w,ru=this.ru,cs=!!ru;
     this.t0=(this.t0||0)+dt;this.fr2=(this.fr2||0)+1;if(ru&&dt>1e-3)ru.begin(dt,p);this.traf.update(dt,p);if(ru)ru.fill(p);
     // pedestrians: they keep to the walking lines, step aside for each other and cross where and when they may
     const n=this.NP*dens;this.dt=dt;this.v3??=new THREE.Vector3;this.up0??=new THREE.Vector3(0,1,0);
@@ -79,7 +79,7 @@ export class Life{
       if(q.on){d.position.set(q.x,q.y=w.gy(q.x,q.z,q.y),q.z);d.rotation.set(0,q.a,0);d.scale.setScalar(q.h);this.gait(q,m,p)}else d.scale.setScalar(0);d.updateMatrix();m.setMatrixAt(q.i,d.matrix);if(q.back||q.tote||q.fone||q.pram||q.dog||q.on&&q.st==2)this.wear(q,d.matrix)}
     // cyclists
     const CF=e=>(e.y.h=='cycleway'||e.d)&&this.ok(e);
-    this.cyc.forEach((q,i)=>{if(cs&&!q.on&&R()<.08){q.y=undefined;this.spawn(q,e=>CF(e)&&e.L>4&&(e.y.h=='cycleway'||e.cy||R()<.3),e=>ru.cyo(e),p.boot?14:60,190);if(q.on){q0.y=q.y;if(ru.touch(q0,1,q.x,q.z,.9,q.a)||e5(q.e.st,q.s))q.on=0}q.q=[q.e];q.v=q.v0=4+R()*2.4;q.lean=q.pitch=q.roll=q.wait=q.tc=q.dg=0;q.of=undefined;q.bx=-1;q.jn=null;q.ped=R()*6;q.st=0;q.i=i}
+    this.cyc.forEach((q,i)=>{if(cs&&!q.on&&R()<.08){q.y=undefined;this.spawn(q,e=>CF(e)&&e.L>4&&(e.y.h=='cycleway'||e.cy||R()<.3),e=>ru.cyo(e),p.boot?14:60,190);if(q.on){q0.y=q.y;if(!p.boot&&this.traf.vis(q)||ru.touch(q0,1,q.x,q.z,.9,q.a)||e5(q.e.st,q.s))q.on=0}q.q=[q.e];q.v=q.v0=4+R()*2.4;q.lean=q.pitch=q.roll=q.wait=q.tc=q.dg=0;q.of=undefined;q.bx=-1;q.jn=null;q.ped=R()*6;q.st=0;q.i=i}
       if(q.on&&ru&&dt>1e-3)ru.cycle(q,dt,p);
       if(q.on)this.r.pose(i+1,q,false);else this.r.hide(i+1)});
     this.r.flush()}

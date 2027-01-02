@@ -1,1 +1,72 @@
-[{"osm":1507422827,"year":2026,"floors":4,"wall":"plaster","wc":[226,224,216],"roof":"flat","rm":"felt","rc":[214,214,210],"conf":"low","src":"GeoDanmark orthophoto 2026, CC BY 4.0: new pale building with flat roofs, still being built; floors ESTIMATED"}]
+[
+ {
+  "osm": 1507422827,
+  "year": 2026,
+  "floors": 4,
+  "wall": "plaster",
+  "wc": [
+   226,
+   224,
+   216
+  ],
+  "roof": "flat",
+  "rm": "felt",
+  "rc": [
+   214,
+   214,
+   210
+  ],
+  "conf": "low",
+  "src": "GeoDanmark orthophoto 2026, CC BY 4.0: new pale building with flat roofs, still being built; floors ESTIMATED"
+ },
+ {
+  "osm": 100002080274,
+  "year": 1890,
+  "floors": 3,
+  "wall": "plaster",
+  "wc": [
+   234,
+   233,
+   226
+  ],
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   96,
+   102,
+   112
+  ],
+  "win": [
+   236,
+   236,
+   232
+  ],
+  "conf": "high",
+  "src": "Skraafoto 2025, Dataforsyningen, CC BY 4.0: white plastered house with slate roof; year ESTIMATED"
+ },
+ {
+  "osm": 200002080274,
+  "year": 1890,
+  "floors": 3,
+  "wall": "plaster",
+  "wc": [
+   234,
+   233,
+   226
+  ],
+  "roof": "gabled",
+  "rm": "slate",
+  "rc": [
+   96,
+   102,
+   112
+  ],
+  "win": [
+   236,
+   236,
+   232
+  ],
+  "conf": "high",
+  "src": "Skraafoto 2025, Dataforsyningen, CC BY 4.0: white plastered house with slate roof; year ESTIMATED"
+ }
+]
