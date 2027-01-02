@@ -1,5 +1,5 @@
 {
-  "version": "1.8.2",
+  "version": "1.8.3",
   "date": "2027-01-02",
   "featured": "byen",
   "news": [
@@ -12,7 +12,8 @@
     "Menuerne bliver mørke om aftenen, og uret kan følge klokken i Odense.",
     "Græsset er blevet bedre, og der er mere lys fra lamper og under træer.",
     "Byen bliver ikke længere sort, når du skifter tur nede i P-kælderen.",
-    "Nye versioner vises nu rigtigt, også når du lige har haft den gamle åben."
+    "Nye versioner vises nu rigtigt, også når du lige har haft den gamle åben.",
+    "Kortet hakker ikke længere, når du kører forbi plæner og hække eller ned i P-kælderen."
   ],
   "history": [
     {

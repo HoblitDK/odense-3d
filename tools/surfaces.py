@@ -135,7 +135,7 @@ class Ground:
             kind='';real=[q for q,_ in MB if q.intersection(c).area>.35*min(q.area,c.area)]
             if real: c=unary_union(real)
             if sm and any(d['p'].intersection(c).area>.5*c.area for d in g.decks): continue
-            a0=c.area;c=c.difference(bridges.U_)
+            a0=c.area;c=c.difference(bridges.U_.buffer(.08))
             if c.is_empty or c.area<.5*a0: continue
             if c.geom_type!='Polygon': c=max(polys(c),key=lambda q:q.area)
             r=c.minimum_rotated_rectangle;q=np.array(r.exterior.coords)[:4]

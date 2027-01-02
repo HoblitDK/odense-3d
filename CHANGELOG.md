@@ -1,5 +1,10 @@
 # Versions
 
+## 1.8.3, 2 January 2027
+- The new grass of 1.8.1 was worked out again in every picture while moving (25 ms or more by lawns). Each patch is now worked out once, a few per picture. Hedges the same
+- Fewer stutters on the way into the underground car park: its light picture has the same size as the city's, so no graphics programs have to be rebuilt
+- The speed limit check now also measures while moving
+
 ## 1.8.2, 2 January 2027
 - Anyone who had the previous version open up to ten minutes before could get the new page with old files, and nothing started. Every file now carries a stamp made from its content, and an old page fetches itself again (`tools/stamp.py`, test: `work/oldcache.py`)
 

@@ -445,7 +445,7 @@ class Props:
                 if abs(z1-z0)<.3: continue
                 for p,d,sd in along(l,.38):
                     if any(s.g.ride[i]['l'].distance(Point(p))<s.g.ride[i]['w']/2+.15 for i in rt_.query(Point(p),predicate='dwithin',distance=6)): continue # never across a path
-                    k=tkey(p);z=z0+(z1-z0)*(sd/l.length);t_=float(s.g.h([p[0]],[p[1]],True)[0]);z=t_ if abs(t_-z)<1.3 else z
+                    k=tkey(p);z=z0+(z1-z0)*(sd/l.length);t_=float(np.max(s.g.h([p[0]+d[1]*c for c in(-w*.4,0,w*.4)],[p[1]-d[0]*c for c in(-w*.4,0,w*.4)],True)));z=t_ if abs(t_-z)<1.3 else z
                     if k in tiles: tiles[k].box('granite',p,d,(-d[1],d[0]),.4,w,z-.5,z+.12,(196,192,184))
     def parking(s,tiles):
         ps=[poly_of(o) for o in s.osm if o['t'].get('amenity')=='parking' and o['t'].get('parking','surface') in('surface','street_side','lane') and o['type']!='node' and 'building' not in o['t']]

@@ -39,7 +39,7 @@ Br('Åløkke Allé over banen',[(-394.8,378.2),(-389.2,459.1)],[(-370.2,388.1),(
 T('Langesøstien under Åløkke Allé',(-388.2,482.3),(-357.8,507.6),4,2.7,col=GRY,inside=LGT), # room E
 Br('Stibro over Odense Å (Fruens Bøge)',[(121.6,-1424.6),(129.6,-1405)],[(125.1,-1425.5),(133.3,-1405.6)],(2,19.5),th=.5,rise=.4,col=DRK,rail='pipe',rc=BLK,top='asphalt2'),
 Br('Cykelbro over Odense Å (Hunderup)',[(207.8,-1242),(238,-1252)],[(209.2,-1237.9),(239.3,-1247.5)],(2,29.5),th=.4,rib=2.3,col=LGT,rail='pipe',rc=ZNK,top='asphalt2'), # east half hidden by trees: E, mirrored
-Br('Kastanievej over Odense Å',[(345.6,-894.7),(379,-904.5)],[(349.5,-882.1),(380.9,-891.8)],(5.8,26.8),piers=[(11.4,'cut',1.),(21.6,'cut',1.)],th=.7,col=LGT,rail='bars',rc=LGT,top='slab'),
+Br('Kastanievej over Odense Å',[(345.6,-894.7),(379,-904.5)],[(349.5,-882.1),(380.9,-891.8)],(5.8,26.8),piers=[(11.4,'cut',1.),(21.6,'cut',1.)],th=.7,col=LGT,rail='bars',rc=LGT,top='slab',under_=(882033024,),lift=(5.8,10.7,7.02)),
 Br('Slusebroen i Munke Mose',[(492.2,-459.8),(515.6,-497.3)],[(497.3,-456.6),(520.3,-493.6)],(2.2,39),piers=[(5,'cut',.9),(9.6,'cut',.9),(14.2,'cut',.9),(18.8,'wall',1.4),(29.4,'wall',1.)],th=.5,eb=.5,col=LGT,col2=(20,(74,78,82)),rail='wire',rc=(104,110,114),top='wood',gaps=((19.6,28.6),(23.2,28.4)),prof=[(0,7.75),(5,7.95),(14,8.1),(24,8.05),(34,7.85),(44.2,7.6)]), # timber deck of about 2008; see lm_filosof.py
 T('Jarlsberggade under banen',(279,489.3),(277,576.3),9,4.1,((271.7,489),(290.5,489.7)),((267.6,575.8),(286.6,576.7)),arch=2.7,col=BRK,mat='brick',inside=GRY,rail='pipe',rc=ZNK,ring=1),
 T('Stitunnel under Næsbyvej',(128.3,802.5),(149,814.8),4.7,3.6,((131.8,799.8),(114.8,813.2)),((144.8,817),(154.1,809.9)),arch=2.2,col=LGT,inside=GRY,rail='pipe',rc=ZNK,wings=[[(131.2,793.8,8.8),(131.8,799.8,11.2)],[(124.9,805.2,11.2),(116.3,800.6,6.8)],[(144.8,817,11.2),(146.6,826.7,6.4)],[(151.9,811.5,11.2),(160.4,811.1,8.4)]]),
@@ -56,7 +56,7 @@ Br('Jernbanen over Thomas B. Thriges Gade',[(1057.4,588.8),(1098.7,594.9)],[(105
 cross=lambda a,b:a[0]*b[1]-a[1]*b[0]
 class Site:
     def __init__(s,k,d):
-        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,dl=None,prof=None,close=0,below=1,gaps=None,col2=None),**d)
+        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,under_=(),lift=None,dl=None,prof=None,close=0,below=1,gaps=None,col2=None),**d)
         s.A=np.array(s.A,float);s.B=np.array(s.B,float);s.ea=s.A[1]-s.A[0];s.L=float(np.linalg.norm(s.ea));s.ea/=s.L;s.D0=Polygon([*s.A,*s.B[::-1]]).buffer(0);s.D=s.D0
         s.holes=[list(Polygon(h).buffer(-.5,join_style='mitre').exterior.coords)[:-1] for h in s.holes]
         for h in s.holes: s.D=s.D.difference(Polygon(h).buffer(0))
@@ -108,7 +108,7 @@ def _frames(osm):
         tun=lambda e:e['t'].get('tunnel') in('yes','building_passage','covered') or num(e['t'].get('layer'),0)<0
         n=np.array([-s.ea[1],s.ea[0]]);cand=[]
         for e,l,c,L in W:
-            d=(c[-1]-c[0])/max(np.linalg.norm(c[-1]-c[0]),1e-6);low=tun(e) if s.tun else 'bridge' not in e['t'] and abs(d@n)>.45
+            d=(c[-1]-c[0])/max(np.linalg.norm(c[-1]-c[0]),1e-6);low=tun(e) if s.tun else ('bridge' not in e['t'] or e['id'] in s.under_) and abs(d@n)>.45
             if low: cand.append((e,l,c,L,d))
         if s.dl is None:
             if cand: b=max(cand,key=lambda q:q[3]*({'rail':9}.get(q[0]['t'].get('railway'),5 if q[0]['t'].get('highway') in DRIVE_ else 1)));s.frame(b[4])
@@ -186,6 +186,7 @@ def _tops():
         xs=np.arange(a,b+.5,.5);f=[out(xs,0.,-1),out(xs,1.,1)]
         from scipy.ndimage import median_filter;f=[median_filter(q,9 if len(q)>18 else 3,mode='nearest') for q in f] # no single point that still saw the deck
         if s.tun: f=[np.full(len(q),np.median(q[np.abs(xs-(a+b)/2)<(b-a)*.28])) for q in f] # level from wall to wall
+        if s.lift: q=(xs>=s.lift[0])&(xs<=s.lift[1]);f=[np.where(q,np.maximum(g_,s.lift[2]),g_) for g_ in f] # a path on planks along the bank
         s.fl=(xs,f[0],f[1])
         I=np.arange(x0-common.GX,x1-common.GX+1);J=np.arange(n0-common.GN,n1-common.GN+1);gx,gn=np.meshgrid(I+common.GX,J+common.GN);x,t=s.loc(gx,gn);tb=s.tb(x);P=shapely.points(gx,gn);dd=shapely.distance(s.D0,P)
         V=(x>a-.01)&(x<b+.01)&(t>=-1.0/abs(s.cr))&(t<=tb+1.0/abs(s.cr))&(dd<1.1)&((t<0)|(t>tb)|(dd<=.01));v=np.clip(t/tb,0,1);xc=np.clip(x,a+m,b-m);fl=np.interp(xc,xs,f[0])*(1-v)+np.interp(xc,xs,f[1])*v
@@ -226,15 +227,15 @@ def split(osm):
     for e in osm:
         t=e['t'];rl=t.get('railway')=='rail';ss=low.get(e['id'],[])
         if not ss and not(rl and 'g' in e and len(e['g'])>1 and U_.intersects(LineString(e['g']))): o.append(e);continue
-        P=[(LineString(e['g']),{k:v for k,v in t.items() if k not in(('tunnel','layer','covered','bridge') if ss else ())})]
+        P=[(LineString(e['g']),{k:v for k,v in t.items() if k not in(('tunnel','layer','covered')+(() if any(e['id'] in s.under_ for s in ss) else ('bridge',)) if ss else ())})]
         for s in SITES:
             lo=s in ss
             if not lo and not rl: continue
-            Q=[];D=s.D0.buffer(3) if lo else s.D0
+            Q=[];bw=e['id'] in s.under_;D=s.D0.buffer(.3 if bw else 3) if lo else s.D0
             for l,u in P:
                 a,b=l.intersection(D),l.difference(D)
                 if a.is_empty or '_lo' in u: Q.append((l,u));continue
-                f=lambda g:[q for q in getattr(g,'geoms',[g]) if q.geom_type=='LineString' and q.length>.05];Q+=[(q,{**u,('_lo' if lo else '_hi'):s.k+1}) for q in f(shapely.line_merge(a) if a.geom_type!='LineString' else a)]+[(q,u) for q in f(b)]
+                f=lambda g:[q for q in getattr(g,'geoms',[g]) if q.geom_type=='LineString' and q.length>.05];Q+=[(q,{**({k:v for k,v in u.items() if k!='bridge'} if bw else u),('_lo' if lo else '_hi'):s.k+1}) for q in f(shapely.line_merge(a) if a.geom_type!='LineString' else a)]+[(q,u) for q in f(b)]
             P=Q
         N={tuple(np.round(c,3)):n for c,n in zip(e['g'],e['nd'])} if 'nd' in e else {}
         for l,u in P: c=np.array(l.coords);o.append({**e,'t':u,'g':c,'nd':[N.get(tuple(np.round(q,3)),('br',*np.round(q,2))) for q in c]})
@@ -284,7 +285,8 @@ LANDW=3.
 def topz(s,x,n):
     """top of the deck; on the landing it runs into the ground"""
     z=s.z(x,n);d=shapely.distance(s.D0,shapely.points(x,n));m=d>1e-3
-    if np.any(m): w=np.clip(1-d[m]/LANDW,0,1);w=w*w*(3-2*w);z=np.array(z,float);z[m]=z[m]*w+gz(x[m],n[m])*(1-w)
+    if np.any(m): # aims at the ground at the far edge of the landing: close to the deck the 1 m grid still holds the drop at the river or the street
+        w=np.clip(1-d[m]/LANDW,0,1);w=w*w*(3-2*w);z=np.array(z,float);u=s.loc(x[m],n[m])[0];k=np.where(u<s.L/2,-1,1)*np.maximum(LANDW+.3-d[m],0);z[m]=z[m]*w+gz(x[m]+s.ea[0]*k,n[m]+s.ea[1]*k)*(1-w)
     return z
 def decks(): return [{'p':unary_union([s.D,landing(s)]).intersection(AREA),'st':s.k,'d':s.ea,'s0':0,'s1':s.L} for s in SITES if s.D.intersects(AREA)]
 def fill(): return [(s.top,s.D) for s in SITES if s.top and s.D.intersects(AREA)]
@@ -444,7 +446,7 @@ def ground(g,tiles,far=False):
             for _,cc in _cells(c,8 if far else 3):
                 for q in polys(cc):
                     if q.area<2e-3: continue
-                    v,f=tri(q);x,t=s.loc(v[:,0],v[:,1]);d=s.dark(x,np.clip(t/s.tb(x),0,1))[:,None];tiles[i,j].add(mat if mat in KNOWN else 'setts',np.c_[v,gz(v[:,0],v[:,1])+lift],f,v,np.full((len(v),3),255.)*d,(0,0,1))
+                    v,f=tri(q);x,t=s.loc(v[:,0],v[:,1]);d=s.dark(x,np.clip(t/s.tb(x),0,1))[:,None];tiles[i,j].add(mat if mat in KNOWN else 'setts',np.c_[v,gz(v[:,0],v[:,1])+lift],f,v,np.full((len(v),3),255.)*d*({'wood':(.69,.6,.49)}.get(mat,(1,1,1))),(0,0,1))
     if far: return
     for w in g.ways: # centre line of the lower street
         k=w['t'].get('_lo')
