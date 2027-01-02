@@ -54,7 +54,7 @@ class Ground:
         g.build();os.makedirs(os.path.dirname(c),exist_ok=True);pickle.dump({**{k:v for k,v in g.__dict__.items() if k!='osm'},'src':src},open(c,'wb'));print('ground classes',round(time.time()-t0,1),'s')
     def build(g):
         L={k:[] for k in('water','rail','ballast','road','service','parking','cycle','walk')};mats={}
-        L['mat']={};g.ways=[];brs=[]
+        L['mat']={};g.ways=[];brs=[];small=[];MB=[]
         def put(mat,p):
             p=p.intersection(EXT)
             if not p.is_empty: L['mat'].setdefault(mat,[]).append(p)
@@ -80,6 +80,7 @@ class Ground:
                     if lu in('industrial','retail','commercial','railway','construction') : m='asphalt' if lu in('industrial','retail','commercial') else 'gravel'
                     if m: land.append((p.area,m,p))
                     if 'highway' not in t or t.get('area')=='yes': continue
+            if t.get('man_made')=='bridge' and 'g' in o and len(o['g'])>3: MB.append((Polygon(o['g']).buffer(0),SURF.get(t.get('surface'))))
             if 'g' not in o: continue
             l=LineString(o['g'])
             if not l.intersects(EXT): continue
@@ -97,7 +98,9 @@ class Ground:
                 b0=l.buffer(w/2,cap_style='round' if h in DRIVE else 'flat',join_style='round',quad_segs=6)
                 b=b0 if b is None else b if b.is_valid else b.buffer(0)
                 if h in('steps','corridor','elevator'): continue
-                if br: brs.append(l.buffer(w/2+3.2,cap_style='flat'))
+                if br:
+                    foot=h not in DRIVE;mt=SURF.get(t.get('surface'),'wood' if h=='path' else 'asphalt') if foot else None
+                    brs.append(l.buffer(w/2+(.15 if foot else 3.2),cap_style='flat'));small.append((brs[-1],mt,t.get('bridge')=='boardwalk')) if foot else None
                 if h in DRIVE:
                     (L['service'] if h=='service' else L['road']).append(b)
                     g.ways[-1]['mat']=SURF.get(t.get('surface'),'asphalt')
@@ -126,8 +129,13 @@ class Ground:
         g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;road=bridges.closed(road,low);g.islands=islands.load(EXT,road,[w['l'] for w in g.ways if w['h'] in DRIVE and '_lo' not in w['t'] and not w['br']],[w['l'] for w in g.ways if w['h']=='cycleway' and not w['br']]) if KON else [];isl=unary_union([p for p,_ in g.islands]).difference(unary_union([bridges.U_,*brs])) if g.islands else Polygon();road=road.difference(isl);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
         g.decks=[]
-        for c in polys(unary_union([b.buffer(2.5) for b in brs if b.intersects(EXT)])):
-            c=c.buffer(-2.5);a0=c.area;c=c.difference(bridges.U_)
+        # a foot bridge is as wide as its path. Boardwalks on dry land lie on the ground; the outline of the real bridge is used where the map has it
+        g.small=small;F_=unary_union([b for b,_,_ in small]);big=[b for b in brs if not any(b is q for q,_,_ in small)];wet=water.buffer(.3);CL=[(c.buffer(-2.5),0) for c in polys(unary_union([b.buffer(2.5) for b in big if b.intersects(EXT)]))]+[(c.buffer(-.3,join_style='mitre'),1) for c in polys(unary_union([b.buffer(.3,join_style='mitre') for b,_,bw_ in small if b.intersects(EXT) and (not bw_ or b.intersection(wet).area>.25*b.area)]))]
+        for c,sm in CL:
+            kind='';real=[q for q,_ in MB if q.intersection(c).area>.35*min(q.area,c.area)]
+            if real: c=unary_union(real)
+            if sm and any(d['p'].intersection(c).area>.5*c.area for d in g.decks): continue
+            a0=c.area;c=c.difference(bridges.U_)
             if c.is_empty or c.area<.5*a0: continue
             if c.geom_type!='Polygon': c=max(polys(c),key=lambda q:q.area)
             r=c.minimum_rotated_rectangle;q=np.array(r.exterior.coords)[:4]
@@ -139,7 +147,7 @@ class Ground:
             d=dv/np.linalg.norm(dv) if np.linalg.norm(dv)>0 else (q[1]-q[0])/np.linalg.norm(q[1]-q[0])
             pts=np.concatenate([np.array(x.exterior.coords) for x in polys(c)]);s=pts@d;cen=np.array(c.centroid.coords[0]);nn=np.array([-d[1],d[0]])
             def end(s0,sg): return float(np.median([dtm(*(cen+d*(s0-cen@d+sg*k)+nn*o)) for k in(1,2.5,4) for o in(-2,0,2)]))
-            s0,s1=s.min(),s.max();g.decks.append({'p':c,'d':d,'s0':s0,'s1':s1,'h0':end(s0,-1),'h1':end(s1,1)})
+            s0,s1=s.min(),s.max();g.decks.append({'p':c,'d':d,'s0':s0,'s1':s1,'h0':end(s0,-1),'h1':end(s1,1),'sm':sm,'m':next((m for b,m,_ in small if b.intersects(c)),None) if sm else 'slab'})
         g.decks+=bridges.decks();deckU=unary_union([d['p'] for d in g.decks]) if g.decks else Polygon();g.deckU=deckU
         g.water=water;g.wl=[Level(p) for p in polys(water)];g.waterlv=[(p,l.z) for p,l in zip(polys(water),g.wl)]
         road_all=unary_union([road,serv,park])
@@ -160,6 +168,8 @@ class Ground:
         for k in('tegl','teglgul','teglgraa','setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
             if k in M: take('asphalt2' if k=='asphalt' else k,M[k],.1)
         take('ballast',bal,.1)
+        for d in g.decks:
+            if 'm' in d and d['m']: take('asphalt2' if d['m']=='asphalt' else d['m'],d['p'],.1) # no lawn on a bridge
         for m,p in bridges.fill(): take(m,p,.1)
         land=[(a,m,p.intersection(EXT)) for a,m,p in sorted(land,key=lambda q:q[0]) if p.intersects(EXT)];tr=STRtree([p for _,_,p in land]);by={}
         for i,(a,m,p) in enumerate(land):
@@ -185,12 +195,13 @@ class Ground:
     def h(g,x,n,deck=False):
         """visible ground height (without surface lift)"""
         x=np.atleast_1d(np.asarray(x,float));n=np.atleast_1d(np.asarray(n,float));z=dtm(x,n)
+        z=bridges.land(x,n,z)
         if not deck: z=bridges.gz(x,n,z)
         if deck:
             for d in g.decks:
                 if 'b' not in d: d['b']=d['p'].buffer(.05);shapely.prepare(d['b'])
                 a=d['b'].bounds;m=(x>a[0])&(x<a[2])&(n>a[1])&(n<a[3]);m[m]=shapely.contains_xy(d['b'],x[m],n[m])
-                if m.any() and 'st' in d: z[m]=bridges.SITES[d['st']].z(x[m],n[m])
+                if m.any() and 'st' in d: z[m]=bridges.topz(bridges.SITES[d['st']],x[m],n[m])
                 elif m.any(): s=np.clip((x[m]*d['d'][0]+n[m]*d['d'][1]-d['s0'])/(d['s1']-d['s0']),0,1);L=d['s1']-d['s0'];z[m]=d['h0']*(1-s)+d['h1']*s+np.sin(s*np.pi)*min(.35,L*.01)
         return z
     def mesh(g,tiles,detail):
@@ -203,7 +214,7 @@ class Ground:
         # a strip just below the seam between fine and coarse ground, so that no light shows through the hairline
         for p in polys(detail.boundary.buffer(2.5).intersection(EXT).difference(unary_union([g.water,g.deckU]))): g.drape(tiles,'asphalt2',p,-.07,False,Polygon())
         # ground under decks
-        for p in polys(g.deckU.difference(unary_union([g.water,bridges.U_]))): g.drape(tiles,'gravel',p,-.05,False,detail)
+        for p in polys(g.deckU.difference(unary_union([g.water,bridges.U_,*[bridges.landing(s).buffer(.01) for s in bridges.SITES]]))): g.drape(tiles,'gravel',p,-.05,False,detail)
         for wi,((p,z),lv) in enumerate(zip(g.waterlv,g.wl)):
             bs=g.basin.get(wi)
             for (i,j),c in cells((p.buffer(-.1) if bs else p.buffer(1.2)).intersection(EXT),TILE):
@@ -281,12 +292,18 @@ class Ground:
                     a,b=c[i],c[i+1];e=(b-a)/max(np.linalg.norm(b-a),1e-6)
                     if abs(e@d['d'])<.6 or tkey(a) not in tiles: continue
                     m=tiles[tkey(a)];nr=np.array([e[1],-e[0]])
-                    m.quad('concrete',(*a,z[i]-.9),(*b,z[i+1]-.9),(*b,z[i+1]+.15),(*a,z[i]+.15),(190,188,182))
+                    if d.get('sm') and d['m']=='wood': # timber: side beam, posts, hand rail and one rail below it. ESTIMATED
+                        l=np.linalg.norm(b-a);TI=(128,100,74);m.quad('wood',(*a,z[i]-.35),(*b,z[i+1]-.35),(*b,z[i+1]+.06),(*a,z[i]+.06),TI);m.quad('wood',(*a,z[i]+.06),(*b,z[i+1]+.06),(*(b-nr*.1),z[i+1]+.06),(*(a-nr*.1),z[i]+.06),TI)
+                        for u in((0,1) if i==len(c)-2 else (0,)): q=(a if not u else b)-nr*.06;zz=z[i+u];m.box('wood',q,e,(-e[1],e[0]),.09,.09,zz-.3,zz+1.02,TI,True)
+                        q=(a+b)/2-nr*.06;zz=(z[i]+z[i+1])/2;m.box('wood',q,e,(-e[1],e[0]),l,.12,zz+1.,zz+1.05,TI,True);m.box('wood',q,e,(-e[1],e[0]),l,.04,zz+.5,zz+.6,TI,True);continue
+                    if d.get('sm'): z=z.copy();lo=.35
+                    else: lo=.9
+                    m.quad('concrete',(*a,z[i]-lo),(*b,z[i+1]-lo),(*b,z[i+1]+.15),(*a,z[i]+.15),(190,188,182))
                     m.quad('concrete',(*a,z[i]+.15),(*b,z[i+1]+.15),(*(b-nr*.25),z[i+1]+.15),(*(a-nr*.25),z[i]+.15),(200,198,192))
                     q=(a+b)/2-nr*.12;zz=(z[i]+z[i+1])/2;l=np.linalg.norm(b-a)
                     m.box('metal',q,e,(-e[1],e[0]),l,.06,zz+1.08,zz+1.14,(60,66,70),True);m.box('metal',q,e,(-e[1],e[0]),l,.04,zz+.25,zz+.28,(60,66,70),True)
                     for k in range(int(l/.14)): m.box('metal',a+e*(k+.5)*.14-nr*.12,e,(-e[1],e[0]),.018,.018,zz+.27,zz+1.09,(60,66,70))
-                v,f=tri(p);vz=g.h(v[:,0],v[:,1],True)-.8
+                v,f=tri(p);vz=g.h(v[:,0],v[:,1],True)-(.25 if d.get('sm') else .8)
                 if tkey(c[0]) in tiles: tiles[tkey(c[0])].add('concrete',np.c_[v,vz],f[:,::-1],v,(120,118,115))
     def railgeo(g,tiles):
         for l,kind,t in g.rails:
@@ -294,12 +311,12 @@ class Ground:
             l=l.intersection(EXT)
             for s in ([l] if l.geom_type=='LineString' else getattr(l,'geoms',[])):
                 if s.length<1: continue
-                c=np.array(shapely.segmentize(s,2.5 if kind=='tram' else 5).coords);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);nr=np.c_[-d[:,1],d[:,0]]
+                c=np.array(shapely.segmentize(s,1.5 if kind=='tram' or bridges.U_.distance(s)<30 else 5).coords);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);nr=np.c_[-d[:,1],d[:,0]]
                 if kind=='tram': top,w=.108,.055
                 else: top,w=.3,.07
                 z=g.h(c[:,0],c[:,1],(kind=='tram' or '_hi' in t) and '_lo' not in t)
                 if kind=='tram' : # level with road where in road
-                    inr=shapely.contains_xy(g.kerbroad,c[:,0],c[:,1]);z=z-np.where(inr,.1,0)
+                    inr=shapely.contains_xy(g.kerbroad,c[:,0],c[:,1]);z=z-np.where(inr,.088,0)
                 for off in(-.7175,.7175):
                     A,B=c+nr*(off-w/2),c+nr*(off+w/2)
                     for i in range(len(c)-1):

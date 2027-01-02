@@ -133,7 +133,7 @@ def quays(C):
                 p,q=a+(b-a)*i/ns,a+(b-a)*(i+1)/ns;zp,zq=C.z(p),C.z(q);face(C.F(p),'concrete' if k!='gran' else 'granite',[(*(p+n*.03),ZW-.5),(*(q+n*.03),ZW-.5),(*(q+n*.03),zq),(*(p+n*.03),zp)],col,(*n,0))
                 M=C.N(p);mm=(p+q)/2;e=np.linalg.norm(q-p);zt=(zp+zq)/2;up=.34 if k=='prom' else .1
                 w,cm,cc={'pile':(.5,'steel',(96,62,48)),'prom':(.34,'concrete',CORTEN),'conc':(.6,'granite',(178,174,166)),'gran':(.7,'granite',(186,182,174))}[k]
-                bx(M,cm,mm+n*(.14-w/2),d,n,e+.02,w,zt-.3,zt+up,cc,True)
+                bx(M,cm,mm+n*(.14-w/2),d,n,e+.02,w,zt-.3,zt+(up if not C.P.g.deckU.intersects(Point(mm-n*.3).buffer(.6)) else -.35),cc,True) # no edge across a bridge
                 if k in('pile','prom'): # sheet piling
                     t=0;P=[]
                     while t<e-.01: P+=[(t,.06),(t+.4,.06),(t+.55,.3),(t+.95,.3)];t+=1.1

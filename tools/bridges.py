@@ -133,8 +133,20 @@ def gz(x,n,z=None):
         b=s.D0.bounds
         if b[0]>x.max() or b[2]<x.min() or b[1]>n.max() or b[3]<n.min(): continue
         u,t=s.loc(x,n);v=t/s.tb(u);m=(u>=s.v[0]-.02)&(u<=s.v[1]+.02)&(v>=0)&(v<=1)
+        m[m]=shapely.contains_xy(s.D0,x[m],n[m])|(shapely.distance(s.D0,shapely.points(x[m],n[m]))<.01) # a skewed end closes the space earlier
         if m.any(): z[m]=s.low_z(u[m],v[m])
     return z.reshape(sh)
+LAND=5.
+def land(x,n,z):
+    """ground right outside a deck: runs smoothly into the top of the bridge where the two are nearly level (the 1 m grid smears the drop at the sides into the roadway)"""
+    for s in SITES:
+        b=s.D0.bounds
+        if b[0]-LAND>x.max() or b[2]+LAND<x.min() or b[1]-LAND>n.max() or b[3]+LAND<n.min(): continue
+        k=np.where((x>b[0]-LAND)&(x<b[2]+LAND)&(n>b[1]-LAND)&(n<b[3]+LAND))[0]
+        if not len(k): continue
+        d=shapely.distance(s.D0,shapely.points(x[k],n[k]));u,t=s.loc(x[k],n[k]);tb=s.tb(u);v=t/tb;o=~((u>s.v[0]-.02)&(u<s.v[1]+.02)&((v<=0)|(v>=1)|(d==0))) # never beside or below the open space
+        top=s.z(x[k],n[k]);w=np.clip(1-d/LAND,0,1);w=w*w*(3-2*w)*np.clip((1.-np.abs(top-z[k]))/.4,0,1)*(o&(d>0)|(d==0)&o);z[k]=z[k]*(1-w)+top*w
+    return z
 def up(x,n):
     """top of a bridge, or the ground beside it"""
     for s in SITES:
@@ -176,7 +188,7 @@ def _tops():
         if s.tun: f=[np.full(len(q),np.median(q[np.abs(xs-(a+b)/2)<(b-a)*.28])) for q in f] # level from wall to wall
         s.fl=(xs,f[0],f[1])
         I=np.arange(x0-common.GX,x1-common.GX+1);J=np.arange(n0-common.GN,n1-common.GN+1);gx,gn=np.meshgrid(I+common.GX,J+common.GN);x,t=s.loc(gx,gn);tb=s.tb(x);P=shapely.points(gx,gn);dd=shapely.distance(s.D0,P)
-        V=(x>a-.01)&(x<b+.01)&(t>=-1.0/abs(s.cr))&(t<=tb+1.0/abs(s.cr));v=np.clip(t/tb,0,1);xc=np.clip(x,a+m,b-m);fl=np.interp(xc,xs,f[0])*(1-v)+np.interp(xc,xs,f[1])*v
+        V=(x>a-.01)&(x<b+.01)&(t>=-1.0/abs(s.cr))&(t<=tb+1.0/abs(s.cr))&(dd<1.1)&((t<0)|(t>tb)|(dd<=.01));v=np.clip(t/tb,0,1);xc=np.clip(x,a+m,b-m);fl=np.interp(xc,xs,f[0])*(1-v)+np.interp(xc,xs,f[1])*v
         near=(dd<(13 if s.tun else 7))&~V;one=np.zeros(gx.shape);cn=np.zeros(gx.shape);B=s.D0.buffer(.35);inD=dd<=0
         for ox in(-.6,0,.6):
             for on in(-.6,0,.6):
@@ -262,7 +274,19 @@ def finish(g,low):
         if q.area>.1: g.low.append(['slab' if s.tun else 'gravel',.1 if s.tun else 0.,q,s.k])
         if R: g.lowroad.append((unary_union(R).intersection(V),s.k))
 EXT_=lambda:AREA
-def decks(): return [{'p':s.D.intersection(AREA),'st':s.k,'d':s.ea,'s0':0,'s1':s.L} for s in SITES if s.D.intersects(AREA)]
+def landing(s):
+    """the strip right outside both ends of a deck. It belongs to the deck, so that no corner of the roadway is taken down to the street below"""
+    if not hasattr(s,'la'):
+        ea,eb=s.A[1]-s.A[0],s.B[1]-s.B[0];ea,eb=ea/np.linalg.norm(ea)*LANDW,eb/np.linalg.norm(eb)*LANDW
+        s.la=unary_union([Polygon([s.A[0],s.B[0],s.B[0]-eb,s.A[0]-ea]).buffer(0),Polygon([s.A[1],s.B[1],s.B[1]+eb,s.A[1]+ea]).buffer(0)]).difference(unary_union([q.D0 for q in SITES if q is not s]))
+    return s.la
+LANDW=3.
+def topz(s,x,n):
+    """top of the deck; on the landing it runs into the ground"""
+    z=s.z(x,n);d=shapely.distance(s.D0,shapely.points(x,n));m=d>1e-3
+    if np.any(m): w=np.clip(1-d[m]/LANDW,0,1);w=w*w*(3-2*w);z=np.array(z,float);z[m]=z[m]*w+gz(x[m],n[m])*(1-w)
+    return z
+def decks(): return [{'p':unary_union([s.D,landing(s)]).intersection(AREA),'st':s.k,'d':s.ea,'s0':0,'s1':s.L} for s in SITES if s.D.intersects(AREA)]
 def fill(): return [(s.top,s.D) for s in SITES if s.top and s.D.intersects(AREA)]
 def closed(road,low):
     """closing small gaps in the road surface must not pave the bridge that crosses it"""

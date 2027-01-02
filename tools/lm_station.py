@@ -58,7 +58,8 @@ def terrain():
     # the survey holds the bridge, its stairs and towers as solid ground: take them out
     br=C(unary_union([g['deck'],*g['arms']]).buffer(5))|C(box(541,546,556,597));low=C(unary_union([Point(651,693).buffer(13),Point(595.5,459).buffer(13)]));br&=~low;br[[0,-1]]=False;br[:,[0,-1]]=False;_fill(H,br,x0,n0)
     # railway ground: level out platforms, spoil heaps and pits; fades out over 7 m at the edge of the railway land
-    m=C(g['bed'])&~C(Point(753.6,668.6).buffer(30));e=np.clip((distance_transform_edt(m))/7,0,1);B=gaussian_filter(grey_opening(grey_closing(H,11),27),6);H=H*(1-e)+B*e
+    import bridges;m=C(g['bed'])&~C(Point(753.6,668.6).buffer(30))&~C(unary_union([s.D0.buffer(14) for s in bridges.SITES])) # the survey is open where a road passes below the tracks
+    e=np.clip((distance_transform_edt(m))/7,0,1);B=gaussian_filter(grey_opening(grey_closing(H,11),27),6);H=H*(1-e)+B*e
     S[:]=H
 # ---------- decks: surfaces that lie above the terrain ----------
 # The ground builder knows straight bridge planes only. These wrappers give it free-form decks (bridge and platforms); nothing else changes.
