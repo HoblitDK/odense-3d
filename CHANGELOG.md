@@ -1,5 +1,17 @@
 # Versions
 
+## 1.6, 2 January 2027
+- Ground outside the mapped surfaces is read from the infrared and red bands of the 2026 photo: 80 hectares changed from guessed grass to asphalt or paving
+- Roof car park on Klostervej with bays, cars and a stair house (its curved ramp is still missing)
+- Tall houses get floors by their measured height; two towers by the railway had windows on the lower half only
+- Tested by four AI testers on bicycle, on foot, by car and by helicopter, and all six tours ridden to the end
+- The bicycle no longer locks after a collision and can reverse; a trapped car frees itself
+- The camera stays out of walls and out of the car; the helicopter stays in view after landing between houses
+- Walls drawn outside a house's outline now block the way
+- No awnings on shops too low to walk under
+- Double outlines of the same house are removed, nearly black houses are lighter
+- Fields to the horizon beyond the distant city; links to places outside the detailed map start at its edge and say so
+
 ## 1.5, 2 January 2027
 - About 200 low houses, most of them in Bolbro and the south-west, have doors and windows on the long side
 - Trees, lamps, bins and cabinets are off the whole road surface, also where a street is wider than the map data say; a measured tree in a wide street stands in its own bed

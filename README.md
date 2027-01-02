@@ -19,8 +19,24 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 | G, J | ride the route by itself, jump to another place |
 | B, M, H | bell, sound, help |
 
-## Estimated parts
-Outlines, roofs, trees, hedges and road edges are measured (GeoDanmark and the Danish height model). Many facade colours, windows and plant species are estimated from age and use. [DECISIONS.md](DECISIONS.md) lists the sources and the estimates.
+## Measured, estimated and missing
+**Measured:** outlines, road edges, traffic islands, roofs and terrain (GeoDanmark and the Danish height model), trees on the official map, and windows, doors and wall colours on more than 10,000 houses (slanted aerial photos from 2025).
+
+**Estimated:**
+- Windows and doors on walls no photo shows, and shop goods and interiors everywhere
+- Kinds of trees and plants, and cars in the bays
+- Ground under trees and in deep shade
+- Parts of Gartnerbyen that are built from the local plans, because they are newer than the photos
+- The painted silo by the harbour bath (own design), and the fields beyond the distant city
+
+**Missing or unfinished:**
+- The curved ramp to the roof car park on Klostervej
+- Blue cycle crossings, and cycling on the stairs of Byens Bro
+- A few paths that are blocked by a house or a fence in the map
+- The distant city outside the 11.7 km² is simple boxes and has no traffic
+- Cars can meet nose to nose with you and wait until you back off
+
+[DECISIONS.md](DECISIONS.md) lists the sources and every estimate.
 
 ## Sources and licences
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The data files in `web/data` are derived from it and are available under ODbL.

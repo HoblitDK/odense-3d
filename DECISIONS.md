@@ -149,3 +149,13 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Traffic islands and strips (`tools/islands.py`) are the faces between measured road edges (GeoDanmark Vejkant and Helle) that no lane follows. Grass, shrubs, asphalt or paving is read from the 2026 photo; the plants are ESTIMATED.
 - A tree known only from the height model is left out on paving when its crown is narrower than 4.7 m, and within 1.7 m of a wall when narrower than 3.3 m. Trees on the official tree map always stay.
 - The model is compared with the aerial photo from above with `work/cmp.py`. The photo is only looked at.
+
+
+## Version 1.6
+- Ground without a mapped surface (`tools/cover.py`): plants have a high ratio of infrared to red in the 2026 photo, asphalt and slabs a low one; bright hard ground is drawn as slabs. ESTIMATED under trees and in deep shade, where the old rule still decides.
+- Old town yards are asphalt unless the photo shows a clear bed or paving of at least 60 m2. ESTIMATED.
+- A building outline drawn twice is kept once; a roof with the tag parking gets bays and cars, ESTIMATED in number and place.
+- Where the map gives too few floors for the measured height, floors are added with the same spacing. ESTIMATED.
+- Hand-made houses can stand up to 3.5 m outside the map's outline. Their drawn walls at chest height also block the way.
+- Beyond the distant city the land is invented fields. ESTIMATED.
+- Cars that meet the visitor nose to nose wait, as in real traffic; the visitor has to back off.
