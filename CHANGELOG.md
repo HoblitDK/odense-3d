@@ -1,5 +1,17 @@
 # Versions
 
+## 1.4, 2 January 2027
+- Odense Havnebad modelled by hand: platform, sunken pool, 13 zigzag huts, sauna and red and white tower; the pool, the edge and the yellow sheds shine at night
+- Swimmers, guests and a lifeguard at the bath on dry days from 9 to 21
+- Around the bath: the white stepped blocks, the square with masts and painted courts, the lawn with grass steps, Havnetoldkammeret and the painted silo (own design)
+- Odense Banegård Center, both sides: measured front with clock and letters, light rail stop with shelters and raised platforms, brick paving, and the round car park building with its ramp
+- Underground car park: sign gantries, railings and lamps at the ramps; inside dark lanes, yellow outer bays, hanging signs, dark stair houses, fans and pipes
+- Traffic rules: 84 signal junctions, giving way, zebra crossings, bus stops; people, cyclists and cars keep apart, and your own car bumps into other cars
+- Ansgars Kirke and the sculpture Havhesten modelled by hand
+- Turn arrows are clean and point the way the lane goes
+- 79 places where two houses stood inside each other are solved
+- Starting on foot no longer puts you on top of your own bicycle
+
 ## 1.3, 2 January 2027
 - Modelled by hand: City Hall, Odense Slot, Odense Teater, Brandts Klædefabrik, Gråbrødre Kloster, First Hotel Grand, Landsarkivet, Odense Adelige Jomfrukloster, the old main post office, Sankt Albani Kirke, Vor Frue Kirke and Sct. Hans Kirke
 - New ships: 80 moored boats with real hulls, and a coaster, a tug, a motor boat and a sailing boat that sail, moor and leave

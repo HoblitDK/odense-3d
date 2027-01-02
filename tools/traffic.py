@@ -27,7 +27,7 @@ def scan(p,nr):
         if k[j]==2 and not cy:
             a=j
             while j<len(OFF) and k[j]==2: j+=1
-            if (j-a)*.25>=.9: cy=(OFF[a]+OFF[j-1])/2;
+            if (j-a)*.25>=.9 and OFF[a]<kb+3.2: cy=(OFF[a]+OFF[min(j-1,a+10)])/2;
             continue
         if k[j]==3:
             a=j
@@ -166,6 +166,26 @@ def good(g,x):
         if ds<12 and Ld>2.5 and abs(u[0]*d[1]-u[1]*d[0])/Ld<.6: return False
     return True
 E=[e for e in E if e[1] or good(*e)]
+# a wall, hedge or post on the line: is there room beside it? If not, the line is cut there
+NEED=[] # places where people must step aside: point, how far to the right (or left, negative)
+def passable(g,x):
+    n=max(2,int(g.length/.25)+1);s_=np.linspace(0,g.length,n);xy=shapely.get_coordinates(shapely.line_interpolate_point(g,s_));k=kd(xy[:,0],xy[:,1])
+    if not (k==4).any(): return [g]
+    d=np.gradient(xy,axis=0);d/=np.maximum(np.hypot(*d.T)[:,None],1e-6);cut=[]
+    for i in np.where(k==4)[0]:
+        for o in(.5,-.5,.8,-.8,1.1,-1.1,1.4,-1.4,1.7,-1.7):
+            q=xy[i]+np.array([d[i][1],-d[i][0]])*o;t=np.array([q+d[i]*a for a in(-.4,0,.4)]+[q+np.array([d[i][1],-d[i][0]])*.15*np.sign(o)]);kk=kd(t[:,0],t[:,1])
+            if not np.isin(kk,(4,5) if x else (1,2,4,5)).any(): NEED.append((*xy[i],o));break
+        else: cut.append(s_[i])
+    if not cut: return [g]
+    if x: return []
+    out=[];a=0
+    for c_ in cut:
+        if c_-.5>a+.3: out.append(substring(g,a,c_-.5))
+        a=max(a,c_+.5)
+    if g.length-a>.3: out.append(substring(g,a,g.length))
+    return out
+n0_=len(E);E=[[g,x] for g0,x in E for g in passable(g0,x)];print('pieces',n0_,'after cutting at walls',len(E))
 # pieces of one crossing that meet out in the street belong together
 def joinx():
     global E
@@ -195,6 +215,9 @@ for _ in range(6): # stubs out in the street and short loose ends
 joinx();E=[e for e in E if good(*e)]
 for _ in range(4):
     d=deg();E=[e for e in E if not(e[1] and (d[key(e[0].coords[0])]==1 or d[key(e[0].coords[-1])]==1))]
+for _ in range(12):
+    d=deg();m=len(E);E=[e for e in E if not(e[0].length<16 and (d[key(e[0].coords[0])]==1 or d[key(e[0].coords[-1])]==1))]
+    if len(E)==m: break
 # merge plain pieces that meet two and two, then keep only networks of some size
 W0=[g for g,x in E if not x];X0=[g for g,x in E if x];xe={key(p) for g in X0 for p in(g.coords[0],g.coords[-1])}
 mg=linemerge(unary_union(W0));mg=list(mg.geoms) if hasattr(mg,'geoms') else [mg];E=[]
@@ -318,7 +341,7 @@ def node(p):
     if k not in nid: nid[k]=len(N);N.append((round(p[0]*10),round(-p[1]*10)))
     return nid[k]
 pw=[LineString(P[y['p']]) for y in ways if y['h']=='pedestrian'];pst=STRtree(pw) if pw else None;BU=[]
-crp=STRtree([Point(c_[0]) for c_ in CR]);kinds=collections.Counter()
+ntp=[Point(a[0],a[1]) for a in NEED];nt=STRtree(ntp) if NEED else None;crp=STRtree([Point(c_[0]) for c_ in CR]);kinds=collections.Counter()
 for g,x in E:
     if g.length<.05: continue
     n=max(3,int(g.length/1.5));s=np.linspace(0,g.length,n);xy=shapely.get_coordinates(shapely.line_interpolate_point(g,s));d=np.gradient(xy,axis=0);d/=np.maximum(np.hypot(*d.T)[:,None],1e-6);h=[]
@@ -327,14 +350,21 @@ for g,x in E:
         for p,u in zip(xy,d):
             o=np.arange(0,4.6,.25);k=kd(p[0]+u[1]*sg*o,p[1]-u[0]*sg*o);k=np.where(k==5,4,k);k[0]=3 if k[0]==4 else k[0];bad=(k==4) if x else (k==4)|(k==1)|(k==2)|((k==0)&(k[0]!=0));bad[0]=False;v.append(o[np.argmax(bad)] if bad.any() else 4.5)
         h.append(round(float(np.clip(np.percentile(v,25)-.35,0,4 if not x else 1.3))*10))
+    for i in nt.query(g.buffer(.1),predicate='intersects') if NEED else ():
+        o_=NEED[i][2];a_=g.project(ntp[i]);p_=np.array(g.interpolate(max(0,a_-.2)).coords[0]);q_=np.array(g.interpolate(min(g.length,a_+.2)).coords[0]);h[0 if o_>0 else 1]=max(h[0 if o_>0 else 1],round(abs(o_)*10)) # step aside
     gs=g.simplify(.1);co=[v for p in gs.coords for v in(round(p[0]*10),round(-p[1]*10))];a,b=node(g.coords[0]),node(g.coords[-1]);e=[a,b,h[0],h[1],co[2:-2]]
     if x:
         m=g.interpolate(.5,normalized=True);hit=[];k=0;jx=-1;gr=0
         for q in at.query(g,predicate='intersects'):
             wi,si,l=allw[q];z=g.intersection(l);z=z if z.geom_type=='Point' else z.centroid;hit+=[wi,si,round(l.project(z)*10)]
         ci=[i for i in crp.query(g.buffer(5),predicate='intersects')];k=max([CR[i][3] for i in ci],default=0)
-        if hit and k!=1:
-            near=[j for j in range(nsig) if np.hypot(m.x-J[j][0],-m.y-J[j][1])<J[j][3]+(24 if k==2 else 14)]
+        if not hit and g.length>2 and (kd(*[np.array([v]) for v in(m.x,m.y)])[0] in(1,2)): # half a crossing, which ends before the middle of the street: the lane it crosses still has to know
+            c_=np.array(g.coords);u0=c_[0]-c_[-1];u0/=max(np.hypot(*u0),1e-6);gx=LineString([c_[0]+u0*4,*c_,c_[-1]-u0*4]);seen=set()
+            for q in at.query(gx,predicate='intersects'):
+                wi,si,l=allw[q];z=gx.intersection(l);z=z if z.geom_type=='Point' else z.centroid;t_=np.array(l.coords[-1])-np.array(l.coords[0]);t_/=max(np.hypot(*t_),1e-6)
+                if abs(t_@u0)<.5 and ways[wi]['h']!='cycleway' and wi not in seen: seen.add(wi);hit+=[wi,si,round(l.project(z)*10)]
+        if hit: # a zebra right at a signal junction follows its lights, one farther off is a zebra of its own
+            near=[j for j in range(nsig) if np.hypot(m.x-J[j][0],-m.y-J[j][1])<J[j][3]+(24 if k==2 else 3 if k==1 else 14)]
             if near:
                 jx=min(near,key=lambda j:np.hypot(m.x-J[j][0],-m.y-J[j][1]));wa=ways[hit[0]];a_=angd(hit[0],hit[1],1)
                 if all(ways[hit[q]]['h']=='cycleway' for q in range(0,len(hit),3)): jx=-1
@@ -342,6 +372,30 @@ for g,x in E:
         k=2 if jx>=0 else min(k,1);kinds[k]+=1;e.append(len(XX));XX.append([k,jx,gr,hit])
     if not x and pst is not None and pw[pst.nearest(g.interpolate(.5,normalized=True))].distance(g.interpolate(.5,normalized=True))<1: BU.append(len(EO))
     EO.append(e)
+# ---- cycle paths of their own that cross a street: stop line before the kerb, with a signal or giving way
+CX=[];drl=[a for a in allw if ways[a[0]]['h'] in DRV];dt_=STRtree([a[2] for a in drl])
+for wi,y in enumerate(ways):
+    if y['h']!='cycleway' or y.get('u'): continue
+    q=P[y['p']];l=LineString(q);acc=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))]
+    if l.length<3: continue
+    s=np.arange(0,l.length,.5);xy=shapely.get_coordinates(shapely.line_interpolate_point(l,s));f=kd(xy[:,0],xy[:,1])==1;i=0
+    while i<len(s):
+        if not f[i]: i+=1;continue
+        a=i
+        while i+1<len(s) and f[i+1:i+4].any(): i+=1+int(np.argmax(f[i+1:i+4]))
+        b=i;i+=1;Ln=s[b]-s[a]
+        if Ln<1.5 or Ln>34: continue
+        g=substring(l,max(0,s[a]-1),min(l.length,s[b]+1));hit=[]
+        for k in dt_.query(g,predicate='intersects'):
+            z=g.intersection(drl[k][2]);hit+=[drl[k][0],drl[k][1],round(drl[k][2].project(z if z.geom_type=='Point' else z.centroid)*10)]
+        if not hit: continue
+        m=xy[(a+b)//2];near=[j for j in range(nsig) if np.hypot(m[0]-J[j][0],-m[1]-J[j][1])<J[j][3]+13];jx=-1;gr=0
+        if near: jx=min(near,key=lambda j:np.hypot(m[0]-J[j][0],-m[1]-J[j][1]));d=xy[b]-xy[a];gr=1 if J[jx][2]==2 or abs(math.cos(math.atan2(d[1],d[0])-ax[jx]))<=.707 else 0
+        xi=len(XX);XX.append([3,jx,gr,hit])
+        for dr,at_ in((1,s[a]-.7),(-1,s[b]+.7)):
+            if not(0<at_<l.length) or not ok(wi,dr): continue
+            k=min(max(np.searchsorted(acc,at_)-1,0),len(q)-2);CX.append([wi,int(k),dr,round(float(at_-acc[k] if dr>0 else acc[k+1]-at_),1),xi,round(float(Ln),1)])
+print('cycle paths across streets',len(CX))
 # ---- poles: which signal and which group they show
 PO=[]
 for p in w['props'].get('signal',[]):
@@ -355,5 +409,5 @@ for p in w['props'].get('busstop',[]):
         if ways[wi]['o'] and not ok(wi,dr): dr=-dr
         if best is None or ds<best[0]: best=(ds,wi,si,dr,t if dr>0 else segs[i].length-t)
     if best and best[0]<14: BS.append([best[1],best[2],best[3],round(best[4],1)])
-o={'n':[len(w['pts']),len(ways),len(w['props'].get('signal',[]))],'side':side,'J':J,'nsig':nsig,'arm':arms,'N':[v for p in N for v in p],'E':EO,'X':XX,'busy':BU,'pole':PO,'bus':BS}
+o={'n':[len(w['pts']),len(ways),len(w['props'].get('signal',[]))],'side':side,'J':J,'nsig':nsig,'arm':arms,'N':[v for p in N for v in p],'E':EO,'X':XX,'busy':BU,'cx':CX,'pole':PO,'bus':BS}
 json.dump(o,open(OUT,'w'),separators=(',',':'));print('junctions',len(J),'with signals',nsig,'arms',len(arms),'crossings plain/zebra/signal',dict(kinds),'poles',len(PO),'bus stops',len(BS),'KB',os.path.getsize(OUT)//1024,'gz',len(gzip.compress(open(OUT,'rb').read()))//1024,round(time.time()-T0),'s')

@@ -402,7 +402,7 @@ def square(P,near,far):
     L=max(tr,key=lambda l:l.intersection(box(600,440,1060,500)).length) if tr else None
     for s in np.arange(10,L.length,33.) if L is not None else []:
         p=np.array(L.interpolate(s).coords[0]);q=np.array(L.interpolate(min(s+1,L.length)).coords[0])-p
-        if not box(600,440,1060,500).contains(Point(p)): continue
+        if not box(600,440,1060,500).contains(Point(p)) or 800<p[0]<862: continue # poles at the stop: lm_obc.py
         d=q/max(np.linalg.norm(q),1e-6);n=np.array([-d[1],d[0]])
         for w in(6.8,-3.,-6.8,3.,8.5,-8.5):
             c=p+n*w
@@ -410,7 +410,7 @@ def square(P,near,far):
         else: continue
         M=near[tkey(c)];z=zb(c);tube(M,'metal',c,z,z+8.2,.17,.13,10,(44,47,50));P.solid.append(Point(c).buffer(.25));e=p-c;r=e/np.linalg.norm(e);f=c+r*(np.linalg.norm(e)+3.4 if abs(w)>4 else np.linalg.norm(e)+.3);beam(M,'metal',(*c,z+6.9),(*f,z+6.5),.07,(44,47,50));beam(M,'metal',(*c,z+7.9),(*(c+r*3),z+6.75),.03,(44,47,50))
     # stops: shelter, signs, benches, kerb
-    for i,sg in((976629254,1),(976629255,-1)):
+    for i,sg in(): # the stop at the station is made in lm_obc.py
         p=poly_of(ob(i));q=p.minimum_rotated_rectangle;c=np.array(q.centroid.coords[0]);a=math.atan2(2.9,42.2);u=np.array([math.cos(a),math.sin(a)]);v=np.array([-u[1],u[0]])*sg;k=tkey(c);M=near.get(k)
         if M is None: continue
         for x in(-12,10):

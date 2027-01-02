@@ -132,3 +132,12 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Sport: which grounds are in use, how many play and the team colours are ESTIMATED; no club names. Archery stays empty.
 - Pictures the user sends are only looked at, never copied or published.
 - The AI testers wait until South-west, Bolbro and the old town are done (the user's choice).
+
+## Version 1.4
+- Pictures sent by the user (harbour bath, station building, car park) are only looked at. Shapes and places come from GeoDanmark, the height model, the slanted photos of 2025 and the photo of 2026.
+- The painting on the silo is an own abstract design in the same spirit; the real artwork is not copied. ESTIMATED.
+- Signal times, which junctions give way, and bus stop times are ESTIMATED from Danish rules, not from the real signal plans.
+- Two houses in one place: the same house from both maps is kept once, and a house inside a larger one is cut out of it (`tools/outlines.py`).
+- Painted arrows that could only be seen as blobs in the photo are drawn as standard arrows; where the direction is unknown, none is drawn.
+- Every full build checks eight fixed rules (`tools/rules.py`). A broken rule is printed and written to `work/rules.json`.
+

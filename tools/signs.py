@@ -29,7 +29,7 @@ LOOK={
 15:dict(k='L',t=['ALBANI BRYGGERIERNE'],f='serif',c='#c3c8cb',x='ring',e=.25,hl=1,g=WHITE),
 16:dict(k='L',t=['ANARKIST','BEER AND FOOD LAB'],f='rough',c='#e9e6dd',e=0,d=.012,hs=(.68,.22)),
 17:dict(k='L',t=['ODEON'],f='thin',sp=1,c='#f2f3f2',day=.34,d=.16),
-18:dict(k='L',t=['ODENSE BANEGÅRD CENTER'],f='serif',sp=1,c='#ffe6c0',day=.04,d=.14),
+18:dict(w=25.5,h=.95,k='L',t=['ODENSE BANEGÅRD CENTER'],f='sans',sp=1,c='#ffe6c0',day=.04,d=.12),
 19:dict(k='L',t=[],x='bear',c='#f3f4f2',e=.8),
 20:dict(k='L',t=[[['M ','#ffc72c'],["McDonald's",'#f6f6f2']]],f='round',c='#f6f6f2',bd=K),
 21:dict(k='L',t=['DANHOSTEL','ODENSE CITY'],f='serif',x='tri',c='#f6f6f2'),
@@ -87,7 +87,7 @@ LOOK={
 75:dict(ru=5.,k='L',t=[[['nature ','#57b947'],['energy','#f6f6f2']],'Park'],f='round',c='#f6f6f2',bd='#1e2b27',hs=(.5,.36))}
 SKIP={13:'gone: cinema closed',49:'gone: shop chain closed',59:'look unknown'}
 # walls worked out here for signs whose wall was not settled
-OWN={27:dict(wall=[[1301.2,285.],[1316.,292.2]],out=[.437,-.9],along=.35,height_m=5),14:dict(wall=[[928.5,-290.6],[928.9,-272.7]],out=[1,-.02],along=.12,height_m=3.2),75:dict(wall=[[-1570.9,60.2],[-1522.3,6.4]],out=[-.74,-.67],along=.12,height_m=9),22:dict(wall=[[969.7,508.3],[974.8,508.7]],out=[.06,-1],along=.5,height_m=3.5)}
+OWN={18:dict(along=.618,height_m=13.55),19:dict(wall=[[813.,514.8],[817.2,504.]],out=[-.93,-.37],along=.87,height_m=9.9),20:dict(along=.225,height_m=3.35),27:dict(wall=[[1301.2,285.],[1316.,292.2]],out=[.437,-.9],along=.35,height_m=5),14:dict(wall=[[928.5,-290.6],[928.9,-272.7]],out=[1,-.02],along=.12,height_m=3.2),75:dict(wall=[[-1570.9,60.2],[-1522.3,6.4]],out=[-.74,-.67],along=.12,height_m=9),22:dict(wall=[[969.7,508.3],[974.8,508.7]],out=[.06,-1],along=.5,height_m=3.5)}
 # ---------- the map as it is ----------
 W=json.loads(gzip.open(DATA+'/world.glz').read());X0,X1,N0,N1=W['extent'];TILE=W['tile']
 _hw=int((X1-X0)//2+1);_H=np.cumsum(np.frombuffer(gzip.open(DATA+'/height.glz').read(),'<i2').reshape(-1,_hw),axis=1,dtype='<i2')/100

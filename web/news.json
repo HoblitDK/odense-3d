@@ -1,15 +1,27 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "date": "2027-01-02",
   "featured": "bike",
   "news": [
-    "Modelleret i hånden: rådhuset, Odense Slot, teatret, Brandts, Gråbrødre Kloster, First Hotel Grand, Sankt Albani Kirke, Vor Frue Kirke og Sct. Hans Kirke.",
-    "Nye skibe i havnen. Fire af dem sejler, lægger til og sejler igen.",
-    "Folk dyrker sport på byens baner: fodbold, tennis, basketball, løb, skating og meget mere.",
-    "Husene er rettet: over 1.200 næsten sorte huse har fået deres rigtige farve, og over 1.000 skæve tage og lave mure er lavet om.",
-    "Træer, lygtepæle og andre ting står ikke længere midt på veje og stier."
+    "Havnebadet er bygget op i hånden med tårn, sauna og zigzag-hytter. Om aftenen lyser bassinet. På tørre dage er der badegæster.",
+    "Området omkring badet: de hvide trappehuse, pladsen, plænen og den malede silo.",
+    "Odense Banegård Center fra begge sider: facaden med uret, letbanestoppet og det runde P-hus.",
+    "P-kælderen har fået rigtige ramper, skilte, mørke kørebaner og gule båse.",
+    "Trafikregler: biler og cyklister holder for rødt og viger, og folk bruger fortov og fodgængerfelt.",
+    "Ansgars Kirke og skulpturen Havhesten er modelleret i hånden."
   ],
   "history": [
+    {
+      "version": "1.3",
+      "date": "2027-01-02",
+      "news": [
+        "Modelleret i hånden: rådhuset, Odense Slot, teatret, Brandts, Gråbrødre Kloster, First Hotel Grand, Sankt Albani Kirke, Vor Frue Kirke og Sct. Hans Kirke.",
+        "Nye skibe i havnen. Fire af dem sejler, lægger til og sejler igen.",
+        "Folk dyrker sport på byens baner: fodbold, tennis, basketball, løb, skating og meget mere.",
+        "Husene er rettet: over 1.200 næsten sorte huse har fået deres rigtige farve, og over 1.000 skæve tage og lave mure er lavet om.",
+        "Træer, lygtepæle og andre ting står ikke længere midt på veje og stier."
+      ]
+    },
     {
       "version": "1.2",
       "date": "2027-01-02",
@@ -44,11 +56,9 @@
   ],
   "tours": {
     "bike": [
-      {"x": 812, "n": 338, "look": [811, 300, 6], "title": "Odense Slot", "text": "Slottet er modelleret i hånden med kviste, hjørnesten og gårdhave.", "seconds": 9},
-      {"x": 724, "n": 98, "look": [712, 68, 7], "title": "First Hotel Grand", "text": "Det gamle hotel har fået tårne, karnapper og lysende navn.", "seconds": 9},
-      {"x": 935, "n": -85, "look": [965, -45, 8], "title": "Rådhuset", "text": "Facaden fra 1883 har tvillingevinduer, tinder og ur.", "seconds": 10},
-      {"x": 1052, "n": -22, "look": [1100, -18, 12], "title": "Sankt Albani Kirke", "text": "Spiret rejser sig fra fire gavle over Albani Torv.", "seconds": 9},
-      {"x": 1345, "n": 100, "look": [1378, 132, 9], "title": "Vor Frue Kirke", "text": "Trappegavle, klokkeåbninger og tag af bly.", "seconds": 9}
+      {"x": 500, "n": 1180, "look": [525, 1150, 4], "title": "Havnebadet", "text": "Tårn, sauna og zigzag-hytter er bygget op efter luftfotos.", "seconds": 10},
+      {"x": 885, "n": 672, "look": [862, 620, 8], "title": "Det runde P-hus", "text": "Bagsiden af Odense Banegård Center har fået sin runde bygning med metalplader.", "seconds": 9},
+      {"x": 770, "n": 470, "look": [850, 500, 10], "title": "Odense Banegård Center", "text": "Facaden har fået uret, bogstaverne og letbanestoppet.", "seconds": 10}
     ],
     "walk": [
       {"x": 1146, "n": 282, "look": [1115, 262, 2.5], "title": "Hele gaden", "text": "Hvert hus har sin egen højde, farve og port.", "seconds": 9},
@@ -63,10 +73,10 @@
       {"x": 1320, "n": 195, "look": [1334, 150, 4], "title": "Mod Overgade", "text": "Taget på hvert hus har sin målte form og farve.", "seconds": 8}
     ],
     "heli": [
-      {"x": 1000, "n": -150, "h": 50, "look": [1010, -30, 0], "title": "Rådhuset og Albani Torv", "text": "Rådhuset og kirken er modelleret i hånden.", "seconds": 9},
-      {"x": 760, "n": 370, "h": 50, "look": [811, 290, 0], "title": "Slottet og Kongens Have", "text": "Se ned i slotsgården og over mod den gamle by.", "seconds": 9},
-      {"x": 430, "n": 1390, "h": 40, "look": [540, 1500, 0], "title": "Skibene i havnen", "text": "Skibene har nye skrog, og nogle af dem sejler ud og kommer tilbage.", "seconds": 12},
-      {"x": 330, "n": 1245, "h": 22, "look": [285, 1262, 0], "title": "Sport på havnen", "text": "Der spilles beachvolley og køres på skateboard.", "seconds": 10}
+      {"x": 530, "n": 1235, "h": 30, "look": [528, 1150, 0], "title": "Havnebadet fra luften", "text": "Badet ligger i havnebassinet med de hvide trappehuse ved siden af.", "seconds": 11},
+      {"x": 540, "n": 1060, "h": 40, "look": [525, 1150, 0], "title": "Pladsen og plænen", "text": "Græstrapper, træer, malede baner og siloen bagved.", "seconds": 10},
+      {"x": 800, "n": 720, "h": 40, "look": [862, 620, 5], "title": "P-huset ved banegården", "text": "Det runde P-hus har fået rampe og metalplader.", "seconds": 9},
+      {"x": 780, "n": 400, "h": 35, "look": [850, 500, 5], "title": "Banegården og letbanen", "text": "Her er letbanestoppet og den nye belægning.", "seconds": 9}
     ],
     "aften": {"vehicle": "bike", "name": "Aften på cykel", "stops": [
       {"x": 985, "n": -1, "look": [940, -24, 4], "title": "Vestergade om aftenen", "text": "Butikkerne har lys i vinduerne, og gadelamperne spejler sig i den våde gade.", "seconds": 9, "time": 21.3, "wet": 1},

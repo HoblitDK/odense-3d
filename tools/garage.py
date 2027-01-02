@@ -156,7 +156,7 @@ for k in WALKED: # those stairs go on to level -2 in a closed house there
     if b: T2.append(b[2]);CORES.append({'k':k,'lev':2,'c':b[0],'a':b[1],'sq':b[2],'fr':b[3]})
 # street side: a post with the number, on free street
 post={}
-for k in {c['k'] for c in CORES}:
+for k in sorted({c['k'] for c in CORES}):
     x,y=UP[k] if k in UP else IN[k];best=None
     for r in np.arange(0,30,.7):
         for t in np.arange(0,2*math.pi,.4):
@@ -190,6 +190,15 @@ for lev,B in((1,B1),(2,B2)):
             a=math.atan2(vv[1],vv[0])+(math.pi if RND.random()<.35 else 0)+RND.uniform(-.02,.02);q=c+vv*RND.uniform(-.15,.25)+uu*RND.uniform(-.1,.1)
             y=(float(h1(q[1]))-(DROP if lev==2 else 0));cars.append([round(float(q[0]),2),round(y+.005,2),round(float(-q[1]),2),round(a,3),1,RND.randrange(96),lev])
 print('cars',len(cars))
+# ---------- three floors: worn dark lanes, pale bays in the middle, yellow bays along the outer wall. West hall after the photos; elsewhere ESTIMATED ----------
+def outer(B,po): # bays with their short end against the outer wall, with the strip behind them
+    ex=unary_union([p.exterior for p in polys(po)]);o=[]
+    for p,c,uu,vv,k in B:
+        if Point(c-vv*2.5).distance(ex)<1.6: o.append(Polygon([c+uu*i*1.3+vv*j for i,j in((-1,-4.2),(1,-4.2),(1,2.5),(-1,2.5))]))
+    z=unary_union(o).intersection(po) if o else Polygon();return z.buffer(.9,join_style='mitre').buffer(-.9,join_style='mitre').intersection(po)
+LANE1=road1.union(unary_union([r.part(0,r.L) for r in R]));LANE2=road2
+YB1=outer(B1,M1).difference(LANE1).buffer(0);YB2=unary_union([outer(B2,q) for q in(L2E,L2S)]).difference(LANE2).buffer(0)
+print('yellow bays m2',round(YB1.area),round(YB2.area))
 # ---------- collision maps: one code per quarter metre ----------
 X0_,N0_,X1_,N1_=940,-90,1204,520;S=.25;W_,H_=int((X1_-X0_)/S),int((N1_-N0_)/S)
 gx,gn=np.meshgrid(X0_+(np.arange(W_)+.5)*S,N0_+(np.arange(H_)+.5)*S)
@@ -201,7 +210,7 @@ C0=np.full((H_,W_),5,np.uint8);C1=np.zeros((H_,W_),np.uint8);C2=np.zeros((H_,W_)
 def solids(C,lev):
     for c in CORES:
         if c['lev']==lev: C[mask(c['sq'])]=0
-    for x,y,_ in COL[lev]: C[mask(Point(x,y).buffer(.3))]=0
+    for x,y,_ in COL[lev]: C[mask(Point(x,y).buffer(.8 if lev==1 and min(np.hypot(x-c[0],y-c[1]) for c in(N1,S1))<17 else .3))]=0
     for x,y,z,a,_,_,l in cars:
         if l==lev: C[mask(rot(box(-2.1,-.85,2.1,.85),a,(x,-z)))]=0
 INNER=[LineString([(1009.3,107),(1040.3,42.2)])] # wall between the yellow path and the strip by Torvegade
@@ -253,12 +262,15 @@ for lev,C in((1,C1),(2,C2)):
         if l==lev:
             p=rot(box(-2.05,-.8,2.05,.8),a,(x,-z));i,j=int((x-X0_)/S),int((-z-N0_)/S);k=12;j0,i0=max(0,j-k),max(0,i-k);sl=(slice(j0,j+k),slice(i0,i+k));ao[sl]=np.maximum(ao[sl],shapely.contains_xy(p,gx[sl],gn[sl]))
     walls=(C==0)&~(ao>0);AO=np.clip(gaussian_filter(ao,1.3)*.95+gaussian_filter(walls.astype(np.float32),2.2)*.55,0,.92);AO=AO.reshape(LH,2,LW,2).mean((1,3))
-    yb=mask(BAND).reshape(LH,2,LW,2).mean((1,3)) if lev==1 else np.zeros((LH,LW));yb=gaussian_filter(yb.astype(float),3)
+    yb=mask(unary_union([BAND,YB1]) if lev==1 else YB2).reshape(LH,2,LW,2).mean((1,3));yb=gaussian_filter(yb.astype(float),3)
+    if lev==1:
+        for r in R[:5]: q=mask(r.part(r.op-1,r.op+16,.6)).reshape(LH,2,LW,2).max((1,3))>0;yb=np.maximum(yb,gaussian_filter(q*1.,2))
     if lev==1: # the stair shafts have their own lamps
         for r in STEPS: q=mask(LineString(r.l.coords).buffer(r.w/2+.8,cap_style='square')).reshape(LH,2,LW,2).max((1,3))>0;L[q]=np.maximum(L[q],.95);AO[q]=np.minimum(AO[q],.15)
     print('light',lev,'mean on floor',round(float(L[(C.reshape(LH,2,LW,2).max((1,3))==1)].mean()),2))
     LM.append([np.clip(q*255,0,255).astype(np.uint8) for q in(L/2,1-AO,E,yb)])
 # ---------- shape ----------
+STEPU=unary_union([r.part(0,r.L,.4) for r in STEPS]);DARKL=(104,104,102)
 OX,ON_=1075,210
 WHITE,YELLOW,DARK,CONC,FLOOR,LINE,BLACK=(206,207,203),(244,190,8),(40,42,44),(112,109,103),(168,170,168),(232,232,228),(26,27,28)
 FLOORY,FLOORP,RAMPF=(240,182,10),(196,195,188),(120,121,120)
@@ -290,9 +302,11 @@ def level(lev,F,OPEN,B):
     f=(lambda x,n:float(h1(n))) if lev==1 else (lambda x,n:float(h1(n))-DROP);band=BAND if lev==1 else Polygon();hl=unary_union([r.part(0,r.L) for r in RI])
     st=unary_union([r.part(0,r.L) for r in STEPS]) if lev==1 else Polygon()
     fl=F.difference(hl) if lev==1 else F.difference(hl)
-    yb=band.intersection(box(900,140,1250,600));pb=band.difference(yb)
-    for q in strips(fl.difference(band)): flat(q,f,FLOOR,1)
-    for q in strips(fl.intersection(yb)): flat(q,f,FLOORY,1)
+    yb=band;pb=band.difference(yb)
+    yo,la=(YB1,LANE1) if lev==1 else (YB2,LANE2);la=la.difference(band)
+    for q in strips(fl.difference(unary_union([band,yo,la]))): flat(q,f,(190,191,189),1)
+    for q in strips(fl.intersection(la).difference(yo)): flat(q,f,DARKL,5)
+    for q in strips(fl.intersection(unary_union([yb,yo]))): flat(q,f,FLOORY,1)
     for q in strips(fl.intersection(pb)): flat(q,f,FLOORP,1)
     ce=F.difference(unary_union([r.part(0,r.op+1) for r in STEPS])) if lev==1 else F.difference(hl)
     for q in strips(ce): flat(q,lambda x,n:f(x,n)+CEIL,CONC,3,False)
@@ -303,7 +317,7 @@ def level(lev,F,OPEN,B):
             if z.length<.05: continue
             n=max(1,int(z.length/12));pt=[z.interpolate(i/n,normalized=True).coords[0] for i in range(n+1)]
             for p,q in zip(pt,pt[1:]):
-                m=((p[0]+q[0])/2,(p[1]+q[1])/2);yel=lev==1 and band.distance(Point(m))<.5
+                m=((p[0]+q[0])/2,(p[1]+q[1])/2);yel=band.union(yo).distance(Point(m))<.5
                 wall(p,q,(f(*p),f(*q)),(f(*p)+CEIL,f(*q)+CEIL),YELLOW if yel else WHITE)
                 if not yel: wall(*[(np.array(w)+np.array([-(q[1]-p[1]),q[0]-p[0]])/np.hypot(q[0]-p[0],q[1]-p[1])*.012) for w in(p,q)],(f(*p),f(*q)),(f(*p)+.12,f(*q)+.12),DARK)
     # ribs across, beams along the rows
@@ -362,13 +376,46 @@ level(1,M1,OPEN1,B1);level(2,M2,Polygon(),B2)
 for l in polys(WALLS1):
     for a,b in rings(l): m=((a[0]+b[0])/2,(a[1]+b[1])/2);wall(b,a,(float(h1(b[1])),float(h1(a[1]))),(float(h1(b[1]))+CEIL,float(h1(a[1]))+CEIL),YELLOW if Point(m).distance(INNER[0])>.1 and ((a[0]-b[0])*.9+(a[1]-b[1])*-.43)>0 or 1 else WHITE)
 # roundabout islands
-for x,n in(N1,S1): p=Point(x,n).buffer(3.4,quad_segs=8);y=float(h1(n));solid_box(p,y,y+.14,(150,150,146));flat(p.buffer(-.5).difference(p.buffer(-.9)),lambda a,b:y+.15,YELLOW,4)
+for x,n in(N1,S1): p=Point(x,n).buffer(3.4,quad_segs=8);y=float(h1(n));solid_box(p,y,y+.14,(150,147,140),0);flat(p.buffer(-.2),lambda a,b:y+.144,(184,181,174),0)
 def sample(r,a,b,st=2.0):
     s=sorted({a,b,*[d for d,_ in r.p if a<d<b],*[r.l.project(Point(c)) for c in r.l.coords if a<r.l.project(Point(c))<b],*np.arange(a+st,b-.3,st)});o=[]
     for d in s:
         p=np.array(r.l.interpolate(d).coords[0]);q0=np.array(r.l.interpolate(max(0,d-.4)).coords[0]);q1=np.array(r.l.interpolate(min(r.L,d+.4)).coords[0]);u=(q1-q0)/np.hypot(*(q1-q0));o.append((d,p,np.array([-u[1],u[0]])*r.w/2,float(r.y(d))))
     return o
 CAST=[];cuts=[];PORT=[]
+# ---------- what stands at the ramps: gantry, railings, kerbs, lamps, lines. From a photo of the west ramp; the other ramps ESTIMATED after it ----------
+# kinds in the daylight part 'O': 5 worn road, 6 bare concrete, 7 black steel, 8 lamp, 9 worn paint
+STEEL,PALE,KERB=(30,31,33),(214,207,188),(118,115,109)
+EDGE={};LT={};BD=[];RAIL=[];GATE=[];LAMPH,LAMPS=.78,1.6;LAMP0={}
+ONEWAY={'SYD UD':-1,'SYD IND':1}
+def oq(P,m,c,k,o): # a flat piece that looks away from the point m
+    a,b,e=(np.array(P[i],float) for i in(0,1,2));n=-np.cross(b-a,e-a);f=(np.array(P,float).mean(0)-np.array(m))@n;grp(P[0][0],P[0][2],o).quad(P if f>0 else P[::-1],c,k)
+def bar(a,ya,b,yb,w,h,c,k=7,o='O',ends=True): # a beam from a to b, its underside at ya and yb
+    a,b=np.array(a,float),np.array(b,float);d=(b-a)/np.hypot(*(b-a));v=np.array([-d[1],d[0]])*w/2;P=lambda q,y:(q[0],y,q[1]);m=((a[0]+b[0])/2,(ya+yb+h)/2,(a[1]+b[1])/2)
+    A=[P(a-v,ya),P(a+v,ya),P(a+v,ya+h),P(a-v,ya+h)];B=[P(b-v,yb),P(b+v,yb),P(b+v,yb+h),P(b-v,yb+h)]
+    for i in range(4): j=(i+1)%4;oq([A[i],A[j],B[j],B[i]],m,c,k,o)
+    if ends: oq(A,m,c,k,o);oq(B,m,c,k,o)
+def pole(x,n,y0,y1,w,c=STEEL,k=7,o='O',d=(1,0)): d=np.array(d)*w/2;bar(np.array([x,n])-d,y0,np.array([x,n])+d,y0,w,y1-y0,c,k,o)
+def board(key,c,y,a,w,h): BD.append([key,round(float(c[0]),3),round(float(y),3),round(float(-c[1]),3),round(math.cos(a),4),round(-math.sin(a),4),round(w,3),round(h,3)])
+def furnish(r,sg,d0,d1,p0,p1,v0,v1,y0,y1,open_):
+    """kerb at the foot of the wall, painted lines and lamps, one length of the ramp"""
+    if open_ and r.nm=='SYDVEST': return
+    o='O' if open_ else '';k=6 if open_ else 4;kw=.2 if r.w<5 else .3;f=lambda v,t:v*sg*(1-t/(r.w/2));P=lambda p,y:(p[0],y,p[1]);e=.012
+    a,b=p0+f(v0,kw),p1+f(v1,kw);G_=grp(*((p0+p1)/2),o)
+    G_.up([P(a,y0+.1),P(b,y1+.1),P(p1+f(v1,0),y1+.1),P(p0+f(v0,0),y0+.1)],KERB,k)
+    if sg>0: wall(b,a,(y1,y0),(y1+.1,y0+.1),KERB,k,o)
+    else: wall(a,b,(y0,y1),(y0+.1,y1+.1),KERB,k,o)
+    off=(r.w/2-.07,r.w/2-.17) if r.nm not in ONEWAY else (kw+.16,kw+.06) # double line in the middle; one-way ramps have a line along each side
+    G_.up([P(p0+f(v0,off[0]),y0+e),P(p0+f(v0,off[1]),y0+e),P(p1+f(v1,off[1]),y1+e),P(p1+f(v1,off[0]),y1+e)],PALE,9 if open_ else 4)
+    if open_ and sg>0: # small square lamps in the left wall, seen on the way down
+        for j in range(200):
+            d=1.2+LAMPS*j
+            if d>=d1: break
+            if d<d0 or d>r.op-.3: continue
+            t=(d-d0)/(d1-d0);T=EDGE[r.nm,sg][-1];top=T[2]+(T[3]-T[2])*t;y=y0+(y1-y0)*t+LAMPH
+            if top<y+.12: continue
+            LAMP0.setdefault(r.nm,d);u=(p1-p0)/np.hypot(*(p1-p0))
+            for z,l,c,q in((.02,.065,(255,238,205),8),(.01,.095,(70,70,68),7)): p=p0+(p1-p0)*t+f(v0,z);wall(p+u*l,p-u*l,y-l,y+l,c,q,o)
 def ramp(r,inner=False):
     ins=M1 if not inner else M2;op=r.op if not inner else 0;sec=[(0,op,True),(op,r.L,False)] if not inner else [(0,r.L,False)]
     for a,b,open_ in sec:
@@ -378,21 +425,23 @@ def ramp(r,inner=False):
             if not inner and not open_ and M1.buffer(-.3).contains(Point(m)): 
                 if y0<=float(h1(m[1]))+.02: break
             G_=grp(*m,o);P=lambda p,y:(p[0],y,p[1]);e=.004 if not open_ else 0
-            G_.up([P(p0-v0,y0+e),P(p0+v0,y0+e),P(p1+v1,y1+e),P(p1-v1,y1+e)],(74,75,76) if open_ else RAMPF,4 if open_ else 1)
+            G_.up([P(p0-v0,y0+e),P(p0+v0,y0+e),P(p1+v1,y1+e),P(p1-v1,y1+e)],(112,108,101) if open_ else DARKL,5)
             for sg in(1,-1):
                 A_,B_=p0+v0*sg,p1+v1*sg;ce=CEIL-.35
                 if open_: t0,t1=[max(y+.1,gh(*(p+v*sg*(1+2.6/r.w)))+.28) for p,v,y in((p0,v0,y0),(p1,v1,y1))]
                 elif inner: t0,t1=H_L(r)+1.0,H_L(r)+1.0
                 else: t0,t1=y0+ce,y1+ce
                 if not open_ and not inner and M1.buffer(-.2).contains(Point((A_+B_)/2)): continue
-                col=(150,149,143) if open_ else WHITE
-                if sg>0: wall(B_,A_,(y1,y0),(t1,t0),col,0,o)
-                else: wall(A_,B_,(y0,y1),(t0,t1),col,0,o)
+                col=(124,120,112) if open_ else (216,203,172) if not inner and d0<op+14 and r.nm!='SYDVEST' else WHITE;kk=6 if open_ else 0
+                if sg>0: wall(B_,A_,(y1,y0),(t1,t0),col,kk,o)
+                else: wall(A_,B_,(y0,y1),(t0,t1),col,kk,o)
+                if open_: EDGE.setdefault((r.nm,sg),[]).append((d0,d1,t0,t1))
+                if not inner: furnish(r,sg,d0,d1,p0,p1,v0,v1,y0,y1,open_)
                 if open_ or inner: # top and back of the wall
-                    w=.3 if open_ else .18;A2,B2=A_+v0*sg/(r.w/2)*w,B_+v1*sg/(r.w/2)*w;q=[P(A_,t0),P(B_,t1),P(B2,t1),P(A2,t0)];grp(*m,o).up(q,(128,127,123) if open_ else YELLOW,4)
+                    w=.3 if open_ else .18;A2,B2=A_+v0*sg/(r.w/2)*w,B_+v1*sg/(r.w/2)*w;q=[P(A_,t0),P(B_,t1),P(B2,t1),P(A2,t0)];grp(*m,o).up(q,(118,115,107) if open_ else YELLOW,6 if open_ else 4)
                     lo=(min(y0,gh(*A2)-.3),min(y1,gh(*B2)-.3)) if open_ else (H_L(r)-.3,)*2
-                    if sg>0: wall(A2,B2,lo,(t0,t1),col,0,o)
-                    else: wall(B2,A2,lo[::-1],(t1,t0),col,0,o)
+                    if sg>0: wall(A2,B2,lo,(t0,t1),col,kk,o)
+                    else: wall(B2,A2,lo[::-1],(t1,t0),col,kk,o)
             if not open_ and not inner and not M1.buffer(-.2).contains(Point(m)): G_.up([P(p0-v0,y0+CEIL-.35),P(p0+v0,y0+CEIL-.35),P(p1+v1,y1+CEIL-.35),P(p1-v1,y1+CEIL-.35)],CONC,3,-1)
     if inner: # closed parapet at the low end, seen from the upper floor
         d,p,v,y=sample(r,r.L-.5,r.L)[-1];t=H_L(r)+1.0;wall(p-v,p+v,H_L(r)-.35,t,WHITE);q=np.array(r.l.coords[-1])-np.array(r.l.coords[0]);q=q/np.hypot(*q)*.18;wall(p+v+q,p-v+q,H_L(r)-.35,t,WHITE);grp(*p).up([(a[0],t,a[1]) for a in(p-v,p+v,p+v+q,p-v+q)],YELLOW,4)
@@ -402,19 +451,67 @@ for r in R:
     ins=max(gh(*(p+u*k)) for k in(2,4,6))+.1;t=max(ins+.12,top+.35);w=v/(r.w/2)*.35
     PORT.append({'n':r.nm,'x':round(float(p[0]),2),'n_':round(float(p[1]),2),'y':round(y,2),'a':round(math.atan2(-u[1],-u[0]),3),'w':r.w,'h':CEIL-.35,'s':[round(float(c),1) for c in r.l.coords[0]]})
     if r.nm!='SYDVEST':
-        wall(p-v-w,p+v+w,top,t,(150,149,143),0,'O') # lintel, seen from outside
+        LT[r.nm]=t;wall(p-v-w,p+v+w,top,t,(124,120,112),6,'O') # lintel, seen from outside
         bl=1.5 # the lid: as far in as the real ground is too low to hide the tunnel roof
         for k in np.arange(0,26,.5):
             q=np.array(r.l.interpolate(r.op+k).coords[0])
             if min(gh(*(q+v*f)) for f in(-1.1,-.5,0,.5,1.1))<float(r.y(r.op+k))+CEIL-.35+.12: bl=k+1.5
         q=np.array(r.l.interpolate(r.op+.6).coords[0])-p;u2=q/np.hypot(*q);print('lid',r.nm,bl,round(t-top,2))
         cuts.append({'c':[round(float(c),2) for c in p+u2*bl/2],'u':[round(float(c),4) for c in u2],'h':[round(bl/2+.05,2),round(r.w/2+.3,2)],'y':[0,round(top+6,2)],'b':0})
-        b=u2*(bl+.3);P=lambda q,yy:(q[0],yy,q[1]);grp(*p,'O').up([P(p-v-w,t),P(p+v+w,t),P(p+v+w+b,gh(*(p+v+w+b))+.1),P(p-v-w+b,gh(*(p-v-w+b))+.1)],(122,121,117),4)
+        b=u2*(bl+.3);P=lambda q,yy:(q[0],yy,q[1]);grp(*p,'O').up([P(p-v-w,t),P(p+v+w,t),P(p+v+w+b,gh(*(p+v+w+b))+.1),P(p-v-w+b,gh(*(p-v-w+b))+.1)],(96,94,89),6)
         wall(p-v-w,p+v+w,t,t+1.0,BLACK,2,'R')if 0 else None
     CAST.append([[round(float(c),2) for c in q] for q in np.array(r.part(r.op,r.op+26,.6).exterior.coords)[:-1]]+[round(float(r.y(r.op+26)+CEIL+.1),2),round(top+.3,2)])
     # what is taken out of the street and the houses: box along the open part
     pc=[np.array(c) for c in r.l.coords[:2]];uo=(pc[1]-pc[0])/np.hypot(*(pc[1]-pc[0]));cuts.append({'c':[round(float(c),2) for c in (pc[0]+pc[1])/2],'u':[round(float(c),4) for c in uo],'h':[round(float(np.hypot(*(pc[1]-pc[0]))/2),2),round(r.w/2+.02,2)],'y':[0,round(float(r.y(0)+12),2)],'b':0} if r.nm!='SYDVEST' else {'c':[1023.3,-45.3],'u':[round(float(c),4) for c in uo],'h':[2.2,2.2],'y':[13.0,15.65],'b':1})
 for r in RI: ramp(r,True)
+def dirs(r,d=0): a=np.array(r.l.interpolate(d).coords[0]);b=np.array(r.l.interpolate(d+.5).coords[0]);u=(b-a)/np.hypot(*(b-a));return a,u,np.array([-u[1],u[0]])
+def rail(a,ya,b,yb,H=1.02): # top and bottom bar; the upright blades are set out by the page
+    bar(a,ya+.09,b,yb+.09,.05,.035,STEEL);bar(a,ya+H-.05,b,yb+H-.05,.07,.05,STEEL);RAIL.append([round(float(c),2) for c in(*a,ya+.1,*b,yb+.1)])
+for r in R[:5]:
+    a,u,v=dirs(r,.0);W2=r.w/2;dn=math.atan2(-u[1],-u[0]);road=lambda d:float(r.y(d));g0=.45
+    for sg in(1,-1):
+        off=v*sg*(W2+.15);last=None
+        for d0,d1,t0,t1 in EDGE[r.nm,sg]:
+            e0=max(d0,g0+.12)
+            if d1-e0<.2: continue
+            A=np.array(r.l.interpolate(e0).coords[0])+off;B=np.array(r.l.interpolate(d1).coords[0])+off;ta=t0+(t1-t0)*(e0-d0)/(d1-d0)
+            rail(A,ta,B,t1);pole(*A,ta-.05,ta+1.0,.06,d=u);last=(B,t1)
+        pole(*last[0],last[1]-.05,max(last[1],LT[r.nm])+1.0,.06,d=u)
+        q=a+u*g0+off;pole(*q,min(road(g0),gh(*q))-.3,road(g0)+3.62,.2,d=u) # gantry post, on the wall
+    e=np.array(r.l.interpolate(r.op).coords[0]);w=dirs(r,r.op-.35);e=e+w[1]*.1;w=w[2]*(W2+.15);rail(e-w,LT[r.nm]-.03,e+w,LT[r.nm]-.03)
+    # a lip down to the street, and the ends of the side walls
+    P=lambda p,y:(p[0],y,p[1]);E_=np.linspace(-W2,W2,9);y0=road(0);I3=(*(a+u*3),y0-1);I3=(I3[0],I3[2],I3[1])
+    for s0,s1 in zip(E_,E_[1:]): A,B=a+v*s0,a+v*s1;C_,D_=A-u*.9,B-u*.9;grp(*a,'O').up([P(A,y0),P(B,y0),P(D_,min(y0,gh(*D_)+.012)),P(C_,min(y0,gh(*C_)+.012))],(112,108,101),5)
+    for sg in(1,-1): A,B=a+v*sg*W2,a+v*sg*(W2+.3);t=EDGE[r.nm,sg][0][2];oq([P(A,y0-.6),P(B,y0-.6),P(B,t),P(A,t)],I3,(124,120,112),6,'O')
+    q=a+u*g0;y=road(g0);bar(q-v*(W2+.25),y+3.42,q+v*(W2+.25),y+3.42,.2,.2,STEEL) # gantry beam, sign panel, height bar
+    pf=q-u*.06;bar(pf-v*(W2+.05),y+2.6,pf+v*(W2+.05),y+2.6,.07,.82,(20,21,22));GATE.append([round(float(c),3) for c in(*q,*u,y,r.w,r.op,float(r.y(r.op)),LAMP0.get(r.nm,99))])
+    n=int(round(r.w/.42))|1;L=r.w-.16;hb=q-u*.16
+    for i in range(n): bar(hb+v*(-L/2+L*i/n),y+2.27,hb+v*(-L/2+L*(i+1)/n),y+2.25,.11,.14,(196,26,30) if i%2==0 else (236,235,230),4,ends=i in(0,n-1))
+    for s0 in(-L*.36,L*.36): pole(*(hb+v*s0),y+2.38,y+2.62,.02,d=u)
+    board('blk',pf-u*.04,y+3.01,dn,r.w+.1,.815);f=pf-u*.052;X=lambda t:f+v*(W2-r.w*t);nar=r.w<5 # from the left, as the driver sees it
+    board('auto',X(.03)-v*.95,y+2.98,dn,1.9,.56)
+    for key,t in(('ped',.58 if nar else .47),('ind' if r.nm=='SYD UD' else 'trailer',.75 if nar else .7),('h22',.92 if nar else .88)): board(key,X(t),y+2.98,dn,.62,.62)
+    # black band over the mouth
+    p=np.array(r.l.interpolate(r.op).coords[0]);_,u,v=dirs(r,r.op-.35);y=float(r.y(r.op))+CEIL-.35;o_=1.5 if r.nm=='ØST' else .1;bar(p-u*o_/2-v*(W2+.3),y-.06,p-u*o_/2+v*(W2+.3),y-.06,o_,.5,(20,21,22));board('blk',p-u*(o_+.006),y+.19,dn,r.w+.6,.495);board('bet',p-u*(o_+.016)-v*(W2+.3-1.36),y+.19,dn,2.4,.34)
+    for d in np.arange(r.op+1,min(r.op+16,r.L-.8),2.4): # warm lamps under the tunnel roof
+        if M1.contains(r.l.interpolate(d)): break
+        for sg in(1,-1):
+            c,w,q=dirs(r,d);yy=float(r.y(d))+CEIL-.35-.05;c=c+q*sg*(W2-.55);P=lambda i,j:(c[0]+w[0]*i+q[0]*j,yy,c[1]+w[1]*i+q[1]*j);grp(*c).up([P(-.5,-.06),P(.5,-.06),P(.5,.06),P(-.5,.06)],(255,214,140),2,-1)
+    if r.nm in ONEWAY: # which way it runs
+        for d in(4,r.op-5):
+            c,w,q=dirs(r,d);w=w*ONEWAY[r.nm]
+            def F(i,j): z=c+w*i+q*j;return(z[0],float(r.y(r.l.project(Point(z))))+.014,z[1])
+            G_=grp(*c,'O');G_.up([F(-1.3,-.08),F(.3,-.08),F(.3,.08),F(-1.3,.08)],PALE,9);z=[F(.3,-.3),F(1.2,0),F(.3,.3)];z=z if -np.cross(np.array(z[1])-z[0],np.array(z[2])-z[0])[1]>0 else z[::-1];G_.quad(z,PALE,9,((0,1,2),))
+# sign post at the left of the ramp: no stopping zone, no bicycles. West after the photo, the others ESTIMATED
+for r in(R[0],R[1],R[2],R[4]):
+    a,u,v=dirs(r);b=None
+    for s0 in np.arange(1.1,4,.3):
+        for d in(-.4,-1.2,.6):
+            q=a+u*d+v*(r.w/2+s0)
+            if b is None and street_ok(Point(q).buffer(.5)): b=q
+    if b is None: print('no place for sign post',r.nm);continue
+    y=gh(*b);pole(*b,y-.2,y+3.0,.07,(120,124,126),7,d=u);dn=math.atan2(-u[1],-u[0]);f=b-u*.06;board('zone',f,y+2.5,dn,.6,.86);board('bike',f,y+1.76,dn,.56,.56)
+    bar(b-u*.045-v*.3,y+2.07,b-u*.045+v*.3,y+2.07,.012,.86,(150,153,155),7)
 _p=R[2].l.interpolate(R[2].op);_q=R[2].l.interpolate(R[2].op-1);cuts.append({'c':[round(_p.x-.8,2),round(_p.y+.3,2)],'u':[round(_p.x-_q.x,4),round(_p.y-_q.y,4)],'h':[2.6,2.8],'y':[6.0,round(float(R[2].y(R[2].op))+CEIL-.35,2)],'b':1})
 # the piece of street in front of the north portal is a slope in the terrain: take it away as far as the deck
 # steps
@@ -438,27 +535,141 @@ for r in STEPS:
 lifts=[];SG=[]
 def sign(t,st,x,y,n,a,w,h,sub=''): SG.append([t,st,round(float(x),2),round(float(y),2),round(float(-n),2),round(math.cos(a),3),round(-math.sin(a),3),w,h,sub])
 for c in CORES:
-    y=float(h1(c['c'][1]))-(DROP if c['lev']==2 else 0);yel=c['k'] in YEL;solid_box(c['sq'],y,y+CEIL,YELLOW if yel else WHITE,0,'',False);d=np.array([math.cos(c['a']),math.sin(c['a'])]);v=np.array([-d[1],d[0]]);f=c['c']+d*1.62
-    for o,w,h in((0,1.1,2.1),) if not yel else ((-.72,.95,2.1),(.72,.95,2.1)): q=f+v*o;wall(q+v*w/2,q-v*w/2,y,y+h,DARK if o<=0 else (150,154,156),0) if 0 else wall(q-v*w/2,q+v*w/2,y,y+h,DARK if o<=0 else (150,154,156),0);wall(q-v*w/2,q+v*w/2,y,y+h,DARK if o<=0 else(150,154,156),0) if 0 else None
+    y=float(h1(c['c'][1]))-(DROP if c['lev']==2 else 0);yel=c['k'] in YEL;solid_box(c['sq'],y,y+CEIL,(82,84,88),0,'',False);d=np.array([math.cos(c['a']),math.sin(c['a'])]);v=np.array([-d[1],d[0]]);f=c['c']+d*1.62
+    for o,w,h in((0,1.1,2.1),) if not yel else ((-.72,.95,2.1),(.72,.95,2.1)): q=f+v*o;wall(q+v*w/2,q-v*w/2,y,y+h,(92,94,98) if o<=0 else (150,154,156),0) if 0 else wall(q-v*w/2,q+v*w/2,y,y+h,(92,94,98) if o<=0 else (150,154,156),0);wall(q-v*w/2,q+v*w/2,y,y+h,DARK if o<=0 else(150,154,156),0) if 0 else None
     sign('P-'+c['k'],'yb' if yel else 'bw',*(lambda q:(q[0],y+2.36,q[1]))(c['c']+d*1.66),c['a'],1.9,.44)
-    sign(NAMES[c['k']],'wall',*(lambda q:(q[0],y+1.5,q[1]))(c['c']+v*1.64),c['a']+math.pi/2,2.9,.34);sign('P-'+c['k'],'wallbig',*(lambda q:(q[0],y+1.35,q[1]))(c['c']-v*1.64),c['a']-math.pi/2,2.4,1.0);sign('','exit',*(lambda q:(q[0],y+2.66,q[1]))(c['c']+d*1.67),c['a'],.5,.24)
+    sign(NAMES[c['k']],'wall',*(lambda q:(q[0],y+1.5,q[1]))(c['c']+v*1.64-d*.45),c['a']+math.pi/2,1.95,.25);sign('P-'+c['k'],'wallbig',*(lambda q:(q[0],y+1.35,q[1]))(c['c']-v*1.64-d*.45),c['a']-math.pi/2,1.9,.8);pass
     po=post[c['k']]
     if po: lifts.append({'k':c['k'],'lev':c['lev'],'n':NAMES[c['k']],'lift':int(yel),'x':round(float(c['c'][0]+d[0]*2.1),2),'z':round(float(-(c['c'][1]+d[1]*2.1)),2),'a':round(c['a'],3),'px':round(po[0],2),'pz':round(-po[1],2),'py':round(gh(*po)+.08,2)})
 def hang(txt,x,n,a,w=3.0,lev=1):
     y=float(h1(n))-(DROP if lev==2 else 0)+RIB-.14
     if (M1 if lev==1 else M2).contains(Point(x,n)): sign(txt,'hang',x,y,n,a,w,.36);sign(txt,'hang',x-math.cos(a)*.04,y,n-math.sin(a)*.04,a+math.pi,w,.36)
 def along(l,s): a=l.interpolate(s);b=l.interpolate(s+.5);return a.x,a.y,math.atan2(b.y-a.y,b.x-a.x)
-l=ROAD1[0]
+RS_=[];l=ROAD1[0]
 for s,ta,tb in((22,'UDKØRSEL NORD','VEST  SYD'),(75,'NORD','UDKØRSEL VEST'),(128,'VEST  NORD','SYD'),(190,'NORD','SYD'),(262,'NORD','SYD'),(330,'NORD  VEST','SYD'),(392,'NORD','UDKØRSEL SYD'),(446,'NORD','UDKØRSEL SYD')):
-    x,n,a=along(l,s);y=float(h1(n))+RIB-.14;sign('↑ '+ta,'hang',x,y,n,a,3.2,.38);sign('↑ '+tb,'hang',x-math.cos(a)*.04,y,n-math.sin(a)*.04,a+math.pi,3.2,.38)
+    x,n,a=along(l,s);y=float(h1(n))+RIB-.14;RS_.append((x,y,n,a,ta,tb))
 for i,s,ta,tb in((1,20,'NORD','UDKØRSEL ØST'),(1,62,'NORD','UDKØRSEL ØST'),(1,97,'NORD','ØST')):
-    x,n,a=along(ROAD1[i],s);y=float(h1(n))+RIB-.14;sign('↑ '+ta,'hang',x,y,n,a,3.2,.38);sign('↑ '+tb,'hang',x-math.cos(a)*.04,y,n-math.sin(a)*.04,a+math.pi,3.2,.38)
+    x,n,a=along(ROAD1[i],s);y=float(h1(n))+RIB-.14;RS_.append((x,y,n,a,ta,tb))
 for r in RI: a0=np.array(r.l.coords[0]);d=np.array(r.l.coords[1])-a0;a=math.atan2(d[1],d[0]);hang('P  NIVEAU -2' ,*(a0+d*.02),a+math.pi,2.8)
 for p,r in zip(PORT,R):
-    t={'NORD':'NORD','VEST':'VEST','ØST':'ØST','SYD UD':'UDKØRSEL SYD','SYD IND':'SYD','SYDVEST':'SYDVEST'}[r.nm];a=p['a'];o_=1.5 if r.nm=='ØST' else .06;sign('P  '+t,'street',p['x']+math.cos(a)*o_,p['y']+p['h']+(.4 if r.nm!='SYDVEST' else .42),p['n_']+math.sin(a)*o_,a,min(4.6,r.w*.8),.62);sign('MAX 2,2 m','bw',p['x']+math.cos(a)*(o_+.01),p['y']+p['h']-.03,p['n_']+math.sin(a)*(o_+.01),a,1.5,.22)
+    t={'NORD':'NORD','VEST':'VEST','ØST':'ØST','SYD UD':'UDKØRSEL SYD','SYD IND':'SYD','SYDVEST':'SYDVEST'}[r.nm];a=p['a'];c=np.array([p['x'],p['n_']]);f=np.array([math.cos(a),math.sin(a)]) if r.nm=='SYDVEST' else -dirs(r,r.op-.35)[1];q=np.array([-f[1],f[0]])
+    if r.nm=='SYDVEST': z=c+f*.06;sign('P  '+t,'street',z[0],p['y']+p['h']+.42,z[1],a,min(4.6,r.w*.8),.62);z=c+f*.07;sign('MAX 2,2 m','bw',z[0],p['y']+p['h']-.03,z[1],a,1.5,.22)
+    else: w=min(.34*(len(t)+2)*.52,r.w+.6-2.75);z=c+f*(1.52 if r.nm=='ØST' else .12)-q*(r.w/2+.3-.12-w/2);sign('P  '+t,'street',z[0],p['y']+p['h']+.19,z[1],a,w,.34)
+# ---------- inside: islands, signs, pipes, fans. North roundabout after a photo, places and texts elsewhere ESTIMATED from the official plan ----------
+F1=lambda n:float(h1(n))
+def fy(lev,n): return float(h1(n))-(DROP if lev==2 else 0)
+ANTH=(58,59,62)
+def island(x,n,rad,h=.14):
+    p=Point(x,n).buffer(rad,quad_segs=10);y=F1(n);solid_box(p,y,y+h,(150,147,140),0);flat(p.buffer(-.16),lambda a,b:y+h+.004,(184,181,174),0)
+def cyl(a,b,ya,yb,r,c,k=3,N=10): # a pipe or duct
+    a,b=np.array(a,float),np.array(b,float);d=(b-a)/np.hypot(*(b-a));v=np.array([-d[1],d[0]]);m=(*((a+b)/2),0);Q=lambda q,y,t:(q[0]+v[0]*r*math.cos(t),y+r*math.sin(t),q[1]+v[1]*r*math.cos(t))
+    for i in range(N): t,s=2*math.pi*i/N,2*math.pi*(i+1)/N;oq([Q(a,ya,t),Q(b,yb,t),Q(b,yb,s),Q(a,ya,s)],((a[0]+b[0])/2,(ya+yb)/2,(a[1]+b[1])/2),c,k,'')
+    if r>.1:
+        for q,y,z in((a,ya,-1),(b,yb,1)):
+            for i in range(N): t,s=2*math.pi*i/N,2*math.pi*(i+1)/N;P=[(q[0],y,q[1]),Q(q,y,t),Q(q,y,s)];nn=-np.cross(np.array(P[1])-P[0],np.array(P[2])-P[0]);grp(*q).quad(P if (nn[0]*d[0]+nn[2]*d[1])*z>0 else P[::-1],(64,64,62),3,((0,1,2),))
+def spole(x,n,y,h,key,a,s=.5): # a low post with a round sign, both sides
+    pole(x,n,y,y+h+.2,.06,(70,72,74),4,'');f=np.array([math.cos(a),math.sin(a)]);board(key,np.array([x,n])+f*.04,y+h,a,s,s)
+for (x,n),rs in((N1,[R[0]]),(S1,R[3:5])):
+    y=F1(n);column(x,n,y+.1,WHITE);tg=np.array(rs[0].l.coords[-2 if rs[0].nm!='NORD' else -1])-(x,n);a=math.atan2(tg[1],tg[0]) # the axis towards the ramp
+    for s in(1,-1):
+        d=np.array([math.cos(a),math.sin(a)])*s;q=np.array([x,n])+d*2.75;spole(*q,y+.14,.75,'keep',a+(0 if s>0 else math.pi),.52)
+        for t in(.7,-.7): b=a+(0 if s>0 else math.pi)+t;pole(x+math.cos(b)*2.9,n+math.sin(b)*2.9,y+.14,y+.95,.08,(52,53,55),4,'')
+for x,n,_ in COL[1]: # columns beside the roundabouts stand on a round kerb
+    if any(np.hypot(x-c[0],n-c[1])<17 for c in(N1,S1)): island(x,n,.85)
+# hatched floor that is left over round the roundabouts
+for c in(N1,S1):
+    z=M1.intersection(Point(c).buffer(16)).difference(unary_union([LANE1.buffer(.25),BAND.buffer(.2),STEPU]+[p.buffer(.3) for p,*_ in B1]+[q['sq'].union(q['fr']).buffer(.2) for q in CORES if q['lev']==1])).buffer(-.5).buffer(.45)
+    for q in polys(z):
+        if q.area<5: continue
+        flat(q,lambda a,b:F1(b)+.006,(200,197,188),4);flat(q.boundary.buffer(.06).intersection(q.buffer(.06)),lambda a,b:F1(b)+.014,LINE,4)
+        for o in np.arange(-24,24,1.1):
+            l=LineString([(c[0]-20,c[1]+o*1.4-20),(c[0]+20,c[1]+o*1.4+20)]).intersection(q)
+            if not l.is_empty: flat(l.buffer(.09,cap_style='flat').intersection(q),lambda a,b:F1(b)+.016,LINE,4)
+# the wall by the foot of each ramp: where a look from p along d meets it
+def wallsign(key,p,d,w,h,y0=1.35,lev=1,off=.03,mn=1.2):
+    d=np.array(d,float);d/=np.hypot(*d);best=None
+    for a,b in rings(M1 if lev==1 else M2):
+        a,b=np.array(a),np.array(b);L=np.hypot(*(b-a))
+        if L<mn: continue
+        u=(b-a)/L;nn=np.array([-u[1],u[0]]);den=d@nn
+        if den>-.2: continue
+        t=((a-p)@nn)/den;s=(np.array(p)+d*t-a)@u
+        if t>0 and -.1<=s<=L+.1 and(best is None or t<best[0]): best=(t,a,u,nn,s,L)
+    if best is None: return wallsign(key,p,d,w,h,y0,lev,.24,.05) if mn>.1 else print('no wall for',key)
+    t,a,u,nn,s,L=best
+    if mn<.1: s=L/2;L=3.7 if L<3.7 else L;a=a+u*(s-L/2);s=L/2 # round wall: the panel is a chord
+    f=min(1,(L-.3)/w);w*=f;h*=f;s=min(max(s,w/2+.15),L-w/2-.15);q=a+u*s+nn*off;y=fy(lev,q[1]);print('panel',key[:26],np.round(q,1),'scale',round(f,2),'facing',round(math.degrees(math.atan2(nn[1],nn[0]))));board(key,q,y+y0,math.atan2(nn[1],nn[0]),w,h);return q,u,nn,w
+PANEL=[ # (ramp, seen from, looking, title, lines, arrow); right of the north ramp after the photo
+ ('NORD',(1081,430),(4.5,10.5),'ØST','ODEON;P-01;lt|KONCERTHUSET;P-02;t|NIVEAU 2;;|HOTEL ODEON;P-05;lt','R'),
+ ('NORD',(1075,429),(-1,.02),'VEST & SYD','ODEONS KVARTER;P-07;t|SKULKENBORG;P-10;lt|CITY;P-14 - P-22;lt','L'),
+ ('VEST',(1026,337),(-1,.3),'NORD & ØST','ODEONS KVARTER;P-08;lt|HOTEL LOBBY;P-09;lt|ODEON;P-01;lt','R'),
+ ('VEST',(1022,322),(-1,.3),'SYD','CARL NIELSENS KVARTER;P-12;lt|FISKETORVET;P-16;t|ALBANI TORV;P-21;lt','L'),
+ ('ØST',(1137,391),(1,-.3),'ODEON','ODEON;P-01;lt|CLAUS BERGS GADE;P-02;t','R'),
+ ('ØST',(1142,397),(-1,.3),'NORD, VEST & SYD','HANS MULES GADE;P-04;lt|MUSIKKONSERVATORIET;P-05;lt|NIVEAU 2;;','R'),
+ ('SYD',(1066,-24),(-.5,-1),'NORD & VEST','ALBANI TORV;P-21;lt|RÅDHUSET;P-20;lt|TORVEGADE;P-19;lt|FISKETORVET;P-18;t','R'),
+ ('SYDVEST',(1012,-1),(-1,.4),'NORD & VEST','RÅDHUSET;P-20;lt|FISKETORVET;P-18;t|ALBANI TORV;P-21;lt','R')]
+for nm_,p,d,ti,li,ar in PANEL:
+    q=wallsign('p|'+ti+'|'+li+'|'+ar,np.array(p,float),d,3.9 if nm_!='NORD' else 4.4,1.55)
+    if q and ar=='R' and nm_!='SYDVEST': board('ped',q[0]+q[1]*(q[3]/2-.27)+q[2]*.03,F1(q[0][1])+1.75,math.atan2(q[2][1],q[2][0]),.46,.46)
+# no entry: for the lane that comes down in the north (photo), and for the way in only in the south
+for r,s0 in((R[0],-3.9),(R[4],-1.72)): a,u,v=dirs(r,r.L-2.5);q=a-v*s0;spole(*q,float(r.y(r.L-2.5))+.1,1.5,'ind',math.atan2(u[1],u[0]),.6)
+# notice boards and exit signs on the stair houses
+for c in CORES:
+    d=np.array([math.cos(c['a']),math.sin(c['a'])]);v=np.array([-d[1],d[0]]);y=fy(c['lev'],c['c'][1]);board('exit',c['c']+d*1.67,y+2.68,c['a'],.5,.25)
+    for s in(1,-1): board('note',c['c']+v*1.645*s+d*1.1,y+1.45,c['a']+s*math.pi/2,.62,.88)
+# hanging signs: green on foot, red for cars
+def hung(c,a,y,ks,w,h): # back to back, with two rods
+    f=np.array([math.cos(a),math.sin(a)]);v=np.array([-f[1],f[0]]);c=np.array(c,float)
+    for k,s in zip(ks,(1,-1)): board(k,c+f*.02*s,y,a if s>0 else a+math.pi,w,h)
+    bar(c-v*(w/2-.005),y-h/2+.005,c+v*(w/2-.005),y-h/2+.005,.03,h-.01,(60,62,64),3,'')
+    for s in(1,-1): pole(*(c+v*s*w*.38),y+h/2,y+.55,.015,(90,90,90),3,'')
+CITY={'14','15','16','17','18','19','20','21','22'};TT=lambda s:' '.join(w.capitalize() if w not in('B.','/') else w for w in s.split()).replace('Skt.','Skt.')
+taken=[]
+for q in CORES+[{'k':r.nm[2:],'lev':1,'c':np.array(r.l.coords[-1]),'a':0} for r in STEPS]:
+    lev=q['lev'];best=None
+    for l in(ROAD1 if lev==1 else ROAD2):
+        s=l.project(Point(q['c']))
+        for ds in(0,3,-3,6,-6,9,-9):
+            if not 2<s+ds<l.length-2: continue
+            x,n,a=along(l,s+ds);p=np.array([x,n]);D=np.hypot(*(p-q['c']))
+            if D<22 and all(np.hypot(*(p-t))>5 for t in taken) and(M1 if lev==1 else M2).buffer(-1).contains(Point(p)) and not any(r.part(0,r.L,1.5).contains(Point(p)) for r in R+RI) and min(np.hypot(x-c[0],n-c[1]) for c in(N1,S1))>4.5 and(best is None or D<best[0]): best=(D,p,a)
+    if best is None: continue
+    D,p,a=best;taken.append(p);f=np.array([math.cos(a),math.sin(a)]);z=q['c']-p;side=f[0]*z[1]-f[1]*z[0];nmz=TT(NAMES[q['k']]);t2=('City / '+nmz) if q['k'] in CITY else 'P-'+q['k']+'  '+nmz
+    hung(p,a,fy(lev,p[1])+2.285,['h|g|Udgang|'+t2+'|'+('R' if side>0 else 'L'),'h|g|Udgang|'+t2+'|'+('L' if side>0 else 'R')],1.75,.37)
+# pipes, a cable tray and fans along the lanes
+for lev,rd,po in((1,ROAD1,M1),(2,ROAD2,M2)):
+    ok=po.buffer(-.7).difference(unary_union([q['sq'].buffer(.3) for q in CORES if q['lev']==lev]+[r.part(0,r.L,1) for r in(STEPS+R if lev==1 else RI)]))
+    for l in rd:
+        for off,kind in((2.7,0),(2.95,1),(-2.8,2)):
+            g_=l.parallel_offset(abs(off),'left' if off>0 else 'right').simplify(.05)
+            for q in(list(g_.geoms) if hasattr(g_,'geoms') else [g_]):
+                q=q.intersection(ok)
+                for e in(list(q.geoms) if hasattr(q,'geoms') else [q]):
+                    if e.geom_type!='LineString' or e.length<4: continue
+                    cc=list(e.coords)
+                    for a,b in zip(cc,cc[1:]):
+                        if np.hypot(b[0]-a[0],b[1]-a[1])<.15: continue
+                        if kind==2: bar(a,fy(lev,a[1])+2.335,b,fy(lev,b[1])+2.335,.22,.05,(120,120,116),3,'',False)
+                        else: cyl(a,b,fy(lev,a[1])+2.36,fy(lev,b[1])+2.36,.045 if kind==0 else .03,(150,149,144) if kind==0 else (112,110,106),3,6)
+        for s in np.arange(18,l.length-8,46):
+            x,n,a=along(l,s);f=np.array([math.cos(a),math.sin(a)]);v=np.array([-f[1],f[0]]);c=np.array([x,n])-v*3.75
+            if ok.contains(LineString([c-f*1.3,c+f*1.3]).buffer(.3)): y=fy(lev,n)+2.44;cyl(c-f*1.15,c+f*1.15,y,y,.235,(186,186,180),3,16);[cyl(c+f*t,c+f*(t+.07),y,y,.25,(120,121,120),3,16) for t in(-1.0,-.03,.93)]
+        for s in np.arange(9,l.length-5,31): # covers in the floor and flat strips across
+            x,n,a=along(l,s);v=np.array([-math.sin(a),math.cos(a)]);f=np.array([math.cos(a),math.sin(a)]);p=np.array([x,n])+v*1.2
+            if po.buffer(-1).contains(Point(p)): flat(Point(p).buffer(.34,quad_segs=5),lambda u_,w_:fy(lev,w_)+.007,(70,70,68),4)
+            q=np.array([x,n])+f*9
+            if ok.contains(Point(q).buffer(3)) and min(np.hypot(q[0]-c[0],q[1]-c[1]) for c in(N1,S1))>12: flat(LineString([q-v*2.9,q+v*2.9]).buffer(.11,cap_style='flat').intersection(po),lambda u_,w_:fy(lev,w_)+.012,(66,62,58),4)
+# a small black plate with the number of the bay on the columns (numbers ESTIMATED: counted through)
+for lev,B in((1,B1),(2,B2)):
+    for i,(p,c,uu,vv,k) in enumerate(B):
+        if k%3: continue
+        q=c-uu*1.5+vv*1.7
+        if any(abs(q[0]-o[0])+abs(q[1]-o[1])<.01 for o in COL[lev]): board('n|'+str((1 if lev==1 else 601)+i),q+vv*.3,fy(lev,q[1])+1.58,math.atan2(vv[1],vv[0]),.17,.11)
+RK=lambda t:'h|r|'+(t.replace('UDKØRSEL','Udkørsel').replace('NORD','Nord').replace('VEST','Vest').replace('SYD','Syd').replace('ØST','Øst') if 'UDK' in t else 'Parkering|'+t.title().replace('  ',' / '))+('|' if 'UDK' in t else '')+'|U'
+for x,y,n,a,ta,tb in RS_: hung((x,n),a,y+.005,[RK(ta),RK(tb)],1.9,.37)
 # ---------- file ----------
 head={'org':[OX,ON_],'ext':[X0_,N0_,X1_,N1_],'cell':S,'w':W_,'h':H_,'lw':LW,'lh':LH,'drop':DROP,'ceil':BEAM,'hs':[H1N,H1S],'cuts':cuts,'cast':CAST,'port':PORT,'lifts':lifts,'signs':SG,'cars':cars,'names':NAMES,'yel':sorted(YEL),
-  'bays':[[[round(float(c),1) for q in list(p.exterior.coords)[:4] for c in q] for p,*_ in B] for B in(B1,B2)],'poly':[[[round(float(c),1) for q in p.exterior.coords for c in q] for p in polys(unary_union([M1]+[r.part(0,r.L) for r in R]) if l==0 else M2)] for l in(0,1)],'band':[[round(float(c),1) for q in p.exterior.coords for c in q] for p in polys(BAND)],
+  'bays':[[[round(float(c),1) for q in list(p.exterior.coords)[:4] for c in q] for p,*_ in B] for B in(B1,B2)],'poly':[[[round(float(c),1) for q in p.exterior.coords for c in q] for p in polys(unary_union([M1]+[r.part(0,r.L) for r in R]) if l==0 else M2)] for l in(0,1)],'bd':BD,'rail':RAIL,'gate':GATE,'band':[[round(float(c),1) for q in p.exterior.coords for c in q] for p in polys(BAND)],
   'stair':[[r.nm,NAMES[r.nm[2:]],*[round(float(c),2) for q in r.l.coords for c in q]] for r in STEPS],'rampl':[[r.nm,r.w,r.op,*[round(float(c),2) for q in r.l.coords for c in q]] for r in R+RI],'road':[[round(float(c),1) for q in l.coords for c in q] for l in ROAD1+ROAD2],'grp':[],'n':len(B1)+len(B2)}
 blob=bytearray()
 def add(b):

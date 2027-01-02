@@ -62,7 +62,7 @@ def plant(M,p,z,n,seed,hmax=2.2):
         if n and p.buffer(-3.5).contains(Point(q)): bx(M,'cladding',q,(1,.06),(-.06,1),w,l,z,z+R.uniform(.7,hmax),(150,154,156));n-=1
 def line(p,k=0): return edges(p)
 # ---------- Odense Banegård Center ----------
-OBC=27862489;OR=(198,146,104);ZN=(124,134,142)
+OBC=27862489;OR=(214,182,142);ZN=(124,134,142)
 def obc_parts():
     o=poly_of(ob(OBC));up=poly_of(ob(197567451));cut=Polygon([(800,529.6),(811,529.6-.9),(861.1,531.2),(861.1,604.6),(890,606),(890,660),(800,660)]);S=max(polys(o.difference(cut).difference(ln(274374670).buffer(1.2))),key=lambda q:q.area)
     N=o.intersection(Polygon([(800,602.6),(856.5,604.7),(890,606),(890,660),(800,660)]));rot=N.intersection(Polygon([(847.2,622.9),(879.3,625.15),(884,660),(840,660)]));N=max(polys(N.difference(rot)),key=lambda q:q.area)
@@ -102,6 +102,11 @@ def obc(s,b,M,hero):
     M.flat('metalroof',top,Z+.2,(128,136,142));plant(M,top,Z+.2,9,4)
     c=np.array([843.,512.5]);bx(M,'cladding',c,(1,.07),(-.07,1),3.6,3.6,T,Z+3.6,(126,150,166));hero and [s.addwin(c+np.array([0,-1.84]),T+.6+i*2.3,np.array([0,-1.]),3.2,2.2,TALL,DK,i) for i in range(3)]
     for x in(823,): tube(M,'metal',(x,506.5),T,T+8,.05,.04,6,(230,230,230))
+    obc_hall(s,b,M,hero)
+def obc_hall(s,b,M,hero):
+    """the hall across the tracks and what stands north of it; the south building is made in lm_obc.py"""
+    S,up,N,rot=obc_parts();G=zb((845,500));T=G+15.6;zs=22.6;bed=zb((835,578))
+    sg=lambda a,d,n,x,z,w,h,t,l:s.signs.append([*(a+d*x+n*.16),z,*n,w,h,t,l])
     # --- the hall across the tracks: white wall with a window band, dark underside, low curved roof
     E=edges(up);H1=zs+5.9
     for a,e in E:
@@ -139,6 +144,7 @@ def obc(s,b,M,hero):
         N_=int((z1-z0)/.19)
         for k in range(N_ if hero else 0): bx(M,'metal',a+d*L*(k+.5)/N_,d,n,L/N_+.03,2.9,z0+(z1-z0)*k/N_-.25,z0+(z1-z0)*(k+1)/N_-.3,(92,96,98),True)
         if not hero: M.quad('cladding',(*(a-n*1.5),z0),(*(e-n*1.5),z1),(*(e+n*1.5),z1),(*(a+n*1.5),z0),(92,96,98))
+    return # the north wing and the round car park are made in lm_obc.py; the lines below to the end of this function are no longer used and can go
     # --- north building: brick below, parking decks behind dark louvres, brick tower with glazed stair
     GN=zb((825,630));TN=GN+15.4;RB=(162,104,82)
     for a,e in edges(N):
@@ -424,5 +430,5 @@ def extra(P,near,far):
         M.box('wood',c+v*2.3+u*6,u,v,2.2,1.6,z+.2,z+2.6,(120,50,44))
     q=(693.,731.);k=tkey(q);rl=min(l.distance(Point(q)) for l,t,i in geo()['rail'])
     if k in far and rl>2.5: z=zb(q);bx(far[k],'brick',q,(1,0),(0,1),3.2,3.2,z-.3,z+3,(170,92,66));tube(far[k],'brick',q,z+3,z+30,1.35,.85,12,(182,98,70));tube(far[k],'brick',q,z+29.4,z+30.2,1.05,1.05,12,(150,80,58));P.solid.append(Point(q).buffer(1.8))
-CUSTOM={OBC:obc,119578000:gamle,37135323:museum,99884016:shed,456446324:odeon,882493168:tbt,454494122:cabinn,24477577:stift,117479680:post,129517476:brickhouse,398018001:post_signal}
+CUSTOM={119578000:gamle,37135323:museum,99884016:shed,456446324:odeon,882493168:tbt,454494122:cabinn,24477577:stift,117479680:post,129517476:brickhouse,398018001:post_signal}
 OPEN={OBC,99884016}
