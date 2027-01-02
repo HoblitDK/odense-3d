@@ -276,18 +276,21 @@ def wall(s,b,M,e,z0,E,top):
         full()
         if ty=='garage' and not e['nb'] and b.fe is not None and abs((a-b.fe['a'])@n)<.05 and n@b.fe['n']>.9:
             k=max(1,round(L/3.1));w=min(2.5,L/k-.3)
-            for i in range(k) if w>1.6 else (): s.addwin(a+d*(L*(i+.5)/k)+n*.02,b.z-.02,n,w,2.08,GARAGE,S['door'])
-        elif ty=='shed' and not e['nb'] and b.fe is not None and n@b.fe['n']>.9 and L>1.7: s.addwin(a+d*L*.5+n*.02,b.z,n,.85,1.95,SDOOR,S['door'])
+            for i in range(k) if w>1.6 else (): s.addwin(a+d*(L*(i+.5)/k)+n*.02,(zg:=max(b.z-.02,float(np.max(dtm(*np.array([a+d*(L*(i+.5)/k+v*w)+n*.4 for v in(-.4,0,.4)]).T)))+.11)),n,w,min(2.08,max(1.75,E-zg-.05)),GARAGE,S['door'])
+        elif ty=='shed' and not e['nb'] and b.fe is not None and n@b.fe['n']>.9 and L>1.7: s.addwin(a+d*L*.5+n*.02,(zg:=max(b.z,float(dtm(*(a+d*L*.5+n*.4)))+.12)),n,.85,min(1.95,max(1.6,E-zg-.05)),SDOOR,S['door'])
         elif ty!='green' and mat=='wood' and L>1: [rect(mat,x,x+.07,b.z-.1,E,.02,(226,224,214)) for x in(0,L-.07)]
         q.flush(M);return
-    F0=b.z+(min(S['pl'],max(.06,b.eave-2.2)) if b.L==1 else S['pl']);fh=b.fh;xd=doors_on(b,e);f=b.fe;side='front' if f is not None and n@f['n']>.8 else 'back' if f is not None and (n@f['n']<-.8 or L>12.5 and ty in LIVE and ty not in HOME) else 'end';R=rn(*a,*d,b.id%9973);est=rng(b.seed+{'front':1,'back':2,'end':3}[side]);O=[];bal=[];fc=S['fc'];ground=[float(v) for v in dtm(a[0]+d[0]*np.array([.1,L/2,L-.1])+n[0]*.3,a[1]+d[1]*np.array([.1,L/2,L-.1])+n[1]*.3)];gz=lambda x:float(np.interp(x,[0,L/2,L],ground))
+    F0=b.z+(min(S['pl'],max(.06,b.eave-2.2)) if b.L==1 else S['pl']);fh=b.fh;xd=doors_on(b,e);f=b.fe;side='front' if f is not None and n@f['n']>.8 else 'back' if f is not None and (n@f['n']<-.8 or L>12.5 and ty in LIVE and ty not in HOME) else 'end';R=rn(*a,*d,b.id%9973);est=rng(b.seed+{'front':1,'back':2,'end':3}[side]);O=[];bal=[];fc=S['fc'];gx=np.linspace(.1,L-.1,max(3,int(L/1.5)));ground=[float(v) for v in dtm(a[0]+d[0]*gx+n[0]*.35,a[1]+d[1]*gx+n[1]*.35)];gz=lambda x:float(np.interp(x,gx,ground))
     def op(x,z,w,h,t,c=None,rec=.11,sh=None,sill=1):
         x0,x1=x-w/2,x+w/2
+        if t in(SHOP,GDOOR,DOOR,SDOOR,GATE,TERR) and z<F0+1.2: # a door stands on the ground where it is, not on the ground of the whole house
+            lo=max(gz(x0),gz(x),gz(x1))+(.22 if t==SHOP else .12)
+            if lo>z: h=max(h-(lo-z),min(h,1.98));z=lo
         if z+h>E-.06 and E-.06-z>=(1.9 if t in(DOOR,SDOOR,GDOOR,TERR) else .6) and t not in(SHOP,GATE): h=E-.07-z # a low wall: the opening is made to fit
         if x0<.22 or x1>L-.22 or z+h>E-.06 or t not in(SHOP,GDOOR,DOOR,SDOOR,GATE,TERR) and z<gz(x)+.22: return False
         if any(x0<o[1]+.16 and x1>o[0]-.16 and z<o[3]+.12 and z+h>o[2]-.12 for o in O): return False
         O.append((x0,x1,z,z+h,t,c or fc,rec,sh,sill));return True
-    def door(x,w=1.0,h=2.1,t=DOOR,c=None,lift=0): op(x,F0+lift,w,h,t,c or S['dc'],.16,None,0) and entrance(s,b,q,a,d,n,x,F0+lift,w,h,gz(x))
+    def door(x,w=1.0,h=2.1,t=DOOR,c=None,lift=0): op(x,F0+lift,w,h,t,c or S['dc'],.16,None,0) and entrance(s,b,q,a,d,n,x,O[-1][2],w,O[-1][3]-O[-1][2],gz(x))
     def lit(x): return any(abs(x-k)<1.2 for k in xd)
     if ty in HOME and ty!='farm' or ty=='row':
         sets={'villa':[(DANNE,1.15,1.65,.75),(DANNE,1.15,1.65,.75),(DANNE,1.0,1.55,.85)],'murer':[(THREE,1.7,1.28,.82),(PANED,1.05,1.28,.82),(THREE,1.55,1.28,.82)],'funkis':[(BARS,2.0,1.35,.8),(BARS,1.3,1.35,.8),(ONE,.7,1.0,1.1)],'hus50':[(SQUARE,2.2,1.4,.75),(TWO,1.25,1.25,.9),(ONE,.75,1.0,1.15)],

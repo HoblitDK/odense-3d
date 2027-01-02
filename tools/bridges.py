@@ -245,7 +245,7 @@ ORD=['road','m','service','cycle','walk','ballast']
 def finish(g,low):
     """g.low: surfaces below [material, lift, polygon, site]; each spot once"""
     g.low=[];T_={};g.lowroad=[]
-    LM={'road':('asphalt',0),'service':('asphalt2',.1),'cycle':('cycle',.07),'walk':('slab',.1),'ballast':('ballast',.1),'parking':('asphalt2',.1)}
+    LM={'road':('asphalt',0),'service':('asphalt2',.1),'cycle':('cycle',.1),'walk':('slab',.1),'ballast':('ballast',.1),'parking':('asphalt2',.1)}
     for s in SITES:
         x=np.array([s.v[0],s.v[1]]);V=Polygon([*s.pt(x,0.),*s.pt(x,1.)[::-1]]).buffer(0).intersection(EXT_());done=Polygon();R=[p for k,m,p in low.out if k==s.k and m=='road']
         if V.is_empty: continue

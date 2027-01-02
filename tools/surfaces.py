@@ -153,10 +153,10 @@ class Ground:
         M={k:U(v) for k,v in L['mat'].items()}
         taken=bw
         for m,p in g.top: take('asphalt2' if m=='asphalt' else m,p.intersection(EXT).difference(road_all),.1)
-        for m in('grass','soil','slab','cycle'): take(m,U([p for p,k in g.islands if k==m]).intersection(isl).difference(serv if m=='cycle' else Polygon()),.07 if m=='cycle' else .12)
+        for m in('grass','soil','slab','cycle'): take(m,U([p for p,k in g.islands if k==m]).intersection(isl).difference(serv if m=='cycle' else Polygon()),.1 if m=='cycle' else .12)
         for k in [k for k in M if k.endswith('_road')]: take(k[:-5],M[k].intersection(road),0)
         take('asphalt',road,0);take('asphalt2',serv.difference(CORE) if 0 else serv,.1)
-        take('cycle',cyc,.07);take('slab',walk,.1);take('teglgraa',U(L.get('pk',[])).intersection(park),.1);take('asphalt2',park,.1)
+        take('cycle',cyc,.1);take('slab',walk,.1);take('teglgraa',U(L.get('pk',[])).intersection(park),.1);take('asphalt2',park,.1)
         for k in('tegl','teglgul','teglgraa','setts','cobble','concrete','slab','wood','asphalt','gravel','soil'): 
             if k in M: take('asphalt2' if k=='asphalt' else k,M[k],.1)
         take('ballast',bal,.1)

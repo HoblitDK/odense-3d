@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odense 3D</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="start/ikon192.png"><link rel="apple-touch-icon" href="start/ikon180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Odense 3D"><meta name="theme-color" content="#10181c">
 <link rel="stylesheet" href="css/ui.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script></head>
 <body>
@@ -10,7 +10,7 @@
   <div id="speed"><b id="kmh">0</b><span>km/t</span><em id="alt" hidden></em></div>
   <canvas id="map" width="400" height="400"></canvas>
   <nav id="bar">
-    <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button><button id="dbtn" data-k="o" title="Hvor meget er rigtige data? (O)">Datakort</button>
+    <button data-k="c" title="Kamera (C)">Kamera</button><button data-k="n" title="Dag, aften, nat (N)">Tid</button><button data-k="r" title="Regn (R)">Regn</button><button id="fbtn" title="Fuld skærm (U)" hidden>Fuld skærm</button><button id="dbtn" data-k="o" title="Hvor meget er rigtige data? (O)">Datakort</button>
     <button data-k="g" title="Cykl ruten automatisk (G)">Autotur</button><button data-k="j" title="Skift sted (J)">Sted</button><button data-k="m" title="Lyd (M)">Lyd</button><button id="tbtn" data-k="t" title="Nyt og rundture (T)" hidden>Rundture</button><button data-k="l" title="Kopiér et link til stedet her (L)">Del</button><button data-k="x" title="Gem stedet og skriv, hvad der er galt (X)">Meld fejl</button><button data-k="h" title="Hjælp (H)">Hjælp</button>
   </nav>
   <nav id="veh" aria-label="Vælg hvordan du kommer rundt"><button data-v="bike" class="on" title="1">Cykel</button><button data-v="walk" title="2">Gå</button><button data-v="car" title="3">Bil</button><button data-v="heli" title="4">Helikopter</button></nav>
@@ -37,6 +37,7 @@
       <div class="sv" role="group" aria-label="Vælg, hvordan du vil rundt"><button data-sv="bike" aria-pressed="true">Cykel</button><button data-sv="walk" aria-pressed="false">Gå</button><button data-sv="car" aria-pressed="false">Bil</button><button data-sv="heli" aria-pressed="false">Helikopter</button></div>
       <button id="here" data-go="f" aria-pressed="false">Start her</button>
       <div class="pl" role="group" aria-label="Eller begynd et andet sted"><button data-go="a" aria-pressed="false">Domkirken</button><button data-go="b" aria-pressed="false">Gartnerbyen</button><button data-go="st" aria-pressed="false">Banegården</button><button data-go="hv" aria-pressed="false">Havnen</button><button data-go="sd" aria-pressed="false">Stadion</button></div>
+      <p id="hjem" hidden>Vil du have fuld skærm på iPhone? Tryk på Del i Safari og vælg Føj til hjemmeskærm. Åbn så kortet derfra.</p>
       <h2>Se det nye på en rundtur</h2><ol id="tours" class="tours"></ol>
       <details class="keys"><summary>Taster</summary><dl><dt>W A S D, piletaster</dt><dd>kør og styr</dd><dt>Shift, mellemrum</dt><dd>hurtigere, brems</dd><dt>1 2 3 4</dt><dd>cykel, gå, bil, helikopter</dd><dt>E Q</dt><dd>helikopter op, ned</dd><dt>C N R G J B M T</dt><dd>kamera, tid, regn, autotur, sted, klokke, lyd, rundture</dd><dt>L X</dt><dd>del stedet, meld en fejl</dd><dt>Træk med musen</dt><dd>se dig omkring</dd></dl></details>
       <details class="touch"><summary>Sådan styrer du</summary><dl><dt>Rund knap til højre</dt><dd>skub op for at køre, til siden for at dreje, ned for at bremse</dd><dt>Træk på billedet</dt><dd>se dig omkring</dd><dt>Op og Ned</dt><dd>helikopterens højde</dd></dl></details>

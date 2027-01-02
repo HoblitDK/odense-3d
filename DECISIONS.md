@@ -170,3 +170,7 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Spectators sit exactly on the seats of the stand models. How many come, and that there is a match every day and evening, is ESTIMATED. No spectators on phones, because there are no players either.
 - A phone is recognised by its system; `?q=pc` and `?q=phone` choose by hand.
 - From 1.9 every version is compared with the one before: 50 fixed pictures by day and night, a check for every fault reported, and a limit on loading time, speed and memory.
+- Openings near the ground are lifted to the ground outside (`tools/fronts.py`, `tools/buildings.py`, `tools/homes.py`). Each shop has its own floor level on a slope. The height of a lifted door or sill is ESTIMATED from the terrain model, not measured on the house.
+- Cloth is drawn from both sides, so a second sheet on the same spot is left out (`tools/meshio.py`).
+- `tools/settle.py` runs after every build: what does not hang together with ground or house is removed, objects are set down on the surface below. Large roof letters are left alone.
+- Bridges are measured with `tools/spans.py`. Result for 1.8: 23 of 176 ways have a step of more than 12 cm (25 cm on tracks), most of them where deck and ground meet. Repair is planned for 1.9 (`FAULTS.md`).

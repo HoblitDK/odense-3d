@@ -331,7 +331,7 @@ class Props:
         # cycle symbols are instances
         for w in (w for w in s.g.ways if '_lo' not in w['t']):
             if w['h']=='cycleway' and w['l'].length>25:
-                for p,d,sd in along(w['l'],55,10): s.put('cyc',p,math.atan2(d[1],d[0]),lift=.092)
+                for p,d,sd in along(w['l'],55,10): s.put('cyc',p,math.atan2(d[1],d[0]),lift=.122)
         # cycle path and no entry signs where such a way begins. The ways are from OpenStreetMap, the exact places ESTIMATED
         for w in s.g.ways:
             t=w['t'];L=w['l'].length;cyc=w['h']=='cycleway' and L>40 and t.get('footway')!='crossing';one=w['h'] in DRIVE and w['h']!='service' and t.get('oneway')=='yes' and L>25 and t.get('junction')!='roundabout'

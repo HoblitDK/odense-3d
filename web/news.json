@@ -1,13 +1,28 @@
 {
-  "version": "1.7.1",
+  "version": "1.8",
   "date": "2027-01-02",
-  "featured": "heli",
+  "featured": "bike",
   "news": [
-    "Let udgave til telefonen, som bruger langt mindre hukommelse.",
-    "Rundturene er nu én lang bevægelse uden stop.",
-    "Datakortet er blevet et fladt kort, du kan zoome i, og P-kælderen hakker ikke længere."
+    "Kortet kører på telefon i en let udgave, som selv bliver lettere, hvis telefonen lukker siden.",
+    "Gågaderne er gået igennem butik for butik: 294 butikker og tomme lokaler med skilte, vinduer og farver.",
+    "Filosofgangen er bygget i hånden: broen, øen, stemmeværket, trapperne, de røde både og fem huse.",
+    "Døre, butiksruder og vinduer følger nu jorden uden for huset, også på skrå gader. Før sad tusinder af dem for dybt.",
+    "Markiserne flimrer ikke længere, og løse dele, der hang i luften, er fjernet eller sat ned på jorden.",
+    "Over 11.000 tilskuere på stadion. De rejser sig ved skud, jubler ved mål og laver bølgen.",
+    "Biler, cykler og folk går sjældnere i stå, og rundturene er nu én lang bevægelse uden stop.",
+    "P-kælderen hakker ikke længere, og Datakortet er blevet et fladt kort, du kan zoome i.",
+    "Kortet åbner i fuld skærm, når du trykker på start. Tryk Esc eller Forlad fuld skærm for at komme ud."
   ],
   "history": [
+    {
+      "version": "1.7.1",
+      "date": "2027-01-02",
+      "news": [
+        "Let udgave til telefonen, som bruger langt mindre hukommelse.",
+        "Rundturene er nu én lang bevægelse uden stop.",
+        "Datakortet er blevet et fladt kort, du kan zoome i, og P-kælderen hakker ikke længere."
+      ]
+    },
     {
       "version": "1.7",
       "date": "2027-01-02",
@@ -99,89 +114,89 @@
   "tours": {
     "bike": [
       {
-        "x": 313,
-        "n": -531,
+        "x": 880,
+        "n": -52,
         "look": [
-          300,
-          -585,
-          9
-        ],
-        "title": "Ansgars Kirke",
-        "text": "Kirken fra 1902 er modelleret i hånden med tårn, spir og rosenvindue.",
-        "seconds": 10
-      },
-      {
-        "x": -189,
-        "n": -96,
-        "look": [
-          -165,
-          -88,
+          858,
+          -66,
           3
         ],
-        "title": "Vestre Stationsvej",
-        "text": "Træerne står på en grøn rabat, og det nye hvide hus er kommet med.",
+        "title": "Vestergade",
+        "text": "Hver butik er sat på sin rigtige plads med skilt, vinduer og farve.",
         "seconds": 9
       },
       {
-        "x": -585,
-        "n": 400,
+        "x": 742,
+        "n": -118,
         "look": [
-          -598,
-          416,
-          2
+          752,
+          -108,
+          3
         ],
-        "title": "Kong Georgs Vej",
-        "text": "De lave huse har fået døre og vinduer.",
+        "title": "Midt på Vestergade",
+        "text": "Jack & Jones, PIECES og H&M. Mange skilte er tegnet efter billeder fra gaden.",
+        "seconds": 9
+      },
+      {
+        "x": 618,
+        "n": -212,
+        "look": [
+          600,
+          -226,
+          3
+        ],
+        "title": "Vestergades ende",
+        "text": "Herfra drejer turen op ad Kongensgade.",
+        "seconds": 8
+      },
+      {
+        "x": 505,
+        "n": -20,
+        "look": [
+          480,
+          20,
+          3
+        ],
+        "title": "Kongensgade",
+        "text": "Også de tomme lokaler er med. De har gardiner i vinduet og intet skilt.",
         "seconds": 9
       }
     ],
     "walk": [
       {
-        "x": 1146,
-        "n": 282,
+        "x": 513,
+        "n": -378,
         "look": [
-          1115,
-          262,
-          2.5
+          505,
+          -392,
+          4
         ],
-        "title": "Hele gaden",
-        "text": "Hvert hus har sin egen højde, farve og port.",
+        "title": "Filosofgangen, bagsiden",
+        "text": "En bruger meldte fejl her. Nu er husene bygget i hånden efter billeder.",
         "seconds": 9
       },
       {
-        "x": 1118,
-        "n": 268,
+        "x": 488,
+        "n": -452,
         "look": [
-          1100,
-          259,
-          2.5
+          503,
+          -478,
+          1
         ],
-        "title": "Ramsherred",
-        "text": "Vinduer, døre og farver er målt på de rigtige facader.",
-        "seconds": 10
+        "title": "Åen ved Munke Mose",
+        "text": "Trapperne, de røde både og øen med piletræet ligger, hvor de ligger i byen.",
+        "seconds": 9
       },
       {
-        "x": 1090,
-        "n": 253,
+        "x": 506,
+        "n": -481,
         "look": [
-          1076,
-          241,
-          2.5
+          520,
+          -470,
+          0
         ],
-        "title": "H.C. Andersens Hus",
-        "text": "Det gule hjørnehus er en af byens mest kendte bygninger.",
-        "seconds": 10
-      },
-      {
-        "x": 1017,
-        "n": 209,
-        "look": [
-          1050,
-          232,
-          2
-        ],
-        "title": "Husene i strædet",
-        "text": "Brosten, kantsten og hække ligger, hvor de er målt.",
+        "title": "Broen over Saabyes Stryg",
+        "text": "Træbroen har fået sit dæk og sine rækværker. Vandet falder fra det høje til det lave løb.",
         "seconds": 10
       }
     ],
@@ -238,56 +253,30 @@
     ],
     "heli": [
       {
-        "x": 545,
-        "n": 15,
-        "h": 38,
-        "look": [
-          584,
-          64,
-          14
-        ],
-        "title": "Parkering på taget",
-        "text": "Taget ved Klostervej har fået båse, biler og trappehus.",
-        "seconds": 10
-      },
-      {
-        "x": 270,
-        "n": 290,
-        "h": 50,
-        "look": [
-          150,
-          370,
-          35
-        ],
-        "title": "Boligtårnene ved banen",
-        "text": "De to tårne på 44 og 63 meter har fået vinduer helt op.",
-        "seconds": 11
-      },
-      {
-        "x": 780,
-        "n": 400,
-        "h": 35,
-        "look": [
-          850,
-          500,
-          5
-        ],
-        "title": "Banegården og letbanen",
-        "text": "Her er letbanestoppet og den nye belægning.",
-        "seconds": 9
-      },
-      {
-        "x": 530,
-        "n": 1235,
+        "x": -1400,
+        "n": 180,
         "h": 30,
         "look": [
-          528,
-          1150,
-          0
+          -1495,
+          87,
+          9
         ],
-        "title": "Havnebadet fra luften",
-        "text": "Badet ligger i havnebassinet med de hvide trappehuse ved siden af.",
-        "seconds": 11
+        "title": "Kamp på stadion",
+        "text": "Over 11.000 tilskuere følger kampen. De rejser sig, når der bliver skudt.",
+        "seconds": 12
+      },
+      {
+        "x": -1555,
+        "n": 150,
+        "h": 34,
+        "look": [
+          -1480,
+          70,
+          9
+        ],
+        "title": "Tribunerne",
+        "text": "Ved mål jubler de, og ind imellem løber bølgen hele vejen rundt.",
+        "seconds": 12
       }
     ],
     "aften": {

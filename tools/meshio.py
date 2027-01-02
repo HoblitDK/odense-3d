@@ -17,6 +17,10 @@ class Mesh:
         s.m.setdefault(mat,[]).append((P,F,N,uv,col,np.zeros((len(P),2),np.float32) if uv1 is None else np.asarray(uv1,np.float32).reshape(-1,2)))
     def quad(s,mat,a,b,c,d,col,uv=None,uv1=None):
         P=np.array([a,b,c,d],float)
+        if mat=='fabric': # cloth is drawn from both sides: a second sheet in the same place would flicker
+            k=tuple(sorted(tuple(np.round(p,3)) for p in P))
+            if k==getattr(s,'cloth',None): return
+            s.cloth=k
         if uv is None:
             e=P[1]-P[0];f=P[3]-P[0];w,h=np.linalg.norm(e),np.linalg.norm(f);uv=[(0,0),(w,0),(w,h),(0,h)]
         s.add(mat,P,[(0,1,2),(0,2,3)],uv,col,uv1=uv1)

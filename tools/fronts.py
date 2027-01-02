@@ -3,7 +3,7 @@ from the street), sign, colours, windows, door, awning and goods. Looks come fro
 Shops that the map data still places in these streets are left out: the list decides who is there."""
 import os,json,math,numpy as np
 from landmarks import bx,trim
-from common import ROOT
+from common import ROOT,dtm
 from facts import lift
 F=os.path.join(ROOT,'data','facts','shops.json')
 SHOP,DOOR,GDOOR=4,5,6
@@ -37,11 +37,17 @@ class Fronts:
             if r[i][0]<r[i-1][1]: r[i]=(r[i-1][1],*r[i][1:])
         return [v for v in r if v[1]-v[0]>1.2]
     def ground(s,B,b,M,R,segs,q,pt,a,d,n,L,G,f1,gz,mat,col,holes):
-        """ground floor of a wall, from street level G to f1"""
+        """ground floor of a wall, from street level G to f1; every shop stands on the ground in front of itself"""
         x=0
-        for x0,x1,e,k in segs:
-            q(x,x0,G+.02,f1);s.one(B,b,M,R,x0,x1,e,k,q,pt,a,d,n,L,G,f1,gz,mat,col,holes);x=x1
+        for (x0,x1,e,k),(g,lo) in zip(segs,s.levels(a,d,n,segs,G)):
+            q(x,x0,G+.02,f1);g=min(g,f1-2.55) if f1-2.55>G else G;q(x0,x1,G+.02,g+.02);s.one(B,b,M,R,x0,x1,e,k,q,pt,a,d,n,L,g,f1,lo,mat,col,holes);x=x1
         q(x,L,G+.02,f1)
+    def levels(s,a,d,n,segs,G):
+        """(floor, lowest ground) for each shop: on a slope the floor lies a little above the middle, never more than .12 below the upper end"""
+        o=[]
+        for x0,x1,_,_ in segs:
+            z=dtm(*np.array([a+d*x+n*v for x in np.linspace(x0+.2,x1-.2,5) for v in(.3,.8)]).T)+.1;o.append((max(G,float(z.max())-.12 if z.max()-z.min()>.3 else float(z.max())+.01),float(z.min())-.1))
+        return o
     def one(s,B,b,M,R,x0,x1,e,part,q,pt,a,d,n,L,G,f1,gz,mat,col,holes):
         W=x1-x0;full=e.get('full',b.style in('m70','new','func'));empty=e.get('state')=='empty'
         fc=hexc(e.get('frame'),(40,42,44) if full else (232,229,220));gc=hexc(e.get('ground_col'));gc=gc and lift(gc,.78);gm=e.get('ground_mat') or ('plaster' if gc else mat);gcol=gc or col

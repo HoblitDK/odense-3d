@@ -886,7 +886,7 @@ class Builder:
                     zz=G+(b.g+b.fh*(fl-1) if fl else 0)+.85
                     if zz>nbtop+.35 and zz+1.35<E-.1:
                         for k in range(m): s.addwin(a+d*(L*(k+.5)/m)+n*.02,zz,n,1.05,1.35,PANED if st in('old','timber') else DANNE,(240,238,230),b.id)
-            if st=='shed' and L>2.2 and front: s.addwin(a+d*L*.5+n*.02,G+.1,n,min(2.4,L-.6),2.05,GARAGE,(225,222,214))
+            if st=='shed' and L>2.2 and front: s.addwin(a+d*L*.5+n*.02,(zg:=max(G+.1,gz+.11)),n,min(2.4,L-.6),min(2.05,max(1.7,E-zg-.1)),GARAGE,(225,222,214))
             return
         cfg={ # bay, win w, win h, sill, type, frame, recess
          'timber':(1.9,.95,1.15,.75,PANED,(240,238,230),.05),'old':(2.15,1.0,1.45,.8,PANED,(244,242,236),.1),'b1900':(2.25,1.1,1.85,.8,DANNE,(244,243,238),.14),
@@ -938,14 +938,21 @@ class Builder:
                 if ed[gp+1]-ed[gp]>1.7: r.append(((ed[gp]+ed[gp+1])/2,1.05,.12,2.1,1));r.sort()
                 elif len(r)>2: i=len(r)//2;v=r[i];r[i]=(v[0],max(.95,min(v[1],1.15)),.12,2.1,1)
             return r
-        plh=.45 if st in('old','b1900','func') else .25
+        plh=.45 if st in('old','b1900','func') else .25;F1=min(G+b.g,E);rise=0
         for fl in range(b.L):
             f0=y;f1=min(y+(b.g if fl==0 else b.fh),E) if fl<b.L-1 else E;x=0;cs,doors,nb=cs0,doors0,nb0;sw=None
-            if fl==0 and segs: G_=max(G,gz-.1);f1=min(max(f1,G_+3.15),E-.25 if b.L>1 else E);G_-G>.03 and q(0,L,G+.02,G_+.02);s.fr.ground(s,b,M,R,segs,q,pt,a,d,n,L,G_,f1,gz,mat,col,holes);cs1,doors1=[],set();y=f1;continue
+            if fl==0 and segs: f1=min(max(f1,max(g for g,_ in s.fr.levels(a,d,n,segs,G))+3.05),E-.25 if b.L>1 else E);s.fr.ground(s,b,M,R,segs,q,pt,a,d,n,L,G,f1,gz,mat,col,holes);cs1,doors1=[],set();y=f1;continue
             if mw is not None and not(fl==0 and shop): sw=seen(fl,f0,f1);cs=[v[0] for v in sw];doors={i for i,v in enumerate(sw) if v[4]} if fl==0 else set();nb=max(1,len(cs))
             if fl==0: cs1,doors1=cs,doors
+            if fl==0 and L>1.5: # the street may climb along the wall: what opens at ground level follows the ground outside, and the floor above makes a little room
+                gx=np.linspace(.1,L-.1,max(3,int(L/1.5)));gv=np.max([dtm(a[0]+d[0]*gx+n[0]*v,a[1]+d[1]*gx+n[1]*v) for v in(.3,.8)],0)+.1;gl=lambda x0,x1:float(np.max(np.interp([x0,(x0+x1)/2,x1],gx,gv)))
+                up=max([gl(max(0,c-.5),min(L,c+.5)) for c in cs],default=G)-G
+                if up>.2 and fl<b.L-1: # never into the windows above: their measured place stays
+                    hi=(E if b.L==2 else f1+b.fh)-1.95 if mw is None else min([G+z-.14 for z,h_,w_ in mw if z+h_/2>=f1-G and w_],default=E-1.95)
+                    f1=max(f1,min(f1+min(up-.1,1.0),hi))
+                rise=f1-F1;F1=f1
             for k,c in enumerate(cs):
-                w,h,sy,t,rc=ww,wh,sill,ty,rec;maxw=L/nb-.25;fcol=fc
+                w,h,sy,t,rc=ww,wh,sill if fl!=1 else max(min(sill,.3),sill-rise),ty,rec;maxw=L/nb-.25;fcol=fc
                 if sw: maxw=sw[k][1]
                 if fl==0 and k in doors: 
                     w,h,sy,t=(1.05,2.15,.12,DOOR) if st in('old','timber','b1900','func') else (1.3,2.3,.05,GDOOR);rc=.18
@@ -961,6 +968,11 @@ class Builder:
                 if sw: w,h,sy=(sw[k][1],sw[k][3],sw[k][2]) if not sw[k][4] else (min(sw[k][1],1.9),h,sy)
                 w=min(w,maxw,L-.3);h=min(h,f1-f0-sy-.2)
                 if h<.5: continue
+                if fl==0:
+                    dr=t in(DOOR,GDOOR);lo=gl(c-w/2,c+w/2)+(.02 if dr else .12 if t in(SHOP,TALL) else .3)
+                    if lo>f0+sy:
+                        h0=h;sy=lo-f0;h=min(h0,f1-f0-sy-(.12 if not shop else .3 if dr else .56))
+                        if h<(1.85 if dr else .5): continue # no room left above the ground here: closed wall
                 x0,x1,y0,y1=c-w/2,c+w/2,f0+sy,f0+sy+h
                 if raad and t==GOTHIC: s.arch(M,pt,mat,col,c,w,y1)
                 if st=='old' and mat=='plaster' and t in(PANED,DOOR) and not plain:
@@ -1025,11 +1037,11 @@ class Builder:
                 E=E0
             if b.L>1 and st=='b1900': # string courses
                 for fl in range(1,b.L):
-                    z=G+b.g+b.fh*(fl-1)
+                    z=F1 if fl==1 else G+b.g+b.fh*(fl-1)
                     if fl==1 or front and fac['sur']: [trim(M,cm,a+d*(u0+u1)/2+n*.04,d,n,u1-u0,.1,z-.1,z+.06,cc) for u0,u1 in homes.clear(L,holes,z-.1,z+.06) if u1-u0>L*.6]
             if front and st=='b1900':
                 if mat=='plaster' and fac['rust'] and not shop: # rusticated ground floor
-                    for z in np.arange(G+plh+.35,G+b.g-.25,.42):
+                    for z in np.arange(G+plh+.35,F1-.25,.42):
                         x=0
                         for x0,x1,y0,y1,fl,_ in [h for h in holes if h[4]==0 and h[2]-.02<z<h[3]+.2]+[(L,L,0,0,0,0)]:
                             if x0-.14-x>.12: M.quad('plaster',pt(x,z,.007),pt(x0-(.14 if x0<L else 0),z,.007),pt(x0-(.14 if x0<L else 0),z+.035,.007),pt(x,z+.035,.007),tuple(v*.62 for v in col))
@@ -1040,9 +1052,9 @@ class Builder:
                         w=.5 if k%2 else .34
                         for x0 in(0,L-w): M.quad('plaster',pt(x0,z,.02),pt(x0+w,z,.02),pt(x0+w,z+.32,.02),pt(x0,z+.32,.02),WC if mat=='plaster' else fac['light'])
                         z+=.38;k+=1
-        if st=='new' and b.L>2: bx(M,'concrete',a+d*L/2+n*.01,d,n,L,.05,G+b.g-.08,G+b.g+.1,(190,186,178))
+        if st=='new' and b.L>2: bx(M,'concrete',a+d*L/2+n*.01,d,n,L,.05,F1-.08,F1+.1,(190,186,178))
         if st=='timber':
-            bm=b.beam;zs=[G+plh]+[G+b.g+b.fh*k for k in range(b.L-1)]+[E]
+            bm=b.beam;zs=[G+plh]+[F1 if k==0 else G+b.g+b.fh*k for k in range(b.L-1)]+[E]
             def rail(z,h,o=.02,y=.055): # horizontal timber, broken by the openings
                 x=0
                 for x0,x1,y0,y1,fl,_ in sorted(k for k in holes if k[2]<z+h/2-.01 and k[3]>z-h/2+.01)+[(L,L,0,0,0,0)]:
@@ -1070,7 +1082,7 @@ class Builder:
             bx(M,'metal',a+d*L/2+n*.34,d,n,L,.12,E-.28*e.get('sl',0)-.1,E-.28*e.get('sl',0)+.02,(112,116,112),True) if e['eav'] else None
             if L>4 and e['eav'] and not(un and not front): bx(M,'metal',a+d*.25+n*.1,d,n,.09,.09,gz,E-.28*e.get('sl',0)-.1,(112,116,112))
         if shop and not segs:
-            bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(max(b.g-.52,min(2.05,b.eave-.55)),3.1)
+            bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(max(b.g-.52,min(2.05,b.eave-.55)),3.1);yb=max(yb,min(max([k[3] for k in holes if k[4]==0],default=yb)+.03,E-.55))
             trim(M,'metal',a+d*L/2+n*.05,d,n,L-.3,.12,yb,yb+.44,bc);trim(M,'metal',a+d*L/2+n*.08,d,n,L-.24,.2,yb+.44,yb+.5,bc)
             if st in('old','b1900'): # timber shopfront: posts between the panes, panel below
                 xs=[0.2]+[L*k/nb for k in range(1,nb)]+[L-.2]

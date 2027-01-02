@@ -1,7 +1,12 @@
 # Versions
 
 ## 1.8, 2 January 2027
-- Light version for phones (first out in 1.7.1): smaller textures and fewer people, cars and plants. In an emulated iPhone the graphics memory went from 1,328 to 222 MB. Not yet tried on a real iPhone
+- Light version for phones (first out in 1.7.1): smaller textures and fewer people, cars and plants. In an emulated iPhone the graphics memory went from 1,328 to 222 MB. The owner has tried it on an iPhone 14: it works
+- Doors, shop windows and ground-floor windows follow the ground outside. Openings more than 15 cm below it fell from 6,850 to 1,083; the rest are on the list for 1.9
+- Awnings no longer flicker (they were drawn twice on the same spot), and the light slits along cycle paths are gone
+- 123 loose building parts that hung in the air are taken away, and about 1,300 objects that hovered more than 30 cm are set down, mostly bushes and trees on slopes
+- Full screen from the first press on a start button (button and key U to leave and return). Safari on iPhone only allows it for the map opened from the home screen
+- New fixed checks: footing of openings, loose things, bridges, moving pictures (flicker and holes), 50 fixed places day and night. Known faults are listed in FAULTS.md
 - The pedestrian streets shop by shop: 294 shops and empty premises from a list researched online, with signs, windows, doors, awnings and what stands outside; colours of 81 house numbers
 - Filosofgangen modelled by hand within 50 m of two reported faults: bridge, island, weir with two water levels, seat steps, pedal boats, the theatre building, the car park building and three more houses
 - Over 11,000 spectators at the stadium, with sound (not on phones)
