@@ -89,8 +89,8 @@ class Props:
             s.occ.setdefault((k,*c),[]).append(p)
         if s.newbed is not None: # a measured tree in a wide surface stands in its own bed
             s.beds=getattr(s,'beds',[])+[(round(float(p[0]),2),round(float(p[1]),2))];q=np.array(p,float);s.G.band('soil',q-np.array((.75,0)),q+np.array((.75,0)),1.5,(255,255,255),.03)
-        z=float(s.g.h(p[0],p[1],True)[0])+lift if z is None else z
-        if k not in s.STREET: s.laid=getattr(s,'laid',set());s.laid.add((k,round(float(p[0]),2),round(float(p[1]),2)))
+        own=z is not None;z=float(s.g.h(p[0],p[1],True)[0])+lift if z is None else z
+        if k not in s.STREET and not own: s.laid=getattr(s,'laid',set());s.laid.add((k,round(float(p[0]),2),round(float(p[1]),2)))
         s.I.setdefault(k,[]).append([round(float(p[0]),2),round(z,2),round(-float(p[1]),2),round(ang,3),round(sc,2),v]+([round(cr,1)] if cr else []))
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
