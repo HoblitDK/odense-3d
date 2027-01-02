@@ -7,6 +7,7 @@ import {Bike} from './bike.js';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),C=Math.cos,N=Math.sin;
 // parked vehicles keep their distance
 const clear=(me,x,z,r)=>!(me.all||[]).some(o=>o!==me&&o.left&&o.g!==undefined&&Math.hypot(o.x-x,o.z-z)<r);
+const H2=Math.hypot;
 class Base extends Bike{constructor(w,kind){super(w);this.kind=kind;this.g=new THREE.Group();this.g.visible=false}
   put(){const g=this.g;g.position.set(this.x,this.y,this.z);g.rotation.order='YZX';g.rotation.set(this.roll2||0,this.a,this.pitch);g.updateMatrixWorld()}}
 // ---------- on foot ----------
@@ -33,12 +34,14 @@ export class Drive extends Base{constructor(w,scene){super(w,'car');const mk=(x,
     if(i.b)br=9;else if(f>0){if(v<-.2)br=7;else v+=(4.6*f*Math.max(0,1-v/top)+(v>top?-3:0))*dt}else if(f<0){if(v>.4)br=7.5;else v=Math.max(-5,v-2.6*dt)}
     v-=(.25*Math.sign(v)+.0035*v*Math.abs(v))*dt;if(!f&&Math.abs(v)<.12)v=0;
     // the car brakes by itself for people, cyclists and cars ahead
-    const L=this.life;this.auto=0;if(L&&v>.3){const X=C(this.a),Z=-N(this.a),chk=(q,len,hw)=>{const dx=q.x-this.x,dz=q.z-this.z;if(Math.abs(dx)>45||Math.abs(dz)>45)return;const u=dx*X+dz*Z,s=Math.abs(-dx*Z+dz*X);if(u>0&&s<hw){const gap=u-2.35-len,need=v*v/(2*8);if(gap<need+.9){br=Math.max(br,gap<.8?30:Math.min(14,v*v/(2*Math.max(.25,gap-.6))));this.auto=1}}};for(const q of L.ped)if(q.on)chk(q,.35,1.25);if(L.sport)for(const q of L.sport)if(q.on)chk(q,.35,1.25);for(const q of L.cyc)if(q.on)chk(q,.9,1.25);for(const q of L.cars)if(q.on)chk(q,q.k==3?6.2:2.4,1.7);for(const T of L.tr)for(const q of T.u)if(q.x!==undefined)chk(q,3.4,2.2)}
+    const L=this.life;this.auto=0;if(L&&v>.3){const X=C(this.a),Z=-N(this.a),chk=(q,len,hw)=>{const dx=q.x-this.x,dz=q.z-this.z;if(Math.abs(dx)>45||Math.abs(dz)>45||q.y!==undefined&&Math.abs(q.y-this.y)>2.6)return;const u=dx*X+dz*Z,s=Math.abs(-dx*Z+dz*X);if(u>0&&s<hw){const gap=u-2.35-len,need=v*v/(2*8);if(gap<need+.9){br=Math.max(br,gap<.8?30:Math.min(14,v*v/(2*Math.max(.25,gap-.6))));this.auto=1}}};for(const q of L.ped)if(q.on)chk(q,.35,1.25);if(L.sport)for(const q of L.sport)if(q.on)chk(q,.35,1.25);for(const q of L.cyc)if(q.on)chk(q,.9,1.25);for(const q of L.cars)if(q.on)chk(q,q.k==3?6.2:2.4,1.7);for(const T of L.tr)for(const q of T.u)if(q.x!==undefined)chk(q,3.4,2.2)}
     if(br)v=Math.sign(v)*Math.max(0,Math.abs(v)-br*dt);this.br=br>0;
     const tgt=i.s*.58/(1+Math.abs(v)*.085);this.st+=(tgt-this.st)*Math.min(1,dt*5.5);let yr=v*Math.tan(this.st)/2.7;yr=cl(yr,-7.5/Math.max(1,Math.abs(v)),7.5/Math.max(1,Math.abs(v)));
     const a=this.a+yr*dt,X=this.x+C(a)*v*dt,Z=this.z-N(a)*v*dt;if(!this.hitAt(X,Z,a)){this.a=a;this.x=X;this.z=Z}
     else{let ok=0;if(this.hitAt(this.x,this.z,this.a)){for(let r=.1;r<12&&!ok;r+=.15)for(let k=0;k<16;k++){const t=k*.3927,x=this.x+C(t)*r,z=this.z+N(t)*r;if(!this.hitAt(x,z,this.a)){this.x=x;this.z=z;ok=1;break}}v=0}
       else for(const o of[.02,-.02,.05,-.05]){const A=this.a+o,h=v*dt*.8,x=this.x+C(A+o*4)*h,z=this.z-N(A+o*4)*h;if(!this.hitAt(x,z,A)){this.a=A;this.x=x;this.z=z;v*=1-1.2*dt;ok=1;break}}if(!ok){if(Math.abs(v)>1.5)this.hit=.35;v*=-.12}}
+    // held fast by something although the driver tries: out to the nearest place with room before and behind
+    if(f&&!this.auto&&Math.abs(v)<.5){this.jt=(this.jt||0)+dt;if(!this.jx||H2(this.x-this.jx[0],this.z-this.jx[1])>.35){this.jx=[this.x,this.z];this.jt=0}if(this.jt>1.4){this.jt=0;const g=[-2.2,-1.1,0,1.1,2.2],ok=(x,z,a)=>g.every(o=>!this.hitAt(x+C(a)*o,z-N(a)*o,a)&&Math.abs(this.w.gy(x+C(a)*o,z-N(a)*o,this.y)-this.y)<.9);o:for(let r=.2;r<5;r+=.3)for(let k=0;k<16;k++)for(const q of[0,.3,-.3,.7,-.7]){const t=k*.3927,x=this.x+C(t)*r,z=this.z+N(t)*r,a=this.a+q;if(ok(x,z,a)){this.x=x;this.z=z;this.a=a;v=this.st=0;this.jx=null;break o}}}}else this.jt=0;
     const acc=(v-this.v)/dt;this.v=v;this.odo+=Math.abs(v)*dt;const c1=C(this.a),s1=N(this.a),g=this.w,y1=g.gy(this.x+c1*1.4,this.z-s1*1.4,this.y),y2=g.gy(this.x-c1*1.4,this.z+s1*1.4,this.y),l=g.gy(this.x-s1*.8,this.z-c1*.8,this.y),r=g.gy(this.x+s1*.8,this.z+c1*.8,this.y),k=Math.min(1,dt*11);
     this.y+=((y1+y2)/2-this.y)*k;this.pitch+=(Math.atan2(y1-y2,2.8)-this.pitch)*k;this.roll2=(this.roll2||0)+((Math.atan2(r-l,1.6)*-1)-(this.roll2||0))*k;const q=1-Math.exp(-dt*7);this.lp+=(cl(acc,-9,5)*.006-this.lp)*q;this.lr+=(cl(-v*yr,-8,8)*.007-this.lr)*q;this.wr+=v*dt/.335}
   draw(life,fp,on,night){this.g.visible=on||this.left;if(!this.g.visible)return;this.put();this.cock.visible=this.sw.visible=fp&&on;this.wm.rotation.x=this.st*7;const A=this.car.geometry.attributes,s=this.st>.2?4:this.st<-.2?8:0;A.iv.setXYZW(0,this.wr%6.28318,this.st,on?1+(this.br?2:0)+(Math.abs(this.v)<9?s:0):0,0);A.ib.setXY(0,on?this.lp:0,on?this.lr:0);A.iv.needsUpdate=A.ib.needsUpdate=true}}
