@@ -161,3 +161,12 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Cars that meet the visitor nose to nose wait, as in real traffic; the visitor has to back off.
 - Compressed textures (KTX2) are left out. All textures are 9 MB of download; compressed they would save about 250 MB of graphics memory but about double the download, and the map already runs near 100 fps on the test machine.
 - The ramp on Klostervej follows the line in the aerial photo; columns, sides and slope are ESTIMATED. Where the map puts a signal in the middle of a junction, each street gets its pole at the first free spot by the real kerb. ESTIMATED place.
+
+
+## Version 1.8
+- Who has which shop comes from a list researched in January 2027 (`data/facts/shops.json`, every entry with its source). Where several shops share a house, the split of the front is ESTIMATED. A shop whose sign was not seen in a picture carries its real name in letters that are ESTIMATED. Signs are drawn, never copied from photos or logo files. Nothing comes from Google Maps or Street View.
+- Shop colours given in words ("grey-green render") are turned into a fixed colour. ESTIMATED shade.
+- Filosofgangen: outlines and heights are measured; wire and post sizes, boulders, sluice gates, the shapes of the mural, doors and the ice cream sign are ESTIMATED from pictures.
+- Spectators sit exactly on the seats of the stand models. How many come, and that there is a match every day and evening, is ESTIMATED. No spectators on phones, because there are no players either.
+- A phone is recognised by its system; `?q=pc` and `?q=phone` choose by hand.
+- From 1.9 every version is compared with the one before: 50 fixed pictures by day and night, a check for every fault reported, and a limit on loading time, speed and memory.

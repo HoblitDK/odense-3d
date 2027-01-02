@@ -256,7 +256,7 @@ def things(C,F,N):
             for e in(-.07,.07): face(F,'lit',[Q(a,r0,g,e),Q(b,r0,g,e),Q(b,r1,g,e),Q(a,r1,g,e)],(238,236,230),(*(E*e),0))
             for R,w in((r1,o),(r0,-o)): face(N,'frame',[Q(a,R,g,-.07),Q(b,R,g,-.07),Q(b,R,g,.07),Q(a,R,g,.07)],(222,220,214),w)
     for q in((520.5,1181.3),(528.3,1178.2),(544.9,1121.9),(551.3,1121.2)): # folded parasols
-        q=V(*q);tube(N,'metal',q,.035,0,3.1,(190,192,192),6);tube(N,'fabric',q,.1,1.0,1.35,(232,231,224),8,.21,False);tube(N,'fabric',q,.21,1.35,2.9,(236,235,228),8,.05);tube(N,'concrete',q,.34,0,.1,(150,150,148),10);C.P.solid.append(Point(q).buffer(.34))
+        q=V(*q);tube(N,'metal',q,.035,0,3.1,(190,192,192),6);tube(N,'fabric',q,.1,1.0,1.35,(206,202,190),8,.21,False);tube(N,'fabric',q,.21,1.35,2.9,(212,208,196),8,.05);tube(N,'concrete',q,.34,0,.1,(150,150,148),10);C.P.solid.append(Point(q).buffer(.34))
     for q in((518.35,1170.75),(551.,1124.3)): q=V(*q);tube(N,'frame',q,.24,0,.95,(228,228,224),10);tube(N,'metal',q,.2,.95,1.0,IRON,10);C.P.solid.append(Point(q).buffer(.25))
     # lifeguard chair
     q=V(541.9,1156.3);bx(N,'frame',q,D,E,.6,.55,Z+1.45,Z+1.52,(190,40,44),True);bx(N,'frame',q+E*.27,D,E,.6,.05,Z+1.5,Z+2.15,(190,40,44),True)

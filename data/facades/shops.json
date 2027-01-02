@@ -1,0 +1,1136 @@
+[
+{
+"adr": "Vestergade 5",
+"wall": "brick",
+"wc": [
+236,
+234,
+228
+],
+"front": "white painted brick above, dark frame and glass below",
+"source": "https://www.visitodense.com/restaurant-madeleine-gdk1156938",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 9",
+"wall": "plaster",
+"wc": [
+140,
+141,
+142
+],
+"front": "dark grey metal/board cladding (#4b4c4f) as frame and wide fascia; light concrete plinth; grey render above",
+"source": "https://migogodense.dk/nu-abner-populaer-bar-midt-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 13",
+"wall": "plaster",
+"wc": [
+140,
+141,
+142
+],
+"front": "dark grey painted render (#4a4846) with white mouldings and arched openings; grey storey above, then red brick",
+"source": "https://migogodense.dk/hos-albert-i-odense-er-drikkevarerne-med-i-prisen/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 15",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "white smooth render with joints (Seyergaarden), cream above",
+"source": "https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 17",
+"wall": "plaster",
+"wc": [
+110,
+112,
+80
+],
+"front": "olive green painted pillars, recessed dark shop fronts under a black fascia; olive green house above",
+"source": "https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 21",
+"wall": "plaster",
+"wc": [
+128,
+136,
+122
+],
+"front": "grey-green painted render as the floors above (#85857f), white window surrounds above, red tile roof",
+"source": "https://migogodense.dk/landsdaekkende-kaede-rykker-ind-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 33",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "light grey-white rendered pillars with white arch mouldings up to the arches, red brick above; black plinth",
+"source": "https://cafevivaldi.dk/cafe/Odense-Vestergade",
+"by": "cafevivaldi.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 37",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "cream-white render as the floors above",
+"source": "https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 10",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "red-brown brick as above, pale concrete plinth",
+"source": "https://www.visitodense.com/carl-hansen-son-flagship-store-gdk1135880",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 24",
+"wall": "plaster",
+"wc": [
+81,
+81,
+82
+],
+"front": "dark front; dark grey painted render above with pale window surrounds",
+"source": "https://migogodense.dk/nu-sker-der-endelig-noget-ikonisk-ejendom-solgt/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 26",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "reddish-beige stone slabs (#a98b7d) over the whole ground floor, red brick with pale bands above",
+"source": "https://migogodense.dk/nu-sker-der-endelig-noget-ikonisk-ejendom-solgt/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 28",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "reddish-beige stone slabs (#a98b7d) over the whole ground floor, red brick with pale bands above",
+"source": "https://migogodense.dk/nu-sker-der-endelig-noget-ikonisk-ejendom-solgt/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 36",
+"wall": "plaster",
+"wc": [
+206,
+188,
+150
+],
+"front": "pale grey-beige stone slabs (#b5aa9a), sand-yellow render above with white cornice",
+"source": "https://www.guldsmed-antonsen.dk/",
+"by": "www.guldsmed-antonsen.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 38",
+"wall": "plaster",
+"wc": [
+214,
+214,
+208
+],
+"front": "black painted wall with cream-white flat pilasters and three cream arches with black fields; grey-white ornate render above",
+"source": "https://migogodense.dk/kaede-abner-pa-central-placering-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 40",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "mid grey painted render, red brick above",
+"source": "https://migogodense.dk/aergerlig-nyhed-kaede-lukker-sin-butik-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Flakhaven 1",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "red-brown brick as above, pale plinth",
+"source": "https://migogodense.dk/giv-nyt-liv-til-dit-gamle-bang-olufsen-produkt/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Flakhaven 1B",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "red-brown brick as above, pale plinth",
+"source": "https://migogodense.dk/gourmet-restaurant-abner-midt-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Flakhaven 1E",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "red-brown brick as above, pale plinth",
+"source": "https://www.visitdenmark.com/denmark/plan-your-trip/ac-perchs-tea-shop-gdk1135288",
+"by": "www.visitdenmark.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 39",
+"wall": "brick",
+"wc": [
+212,
+182,
+110
+],
+"front": "black painted plaster/stone, yellow brick above",
+"source": "https://migogodense.dk/stor-nyhed-kaempe-herretoejs-brand-aabner-stor-butik-paa-fed-placering/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 45",
+"wall": "plaster",
+"wc": [
+120,
+42,
+38
+],
+"front": "dark/black front, dark red plaster with white windows above",
+"source": "https://www.companyspace.com/rent/commercial-properties/odense-c/4900267",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 49",
+"wall": "plaster",
+"wc": [
+132,
+122,
+108
+],
+"front": "grey-brown/olive plaster, same as the floor above",
+"source": "https://migogodense.dk/nu-abner-matas-pa-ny-adresse/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 55",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "cream plaster, same as above, gold garlands under the upper windows",
+"source": "https://migogodense.dk/aabner-med-lidt-specielt-tilbud/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 57",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster, same as above",
+"source": "https://www.companyspace.com/rent/office-spaces/odense-c/3211730",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 59",
+"wall": "plaster",
+"wc": [
+191,
+192,
+192
+],
+"front": "dark grey panelled front band, light grey plaster above",
+"source": "https://migogodense.dk/kaede-abner-pa-central-placering-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 73",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster with joints, same as above",
+"source": "https://www.visitodense.com/cafe-cuckoos-nest-gdk613144",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 85",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "black/dark grey painted front, red brick above",
+"source": "https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 89",
+"wall": "plaster",
+"wc": [
+185,
+189,
+181
+],
+"front": "white plaster, pale grey-green above",
+"source": "https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 91",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "black wooden front, white stucco above",
+"source": "https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 50",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster, same as above",
+"source": "https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 52",
+"wall": "brick",
+"wc": [
+236,
+234,
+228
+],
+"front": "white painted brick, same as above",
+"source": "https://migogodense.dk/denne-dag-abner-kaede-ny-og-stor-butik-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 54",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "blue-grey painted plaster, white above",
+"source": "https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 56",
+"wall": "plaster",
+"wc": [
+81,
+81,
+82
+],
+"front": "dark grey plaster, same as above",
+"source": "https://migogodense.dk/kendt-odenseaner-kober-ejendom-midt-i-gagaden/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 58",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster, same as above",
+"source": "https://www.companyspace.com/rent/restaurants/odense-c/1133379",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 62",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "grey painted front, red brick with yellow stone above",
+"source": "https://www.companyspace.com/rent/restaurants/odense-c/1133379",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 70",
+"wall": "brick",
+"wc": [
+140,
+141,
+142
+],
+"front": "grey painted brick, same as above",
+"source": "https://migogodense.dk/stor-kaede-abner-ny-butik-i-odense-i-dag/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 76",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "red-brown brick, same as above",
+"source": "https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 80",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "grey stone slabs, red-brown brick above",
+"source": "https://commons.wikimedia.org/wiki/File:Apoteket_%C3%98rnen.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 82",
+"wall": "plaster",
+"wc": [
+160,
+78,
+58
+],
+"front": "brick-red painted plaster, same as above, white window frames",
+"source": "https://www.visitodense.com/pinoc-odense-fashion-and-interiors-under-one-roof-gdk1163815",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 98",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "white plaster, red brick above",
+"source": "https://migogodense.dk/ramen-restaurant-abner-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vestergade 100",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "blue-grey painted wood/plaster front, red brick above",
+"source": "https://migogodense.dk/snart-abner-nyt-ad-libitum-restaurant-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 9",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "slate blue-grey band over and under the windows, cream wall above",
+"source": "https://commons.wikimedia.org/wiki/File:Carlsens_Barbershop,_Kongensgade_9.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 21",
+"wall": "plaster",
+"wc": [
+150,
+66,
+50
+],
+"front": "dark grey; floors above are red with white window surrounds",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 23",
+"wall": "plaster",
+"wc": [
+112,
+134,
+112
+],
+"front": "brown-grey; floors above are green with white surrounds",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 41",
+"wall": "brick",
+"wc": [
+179,
+187,
+195
+],
+"front": "light blue plaster with four round arches; floors above are pale blue-grey glazed brick",
+"source": "https://sittakoreanbbq.dk/",
+"by": "sittakoreanbbq.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 43",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "terracotta beige #c79c7c; cream plaster above",
+"source": "https://greenmind.dk/butikker/odense-c",
+"by": "greenmind.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 49",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "light grey, red-brown brick above",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 51",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "light grey front; red-brown brick above",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 55",
+"wall": "brick",
+"wc": [
+226,
+212,
+150
+],
+"front": "same pale yellow brick as above",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 57",
+"wall": "plaster",
+"wc": [
+132,
+144,
+158
+],
+"front": "black band and piers; grey-blue plaster above",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 59",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster as above with low dark plinth",
+"source": "https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 61",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "white plaster band above, grey plinth below; red-brown brick above",
+"source": "https://www.companyspace.com/rent/restaurants/odense-c/3513250",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 63",
+"wall": "brick",
+"wc": [
+134,
+70,
+52
+],
+"front": "white plaster; red-brown brick above",
+"source": "https://www.visitodense.com/cafe-kongensgade-gdk1155941",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 71",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "rough grey natural stone; red brick above",
+"source": "https://commons.wikimedia.org/wiki/File:%C3%98stre_Stationsvej_-_Kongensgade.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 20",
+"wall": "brick",
+"wc": [
+234,
+224,
+196
+],
+"front": "white plaster bands; cream brick above",
+"source": "https://www.trydeandres.dk/",
+"by": "www.trydeandres.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 24",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "cream plaster as above",
+"source": "https://www.synoptik.dk/butikker/odense",
+"by": "www.synoptik.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 34",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white plaster as above",
+"source": "https://www.visitodense.com/restaurant-mitchells-gdk1132059",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 36A",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "black frame above and below the glass; red painted brick above",
+"source": "https://www.companyspace.com/rent/shops/odense-c/3540357",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 36C",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "dark grey plaster #4a4a4c; red painted brick with white window surrounds above",
+"source": "https://www.companyspace.com/rent/shops/odense-c/3211728",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 44",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white wall above",
+"source": "https://www.companyspace.com/rent/shops/odense-c/1133391",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 48",
+"wall": "brick",
+"wc": [
+140,
+141,
+142
+],
+"front": "grey-beige plaster; grey painted brick above",
+"source": "https://www.companyspace.com/rent/commercial-properties/odense-c/3982010",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 50",
+"wall": "plaster",
+"wc": [
+236,
+234,
+228
+],
+"front": "white rough plaster as above",
+"source": "https://www.companyspace.com/rent/shops/odense-c/3367170",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 62",
+"wall": "plaster",
+"wc": [
+206,
+172,
+160
+],
+"front": "dark grey plaster with cut joints; pinkish plaster above",
+"source": "https://osbarbershop.dk/",
+"by": "osbarbershop.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 64",
+"wall": "brick",
+"wc": [
+212,
+182,
+110
+],
+"front": "white front; yellow brick and stucco above",
+"source": "https://www.companyspace.com/rent/restaurants/odense-c/3184509",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Kongensgade 66",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "same red brick as above, big round arches",
+"source": "https://www.restaurant-flammen.dk/odense/",
+"by": "www.restaurant-flammen.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Mageløs 1",
+"wall": "plaster",
+"wc": [
+118,
+132,
+146
+],
+"front": "same blue-grey painted wall as above, dark shop windows",
+"source": "https://migogodense.dk/sushi-i-2-plan-ny-restaurant-aabner-paa-fed-placering/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Pogestræde 24",
+"wall": "plaster",
+"wc": [
+38,
+39,
+41
+],
+"front": "black painted plaster, same as above",
+"source": "https://www.visitodense.com/dr-adams-clothing-gdk935461",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Pogestræde 28",
+"wall": "plaster",
+"wc": [
+38,
+39,
+41
+],
+"front": "black painted plaster, same as above",
+"source": "https://www.visitodense.com/dr-adams-clothing-gdk935461",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Brandts Passage 25",
+"wall": "brick",
+"wc": [
+212,
+182,
+110
+],
+"front": "yellow brick, same as above",
+"source": "https://www.visitodense.com/jean-paul-gdk1103297",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Brandts Passage 27",
+"wall": "brick",
+"wc": [
+212,
+182,
+110
+],
+"front": "yellow brick, same as above",
+"source": "https://brandtsklaedefabrik.dk/carlos-og-diegos-flytter-ind-i-brandts-passage-27/",
+"by": "brandtsklaedefabrik.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Pantheonsgade 3F",
+"wall": "plaster",
+"wc": [
+206,
+188,
+150
+],
+"front": "rough grey stone with sand coloured plaster above",
+"source": "https://www.visitodense.com/studio-ellil-interior-cafe-odense-gdk1150175",
+"by": "www.visitodense.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Pantheonsgade 3E",
+"wall": "plaster",
+"wc": [
+206,
+188,
+150
+],
+"front": "rough grey stone with sand coloured plaster above",
+"source": "https://www.fornocafe.dk/",
+"by": "www.fornocafe.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vintapperstræde 2",
+"wall": "plaster",
+"wc": [
+81,
+81,
+82
+],
+"front": "dark grey plaster, same as above (#55565a)",
+"source": "https://www.companyspace.com/rent/commercial-properties/odense-c/3869722",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Vintapperstræde 6",
+"wall": "plaster",
+"wc": [
+140,
+141,
+142
+],
+"front": "covered veranda with light grey wooden posts #d8d6d0 and dark slate roof; grey plaster above",
+"source": "https://migogodense.dk/ja-tak-burger-kaede-abner-midt-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Store Gråbrødrestræde 5",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "black/charcoal brick at street level, red and yellow brick above",
+"source": "https://www.companyspace.com/rent/shops/odense-c/1133394",
+"by": "www.companyspace.com",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Store Gråbrødrestræde 7B",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "grey painted plaster #6b6661 with white cornice, red brick above",
+"source": "https://pub.fvst.dk/publikationer/Smileydata.xml",
+"by": "pub.fvst.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Store Gråbrødrestræde 19",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "grey painted plaster #666a73, red brick above",
+"source": "https://migogodense.dk/historisk-odense-ejendom-far-nye-ejere/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Gråbrødre Plads 4",
+"wall": "plaster",
+"wc": [
+150,
+66,
+50
+],
+"front": "white wooden portal with gable over the door, red ribbed facade above",
+"source": "https://commons.wikimedia.org/wiki/File:Gråbrødre_Plads_2.jpg",
+"by": "commons.wikimedia.org",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Gråbrødre Plads 6",
+"wall": "plaster",
+"wc": [
+150,
+66,
+50
+],
+"front": "grey-green marble slabs #7d8880, red ribbed facade above",
+"source": "https://kraez.dk/",
+"by": "kraez.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Sankt Gertruds Stræde 3",
+"wall": "brick",
+"wc": [
+150,
+66,
+50
+],
+"front": "dark petrol green painted plaster with grooves #1f4444, red brick above",
+"source": "https://migogodense.dk/abner-nyt-brunt-vaertshus-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Asylgade 16",
+"wall": "brick",
+"wc": [
+212,
+182,
+110
+],
+"front": "grey plaster #6b6a6c, yellow brick above",
+"source": "https://pub.fvst.dk/publikationer/Smileydata.xml",
+"by": "pub.fvst.dk",
+"lic": "looked at only",
+"conf": "high"
+},
+{
+"adr": "Nørregade 32",
+"wall": "plaster",
+"wc": [
+234,
+224,
+196
+],
+"front": "cream plaster above, grey-blue painted plinth #8c929b to about 1.2 m",
+"source": "https://migogodense.dk/ny-100-vegansk-cafe-abnet-i-odense/",
+"by": "migogodense.dk",
+"lic": "looked at only",
+"conf": "high"
+}
+]

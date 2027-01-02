@@ -1,13 +1,22 @@
 {
-  "version": "1.7",
+  "version": "1.7.1",
   "date": "2027-01-02",
   "featured": "heli",
   "news": [
-    "P-pladsen på taget ved Klostervej har fået sin buede rampe.",
-    "Omkring 500 nye lyssignaler: næsten alle signalkryds har nu synlige lys på hvert hjørne.",
-    "Hastigheden viser 0, når du går ind i en mur."
+    "Let udgave til telefonen, som bruger langt mindre hukommelse.",
+    "Rundturene er nu én lang bevægelse uden stop.",
+    "Datakortet er blevet et fladt kort, du kan zoome i, og P-kælderen hakker ikke længere."
   ],
   "history": [
+    {
+      "version": "1.7",
+      "date": "2027-01-02",
+      "news": [
+        "P-pladsen på taget ved Klostervej har fået sin buede rampe.",
+        "Omkring 500 nye lyssignaler: næsten alle signalkryds har nu synlige lys på hvert hjørne.",
+        "Hastigheden viser 0, når du går ind i en mur."
+      ]
+    },
     {
       "version": "1.6",
       "date": "2027-01-02",

@@ -157,7 +157,7 @@ function paintAll(){const k=matchMedia('(pointer:coarse)').matches?.5:1,s={x:0,y
   {const q={...rs};rims(q,c1,c2)}
   sw.on(c1,c2);[['#fff',PT],['#141618',NO],['#111213',NO],['#a8adb0',NO],['#050607',NO],['#0a0d0f',GL],['#54595c',NO],['#3a3d40',NO]].forEach(([f,k],i)=>{sw.box(i*.5,0,i*.5+.5,1,f,k)});sw.off();const nm=['paint','plastic','tyre','alu','dark','glass','grey','roof'];nm.forEach((n,i)=>SW[n]=sw.uv(i*.5+.25,.5));
   pl.on(c1,c2);pl.box(-.3,-.1,.3,.1,'#c9202a',NO);pl.box(-.25,-.05,.25,.05,'#f4f4ef',NO);pl.text('XX 00 000',0,0,.085,'#17181a');pl.off();A.plate=pl;ds.on(c1,c2);ds.box(-1,-.2,1,.2,'#050607',NO);ds.text('10  Centrum',0,0,.25,'#ffa51e',LP,'center','700');ds.off();A.disp=ds;
-  const fin=cv.map((c,i)=>{let q=c;if(k<1){q=document.createElement('canvas');q.width=TW*k;q.height=H*k;q.getContext('2d').drawImage(c,0,0,q.width,q.height)}const t=new THREE.CanvasTexture(q);t.colorSpace=i?THREE.NoColorSpace:THREE.SRGBColorSpace;t.anisotropy=8;return t});A.t=fin;A.cv=cv;return A}
+  const fin=cv.map((c,i)=>{let q=c;if(k<1){q=document.createElement('canvas');q.width=TW*k;q.height=H*k;q.getContext('2d').drawImage(c,0,0,q.width,q.height)}const t=new THREE.CanvasTexture(q);t.colorSpace=i?THREE.NoColorSpace:THREE.SRGBColorSpace;t.anisotropy=8;return t});A.t=fin;if(k<1)for(const c of cv)c.width=c.height=1;return A}
 // ---------- mesh ----------
 class Mesh_{constructor(){this.p=[];this.u=[];this.w=[];this.n=[]}
   tri(a,b,c,ua,ub,uc,W=[0,0,0,0]){this.p.push(...a,...b,...c);this.u.push(...ua,...ub,...uc);this.w.push(...W,...W,...W)}

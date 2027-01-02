@@ -557,8 +557,9 @@ class Builder:
             if t.get('name') and ('shop' in t or t.get('amenity') in('restaurant','cafe','fast_food','bar','pub','bank','pharmacy','ice_cream','nightclub') or t.get('tourism') in('hotel',)):
                 if 'p' in o: s.shops.append((o['p'],t))
                 elif 'g' in o: s.shops.append((tuple(o['g'].mean(0)),t))
-        s.shopof={}
+        import fronts;s.fr=fronts.Fronts();s.shopof={}
         for q,t in s.shops:
+            if s.fr.drop(q): continue
             i=s.tree.nearest(Point(q))
             if s.bs[i].p.distance(Point(q))<8: s.shopof.setdefault(id(s.bs[i]),[]).append((q,t))
     def neighbour(s,b,p):
@@ -869,13 +870,15 @@ class Builder:
     def wall_sub(s,b,M,e,z0,E,top,r):
         a,d,n=e['a'],e['d'],e['n'];s.hero_wall(b,M,e,z0,E,top,r,lambda x,z,o=0:(*(a+d*x+n*o),z),None)
     def hero_wall(s,b,M,e,z0,E,top,r,pt,nbtop):
-        if getattr(b,'ty',None): homes.wall(s,b,M,e,z0,E,top);return
-        a,d,n,L,st=e['a'],e['d'],e['n'],e['L'],b.style;mat,col=b.wm,b.wc;front=e is b.front or e['st']<9;G=b.z
+        a,d,n,L,st=e['a'],e['d'],e['n'],e['L'],b.style;segs=s.fr.find(a,d,n,L) if not e['nb'] else []
+        if getattr(b,'ty',None) and not segs: homes.wall(s,b,M,e,z0,E,top);return
+        if segs and st in('shed','gartner'): st='m70'
+        mat,col=b.wm,b.wc;front=e is b.front or e['st']<9;G=b.z
         if st=='gartner': gartner.wall(s,b,M,e,z0,E,top);return
         R=rng(b.id*31+int(a[0]*10)+int(a[1]*10));church=b.t.get('building') in('church','cathedral') or b.part and getattr(b,'parent',None) is not None and b.parent.t.get('building') in('church','cathedral')
         q=lambda x0,x1,y0,y1,m=mat,c=col:M.quad(m,pt(x0,y0),pt(x1,y0),pt(x1,y1),pt(x0,y1),c,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]) if x1-x0>.005 and y1-y0>.005 else None
         gz=float(dtm(*(a+d*L/2+n*.5)))
-        if b.minh>0 or st=='shed' or e['nb']: 
+        if b.minh>0 and not segs or st=='shed' or e['nb']: 
             q(0,L,z0,top)
             if e['nb'] and nbtop is not None and st in('old','timber','b1900','func') and not b.sacral and b.minh==0 and L>3: # rear windows that look out over a lower neighbour
                 m=max(1,round(L/3))
@@ -911,6 +914,7 @@ class Builder:
         shop=front and bool(shops) and e['st']<12 and st!='gartner' or front and b.core and b.L>=2 and e['st']<8 and st in('b1900','m70','new','func') and not plain and not raad and R.random()<.55 and L>4 and st!='timber' and not getattr(b,'rest',False)
         if un and un['main'] and e['st']<10 and L>4 and st!='timber' and not plain and d@un['d']>.9 and R.random()<.8: shop=True
         if un and not un['main'] and not shops: shop=False
+        if segs: shop=True
         kind=shopkind(shops[0][0]) if shops else R.choice([0,0,2,2,1,3]);sr=R.random()
         if st=='gartner': shop=b.sid in(116964,349630) and front and L>20 and bool(shops or b.sid==116964)
         cs=[L*(k+.5)/nb for k in range(nb)];doorbay=nb//2 if nb<8 else None
@@ -937,6 +941,7 @@ class Builder:
         plh=.45 if st in('old','b1900','func') else .25
         for fl in range(b.L):
             f0=y;f1=min(y+(b.g if fl==0 else b.fh),E) if fl<b.L-1 else E;x=0;cs,doors,nb=cs0,doors0,nb0;sw=None
+            if fl==0 and segs: G_=max(G,gz-.1);f1=min(max(f1,G_+3.15),E-.25 if b.L>1 else E);G_-G>.03 and q(0,L,G+.02,G_+.02);s.fr.ground(s,b,M,R,segs,q,pt,a,d,n,L,G_,f1,gz,mat,col,holes);cs1,doors1=[],set();y=f1;continue
             if mw is not None and not(fl==0 and shop): sw=seen(fl,f0,f1);cs=[v[0] for v in sw];doors={i for i,v in enumerate(sw) if v[4]} if fl==0 else set();nb=max(1,len(cs))
             if fl==0: cs1,doors1=cs,doors
             for k,c in enumerate(cs):
@@ -1064,7 +1069,7 @@ class Builder:
         if b.rs!='flat' and st!='timber':
             bx(M,'metal',a+d*L/2+n*.34,d,n,L,.12,E-.28*e.get('sl',0)-.1,E-.28*e.get('sl',0)+.02,(112,116,112),True) if e['eav'] else None
             if L>4 and e['eav'] and not(un and not front): bx(M,'metal',a+d*.25+n*.1,d,n,.09,.09,gz,E-.28*e.get('sl',0)-.1,(112,116,112))
-        if shop:
+        if shop and not segs:
             bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(max(b.g-.52,min(2.05,b.eave-.55)),3.1)
             trim(M,'metal',a+d*L/2+n*.05,d,n,L-.3,.12,yb,yb+.44,bc);trim(M,'metal',a+d*L/2+n*.08,d,n,L-.24,.2,yb+.44,yb+.5,bc)
             if st in('old','b1900'): # timber shopfront: posts between the panes, panel below

@@ -221,8 +221,15 @@ class Props:
             if o['t'].get('leisure')=='playground' and 'g' in o:
                 c=o['g'].mean(0)
                 if s.free(c,1): s.put('play',c,R.random()*6,solid=1.2)
+        # the pedestrian streets have their own list of shops: tables where that list has them, none in front of places that have closed
+        fr=s.bld.fr;cf=[]
+        for p_,q_,e_,k_,_ in fr.L:
+            if k_ or e_.get('state')=='empty': continue
+            m_=(p_+q_)/2;d_=(q_-p_)/max(np.linalg.norm(q_-p_),.1);n_=np.array([d_[1],-d_[0]]);o_=' '.join(e_.get('outside') or [])
+            if 'table' in o_ and 'cloth' not in o_ and 'book' not in o_: s.cafe(m_+n_*2.4,math.atan2(d_[1],d_[0]))
+            if e_.get('goods_kind') in('tables','bar','food'): cf.append(m_)
         for (x,n),t in s.bld.shops: # seating in front of cafes on pedestrian streets
-            if t.get('amenity') in('cafe','restaurant','bar','pub') and CORE.contains(Point(x,n)):
+            if t.get('amenity') in('cafe','restaurant','bar','pub') and CORE.contains(Point(x,n)) and (not fr.drop((x,n)) or any(math.hypot(x-c[0],n-c[1])<7 for c in cf)):
                 i=s.bld.tree.nearest(Point(x,n));b=s.bld.bs[i];e=b.p.exterior;u=e.project(Point(x,n));q=np.array(e.interpolate(u).coords[0]);al,fa,ds=s.near_ang(q);q=q+2.4*np.array([math.cos(fa),math.sin(fa)])
                 if ds>4: s.cafe(q,al)
     def cafe(s,p,al):
@@ -493,7 +500,7 @@ class Props:
         for b in s.bld.bs:
             if b.style in('old','timber') and b.core and A_BOX.buffer(80).contains(Point(b.c)):
                 for p,d,_ in along(b.p.buffer(.24,join_style='mitre').exterior,1.5,.7):
-                    if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
+                    if R.random()<.34 and s.free(p,.16,False) and not s.dr.contains(Point(p)) and not any(abs((p[0]-(u[0]+v[0])/2))+abs(p[1]-(u[1]+v[1])/2)<np.linalg.norm(v-u)*.75+.6 for u,v,*_ in s.bld.fr.L): s.put('holly' if R.random()<.7 else 'pot',p,math.atan2(d[1],d[0]),R.uniform(.8,1.15),R.randrange(4),sep=.9)
         # manhole covers and drains where they really are: GeoDanmark Broenddaeksel and Nedloebsrist. A drain turns with the nearest road edge
         G=opendata.geo();E=[g for g,_ in G.get('Vejkant',[])];et=STRtree(E) if E else None;KB=[LineString(r.coords) for q in polys(s.dr) for r in [q.exterior]+list(q.interiors)];kt=STRtree(KB)
         for k,n in(('cover','Broenddaeksel'),('drain','Nedloebsrist')):

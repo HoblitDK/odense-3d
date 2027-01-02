@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {Traffic} from './traffic.js';
 import * as Fk from './folk.js';
 import {U} from './materials.js';
+import {PHONE,STEP} from './phone.js';
 import {Rules,ready} from './rules.js';
 let TD=null;const got=ready.then(T=>TD=T);
 const R=Math.random;
@@ -13,7 +14,7 @@ export class Life{
     const DR={tertiary:1,secondary:1,residential:1,unclassified:1,living_street:1,tertiary_link:1,secondary_link:1};
     W.ways.forEach((y,k)=>y.k=k);for(const y of W.ways)for(let i=0;i<y.p.length-1;i++){const a=y.p[i],b=y.p[i+1],L=Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);if(L<.2)continue;const e={a,b,y,L,i,d:DR[y.h]?1:0},f={a:b,b:a,y,L,i,d:e.d,rv:1};for(const q of[e,f]){(this.adj.get(q.a)||this.adj.set(q.a,[]).get(q.a)).push(q);this.E.push(q)}}
     const mk=(g,m,n,t)=>{const o=new THREE.InstancedMesh(g,m,n);o.frustumCulled=false;scene.add(o);return o};
-    this.NC=64;
+    this.NC=PHONE?[24,14,8][STEP]:64;
     this.lightM=new THREE.MeshBasicMaterial({color:0xfff2d0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});this.beam=mk(new THREE.PlaneGeometry(15,7).rotateX(-Math.PI/2).translate(9.3,.1,0),this.lightM,this.NC+4);
     {const cv=document.createElement('canvas');cv.width=128;cv.height=64;const x=cv.getContext('2d'),I=x.createImageData(128,64);for(let j=0;j<64;j++)for(let i=0;i<128;i++){let v=0;const u=(i+.5)/128,y=(j+.5)/64*7-3.5;for(const s of[-.62,.62]){const w=.34+u*1.9,d=(y-s*(1+u*.5))/w;v+=Math.exp(-d*d)*Math.min(1,u*9)*Math.pow(1-u,1.7)}v=Math.min(1,v*.42)*Math.min(1,(3.5-Math.abs(y))*1.4)*255;const o=(j*128+i)*4;I.data[o]=I.data[o+1]=I.data[o+2]=v;I.data[o+3]=255}x.putImageData(I,0,0);this.lightM.map=new THREE.CanvasTexture(cv)}
     this.people(scene);this.traf=new Traffic(this,scene,w);this.nb=riders.N-1;this.cyc=[...Array(this.nb)].map(()=>({on:0}));this.px=0;this.pz=0;const go=T=>{if(T){this.ru=new Rules(this,T,w);this.ru.rails()}};TD?go(TD):got.then(go)}
@@ -27,7 +28,7 @@ export class Life{
   at(e,s,off,o){const A=this.P[e.a],B=this.P[e.b],ux=(B[0]-A[0])/e.L,uz=(B[1]-A[1])/e.L;o.tx=A[0]+ux*s-uz*off;o.tz=A[1]+uz*s+ux*off}
   spawn(o,f,off,r0,r1){const p=this.pick(f,r0,r1);if(!p)return;let[e,s]=p;if(!this.ok(e))return;o.e=e;o.s=s;o.n=null;this.at(e,s,off(e),o);o.x=o.tx;o.z=o.tz;const A=this.P[e.a],B=this.P[e.b];o.a=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);const y=e.y.u?-99:undefined;if(this.w.solid(o.x,o.z,y))return;o.on=1;o.y=this.w.ht(o.x,o.z,y)}
   // ---- pedestrians
-  people(scene){const N=this.NP=210,F=Fk.F,K=F.order.length;this.T3=new THREE.Matrix4;
+  people(scene){const N=this.NP=PHONE?[72,40,20][STEP]:210,F=Fk.F,K=F.order.length;this.T3=new THREE.Matrix4;
     this.ped=[...Array(N)].map((_,i)=>{const A=F.order[i%K],q={on:0,A,f:A.k,i:Fk.slot(A),ph:R(),off:0,t0:R()*60,st:0,yw:0,cf:9,c:-1,h:A.kid?.82+R()*.24:A.fem?.93+R()*.07:.955+R()*.065},r=R();q.old=A.n=='male_adult_03'||A.n=='male_adult_14'&&R()<.5||A.n=='business_female_02'&&R()<.5;
       q.wc=q.old?2+(r<.4):r<.38?0:r<.76?1:r<.88?2:3;q.sp=.93+R()*.18;const kb=A.n=='female_adult_06'?0:A.kid?.4:.3,bag=i%K>25?0:R()<kb?1:0;if(bag)q.back=Fk.item('back',[0x23262b,0x2f3d52,0x4a3a2c,0x5b2f2f,0x3f4a3c,0x7c7f82][R()*6|0]);else if(!A.kid&&R()<.2)q.tote=Fk.item('tote',[0xd6d0c2,0x8a6e4a,0x2c3e50,0xa8a59c][R()*4|0]);Fk.dress(A,A.m,q.i,{bag:q.back?1:!q.tote&&R()<.25?2:0});return q});
     for(let i=0;i<N;i+=29){const q=this.ped[i];if(q.A.kid||q.tote||q.back)continue;const it=Fk.item('pram',[0x23272e,0x394a5e,0x5c5a52][R()*3|0]);if(it){q.pram=it;q.P=new Fk.Pose(q.A)}}

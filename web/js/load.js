@@ -1,5 +1,6 @@
 // The loading screen: real steps, real bytes, and a small map where the squares light up as they arrive.
 // The map page calls step/part/meta/ready; everything else is read from the browser's own list of finished downloads and from the world's tiles.
+import {PHONE,STEP} from './phone.js';
 const $=s=>document.querySelector(s),STEPS=['Bykort og terræn','Træer og gadeudstyr','Gader og huse omkring dig','Mennesker og trafik','Lys og farver'],base=new URL('.',location.href).href,MB=b=>(b/1e6).toLocaleString('da-DK',{maximumFractionDigits:0});
 const live=new Map,BIG=/data\/(world|height|class)\.glz|data\/windows\.glb|people\.glz/;
 // the few large files are counted while they arrive; all others when they are finished
@@ -36,16 +37,21 @@ export class Load{
   // ---- the small map: colours of the ground from the map data that is already here
   meta(W){this.W=W;const w=W.w,c=this.cv=document.createElement('canvas'),q=8,S=256/q;c.width=w.ni*q;c.height=w.nj*q;const x=c.getContext('2d'),I=x.createImageData(c.width,c.height),P={0:[104,132,92],1:[236,232,220],2:[190,186,176],3:[150,182,222],4:[206,200,184],5:[206,200,184],6:[206,200,184],7:[168,164,128],8:[92,150,190],9:[196,120,92],10:[140,130,124],12:[104,132,92]},rank=[1,6,2,4,2,2,2,2,7,5,3,0,1,0,0,0];this.K=[];
     for(const k in w.tiles){const[a,b]=k.split('_').map(Number),t=W.ti[b*w.ni+a]*65536;this.K.push([k,a,w.nj-1-b]);for(let j=0;j<q;j++)for(let i=0;i<q;i++){let m=0,r=-1;for(const[u,v]of[[.2,.2],[.7,.3],[.3,.7],[.8,.8]]){const d=W.cls[t+((j+v)*S|0)*256+((i+u)*S|0)]&15;if(rank[d]>r){r=rank[d];m=d}}const o=(((w.nj-1-b)*q+j)*c.width+a*q+i)*4,p=P[m]||P[0];I.data[o]=p[0];I.data[o+1]=p[1];I.data[o+2]=p[2];I.data[o+3]=255}}
-    x.putImageData(I,0,0);const m=$('#lmap');m.width=c.width;m.height=c.height;this.q=q;this.st=new Map;this.mx=m.getContext('2d');this.mx.globalAlpha=.2;this.mx.drawImage(c,0,0)}
+    x.putImageData(I,0,0);const m=document.createElement('canvas');m.width=c.width;m.height=c.height;this.q=q;this.st=new Map;this.mx=m.getContext('2d');this.round();this.mx.globalAlpha=.2;this.mx.drawImage(c,0,0)}
   at(x,z){this.me=[x,z];this.plan(x,z);this.st?.clear();this.dot=1}
   map(){const W=this.W,x=this.mx;if(!x||!$('#lmap'))return;const q=this.q;let ch=this.dot;for(const[k,a,b]of this.K){const t=W.tiles.get(k),s=t?.full?2:t?.lo?1:0;if(s<=(this.st.get(k)||0))continue;this.st.set(k,s);ch=1;x.clearRect(a*q,b*q,q,q);x.globalAlpha=s>1?1:.62;x.drawImage(this.cv,a*q,b*q,q,q,a*q,b*q,q,q)}
-    if(ch&&this.me){this.dot=0;const i=(this.me[0]-W.x0)/W.w.tile*q,j=(W.n1+this.me[1])/W.w.tile*q;x.globalAlpha=1;x.fillStyle='#ffb84d';x.strokeStyle='#16262e';x.lineWidth=2;x.beginPath();x.arc(i,j,5,0,7);x.fill();x.stroke()}}
+    const p=Math.floor(this.pct);if(ch||p!=this.rp){this.dot=0;this.rp=p;this.round()}}
+  // the map as a disc with the progress as a ring around it; the land outside the model is drawn in one calm colour
+  round(){const o=$('#lmap');if(!o||!this.mx)return;const m=this.mx.canvas,N=o.width=o.height=320,x=o.getContext('2d'),r=N/2-13,k=2*r/Math.hypot(m.width,m.height)*1.26,c=N/2;
+    x.save();x.beginPath();x.arc(c,c,r,0,7);x.clip();x.fillStyle='#31443f';x.fillRect(0,0,N,N);x.imageSmoothingQuality='high';x.drawImage(m,c-m.width*k/2,c-m.height*k/2,m.width*k,m.height*k);
+    if(this.me){const W=this.W,i=c+((this.me[0]-W.x0)/W.w.tile*this.q-m.width/2)*k,j=c+((W.n1+this.me[1])/W.w.tile*this.q-m.height/2)*k;x.fillStyle='#ffb84d';x.strokeStyle='#16262e';x.lineWidth=3;x.beginPath();x.arc(i,j,8,0,7);x.fill();x.stroke()}
+    x.restore();x.lineWidth=7;x.lineCap='round';x.strokeStyle='#ffffff33';x.beginPath();x.arc(c,c,c-5,0,7);x.stroke();x.strokeStyle='#ffb84d';x.beginPath();x.arc(c,c,c-5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.001,this.pct/100));x.stroke()}
   // ---- choosing while it loads
   choose(label,run,want){this.go={label,run,want};if(this.done)this.run();else{this.line();document.querySelectorAll('#start [aria-pressed]').forEach(b=>b.dataset.sv||b.setAttribute('aria-pressed','false'))}}
   run(){const g=this.go;this.go=null;g.run()}
   ready(){this.done=true;this.t1=performance.now();this.step(5);this.note('',0);this.draw();$('#prog').classList.add('full');clearInterval(this.pi);$('#start').classList.add('live');if(this.go)this.run();else this.line()}
   // full squares around a place, before the start screen goes away
-  async near(W,b,name,r=170){const t0=performance.now();for(;;){let n=0,f=0;for(const q of W.tiles.values())if(!(q.box[0]>b.x+r||q.box[2]<b.x-r||q.box[1]>b.z+r||q.box[3]<b.z-r)){n++;if(q.full)f++}if(f>=n||performance.now()-t0>15000)return;this.say(`Henter gaderne ved ${name}: ${f} af ${n} felter`);await new Promise(a=>setTimeout(a,120))}}
+  async near(W,b,name,r=PHONE?[110,80,50][STEP]:170){const t0=performance.now();for(;;){let n=0,f=0;for(const q of W.tiles.values())if(!(q.box[0]>b.x+r||q.box[2]<b.x-r||q.box[1]>b.z+r||q.box[3]<b.z-r)){n++;if(q.full)f++}if(f>=n||performance.now()-t0>15000)return;this.say(`Henter gaderne ved ${name}: ${f} af ${n} felter`);await new Promise(a=>setTimeout(a,120))}}
   // ---- the quiet line afterwards
   rest(){if(!this.done||!this.K)return;const e=$('#rest'),W=this.W;if(window.T_ALL2||this.fin){if(!this.fin){this.fin=1;e.textContent='Hele byen er hentet';setTimeout(()=>e.remove(),2500)}if(!$('#start'))clearInterval(this.iv);return}let n=0;for(const[k]of this.K)if(W.tiles.get(k)?.lo)n++;const t=n<this.K.length?`Resten af byen hentes: ${Math.floor(n/this.K.length*100)} %`:'Omegnen hentes';if(e.textContent!=t)e.textContent=t}
 }

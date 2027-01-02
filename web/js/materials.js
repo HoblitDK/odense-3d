@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {PHONE,STEP,small} from './phone.js';
 export const U={time:{value:0},night:{value:0},wet:{value:0},lit:{value:.5},snow:{value:0},lampE:{value:new THREE.Vector4(0,0,1,1)},lamp:{value:null},gi:{value:one([255,255,255,255])},gc:{value:one([90,90,80,0])},ge:{value:new THREE.Vector4(0,0,1,1)},sunE:{value:new THREE.Vector3()},giK:{value:1},sunD:{value:new THREE.Vector3(0,1,0)},prev:{value:null},pv:{value:new THREE.Matrix4()},ssr:{value:0}};U.prev.value=U.gc.value;
 function one(c){const t=new THREE.DataTexture(new Uint8Array(c),1,1);t.needsUpdate=true;return t}
 // bounce light (tools/bounce.py): share of open sky at four heights and the colour of the surroundings, every 4 m
@@ -31,7 +32,7 @@ export function lampMap(L,ht,ex){const s=2,w=(ex[1]-ex[0])/s,h=(ex[3]-ex[2])/s,d
   for(const[x,z,r,v]of FLOOD)for(let j=Math.max(0,Math.floor((z-r+ex[3])/s));j<Math.min(h,(z+r+ex[3])/s);j++)for(let i=Math.max(0,Math.floor((x-r-ex[0])/s));i<Math.min(w,(x+r-ex[0])/s);i++){const X=ex[0]+(i+.5)*s,Z=(j+.5)*s-ex[3],q=Math.hypot(X-x,Z-z)/r;if(q<1){const k=(j*w+i)*2;d[k+1]=Math.max(d[k+1],ht(X,Z)+5);d[k]+=v*Math.min(1,(1-q)*3)}}
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(j*w+i)*2+1;if(!d[k])d[k]=ht((i+.5)*s+ex[0],(j+.5)*s-ex[3])}
   const n=new Uint16Array(w*h*2);for(let i=0;i<n.length;i++)n[i]=THREE.DataUtils.toHalfFloat(d[i]);const t=new THREE.DataTexture(n,w,h,THREE.RGFormat,THREE.HalfFloatType);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;U.lamp.value=t}
-const T=new THREE.TextureLoader();export const tex=(n,srgb=true,rep=true)=>{const t=T.load('tex/'+n);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
+const T=new THREE.TextureLoader();export const tex=(n,srgb=true,rep=true)=>{const t=PHONE?small(new THREE.Texture(),'tex/'+n,(/^sky/.test(n)?1024:/^twig|^tuft/.test(n)?256:512)>>STEP):T.load('tex/'+n);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=PHONE?2:8;return t};
 const cache={};const tx=(n,s)=>cache[n]||(cache[n]=tex(n+'.jpg',s));
 const NOISE=`
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -43,9 +44,10 @@ const NZ=(()=>{const a=new Uint16Array(65536);let s=12345;for(let i=0;i<65536;i+
 const SHOP=`
 vec3 spal(float h){vec3 c=.44+.26*cos(6.2832*(h+vec3(.0,.10,.22)));return mix(vec3(dot(c,vec3(.33))),c,.5)*(.55+.75*fract(h*7.7));}
 vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
+  float K=kd;bool emp=K>4.5&&K<5.5,tab=K>5.5&&K<6.5||K>10.5,sho=K>6.5&&K<7.5,boo=K>7.5&&K<8.5,jew=K>8.5&&K<9.5,bri=K>9.5&&K<10.5;kd=emp?4.:tab?1.:sho||boo||bri?2.:jew?3.:K; // 5 empty, 6 tables, 7 shoes, 8 books, 9 jewels and glasses, 10 bright and full, 11 bar
   r=floor(r*500.+.5)/500.; // the value arrives interpolated: without this the hashes below flicker
   float px=length(fwidth(p))*.7+1e-4,far=smoothstep(.03,.10,px),D=kd>3.5?4.2:3.1;em=vec3(0.);
-  vec3 wall=mix(mix(vec3(.60,.53,.43),vec3(.50,.49,.47),step(.5,fract(r*7.))),vec3(.66,.66,.63),step(2.5,kd)*step(kd,3.5)),wood=mix(vec3(.42,.29,.18),vec3(.24,.17,.12),fract(r*5.));
+  vec3 wall=mix(mix(vec3(.60,.53,.43),vec3(.50,.49,.47),step(.5,fract(r*7.))),vec3(.66,.66,.63),bri?1.:step(2.5,kd)*step(kd,3.5)),wood=mix(vec3(.42,.29,.18),vec3(.24,.17,.12),fract(r*5.));
   float H=S.y+.3,tc=o.y>1e-4?(H-p.y)/o.y:1e3,tf=o.y<-1e-4?(-.2-p.y)/o.y:1e3;vec3 c;float lit=1.;
   if(tc<D){vec2 q=vec2(p.x+o.x*tc,tc);c=vec3(.52,.50,.47);vec2 g=vec2(fract(q.x/1.1+r)-.5,fract(q.y/1.05)-.5);float s=smoothstep(.13,.07,length(g*vec2(1.1,1.05)));em+=vec3(1.,.86,.64)*s*2.2;}
   else if(tf<D){vec2 q=vec2(p.x+o.x*tf,tf);c=wood*1.25*(.85+.15*step(.06,fract(q.y*4.5)))*(.75+.25*vn(q*3.));lit=.75;}
@@ -61,10 +63,21 @@ vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
       c*=1.-.45*step(fy,.09)*on;c*=1.-.35*step(fract(bx),.035)*on;
       if(kd<1.5&&q.y<1.02){c=wood*(.8+.2*step(.05,fract(q.x*2.2)));if(q.y>.96)c=vec3(.5,.47,.43);}}
   }
+  if(boo||sho||bri){vec2 q=p+o*D;if(tc>=D&&tf>=D&&q.y>.15&&q.y<2.35){float sh=boo?.34:sho?.36:.3,fy=fract(q.y/sh),iy=floor(q.y/sh),uw=boo?.13:sho?.3:.11,u=q.x/uw+iy*3.3+r*40.,id=floor(u),f=fract(u),k=h21(vec2(id,iy));
+      vec3 g=.45+.4*cos(6.2832*(k+vec3(0.,.33,.67)));g=mix(vec3(dot(g,vec3(.33))),g,bri?.5:boo?.34:.15)*(.5+.5*fract(k*9.));float it=step(.06,f)*step(f,.94)*step(.08,fy)*step(fy,boo?.72+.2*k:bri?.7+.2*k:.2+.25*smoothstep(.75,.1,f));
+      c=mix(bri?vec3(.78,.78,.76):wood*.7,g,it*(1.-far*.6));if(fy<.07)c=bri?vec3(.9):wood;lit=1.05;}}
+  if(emp){em*=0.;lit*=.55;c=mix(c,vec3(.5,.49,.46),.6);}
   c*=lit;
+  if(tab){ // guests' tables: top, leg, chair backs, a small light
+    if(K>10.5){c*=.62;em*=.4;}
+    for(int i=1;i>=0;i--){float z=.75+float(i)*1.15;vec2 q=p+o*z;float u=q.x/1.7+r*7.+float(i)*.45,x=(fract(u)-.5)*1.7,y=q.y+.1,id=floor(u);vec3 w2=wood*(i==1?.8:1.1);
+      if(abs(abs(x)-.56)<.19&&y<.88&&y>.44||abs(abs(x)-.56)<.19&&y>.38&&y<.44)c=w2*.62*(.8+.2*step(.3,fract((y-.44)*7.)));
+      if(abs(abs(x)-.56)>.15&&abs(abs(x)-.56)<.19&&y<.4)c=vec3(.1);
+      if(abs(x)<.42&&abs(y-.74)<.022)c=w2*1.5;if(abs(x)<.03&&y<.72)c=vec3(.12);
+      if(abs(x)<.035&&y>.76&&y<.86){c=vec3(.7,.5,.3);em+=vec3(1.,.6,.25)*.8;}if(abs(abs(x)-.2)<.022&&y>.76&&y<.93)c=vec3(.62,.66,.66);}}
   if(kd>.5&&kd<1.5){vec2 q=p+o*1.5;float x=(fract(q.x/1.25+r)-.5)*1.25,y=q.y-1.95; // pendant lamps
     float s=step(abs(x),.17*sqrt(clamp((.14-y)/.24,0.,1.)))*step(-.1,y)*step(y,.14);if(s>.5){c=vec3(.16,.15,.14);if(y<-.07)em+=vec3(1.,.74,.42)*2.;}else if(abs(x)<.008&&y>0.)c*=.4;}
-  if(kd<3.5){float ph=kd<.5?.22:.5,fr=.14,tp=o.y<-1e-4?(ph-p.y)/o.y:1e3;vec2 f=p+o*fr;vec3 pc=mix(vec3(.55,.53,.49),wood,step(.55,fract(r*9.)));
+  if(kd<3.5&&!tab){float ph=kd<.5?.22:jew?.85:.5,fr=.14,tp=o.y<-1e-4?(ph-p.y)/o.y:1e3;vec2 f=p+o*fr;vec3 pc=mix(vec3(.55,.53,.49),wood,step(.55,fract(r*9.)));
     if(f.y<ph)c=pc*.62;else if(tp<1.05)c=pc*1.05*(.7+.3*tp);
     if(kd<.5){ // mannequins
       vec2 q=p+o*.6;q.y-=ph;float u=q.x/1.12+r*9.,id=floor(u),x=(fract(u)-.5)*1.12+.12*(h21(vec2(id,3.))-.5),y=q.y,k=h21(vec2(id,r*9.));
@@ -75,6 +88,10 @@ vec3 shop(vec2 p,vec2 o,vec2 S,float kd,float r,out vec3 em){
         vec3 a=spal(fract(r*3.+k*.45)),b2=spal(fract(r*5.+k*.3+.3))*.75;vec3 g=(sk>.5&&y<.38)||y>1.44?vec3(.60,.55,.49):(y<.86&&sk<.5?b2:a);
         g*=.55+.6*sqrt(max(1.-pow(min(abs(x)/max(w,.03),1.),2.),0.));if(arm>.5&&m<.5)g=a*.72;c=mix(c,g,max(m,arm));}}
     else for(int i=1;i>=0;i--){ // two rows of goods on the plinth
+      if(sho||boo||jew){float g1=float(i),z=.34+g1*.36;vec2 q=p+o*z;q.y-=ph+g1*(jew?.16:.26);if(q.y<0.&&q.y>-.28&&i==1){c=pc*.85;continue;}float cw=sho?.3:boo?.27:.17,u=q.x/cw+r*13.+g1*.5,id=floor(u),x=fract(u)-.5,k=h21(vec2(id,g1+r*5.)),y=q.y;if(y<0.||k<.12)continue;
+        if(sho){float h=x<-.1?.15+.06*step(.6,k):.045+.06*smoothstep(.45,-.1,x);if(abs(x)<.44&&y<h)c=spal(fract(k*3.))*(y<.02?.25:.5+.5*fract(k*11.));}
+        else if(boo){float h=.2+.12*fract(k*7.);if(abs(x)<.4&&y<h){vec3 g=.48+.4*cos(6.2832*(k+vec3(0.,.33,.67)));c=mix(vec3(dot(g,vec3(.33))),g,.34)*(y>h*.55&&y<h*.75&&abs(x)<.28?1.5:.9);}}
+        else{float h=.1+.1*step(.6,k);if(abs(x)<.3&&y<h)c=mix(vec3(.82,.8,.76),vec3(.1,.1,.12),step(.5,fract(k*5.)))*(1.-.3*abs(x));if(length(vec2(x*.17,y-h*.7))<.016){c=vec3(.95,.82,.5);em+=vec3(1.,.85,.55)*.5;}}continue;}
       float fi=float(i),z=.42+fi*.42;vec2 q=p+o*z;q.y-=ph+fi*.24;if(q.y<0.&&q.y>-.24&&i==1){c=pc*.8;continue;}
       float cw=mix(.30,.44,fi),u=q.x/cw+r*17.+fi*.5,id=floor(u),x=(fract(u)-.5)*cw,k=h21(vec2(id,fi+r*7.)),k2=fract(k*17.),hh=(.13+.24*k2)*(1.+fi*.4),y=q.y/hh;
       if(k<(kd>2.5?.55:.2)||y<0.||y>1.)continue;float w,t=floor(fract(k*5.3)*4.);

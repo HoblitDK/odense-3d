@@ -10,7 +10,7 @@ export class Edge{
     const hw=i4(),hn=i4(),G=i4(),x0=i4(),n0=i4(),nb=i4(),nt=i4(),rw=i4(),H=new Int16Array(buf.slice(o,o+=hw*hn*2)),rh=Math.round((hn-1)*G/4),RH=new Uint8Array(buf.slice(o,o+=rw*rh));const nu=i4(),B=new Uint16Array(buf.slice(o,o+=nu*2)),T=new Int16Array(buf.slice(o,o+=nt*8)),nrd=i4(),RD=new Uint16Array(buf.slice(o+4)),sg=v=>v>32767?v-65536:v;
     const x1=x0+(hw-1)*G,n1=n0+(hn-1)*G;Object.assign(this,{x0,x1,n0,n1});this.ht=(x,z)=>{const u=Math.min(Math.max((x-x0)/G,0),hw-1.001),v=Math.min(Math.max((-z-n0)/G,0),hn-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*hw+i;return((H[k]*(1-a)+H[k+1]*a)*(1-b)+(H[k+hw]*(1-a)+H[k+hw+1]*a)*b)/100};
     this.roof=(x,z)=>{const i=Math.floor((x-x0)/4),j=Math.floor((n1+z)/4);if(i<0||j<0||i>=rw||j>=rh)return-99;const h=RH[j*rw+i]/2.5;return h?this.ht(x,z)+h:-99};
-    const g=this.g=new THREE.Group();S.add(g);
+    const g=this.g=new THREE.Group();g.visible=false;S.add(g); // shown when its programs are ready
     // ground, with a hole where the detailed map lies and a skirt along the seam
     const P=new Float32Array((hw*hn)*3),V=new Float32Array(hw*hn*2),I=[];for(let j=0;j<hn;j++)for(let i=0;i<hw;i++){const k=j*hw+i;P.set([x0+i*G,H[k]/100,-(n0+j*G)],k*3);V.set([i/(hw-1),j/(hn-1)],k*2)}
     const hole=(i,j)=>{return W.at(x0+(i+.5)*G,-(n0+(j+.5)*G))>=0};const p2=[...P],v2=[...V];

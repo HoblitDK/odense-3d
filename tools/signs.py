@@ -85,7 +85,7 @@ LOOK={
 73:dict(k='L',t=['FARAOS CIGARER'],f='rough',x='target',c='#20305e',d=.02,e=.3,lc=WARM,g=WARM,lamps=1,at=(.6,.7,.9),add=[dict(k='P',t=['FARAOS','CIGARER'],w=.8,h=.6,du=2,dz=.6,f='rough',c='#20305e',b='#e8bf2a')]),
 74:dict(k='L',t=['Q-PARK ODENSE CITY'],f='sans',c='#f6f6f2',bd=K),
 75:dict(ru=5.,k='L',t=[[['nature ','#57b947'],['energy','#f6f6f2']],'Park'],f='round',c='#f6f6f2',bd='#1e2b27',hs=(.5,.36))}
-SKIP={13:'gone: cinema closed',49:'gone: shop chain closed',59:'look unknown'}
+SKIP={13:'gone: cinema closed',49:'gone: shop chain closed',59:'look unknown',**dict.fromkeys([34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61],'its shop front is built by hand, or the shop has moved (tools/fronts.py)')}
 # walls worked out here for signs whose wall was not settled
 OWN={18:dict(along=.618,height_m=13.55),19:dict(wall=[[813.,514.8],[817.2,504.]],out=[-.93,-.37],along=.87,height_m=9.9),20:dict(along=.225,height_m=3.35),27:dict(wall=[[1301.2,285.],[1316.,292.2]],out=[.437,-.9],along=.35,height_m=5),14:dict(wall=[[928.5,-290.6],[928.9,-272.7]],out=[1,-.02],along=.12,height_m=3.2),75:dict(wall=[[-1570.9,60.2],[-1522.3,6.4]],out=[-.74,-.67],along=.12,height_m=9),22:dict(wall=[[969.7,508.3],[974.8,508.7]],out=[.06,-1],along=.5,height_m=3.5)}
 # ---------- the map as it is ----------

@@ -1,5 +1,19 @@
 # Versions
 
+## 1.8, 2 January 2027
+- Light version for phones (first out in 1.7.1): smaller textures and fewer people, cars and plants. In an emulated iPhone the graphics memory went from 1,328 to 222 MB. Not yet tried on a real iPhone
+- The pedestrian streets shop by shop: 294 shops and empty premises from a list researched online, with signs, windows, doors, awnings and what stands outside; colours of 81 house numbers
+- Filosofgangen modelled by hand within 50 m of two reported faults: bridge, island, weir with two water levels, seat steps, pedal boats, the theatre building, the car park building and three more houses
+- Over 11,000 spectators at the stadium, with sound (not on phones)
+- People, bicycles and cars get stuck far less: in a test at 11 places stuck cars fell from 472 to 118, bicycles from 397 to 60, people from 2,415 to 78
+- Tours run without stops
+- Underground car park: the city above is no longer drawn while you are below, and what it needs is prepared beforehand
+- The data map is a flat map seen from above, in every way of travelling
+- Round map on the loading screen; the searchlight of the helicopter is softer; controls no longer cover each other on a phone
+
+## 1.7.1, 2 January 2027
+- The light phone version, published ahead of 1.8 so it can be tried on a real iPhone. If a phone closes the page, the next start is one step lighter (three steps; the step is shown beside the version number)
+
 ## 1.7, 2 January 2027
 - The curved ramp to the roof car park on Klostervej, measured on the aerial photo; the ground under it is levelled
 - Signal poles: 675 instead of 174; 13 small signal crossings are still without

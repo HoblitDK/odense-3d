@@ -1,0 +1,13433 @@
+{
+"zone": [
+[
+324,
+-90,
+15
+],
+[
+333,
+-92,
+15
+],
+[
+341,
+-94,
+15
+],
+[
+347,
+43,
+15
+],
+[
+350,
+-97,
+15
+],
+[
+350,
+46,
+15
+],
+[
+353,
+36,
+15
+],
+[
+353,
+54,
+15
+],
+[
+355,
+34,
+15
+],
+[
+355,
+244,
+15
+],
+[
+356,
+39,
+15
+],
+[
+359,
+-99,
+15
+],
+[
+359,
+61,
+15
+],
+[
+360,
+236,
+15
+],
+[
+362,
+28,
+15
+],
+[
+364,
+39,
+15
+],
+[
+364,
+229,
+15
+],
+[
+365,
+67,
+15
+],
+[
+366,
+31,
+15
+],
+[
+367,
+-102,
+15
+],
+[
+368,
+22,
+15
+],
+[
+369,
+221,
+15
+],
+[
+370,
+23,
+15
+],
+[
+372,
+39,
+15
+],
+[
+372,
+71,
+15
+],
+[
+373,
+30,
+15
+],
+[
+374,
+213,
+15
+],
+[
+375,
+-106,
+15
+],
+[
+375,
+15,
+15
+],
+[
+376,
+17,
+15
+],
+[
+376,
+63,
+15
+],
+[
+378,
+43,
+15
+],
+[
+379,
+-324,
+15
+],
+[
+379,
+24,
+15
+],
+[
+379,
+33,
+15
+],
+[
+379,
+206,
+15
+],
+[
+381,
+9,
+15
+],
+[
+381,
+56,
+15
+],
+[
+382,
+10,
+15
+],
+[
+382,
+49,
+15
+],
+[
+383,
+-110,
+15
+],
+[
+383,
+198,
+15
+],
+[
+384,
+-111,
+15
+],
+[
+384,
+37,
+15
+],
+[
+386,
+18,
+15
+],
+[
+386,
+27,
+15
+],
+[
+387,
+-321,
+15
+],
+[
+388,
+3,
+15
+],
+[
+388,
+190,
+15
+],
+[
+389,
+4,
+15
+],
+[
+391,
+-116,
+15
+],
+[
+391,
+31,
+15
+],
+[
+392,
+21,
+15
+],
+[
+392,
+183,
+15
+],
+[
+394,
+-4,
+15
+],
+[
+395,
+-317,
+15
+],
+[
+395,
+-120,
+15
+],
+[
+395,
+-2,
+15
+],
+[
+397,
+25,
+15
+],
+[
+397,
+175,
+15
+],
+[
+399,
+-124,
+15
+],
+[
+400,
+-10,
+15
+],
+[
+401,
+167,
+15
+],
+[
+402,
+-8,
+15
+],
+[
+403,
+-313,
+15
+],
+[
+404,
+18,
+15
+],
+[
+405,
+-131,
+15
+],
+[
+406,
+159,
+15
+],
+[
+407,
+-16,
+15
+],
+[
+408,
+-311,
+15
+],
+[
+408,
+-14,
+15
+],
+[
+410,
+151,
+15
+],
+[
+411,
+-138,
+15
+],
+[
+411,
+12,
+15
+],
+[
+413,
+-22,
+15
+],
+[
+415,
+-306,
+15
+],
+[
+415,
+143,
+15
+],
+[
+416,
+-145,
+15
+],
+[
+416,
+-19,
+15
+],
+[
+417,
+-146,
+15
+],
+[
+417,
+6,
+15
+],
+[
+419,
+136,
+15
+],
+[
+421,
+-154,
+15
+],
+[
+421,
+-27,
+15
+],
+[
+422,
+-155,
+15
+],
+[
+423,
+-302,
+15
+],
+[
+424,
+-27,
+15
+],
+[
+424,
+128,
+15
+],
+[
+425,
+-163,
+15
+],
+[
+425,
+-38,
+15
+],
+[
+425,
+-22,
+15
+],
+[
+425,
+6,
+15
+],
+[
+428,
+-172,
+15
+],
+[
+428,
+120,
+15
+],
+[
+429,
+-33,
+15
+],
+[
+430,
+-181,
+15
+],
+[
+431,
+-297,
+15
+],
+[
+431,
+-45,
+15
+],
+[
+432,
+-189,
+15
+],
+[
+432,
+113,
+15
+],
+[
+433,
+-28,
+15
+],
+[
+433,
+10,
+15
+],
+[
+434,
+-23,
+15
+],
+[
+435,
+-198,
+15
+],
+[
+436,
+-27,
+15
+],
+[
+436,
+106,
+15
+],
+[
+437,
+-207,
+15
+],
+[
+437,
+-51,
+15
+],
+[
+437,
+4,
+15
+],
+[
+438,
+-292,
+15
+],
+[
+439,
+-215,
+15
+],
+[
+441,
+98,
+15
+],
+[
+442,
+-224,
+15
+],
+[
+442,
+-29,
+15
+],
+[
+442,
+-23,
+15
+],
+[
+442,
+-4,
+15
+],
+[
+443,
+-22,
+15
+],
+[
+444,
+-233,
+15
+],
+[
+444,
+-51,
+15
+],
+[
+445,
+-237,
+15
+],
+[
+445,
+90,
+15
+],
+[
+446,
+-287,
+15
+],
+[
+447,
+-12,
+15
+],
+[
+449,
+-34,
+15
+],
+[
+450,
+-244,
+15
+],
+[
+450,
+-18,
+15
+],
+[
+450,
+82,
+15
+],
+[
+451,
+-17,
+15
+],
+[
+452,
+-46,
+15
+],
+[
+453,
+-282,
+15
+],
+[
+454,
+-41,
+15
+],
+[
+454,
+75,
+15
+],
+[
+455,
+-252,
+15
+],
+[
+455,
+-25,
+15
+],
+[
+456,
+-40,
+15
+],
+[
+459,
+-41,
+15
+],
+[
+459,
+67,
+15
+],
+[
+460,
+-259,
+15
+],
+[
+460,
+-33,
+15
+],
+[
+461,
+-277,
+15
+],
+[
+464,
+-35,
+15
+],
+[
+464,
+59,
+15
+],
+[
+465,
+-267,
+15
+],
+[
+468,
+-272,
+15
+],
+[
+468,
+51,
+15
+],
+[
+469,
+-107,
+15
+],
+[
+472,
+-31,
+15
+],
+[
+473,
+-115,
+15
+],
+[
+473,
+43,
+15
+],
+[
+475,
+-268,
+15
+],
+[
+476,
+-124,
+15
+],
+[
+477,
+36,
+15
+],
+[
+479,
+-132,
+15
+],
+[
+480,
+-27,
+15
+],
+[
+482,
+-140,
+15
+],
+[
+482,
+28,
+15
+],
+[
+483,
+-263,
+15
+],
+[
+486,
+-149,
+15
+],
+[
+486,
+20,
+15
+],
+[
+488,
+-22,
+15
+],
+[
+490,
+-157,
+15
+],
+[
+491,
+-260,
+15
+],
+[
+491,
+12,
+15
+],
+[
+494,
+-165,
+15
+],
+[
+495,
+-18,
+15
+],
+[
+495,
+5,
+15
+],
+[
+498,
+-173,
+15
+],
+[
+499,
+-256,
+15
+],
+[
+500,
+-3,
+15
+],
+[
+502,
+-181,
+15
+],
+[
+503,
+-13,
+15
+],
+[
+504,
+-11,
+15
+],
+[
+506,
+-189,
+15
+],
+[
+507,
+-253,
+15
+],
+[
+507,
+-190,
+15
+],
+[
+509,
+-19,
+15
+],
+[
+510,
+-198,
+15
+],
+[
+513,
+-27,
+15
+],
+[
+516,
+-250,
+15
+],
+[
+518,
+-34,
+15
+],
+[
+519,
+-231,
+15
+],
+[
+522,
+-240,
+15
+],
+[
+522,
+-42,
+15
+],
+[
+524,
+-247,
+15
+],
+[
+525,
+-247,
+15
+],
+[
+527,
+-50,
+15
+],
+[
+531,
+-58,
+15
+],
+[
+533,
+-244,
+15
+],
+[
+536,
+-66,
+15
+],
+[
+540,
+-73,
+15
+],
+[
+541,
+-241,
+15
+],
+[
+545,
+-81,
+15
+],
+[
+549,
+-89,
+15
+],
+[
+550,
+-238,
+15
+],
+[
+554,
+-97,
+15
+],
+[
+558,
+-235,
+15
+],
+[
+558,
+-105,
+15
+],
+[
+562,
+-113,
+15
+],
+[
+567,
+-232,
+15
+],
+[
+567,
+-120,
+15
+],
+[
+571,
+-128,
+15
+],
+[
+575,
+-229,
+15
+],
+[
+576,
+-136,
+15
+],
+[
+580,
+-144,
+15
+],
+[
+580,
+-22,
+15
+],
+[
+580,
+-21,
+15
+],
+[
+584,
+-226,
+15
+],
+[
+585,
+-152,
+15
+],
+[
+585,
+-30,
+15
+],
+[
+587,
+-35,
+15
+],
+[
+588,
+-146,
+15
+],
+[
+589,
+-160,
+15
+],
+[
+591,
+-145,
+15
+],
+[
+591,
+-44,
+15
+],
+[
+592,
+-223,
+15
+],
+[
+593,
+-52,
+15
+],
+[
+594,
+-167,
+15
+],
+[
+596,
+-60,
+15
+],
+[
+598,
+-175,
+15
+],
+[
+599,
+-141,
+15
+],
+[
+600,
+-69,
+15
+],
+[
+601,
+-220,
+15
+],
+[
+602,
+-183,
+15
+],
+[
+603,
+-139,
+15
+],
+[
+604,
+-77,
+15
+],
+[
+607,
+-191,
+15
+],
+[
+608,
+-85,
+15
+],
+[
+609,
+-217,
+15
+],
+[
+611,
+-199,
+15
+],
+[
+611,
+-137,
+15
+],
+[
+612,
+-93,
+15
+],
+[
+617,
+-206,
+15
+],
+[
+617,
+-100,
+15
+],
+[
+618,
+-214,
+15
+],
+[
+619,
+-133,
+15
+],
+[
+622,
+-212,
+15
+],
+[
+622,
+-108,
+15
+],
+[
+626,
+-210,
+15
+],
+[
+627,
+-128,
+15
+],
+[
+628,
+-114,
+15
+],
+[
+630,
+-217,
+15
+],
+[
+630,
+-108,
+15
+],
+[
+633,
+-205,
+15
+],
+[
+633,
+-122,
+15
+],
+[
+634,
+-220,
+15
+],
+[
+634,
+-124,
+15
+],
+[
+636,
+-105,
+15
+],
+[
+638,
+-129,
+15
+],
+[
+640,
+-199,
+15
+],
+[
+641,
+-225,
+15
+],
+[
+642,
+-137,
+15
+],
+[
+643,
+-101,
+15
+],
+[
+646,
+-145,
+15
+],
+[
+646,
+-88,
+15
+],
+[
+648,
+-194,
+15
+],
+[
+649,
+-230,
+15
+],
+[
+651,
+-153,
+15
+],
+[
+651,
+-96,
+15
+],
+[
+652,
+-96,
+15
+],
+[
+653,
+55,
+15
+],
+[
+655,
+-189,
+15
+],
+[
+655,
+-161,
+15
+],
+[
+657,
+-234,
+15
+],
+[
+657,
+-164,
+15
+],
+[
+657,
+47,
+15
+],
+[
+660,
+-92,
+15
+],
+[
+661,
+-172,
+15
+],
+[
+661,
+39,
+15
+],
+[
+662,
+-184,
+15
+],
+[
+663,
+-175,
+15
+],
+[
+665,
+-239,
+15
+],
+[
+665,
+31,
+15
+],
+[
+666,
+-89,
+15
+],
+[
+668,
+-88,
+15
+],
+[
+669,
+23,
+15
+],
+[
+670,
+-178,
+15
+],
+[
+670,
+-97,
+15
+],
+[
+673,
+-242,
+15
+],
+[
+673,
+14,
+15
+],
+[
+676,
+-84,
+15
+],
+[
+677,
+-173,
+15
+],
+[
+677,
+6,
+15
+],
+[
+681,
+-2,
+15
+],
+[
+682,
+-245,
+15
+],
+[
+684,
+-168,
+15
+],
+[
+684,
+-80,
+15
+],
+[
+685,
+-10,
+15
+],
+[
+689,
+-18,
+15
+],
+[
+690,
+-248,
+15
+],
+[
+691,
+-163,
+15
+],
+[
+692,
+-75,
+15
+],
+[
+693,
+-26,
+15
+],
+[
+695,
+-32,
+15
+],
+[
+698,
+-157,
+15
+],
+[
+699,
+-250,
+15
+],
+[
+699,
+-69,
+15
+],
+[
+699,
+-40,
+15
+],
+[
+704,
+-47,
+15
+],
+[
+705,
+-151,
+15
+],
+[
+706,
+-64,
+15
+],
+[
+707,
+-252,
+15
+],
+[
+707,
+-157,
+15
+],
+[
+707,
+-44,
+15
+],
+[
+710,
+-165,
+15
+],
+[
+710,
+-54,
+15
+],
+[
+711,
+-144,
+15
+],
+[
+713,
+-173,
+15
+],
+[
+714,
+-59,
+15
+],
+[
+715,
+-61,
+15
+],
+[
+715,
+-40,
+15
+],
+[
+716,
+-252,
+15
+],
+[
+716,
+-182,
+15
+],
+[
+717,
+-138,
+15
+],
+[
+720,
+-199,
+15
+],
+[
+720,
+-190,
+15
+],
+[
+721,
+-207,
+15
+],
+[
+721,
+-194,
+15
+],
+[
+721,
+-68,
+15
+],
+[
+722,
+-35,
+15
+],
+[
+723,
+-216,
+15
+],
+[
+724,
+-132,
+15
+],
+[
+725,
+-252,
+15
+],
+[
+726,
+-225,
+15
+],
+[
+726,
+-76,
+15
+],
+[
+728,
+-233,
+15
+],
+[
+729,
+-191,
+15
+],
+[
+730,
+-242,
+15
+],
+[
+730,
+-31,
+15
+],
+[
+732,
+-251,
+15
+],
+[
+732,
+-127,
+15
+],
+[
+732,
+-83,
+15
+],
+[
+735,
+-135,
+15
+],
+[
+735,
+-39,
+15
+],
+[
+735,
+-28,
+15
+],
+[
+737,
+-90,
+15
+],
+[
+738,
+-187,
+15
+],
+[
+738,
+-143,
+15
+],
+[
+739,
+-122,
+15
+],
+[
+740,
+-249,
+15
+],
+[
+742,
+-151,
+15
+],
+[
+743,
+-97,
+15
+],
+[
+743,
+-24,
+15
+],
+[
+745,
+-160,
+15
+],
+[
+746,
+-183,
+15
+],
+[
+746,
+-116,
+15
+],
+[
+748,
+-168,
+15
+],
+[
+748,
+-104,
+15
+],
+[
+749,
+-247,
+15
+],
+[
+750,
+-19,
+15
+],
+[
+752,
+-176,
+15
+],
+[
+753,
+-180,
+15
+],
+[
+753,
+-111,
+15
+],
+[
+755,
+-185,
+15
+],
+[
+758,
+-244,
+15
+],
+[
+758,
+-109,
+15
+],
+[
+758,
+-15,
+15
+],
+[
+759,
+-193,
+15
+],
+[
+761,
+-177,
+15
+],
+[
+762,
+-201,
+15
+],
+[
+765,
+-104,
+15
+],
+[
+766,
+-240,
+15
+],
+[
+766,
+-209,
+15
+],
+[
+770,
+-217,
+15
+],
+[
+770,
+-174,
+15
+],
+[
+773,
+-100,
+15
+],
+[
+774,
+-236,
+15
+],
+[
+775,
+-225,
+15
+],
+[
+778,
+-170,
+15
+],
+[
+781,
+-232,
+15
+],
+[
+781,
+-95,
+15
+],
+[
+786,
+-239,
+15
+],
+[
+786,
+-167,
+15
+],
+[
+789,
+-91,
+15
+],
+[
+791,
+-247,
+15
+],
+[
+795,
+-164,
+15
+],
+[
+796,
+-254,
+15
+],
+[
+797,
+-86,
+15
+],
+[
+797,
+2,
+15
+],
+[
+801,
+-262,
+15
+],
+[
+803,
+-160,
+15
+],
+[
+803,
+-5,
+15
+],
+[
+804,
+6,
+15
+],
+[
+805,
+-82,
+15
+],
+[
+806,
+-269,
+15
+],
+[
+809,
+-12,
+15
+],
+[
+811,
+-276,
+15
+],
+[
+811,
+11,
+15
+],
+[
+812,
+-157,
+15
+],
+[
+813,
+-78,
+15
+],
+[
+815,
+-19,
+15
+],
+[
+816,
+-284,
+15
+],
+[
+817,
+-284,
+15
+],
+[
+818,
+16,
+15
+],
+[
+820,
+-154,
+15
+],
+[
+821,
+-292,
+15
+],
+[
+821,
+-74,
+15
+],
+[
+821,
+-25,
+15
+],
+[
+823,
+-301,
+15
+],
+[
+823,
+24,
+15
+],
+[
+824,
+-319,
+15
+],
+[
+824,
+-310,
+15
+],
+[
+825,
+-337,
+15
+],
+[
+825,
+-328,
+15
+],
+[
+826,
+-355,
+15
+],
+[
+826,
+-346,
+15
+],
+[
+826,
+-158,
+15
+],
+[
+827,
+-364,
+15
+],
+[
+827,
+-32,
+15
+],
+[
+828,
+-373,
+15
+],
+[
+829,
+-381,
+15
+],
+[
+829,
+-70,
+15
+],
+[
+830,
+-390,
+15
+],
+[
+830,
+-166,
+15
+],
+[
+830,
+29,
+15
+],
+[
+832,
+-399,
+15
+],
+[
+833,
+-39,
+15
+],
+[
+834,
+-173,
+15
+],
+[
+837,
+-66,
+15
+],
+[
+838,
+34,
+15
+],
+[
+839,
+-46,
+15
+],
+[
+843,
+45,
+15
+],
+[
+843,
+54,
+15
+],
+[
+844,
+36,
+15
+],
+[
+844,
+63,
+15
+],
+[
+844,
+70,
+15
+],
+[
+844,
+79,
+15
+],
+[
+845,
+-62,
+15
+],
+[
+845,
+-52,
+15
+],
+[
+845,
+88,
+15
+],
+[
+845,
+97,
+15
+],
+[
+845,
+106,
+15
+],
+[
+845,
+115,
+15
+],
+[
+846,
+124,
+15
+],
+[
+849,
+27,
+15
+],
+[
+849,
+34,
+15
+],
+[
+850,
+-59,
+15
+],
+[
+851,
+18,
+15
+],
+[
+852,
+9,
+15
+],
+[
+853,
+-58,
+15
+],
+[
+853,
+0,
+15
+],
+[
+855,
+-9,
+15
+],
+[
+856,
+38,
+15
+],
+[
+856,
+47,
+15
+],
+[
+857,
+-17,
+15
+],
+[
+857,
+56,
+15
+],
+[
+857,
+62,
+15
+],
+[
+857,
+71,
+15
+],
+[
+857,
+80,
+15
+],
+[
+858,
+89,
+15
+],
+[
+858,
+98,
+15
+],
+[
+858,
+107,
+15
+],
+[
+859,
+-26,
+15
+],
+[
+859,
+116,
+15
+],
+[
+861,
+-54,
+15
+],
+[
+861,
+-35,
+15
+],
+[
+861,
+125,
+15
+],
+[
+863,
+-44,
+15
+],
+[
+863,
+61,
+15
+],
+[
+865,
+-53,
+15
+],
+[
+869,
+128,
+15
+],
+[
+870,
+-51,
+15
+],
+[
+870,
+56,
+15
+],
+[
+877,
+139,
+15
+],
+[
+878,
+-49,
+15
+],
+[
+878,
+51,
+15
+],
+[
+878,
+131,
+15
+],
+[
+879,
+147,
+15
+],
+[
+880,
+156,
+15
+],
+[
+880,
+159,
+15
+],
+[
+881,
+152,
+15
+],
+[
+882,
+168,
+15
+],
+[
+883,
+177,
+15
+],
+[
+885,
+46,
+15
+],
+[
+885,
+144,
+15
+],
+[
+885,
+186,
+15
+],
+[
+886,
+135,
+15
+],
+[
+886,
+195,
+15
+],
+[
+887,
+-47,
+15
+],
+[
+888,
+135,
+15
+],
+[
+888,
+203,
+15
+],
+[
+889,
+212,
+15
+],
+[
+893,
+41,
+15
+],
+[
+896,
+-45,
+15
+],
+[
+901,
+37,
+15
+],
+[
+903,
+-42,
+15
+],
+[
+909,
+32,
+15
+],
+[
+911,
+-39,
+15
+],
+[
+917,
+29,
+15
+],
+[
+919,
+-35,
+15
+],
+[
+925,
+25,
+15
+],
+[
+927,
+-32,
+15
+],
+[
+934,
+23,
+15
+],
+[
+935,
+-27,
+15
+],
+[
+942,
+21,
+15
+],
+[
+943,
+-23,
+15
+],
+[
+947,
+87,
+15
+],
+[
+951,
+-18,
+15
+],
+[
+951,
+19,
+15
+],
+[
+956,
+86,
+15
+],
+[
+959,
+-14,
+15
+],
+[
+960,
+19,
+15
+],
+[
+965,
+84,
+15
+],
+[
+967,
+-10,
+15
+],
+[
+969,
+20,
+15
+],
+[
+970,
+105,
+15
+],
+[
+971,
+101,
+15
+],
+[
+973,
+92,
+15
+],
+[
+974,
+-5,
+15
+],
+[
+974,
+82,
+15
+],
+[
+975,
+82,
+15
+],
+[
+975,
+83,
+15
+],
+[
+978,
+21,
+15
+],
+[
+978,
+73,
+15
+],
+[
+981,
+65,
+15
+],
+[
+982,
+-1,
+15
+],
+[
+984,
+56,
+15
+],
+[
+987,
+23,
+15
+],
+[
+987,
+48,
+15
+],
+[
+990,
+4,
+15
+],
+[
+990,
+39,
+15
+],
+[
+993,
+30,
+15
+],
+[
+993,
+31,
+15
+],
+[
+995,
+10,
+15
+],
+[
+996,
+25,
+15
+],
+[
+999,
+17,
+15
+]
+],
+"shops": [
+{
+"street": "Asylgade",
+"no": "3",
+"name": "UBN",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "UBN",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+854.6,
+16.48
+],
+[
+857.0,
+0.3
+]
+]
+],
+"src": [
+"https://www.ubnone.dk/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/hollywood-ikon-paa-lynvisit-spiste-frokost-i-odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Asylgade",
+"no": "16",
+"name": "Wendorff",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "Wendorff",
+"font": "script",
+"col": "#5a4632",
+"on": "board",
+"board": "#f2efe8",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "round",
+"col": "#e9e2cf",
+"text": "W",
+"tcol": "#b08d3e"
+},
+"frame": "#3c3c3e",
+"ground_col": "#6b6a6c",
+"awning": {
+"col": "#5d5c5e",
+"text": null
+},
+"door": "left",
+"panes": 4,
+"sill": 0.4,
+"goods_kind": "food",
+"outside": [
+"cafe tables"
+],
+"at": [
+[
+[
+870.6,
+146.72
+],
+[
+873.94,
+160.02
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/kaempe-ja-tak-odense-bager-klar-med-suveraen-flaeskestegssandwich/",
+"https://migogodense.dk/populaer-legeplads-er-fjernet/"
+],
+"pic": 2024,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Asylgade",
+"no": "9",
+"name": "(to let, was Restaurant Vår)",
+"state": "empty",
+"frame": "#8a5a34",
+"door": "right",
+"panes": 2,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+871.0,
+100.08
+],
+[
+868.8,
+80.44
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/2124702",
+"https://migogodense.dk/restaurant-vaar-ny-adresse/",
+"https://migogodense.dk/anmelder-storroser-restaurant-i-odense/"
+],
+"pic": 2022,
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Asylgade",
+"no": "11",
+"name": "Guld & Mønthandel",
+"state": "open",
+"kind": "gift",
+"sign": {
+"text": "Guld & Mønthandel",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+871.1,
+118.78
+],
+[
+871.1,
+104.52
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1966992-asylgade"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Asylgade",
+"no": "16",
+"name": "Diving 2000",
+"state": "open",
+"kind": "sports",
+"sign": {
+"text": "Diving 2000",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+873.95,
+160.06
+],
+[
+877.29,
+173.35
+]
+]
+],
+"src": [
+"https://diving2000.dk"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Asylgade",
+"no": "18",
+"name": "Jensens Barbershop",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "Jensens Barbershop",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+878.6,
+183.62
+],
+[
+879.7,
+190.09
+]
+]
+],
+"src": [
+"https://migogodense.dk/bombetrussel-ejer-af-barbershop-fandt-kuffert-med-ledning-og-sit-navn-paa/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "31F",
+"name": "KunstNær",
+"state": "open",
+"kind": "art",
+"sign": {
+"text": "KunstNær",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+472.91,
+-104.52
+],
+[
+478.92,
+-115.18
+]
+]
+],
+"src": [
+"https://brandtsklaedefabrik.dk/kunstnaer-kreativt-vaerksted-cafe-og-galleri-i-hjertet-af-odense/",
+"https://www.kunstnaer.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "31E",
+"name": "Underflod",
+"state": "open",
+"kind": "furniture",
+"sign": {
+"text": "Underflod",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+478.94,
+-115.21
+],
+[
+483.27,
+-122.9
+]
+]
+],
+"src": [
+"https://underflod.shop/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Brandts Passage",
+"no": "31C",
+"name": "Albert Contemporary",
+"state": "open",
+"kind": "art",
+"sign": {
+"text": "ALBERT CONTEMPORARY",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+483.29,
+-122.94
+],
+[
+489.29,
+-133.58
+]
+]
+],
+"src": [
+"https://www.albertcontemporary.com/",
+"https://www.visitodense.com/gallery-albert-contemporary-gdk1129847"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Brandts Passage",
+"no": "36",
+"name": "Seaweed",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "SEAWEED",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+484.69,
+-153.92
+],
+[
+482.3,
+-147.3
+]
+]
+],
+"src": [
+"https://www.seaweed2go.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "34",
+"name": "Fru Flor",
+"state": "open",
+"kind": "upholsterer",
+"sign": {
+"text": "Fru Flor",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+487.09,
+-160.57
+],
+[
+484.7,
+-153.95
+]
+]
+],
+"src": [
+"https://brandtsklaedefabrik.dk/fru-flor-aabner-butik-og-arbejdende-vaerksted-i-brandts-passage-34/",
+"https://fruflor.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "27",
+"name": "Carlos & Diego's",
+"state": "open",
+"kind": "wine_bar",
+"sign": {
+"text": "CARLOS & DIEGO'S",
+"font": "sans",
+"guess": 1
+},
+"frame": "#1d3a30",
+"panes": 2,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+487.31,
+-146.82
+],
+[
+494.08,
+-161.02
+]
+]
+],
+"src": [
+"https://brandtsklaedefabrik.dk/carlos-og-diegos-flytter-ind-i-brandts-passage-27/",
+"https://brandtsklaedefabrik.dk/carlos-deigos-2/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "30-32",
+"name": "Dina Vejling",
+"state": "open",
+"kind": "craft",
+"sign": {
+"text": "DINA VEJLING",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+489.49,
+-167.23
+],
+[
+487.1,
+-160.61
+]
+]
+],
+"src": [
+"https://dina-vejling-dansk-kunsthandvaerk.myshopify.com/",
+"https://brandtsklaedefabrik.dk/dina-vejling/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "28",
+"name": "Magasinet",
+"state": "open",
+"kind": "theatre",
+"sign": {
+"text": "MAGASINET",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+490.69,
+-170.55
+],
+[
+489.51,
+-167.26
+]
+]
+],
+"src": [
+"https://kulturmaskinen.dk/magasinet"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Brandts Passage",
+"no": "28",
+"name": "Casa Burgaya",
+"state": "open",
+"kind": "tailor",
+"sign": {
+"text": "Casa Burgaya",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+491.89,
+-173.88
+],
+[
+490.71,
+-170.59
+]
+]
+],
+"src": [
+"https://burgaya.dk/da/",
+"https://brandtsklaedefabrik.dk/casa-burgaya/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "25",
+"name": "Jean Paul",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "JEAN PAUL",
+"font": "round",
+"guess": 1
+},
+"frame": "#1f3a30",
+"awning": {
+"col": "#f1f1ee",
+"text": null
+},
+"door": "middle",
+"panes": 2,
+"sill": 0.6,
+"goods_kind": "clothes",
+"outside": [
+"clothes figures",
+"small table with clothes"
+],
+"at": [
+[
+[
+494.1,
+-161.06
+],
+[
+495.47,
+-163.93
+]
+]
+],
+"src": [
+"https://www.visitodense.com/jean-paul-gdk1103297",
+"https://jean-paul.dk/"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "31",
+"name": "Pasfall",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Pasfall",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+494.81,
+-130.52
+],
+[
+504.3,
+-147.39
+]
+]
+],
+"src": [
+"https://guide.michelin.com/en/southern-denmark/odense/restaurant/pasfall"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Brandts Passage",
+"no": "23",
+"name": "EMMI&co.",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "EMMI&co.",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+496.41,
+-164.42
+],
+[
+500.62,
+-173.55
+]
+]
+],
+"src": [
+"https://brandtsklaedefabrik.dk/emmico-aabner-ny-butik-i-brandts-passage/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "17-19",
+"name": "Vivaldi",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Vivaldi",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+500.63,
+-173.58
+],
+[
+506.39,
+-186.09
+]
+]
+],
+"src": [
+"https://vivaldi-odense.dk/",
+"https://brandtsklaedefabrik.dk/vivaldi/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "6-8",
+"name": "Café Chino",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Café Chino",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+504.09,
+-189.58
+],
+[
+499.12,
+-178.05
+]
+]
+],
+"src": [
+"https://www.visitodense.com/cafe-chino-gdk1152315",
+"https://brandtsklaedefabrik.dk/cafe-chino/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "13",
+"name": "(empty, was Kong Volmer)",
+"state": "empty",
+"kind": "vacant",
+"frame": "#1f3b2e",
+"ground_col": "#cebc96",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+507.88,
+-187.91
+],
+[
+504.08,
+-189.61
+]
+]
+],
+"src": [
+"https://brandtsklaedefabrik.dk/ledige-lejemal/",
+"https://brandtsklaedefabrik.dk/voksevaerk-kraever-opgradering-hos-kong-volmer/",
+"https://kongvolmer.com/"
+],
+"pic": "2020",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Brandts Passage",
+"no": "2",
+"name": "Bar UNIKA",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Bar UNIKA",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+515.09,
+-229.78
+],
+[
+506.73,
+-211.66
+]
+]
+],
+"src": [
+"https://www.visitdenmark.com/denmark/plan-your-trip/bar-unika-brandts-passage-gdk1139957",
+"https://barunika.dk/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Brandts Passage",
+"no": "9-11",
+"name": "Ristorante Mona Lisa",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Ristorante Mona Lisa",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+515.51,
+-198.02
+],
+[
+519.68,
+-209.76
+]
+]
+],
+"src": [
+"https://ristorantemonalisa.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Brandts Passage",
+"no": "5",
+"name": "Reflect Skincare",
+"state": "open",
+"kind": "beauty",
+"sign": {
+"text": "REFLECT SKINCARE",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+517.01,
+-221.92
+],
+[
+519.29,
+-228.28
+]
+]
+],
+"src": [
+"https://www.reflect-skincare.dk/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Fisketorvet",
+"no": "12",
+"name": "Ryan's Street Kitchen",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Ryan's Street Kitchen",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+953.02,
+87.61
+],
+[
+960.79,
+92.64
+]
+]
+],
+"src": [
+"https://www.visitodense.com/ryans-street-kitchen-gdk1155332",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "12",
+"name": "Ryan's",
+"state": "open",
+"kind": "pub",
+"sign": {
+"text": "RYAN'S IRISH PUB",
+"font": "serif",
+"col": "#e0b25a",
+"on": "board",
+"board": "#1c1a18",
+"where": "whole front",
+"sub": "WHISKEY BAR / CRAFT BEERS"
+},
+"frame": "#2a1c14",
+"awning": {
+"col": "#1e1e20",
+"text": null
+},
+"goods_kind": "bar",
+"outside": [
+"cafe tables",
+"parasols"
+],
+"at": [
+[
+[
+960.82,
+92.67
+],
+[
+968.6,
+97.7
+]
+]
+],
+"src": [
+"https://www.ryans.dk",
+"https://www.visitodense.com/ryans-street-kitchen-gdk1155332"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "8",
+"name": "Kjær & Sommerfeldt",
+"state": "open",
+"kind": "wine",
+"sign": {
+"text": "KJÆR & SOMMERFELDT",
+"font": "sans",
+"col": "#b5623c",
+"on": "wall",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#f2f1ec",
+"ground_col": "#e6e4de",
+"door": "middle",
+"panes": 4,
+"sill": 1.0,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+963.74,
+71.06
+],
+[
+947.96,
+86.64
+]
+]
+],
+"src": [
+"https://www.kjaersommerfeldt.dk/besog-os/odense/vinhandel-odense/",
+"https://migogodense.dk/grand-opening-kjaer-og-sommerfeldt/"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "4-6",
+"name": "Pincho Nation",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Pincho Nation",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+971.49,
+63.41
+],
+[
+963.77,
+71.03
+]
+]
+],
+"src": [
+"https://www.pinchonation.dk/restaurant/dk-odense-fisketorvet",
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/pincho-nation-abner-snart-i-odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "2",
+"name": "McDonald's",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "McDonald's",
+"font": "bold",
+"col": "#ffffff",
+"on": "wall",
+"board": "#3a3f42",
+"where": "centre",
+"sub": null
+},
+"frame": "#2b2d2f",
+"ground_col": "#3a3f42",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+981.39,
+40.02
+],
+[
+976.14,
+49.52
+]
+]
+],
+"src": [
+"https://migogodense.dk/bil-brager-ind-i-mcdonalds/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"pic": 2025,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "9-15",
+"name": "JYSK",
+"state": "open",
+"kind": "furniture",
+"sign": {
+"text": "JYSK",
+"font": "slab",
+"guess": 1
+},
+"frame": "#1d1e20",
+"panes": 8,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+990.3,
+64.88
+],
+[
+992.06,
+47.11
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-jysk-butik-melder-ud-aabner-denne-dag/"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Fisketorvet",
+"no": "5",
+"name": "Bolia",
+"state": "open",
+"kind": "furniture",
+"sign": {
+"text": "Bolia",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+992.06,
+47.07
+],
+[
+992.8,
+39.64
+]
+]
+],
+"src": [
+"https://www.bolia.com/da-dk/mod-os/butikker/find-butikker/bolia-odense-fisketorvet/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Flakhaven",
+"no": "1",
+"name": "Bang & Olufsen",
+"state": "open",
+"kind": "hifi",
+"sign": {
+"text": "BANG & OLUFSEN",
+"font": "sans",
+"col": "#f2f2f0",
+"on": "wall",
+"board": "#8f4a33",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#141414",
+"text": "BANG & OLUFSEN",
+"tcol": "#ffffff"
+},
+"frame": "#26282c",
+"door": "corner",
+"sill": 0.4,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+897.55,
+-57.0
+],
+[
+895.62,
+-52.16
+]
+]
+],
+"src": [
+"https://migogodense.dk/giv-nyt-liv-til-dit-gamle-bang-olufsen-produkt/",
+"https://migogodense.dk/gourmet-restaurant-abner-midt-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Flakhaven",
+"no": "1",
+"name": "Restaurant Første",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "RESTAURANT FØRSTE",
+"font": null,
+"col": null,
+"on": "wall",
+"board": null,
+"where": "over door",
+"sub": null
+},
+"frame": "#26282c",
+"door": "middle",
+"panes": 4,
+"sill": 0.4,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters"
+],
+"at": [
+[
+[
+899.49,
+-61.88
+],
+[
+897.57,
+-57.04
+]
+]
+],
+"src": [
+"https://migogodense.dk/gourmet-restaurant-abner-midt-i-odense/",
+"https://migogodense.dk/solidt-bud-pa-arets-bedste-kartoffelmad/",
+"https://rf1.dk/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Flakhaven",
+"no": "1B",
+"name": "WERENBERG",
+"state": "open",
+"kind": "furniture",
+"sign": {
+"text": "WERENBERG",
+"font": "sans",
+"col": "#f2f2f0",
+"on": "wall",
+"board": "#8f4a33",
+"where": "over door",
+"sub": null
+},
+"frame": "#26282c",
+"sill": 0.4,
+"goods_kind": "goods",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+903.79,
+-72.58
+],
+[
+899.52,
+-61.95
+]
+]
+],
+"src": [
+"https://migogodense.dk/gourmet-restaurant-abner-midt-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Flakhaven",
+"no": "1E",
+"name": "A.C. Perch's Thehandel",
+"state": "open",
+"kind": "tea",
+"sign": {
+"text": "A.C. PERCH'S THEHANDEL",
+"font": "serif",
+"col": "#e0b64a",
+"on": "board",
+"board": "#1f4a3a",
+"where": "over door",
+"sub": null
+},
+"frame": "#3a3d42",
+"door": "corner",
+"sill": 0.4,
+"goods_kind": "food",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+912.7,
+-98.28
+],
+[
+912.4,
+-93.93
+]
+]
+],
+"src": [
+"https://www.visitdenmark.com/denmark/plan-your-trip/ac-perchs-tea-shop-gdk1135288",
+"https://commons.wikimedia.org/wiki/File:A.C._Perch's_Odense.jpg"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "16",
+"name": "Twister",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Twister",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+728.7,
+25.22
+],
+[
+726.0,
+37.49
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "14",
+"name": "Wok Shop",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "WOK SHOP",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+735.89,
+12.72
+],
+[
+729.4,
+25.3
+]
+]
+],
+"src": [
+"https://www.wokshop.dk/restauranterne/restaurant-odense/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "12D",
+"name": "Vietnam Street Food",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Vietnam Street Food",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+740.83,
+3.14
+],
+[
+735.93,
+12.63
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "12",
+"name": "Amy's Bar & Winehouse",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Amy's Bar & Winehouse",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+748.89,
+-12.48
+],
+[
+740.85,
+3.11
+]
+]
+],
+"src": [
+"https://www.amysbar.dk/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "8",
+"name": "Café Skt. Gertrud",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "café Gertrud",
+"font": "script",
+"col": "#e2b84a",
+"on": "glass",
+"board": null,
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "tall",
+"col": "#e4571e",
+"text": "TABAC",
+"tcol": "#ffffff"
+},
+"frame": "#33201a",
+"ground_col": "#eceae4",
+"ground_mat": "brick",
+"awning": {
+"col": "#4b2f2a",
+"text": "Gertrud's"
+},
+"door": "corner",
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+758.59,
+-30.58
+],
+[
+754.7,
+-22.51
+]
+]
+],
+"src": [
+"https://www.gertruds.dk/",
+"https://migogodense.dk/gourmetkok-overtager-gertruds/",
+"https://www.companyspace.com/rent/shops/odense-c/4229539"
+],
+"pic": 2017,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "6",
+"name": "Sirup's Bar",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Sirup's Bar",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+768.42,
+-47.82
+],
+[
+758.92,
+-30.43
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://www.visitdenmark.com/denmark/explore/sirups-coffee-wine-bar-gdk1114317"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "4",
+"name": "Madklubben",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "madklubben",
+"font": "thin",
+"col": "#f0b48a",
+"on": "board",
+"board": "#1b1b1d",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#1b1b1d",
+"text": "madklubben",
+"tcol": "#ffffff"
+},
+"frame": "#1b1b1d",
+"ground_col": "#c4ab8b",
+"panes": 2,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"planters"
+],
+"at": [
+[
+[
+775.39,
+-60.58
+],
+[
+768.44,
+-47.85
+]
+]
+],
+"src": [
+"https://www.visitodense.com/madklubben-odense-gdk1125108",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "3",
+"name": "Baronen Bar & Bodega",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "BODEGA",
+"font": "serif",
+"col": "#e6c9a8",
+"on": "board",
+"board": "#4a1c26",
+"where": "whole front",
+"sub": "vertical banner on upper floors"
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+779.01,
+-37.42
+],
+[
+791.05,
+-56.91
+]
+]
+],
+"src": [
+"https://migogodense.dk/baronen-fylder-1-ar/",
+"https://migogodense.dk/nu-slaar-baronen-doerene-op-aabner-med-gratis-fadoel-og-billige-drinks-hele-weekenden/",
+"https://www.companyspace.com/rent/shops/odense-c/4229539"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "1",
+"name": "(to let, was Optikerne)",
+"state": "empty",
+"frame": "#b9bbbd",
+"ground_col": "#8d8890",
+"door": "right",
+"panes": 1,
+"sill": 0.4,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+791.07,
+-56.94
+],
+[
+794.9,
+-63.13
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/4229539"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Jernbanegade",
+"no": "1",
+"name": "Pilgrim",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "PILGRIM",
+"font": "sans",
+"col": "#1a1a1a",
+"on": "lightbox",
+"board": "#ffffff",
+"where": "over door",
+"sub": null
+},
+"frame": "#2a2a2c",
+"ground_col": "#e8dfd0",
+"awning": {
+"col": "#22242a",
+"text": "PILGRIM"
+},
+"goods_kind": "jewelry",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+794.92,
+-63.17
+],
+[
+798.74,
+-69.36
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/4229539"
+],
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Jernbanegade",
+"no": "1",
+"name": "Message",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Message",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+798.76,
+-69.39
+],
+[
+802.59,
+-75.58
+]
+]
+],
+"src": [
+"https://message.dk/butikker/message-odense-c",
+"https://www.companyspace.com/rent/shops/odense-c/4229539"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "1",
+"name": "Frellsen",
+"state": "open",
+"kind": "chocolate",
+"sign": {
+"text": "Frellsen",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+738.59,
+-158.18
+],
+[
+732.32,
+-142.75
+]
+]
+],
+"src": [
+"https://www.frellsen.dk/butikker"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "3",
+"name": "Hands on Wines",
+"state": "open",
+"kind": "wine",
+"sign": {
+"text": "Hands on Wines",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+743.25,
+-161.1
+],
+[
+741.62,
+-157.05
+]
+]
+],
+"src": [
+"https://www.handsonwines.dk/",
+"https://migogodense.dk/hands-on-wines-flytter-i-klaregade/",
+"https://handsonwines.understory.io/experience/02c188bc-6d8c-4a7b-98e0-d30c37f5b98b"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "4",
+"name": "Mammas Pizzeria",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "MAMMAS PIZZERIA",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+743.71,
+-143.72
+],
+[
+745.99,
+-149.97
+]
+]
+],
+"src": [
+"https://mammas.dk/odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "3",
+"name": "Lalou Vinbar",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Lalou Vinbar",
+"font": "bold",
+"guess": 1
+},
+"frame": "#15171a",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#8a8d90",
+"text": null
+},
+"door": "middle",
+"panes": 2,
+"sill": 0.5,
+"goods_kind": "bar",
+"outside": [
+"bench",
+"olive tree in big terracotta pot"
+],
+"at": [
+[
+[
+744.89,
+-165.18
+],
+[
+743.26,
+-161.14
+]
+]
+],
+"src": [
+"https://www.visitodense.com/lalou-wine-bar-pogestraede-gdk1081714",
+"https://lalouvinbar.dk/"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "6",
+"name": "Mammas Specialiteter",
+"state": "open",
+"kind": "deli",
+"sign": {
+"text": "Mammas Specialiteter",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+745.81,
+-150.12
+],
+[
+748.19,
+-156.66
+]
+]
+],
+"src": [
+"https://mammas.dk/odense/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "8",
+"name": "Sofie Schnoor",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "SOFIE SCHNOOR",
+"font": "sans",
+"col": "#2a2a2a",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"ground_col": "#eceae4",
+"goods_kind": "clothes",
+"outside": [
+"black bench table"
+],
+"at": [
+[
+[
+748.51,
+-160.52
+],
+[
+749.37,
+-162.93
+]
+]
+],
+"src": [
+"https://nordicals.dk/ejendomme/5000/klaregade/n701551/29928",
+"https://migogodense.dk/fantastiske-nyheder-teenagebutik-lukker-alligevel-ikke-men-flytter-i-nye-lokaler/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "10",
+"name": "(empty shop)",
+"state": "empty",
+"kind": "vacant",
+"frame": "#3b3d40",
+"ground_col": "#eceae4",
+"door": "left",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+749.41,
+-163.42
+],
+[
+751.59,
+-169.28
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1956023",
+"https://migogodense.dk/fantastiske-nyheder-teenagebutik-lukker-alligevel-ikke-men-flytter-i-nye-lokaler/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "12",
+"name": "Den Lille Ida",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Den Lille Ida",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+753.41,
+-170.92
+],
+[
+754.77,
+-174.42
+]
+]
+],
+"src": [
+"https://www.denlilleida.dk/",
+"https://www.visitodense.com/den-lille-ida-clothing-gdk935514"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "7",
+"name": "Salon Roma",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "Salon Roma",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+756.35,
+-199.76
+],
+[
+752.43,
+-190.17
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Klaregade",
+"no": "14",
+"name": "Georg Jensen Damask",
+"state": "open",
+"kind": "interior_decoration",
+"sign": {
+"text": "GEORG JENSEN DAMASK",
+"font": "serif",
+"col": "#ffffff",
+"on": "glass",
+"board": "#1b1d22",
+"where": "over door",
+"sub": null
+},
+"frame": "#15171a",
+"ground_col": "#eae0c4",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+758.11,
+-183.12
+],
+[
+768.01,
+-205.81
+]
+]
+],
+"src": [
+"https://www.visitodense.com/georg-jensen-damask-in-odense-gdk613037"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "7",
+"name": "Bluefin sushi",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Bluefin sushi",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+760.29,
+-209.38
+],
+[
+756.37,
+-199.79
+]
+]
+],
+"src": [
+"https://wolt.com/da/dnk/odense/brand/bluefin-klaregade"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "13",
+"name": "My Döner",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "My Döner",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+765.59,
+-216.28
+],
+[
+763.39,
+-212.18
+]
+]
+],
+"src": [
+"https://wolt.com/da/dnk/odense/restaurant/my-dner-odense",
+"https://ca.trustpilot.com/review/mydoner.dk"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "16",
+"name": "Rosa Lundberg",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Rosa Lundberg",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+768.01,
+-205.82
+],
+[
+771.75,
+-212.1
+]
+]
+],
+"src": [
+"https://www.visitdenmark.com/denmark/plan-your-trip/rosa-lundberg-gdk1152358"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "18",
+"name": "Allan Risumfeldt",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "ALLAN RISUMFELDT",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+771.77,
+-212.13
+],
+[
+773.63,
+-215.26
+]
+]
+],
+"src": [
+"https://www.risumfeldt.dk/",
+"https://fyens.dk/odense/odense-c-klaregade-18-solgt-for-3-775-000-kroner"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "18",
+"name": "Politikens Kiosk",
+"state": "open",
+"kind": "kiosk",
+"sign": {
+"text": "Politikens Kiosk",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+773.65,
+-215.29
+],
+[
+775.51,
+-218.41
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Klaregade",
+"no": "20",
+"name": "Hilbert Christiansen",
+"state": "open",
+"kind": "seafood",
+"sign": {
+"text": "Hilbert Christiansen",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+792.71,
+-237.72
+],
+[
+798.39,
+-246.38
+]
+]
+],
+"src": [
+"https://danskcvrapi.dk/en/news/39378337-adresseskift-2018-03-08"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "15",
+"name": "All About Kids",
+"state": "open",
+"kind": "toys",
+"sign": {
+"text": "All about Kids",
+"font": "sans",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#7a3320",
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+795.09,
+-270.48
+],
+[
+780.23,
+-249.44
+]
+]
+],
+"src": [
+"https://www.visitodense.com/all-about-kids-gdk1103729",
+"https://allaboutkids.dk/pages/find-os"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Klaregade",
+"no": "22",
+"name": "Heiko Stumbeck",
+"state": "open",
+"kind": "",
+"sign": {
+"text": "Heiko Stumbeck",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+799.51,
+-245.72
+],
+[
+803.4,
+-251.61
+]
+]
+],
+"src": [
+"https://heikostumbeck.dk/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "19",
+"name": "Antik Damgaard-Lauritsen",
+"state": "open",
+"kind": "antiques",
+"sign": {
+"text": "ANTIK DAMGAARD-LAURITSEN",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+815.39,
+-294.38
+],
+[
+809.9,
+-286.19
+]
+]
+],
+"src": [
+"https://www.visitodense.com/antik-damgaard-lauritsen-gdk612944"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "23",
+"name": "Frisør Elegance",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "Frisør Elegance",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+817.7,
+-326.98
+],
+[
+817.1,
+-319.04
+]
+]
+],
+"src": [
+"http://www.habengut.dk/frisoer-elegance-odense-c.htm"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Klaregade",
+"no": "27",
+"name": "Akademisk Antikvariat",
+"state": "open",
+"kind": "books",
+"sign": {
+"text": "AKADEMISK ANTIKVARIAT",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "books",
+"outside": [],
+"at": [
+[
+[
+819.4,
+-350.86
+],
+[
+818.7,
+-341.27
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Klaregade",
+"no": "27",
+"name": "Frisøren i Klaregade",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "Frisøren i Klaregade",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+820.1,
+-360.48
+],
+[
+819.4,
+-350.9
+]
+]
+],
+"src": [
+"https://frisoren-i-klaregade.dk/kontakt"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "34-36",
+"name": "Svineriet Vinapotek",
+"state": "open",
+"kind": "wine_bar",
+"sign": {
+"text": "Svineriet Vinapotek",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+829.8,
+-300.52
+],
+[
+829.95,
+-303.52
+]
+]
+],
+"src": [
+"https://www.visitodense.com/svineriet-vinapotek-wine-bar-gdk1105129"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Klaregade",
+"no": "38",
+"name": "Polly Studio",
+"state": "open",
+"kind": "",
+"sign": {
+"text": "Polly Studio",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+829.95,
+-303.56
+],
+[
+830.3,
+-310.87
+]
+]
+],
+"src": [
+"https://pollystudio.dk/"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "71",
+"name": "ENVY HAIR",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "ENVY HAIR",
+"font": "thin",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#e8e8e4",
+"ground_col": "#8c8d8e",
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "clean",
+"outside": [
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+369.01,
+238.58
+],
+[
+370.66,
+235.83
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:%C3%98stre_Stationsvej_-_Kongensgade.jpg"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "74",
+"name": "Atami",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "ATAMI",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+369.99,
+206.22
+],
+[
+348.33,
+232.76
+]
+]
+],
+"src": [
+"https://atami-odense.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "71",
+"name": "Rusty Grill Burger",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Rusty Grill Burger",
+"font": "sans",
+"guess": 1
+},
+"ground_col": "#8c8d8e",
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+370.68,
+235.79
+],
+[
+372.33,
+233.04
+]
+]
+],
+"src": [
+"https://wolt.com/da/dnk/odense/restaurant/rusty-grill-burger",
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "71",
+"name": "The Royal Taste",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "The Royal Taste",
+"font": "slab",
+"guess": 1
+},
+"ground_col": "#8c8d8e",
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+372.35,
+233.0
+],
+[
+374.0,
+230.25
+]
+]
+],
+"src": [
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "71",
+"state": "empty",
+"kind": "vacant",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+374.02,
+230.22
+],
+[
+375.66,
+227.46
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/2278492"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "69F",
+"name": "Whisky Watcher",
+"state": "open",
+"kind": "alcohol",
+"sign": {
+"text": "WHISKY WATCHER",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+388.31,
+205.68
+],
+[
+394.4,
+195.5
+]
+]
+],
+"src": [
+"https://www.visitodense.com/whisky-watcher-whisky-and-spirits-in-kongensgade-gdk1081682"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "66",
+"name": "Locked",
+"state": "open",
+"kind": "escape_game",
+"sign": {
+"text": "LOCKED",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+393.23,
+167.78
+],
+[
+387.59,
+176.11
+]
+]
+],
+"src": [
+"https://odense.locked.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "66",
+"name": "Restaurant Flammen",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant Flammen",
+"font": "serif",
+"guess": 1
+},
+"door": "right",
+"panes": 4,
+"sill": 0.8,
+"goods_kind": "tables",
+"outside": [
+"cafe tables"
+],
+"at": [
+[
+[
+398.89,
+159.42
+],
+[
+393.25,
+167.75
+]
+]
+],
+"src": [
+"https://www.restaurant-flammen.dk/odense/"
+],
+"pic": "2022 or earlier",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "67",
+"name": "Clumsy Hans",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Clumsy Hans",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+405.31,
+177.18
+],
+[
+408.27,
+172.24
+]
+]
+],
+"src": [
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "64",
+"state": "open",
+"kind": "unknown",
+"sign": {
+"text": null,
+"font": null,
+"col": null,
+"on": "board",
+"board": "#f4f4f2",
+"where": "whole front",
+"sub": null
+},
+"ground_col": "#eceae4",
+"goods_kind": "goods",
+"outside": [
+"flag",
+"A-board"
+],
+"at": [
+[
+[
+411.99,
+136.52
+],
+[
+405.59,
+147.21
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/3184509"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "62",
+"state": "empty",
+"kind": "vacant",
+"sign": {
+"text": "The pizza prof",
+"font": "slab",
+"col": "#2a2a2a",
+"on": "board",
+"board": "#1e1e1e",
+"where": "centre",
+"sub": null
+},
+"frame": "#1e1e1e",
+"ground_col": "#262729",
+"panes": 1,
+"sill": 0.8,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+415.11,
+131.14
+],
+[
+412.04,
+136.43
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/3184509"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "65",
+"name": "HOS",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "HOS",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters"
+],
+"at": [
+[
+[
+418.11,
+155.78
+],
+[
+420.38,
+151.83
+]
+]
+],
+"src": [
+"https://restauranthos.dk",
+"https://www.visitodense.com/restaurant-hos-gdk1112274"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "62",
+"name": "O's Barbershop",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "O's Barbershop",
+"font": "serif",
+"guess": 1
+},
+"ground_col": "#515152",
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+418.19,
+125.82
+],
+[
+415.13,
+131.1
+]
+]
+],
+"src": [
+"https://osbarbershop.dk/",
+"https://www.companyspace.com/rent/restaurants/odense-c/3184509"
+],
+"pic": "2025-2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "63",
+"name": "Cafe Kongensgade",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Cafe Kongensgade",
+"font": "slab",
+"guess": 1
+},
+"frame": "#f0f0ee",
+"ground_col": "#eceae4",
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+423.01,
+147.68
+],
+[
+429.25,
+136.78
+]
+]
+],
+"src": [
+"https://www.visitodense.com/cafe-kongensgade-gdk1155941",
+"https://www.cafekongensgade.dk/",
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_61-63.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "61",
+"state": "empty",
+"kind": "vacant",
+"frame": "#1e2022",
+"awning": {
+"col": "#2a2e36",
+"text": null
+},
+"door": "corner",
+"panes": 8,
+"sill": 0.6,
+"goods_kind": "goods",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+429.31,
+136.68
+],
+[
+435.89,
+125.52
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/3513250",
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_61-63.jpg"
+],
+"pic": "2024 and about 2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "58B",
+"name": "Hama Sushi",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "HAMA SUSHI",
+"font": "bold",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+435.99,
+93.12
+],
+[
+430.19,
+102.42
+]
+]
+],
+"src": [
+"https://hamasushi.dk/",
+"https://wolt.com/da/dnk/odense/brand/hama-sushi",
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "59",
+"name": "Papa Cucina",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "PAPA CUCINA PIZZA",
+"font": "sans",
+"col": "#ffffff",
+"on": "board",
+"board": "#1a1a1a",
+"where": "centre",
+"sub": null
+},
+"frame": "#3a3a3a",
+"ground_col": "#eceae4",
+"panes": 1,
+"sill": 0.4,
+"goods_kind": "food",
+"outside": [
+"benches"
+],
+"at": [
+[
+[
+440.71,
+109.38
+],
+[
+444.1,
+103.19
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"https://www.companyspace.com/rent/restaurants/odense-c/3513250",
+"map data (work/shops/list.json)"
+],
+"pic": "2024-2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "57",
+"state": "empty",
+"kind": "vacant",
+"blade": {
+"shape": "tall",
+"col": "#1a1a1a",
+"text": "LA MANICURE",
+"tcol": "#ffffff"
+},
+"frame": "#b4b4b4",
+"ground_col": "#262729",
+"awning": {
+"col": "#4a4a4a",
+"text": null
+},
+"door": "left",
+"panes": 1,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+443.91,
+103.08
+],
+[
+444.62,
+101.75
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "57",
+"state": "empty",
+"kind": "vacant",
+"blade": {
+"shape": "round",
+"col": "#3c4a40",
+"text": null,
+"tcol": "#b03a2a"
+},
+"frame": "#b4b4b4",
+"ground_col": "#262729",
+"awning": {
+"col": "#cfcabb",
+"text": null
+},
+"door": "right",
+"panes": 1,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+444.64,
+101.72
+],
+[
+445.35,
+100.39
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "55",
+"name": "Hudplejegruppen",
+"state": "open",
+"kind": "beauty",
+"sign": {
+"text": "Hudplejegruppen",
+"font": "bold",
+"col": "#3a2a28",
+"on": "wall",
+"board": null,
+"where": "over door",
+"sub": null
+},
+"frame": "#f2f2ee",
+"door": "middle",
+"panes": 4,
+"sill": 0.2,
+"goods_kind": "clean",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+448.01,
+95.68
+],
+[
+452.41,
+87.99
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "58A",
+"name": "Imerco",
+"state": "open",
+"kind": "houseware",
+"sign": {
+"text": "Imerco",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+451.39,
+68.42
+],
+[
+443.24,
+81.44
+]
+]
+],
+"src": [
+"https://www.imerco.dk/find-imerco/imerco-odense-kongensgade"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "53",
+"name": "Slikparadiset",
+"state": "open",
+"kind": "confectionery",
+"sign": {
+"text": "SLIK PARADISET",
+"font": "bold",
+"col": "#3a3a2e",
+"on": "board",
+"board": "#efe9c8",
+"where": "whole front",
+"sub": "CANDY"
+},
+"blade": {
+"shape": "square",
+"col": "#c83c50",
+"text": "SLIK",
+"tcol": "#ffffff"
+},
+"frame": "#8a8a80",
+"ground_col": "#eceae4",
+"door": "middle",
+"goods_kind": "bright",
+"outside": [
+"flag"
+],
+"at": [
+[
+[
+452.41,
+87.98
+],
+[
+455.96,
+81.77
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"map data (work/shops/list.json)"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "54",
+"name": "Parykfeen",
+"state": "open",
+"kind": "wigs",
+"sign": {
+"text": "PARYKFEEN",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+457.35,
+58.19
+],
+[
+452.64,
+66.34
+]
+]
+],
+"src": [
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "51",
+"name": "Sct. Knuds Apotek",
+"state": "open",
+"kind": "pharmacy",
+"sign": {
+"text": "apotek",
+"font": "round",
+"col": "#d9a514",
+"on": "wall",
+"board": null,
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#7f8f8c",
+"text": "apotek",
+"tcol": "#ffffff"
+},
+"frame": "#e6e6e6",
+"ground_col": "#bfc0c0",
+"goods_kind": "bright",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+458.11,
+77.98
+],
+[
+461.41,
+72.08
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg",
+"map data (work/shops/list.json)"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "49",
+"state": "open",
+"kind": "unknown",
+"sign": {
+"text": null,
+"font": "hand",
+"col": "#e8d21e",
+"on": "board",
+"board": "#1a1a1a",
+"where": "over door",
+"sub": null
+},
+"ground_col": "#bfc0c0",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+461.41,
+72.08
+],
+[
+464.65,
+66.49
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_53-57.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "54",
+"name": "Faraos Cigarer",
+"state": "open",
+"kind": "games",
+"sign": {
+"text": "FARAOS CIGARER",
+"font": "hand",
+"col": "#1e1e2a",
+"on": "wall",
+"board": null,
+"where": "whole front",
+"sub": null
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+462.09,
+50.02
+],
+[
+457.37,
+58.16
+]
+]
+],
+"src": [
+"https://www.faraos.dk/butikker/faraosodense",
+"https://commons.wikimedia.org/wiki/File:Faraos_Cigarer_Odense.jpg"
+],
+"pic": "2021, at its former address",
+"how": "chain look",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "52",
+"name": "GEjSER",
+"state": "open",
+"kind": "e-cigarette",
+"sign": {
+"text": "GEjSER",
+"font": "bold",
+"col": "#ffffff",
+"on": "wall",
+"board": null,
+"where": "over door",
+"sub": "E-CIGARETSPECIALISTEN"
+},
+"frame": "#d8d8d4",
+"ground_col": "#4c5458",
+"door": "left",
+"panes": 1,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+464.08,
+46.53
+],
+[
+462.09,
+50.02
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133378",
+"https://wolt.com/da/dnk/odense/venue/gejser-odense",
+"https://www.krak.dk/gejser+-+odense+c/158029617/firma"
+],
+"pic": "about 2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "52",
+"state": "empty",
+"kind": "vacant",
+"frame": "#141414",
+"ground_col": "#4c5458",
+"door": "left",
+"panes": 1,
+"sill": 0.05,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+466.09,
+43.02
+],
+[
+464.1,
+46.5
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133378"
+],
+"pic": "about 2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "45",
+"name": "Submarine",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Submarine",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+467.81,
+60.98
+],
+[
+469.32,
+58.32
+]
+]
+],
+"src": [
+"https://www.subsonline.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "50",
+"state": "empty",
+"kind": "vacant",
+"frame": "#5a2e1e",
+"ground_col": "#eceae4",
+"door": "middle",
+"panes": 2,
+"sill": 0.3,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+469.29,
+37.52
+],
+[
+466.09,
+43.01
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3367170",
+"https://danskcvrapi.dk/en/news/42031836-adresseskift-2026-01-30"
+],
+"pic": "about 2025 (still Cru Vin)",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "45",
+"name": "g_h.ink / Piercings by Nadia Østergaard",
+"state": "open",
+"kind": "tattoo",
+"sign": {
+"text": "g_h.ink",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+469.34,
+58.28
+],
+[
+470.84,
+55.62
+]
+]
+],
+"src": [
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "43",
+"name": "GreenMind",
+"state": "open",
+"kind": "electronics",
+"sign": {
+"text": "GreenMind",
+"font": "bold",
+"col": "#ffffff",
+"on": "wall",
+"board": null,
+"where": "whole front",
+"sub": null
+},
+"frame": "#0f4a44",
+"ground_col": "#c79c7c",
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+470.81,
+55.68
+],
+[
+474.58,
+49.13
+]
+]
+],
+"src": [
+"https://greenmind.dk/butikker/odense-c",
+"https://commons.wikimedia.org/wiki/File:Hama_Sushi_Restaurant.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "48",
+"state": "empty",
+"kind": "vacant",
+"frame": "#161616",
+"ground_col": "#b2a898",
+"door": "middle",
+"panes": 2,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+471.89,
+33.02
+],
+[
+469.31,
+37.49
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133391"
+],
+"pic": "2025-2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "48",
+"name": "Eva Hvolbek",
+"state": "empty",
+"kind": "vacant",
+"sign": {
+"text": "EVA HVOLBEK",
+"font": "sans",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "over door",
+"sub": null
+},
+"frame": "#161616",
+"ground_col": "#b2a898",
+"awning": {
+"col": "#222222",
+"text": null
+},
+"door": "middle",
+"panes": 2,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+474.49,
+28.52
+],
+[
+471.91,
+32.99
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/commercial-properties/odense-c/3982010"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "41",
+"name": "Sitta Korean Barbecue",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Sitta Korean Barbecue",
+"font": "thin",
+"guess": 1
+},
+"frame": "#f2f2f0",
+"ground_col": "#b4c5d3",
+"awning": {
+"col": "#1a1a1a",
+"text": null
+},
+"door": "right",
+"panes": 3,
+"sill": 0.25,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+474.61,
+49.08
+],
+[
+477.9,
+43.41
+]
+]
+],
+"src": [
+"https://sittakoreanbbq.dk/",
+"https://commons.wikimedia.org/wiki/File:Hama_Sushi_Restaurant.jpg"
+],
+"pic": "2024 (under the former tenant Hama Sushi)",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "44",
+"name": "Normal",
+"state": "open",
+"kind": "chemist",
+"sign": {
+"text": "Normal",
+"font": "sans",
+"col": "#ffffff",
+"on": "board",
+"board": "#141414",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#141414",
+"text": "Normal",
+"tcol": "#ffffff"
+},
+"frame": "#1a1a1a",
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+481.59,
+15.36
+],
+[
+474.13,
+28.25
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133391",
+"https://www.degulesider.dk/normal+a%252fs+-+odense%2c+kongensgade/171398524/firma"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "37",
+"name": "SKOR Odense",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "SKOR ODENSE",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+483.01,
+34.28
+],
+[
+489.08,
+23.63
+]
+]
+],
+"src": [
+"https://odense.skorbar.dk/",
+"https://venuu.com/dk/da/venues/skorbar-odense"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "42",
+"name": "Billig-Billy",
+"state": "open",
+"kind": "variety_store",
+"sign": {
+"text": "BILLIG-BILLY",
+"font": "bold",
+"col": "#1a1a1a",
+"on": "board",
+"board": "#f5dc14",
+"where": "over door",
+"sub": null
+},
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+486.89,
+6.22
+],
+[
+481.61,
+15.33
+]
+]
+],
+"src": [
+"https://billig-billy.dk/odense-butik"
+],
+"how": "chain look",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "35",
+"name": "Anatolia Köz",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "ANATOLIA KÖZ",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+489.81,
+23.98
+],
+[
+493.75,
+17.18
+]
+]
+],
+"src": [
+"https://www.anatolia.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "33",
+"state": "empty",
+"kind": "vacant",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+495.51,
+13.88
+],
+[
+497.95,
+9.68
+]
+]
+],
+"src": [
+"https://www.edc.dk/erhverv/erhvervslejemaal/detail/5000-odense-c/kongensgade-33/512031256/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "38",
+"name": "BRØD",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "BRØD",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+496.49,
+-9.38
+],
+[
+493.43,
+-4.15
+]
+]
+],
+"src": [
+"https://www.visitodense.com/danish-bread-studio-gdk1081203",
+"https://wolt.com/da/dnk/odense/venue/brd-a-danish-bread-studio"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "31B",
+"name": "Restaurant Værdsat",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant Værdsat",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+497.61,
+9.38
+],
+[
+507.98,
+-8.37
+]
+]
+],
+"src": [
+"https://vaerdsat.dk/",
+"https://www.visitodense.com/restaurant-vaerdsat-valued-gdk1131922"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "36D",
+"name": "Masai",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Masai",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+503.97,
+-22.65
+],
+[
+503.19,
+-21.27
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211728",
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "36C",
+"state": "empty",
+"kind": "vacant",
+"frame": "#c8c8c8",
+"ground_col": "#4a4a4c",
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+504.78,
+-24.06
+],
+[
+503.99,
+-22.68
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211728"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "36E",
+"name": "Cru Vin",
+"state": "open",
+"kind": "alcohol",
+"sign": {
+"text": "Cru Vin",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+505.58,
+-25.47
+],
+[
+504.8,
+-24.1
+]
+]
+],
+"src": [
+"https://www.cruvin.dk/",
+"https://danskcvrapi.dk/en/news/42031836-adresseskift-2026-01-30"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "36A",
+"name": "Christoffersen",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "Christoffersen",
+"font": "serif",
+"col": "#d2aa3c",
+"on": "board",
+"board": "#9aa0a6",
+"where": "whole front",
+"sub": "GULD - SØLV - URE"
+},
+"blade": {
+"shape": "wide",
+"col": "#9aa0a6",
+"text": "Christoffersen",
+"tcol": "#d2aa3c"
+},
+"frame": "#a8acb0",
+"awning": {
+"col": "#1c1c1e",
+"text": null
+},
+"door": "corner",
+"panes": 6,
+"sill": 0.3,
+"goods_kind": "jewelry",
+"outside": [
+"A-board",
+"planters",
+"watch display stand"
+],
+"at": [
+[
+[
+506.39,
+-26.88
+],
+[
+505.6,
+-25.51
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3540357",
+"map data (work/shops/list.json)"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "31A",
+"name": "Eydes",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "EYDES",
+"font": "sans",
+"col": "#2a2a2a",
+"on": "wall",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#1e1e1e",
+"ground_col": "#8e828a",
+"awning": {
+"col": "#d8d8d4",
+"text": null
+},
+"door": "middle",
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+508.21,
+-8.32
+],
+[
+516.5,
+-22.19
+]
+]
+],
+"src": [
+"https://eydes.dk/",
+"https://www.visitodense.com/eydes-gastro-pub-gdk613053",
+"https://www.companyspace.com/rent/shops/odense-c/3540357"
+],
+"pic": "about 2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "34",
+"name": "Mitchell's Carvery",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Mitchell's",
+"font": "serif",
+"col": "#ffffff",
+"on": "board",
+"board": "#8c1c28",
+"where": "over door",
+"sub": null
+},
+"ground_col": "#eceae4",
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+511.39,
+-35.38
+],
+[
+506.39,
+-26.88
+]
+]
+],
+"src": [
+"https://www.visitodense.com/restaurant-mitchells-gdk1132059",
+"https://www.companyspace.com/rent/shops/odense-c/3540357"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "29A",
+"state": "empty",
+"kind": "vacant",
+"frame": "#b8b8b8",
+"ground_col": "#bfc0c0",
+"panes": 3,
+"sill": 0.0,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+516.01,
+-22.52
+],
+[
+523.52,
+-35.57
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1956474"
+],
+"pic": "about 2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "30",
+"name": "SeChloe",
+"state": "open",
+"kind": "second_hand",
+"sign": {
+"text": "SECHLOE",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+522.59,
+-55.18
+],
+[
+519.3,
+-49.51
+]
+]
+],
+"src": [
+"https://www.visitodense.com/sechloe-second-hand-and-vintage-in-odense-gdk1163600"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "28",
+"name": "Tops Skohuset",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "TOPS SKOHUSET",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "shoes",
+"outside": [],
+"at": [
+[
+[
+532.09,
+-71.18
+],
+[
+524.51,
+-57.71
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1956474",
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "23",
+"state": "open",
+"kind": "unknown",
+"frame": "#a07a2c",
+"ground_col": "#7a7068",
+"awning": {
+"col": "#e6dcb8",
+"text": null
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+536.91,
+-58.12
+],
+[
+542.55,
+-67.94
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Kongensgade",
+"no": "21",
+"name": "MobilSyn",
+"state": "open",
+"kind": "mobile_phone",
+"sign": {
+"text": "MobilSyn",
+"font": "bold",
+"col": "#f39a1e",
+"on": "board",
+"board": "#e4e4e2",
+"where": "whole front",
+"sub": null
+},
+"frame": "#3c4046",
+"ground_col": "#515152",
+"awning": {
+"col": "#55585c",
+"text": null
+},
+"door": "middle",
+"panes": 2,
+"sill": 0.3,
+"goods_kind": "clean",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+542.57,
+-67.98
+],
+[
+545.32,
+-72.77
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "24",
+"name": "Synoptik",
+"state": "open",
+"kind": "optician",
+"sign": {
+"text": "synoptik",
+"font": "round",
+"col": "#2b3338",
+"on": "wall",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#24343c",
+"text": "synoptik",
+"tcol": "#ffffff"
+},
+"frame": "#1f3a48",
+"ground_col": "#eae0c4",
+"door": "middle",
+"panes": 3,
+"sill": 0.2,
+"goods_kind": "jewelry",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+543.69,
+-91.88
+],
+[
+536.98,
+-79.87
+]
+]
+],
+"src": [
+"https://www.synoptik.dk/butikker/odense"
+],
+"pic": "about 2024-2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "21",
+"name": "rieker",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "rieker",
+"font": "round",
+"col": "#ffffff",
+"on": "board",
+"board": "#e3141e",
+"where": "centre",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#e3141e",
+"text": "rieker",
+"tcol": "#ffffff"
+},
+"frame": "#2e3136",
+"ground_col": "#515152",
+"awning": {
+"col": "#8c8c8c",
+"text": null
+},
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "shoes",
+"outside": [
+"shoe racks",
+"flag",
+"A-board"
+],
+"at": [
+[
+[
+545.34,
+-72.8
+],
+[
+548.1,
+-77.59
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "19",
+"name": "Doughpamine Greek Bakery",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "DOUGHPAMINE GREEK BAKERY",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+548.61,
+-77.82
+],
+[
+556.29,
+-90.89
+]
+]
+],
+"src": [
+"https://www.visitodense.com/doughpamine-greek-bakery-gdk1163039",
+"https://commons.wikimedia.org/wiki/File:Odense_-_Kongensgade_21.jpg"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "22",
+"name": "Louis Nielsen",
+"state": "open",
+"kind": "optician",
+"sign": {
+"text": "Louis Nielsen",
+"font": "bold",
+"col": "#ffffff",
+"on": "board",
+"board": null,
+"where": "whole front",
+"sub": null
+},
+"frame": "#9a9a9a",
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+550.49,
+-100.08
+],
+[
+545.3,
+-91.0
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg",
+"map data (work/shops/list.json)"
+],
+"pic": "house 2019",
+"how": "chain look",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "20",
+"name": "Tryde Andrés",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "TRYDE ANDRÉS",
+"font": "bold",
+"col": "#1e1e1e",
+"on": "wall",
+"board": null,
+"where": "whole front",
+"sub": "WUNDERWEAR"
+},
+"ground_col": "#eceae4",
+"awning": {
+"col": "#3a3a3a",
+"text": "Tryde Andrés"
+},
+"goods_kind": "clothes",
+"outside": [
+"clothes rack"
+],
+"at": [
+[
+[
+557.39,
+-111.68
+],
+[
+551.19,
+-100.99
+]
+]
+],
+"src": [
+"https://www.trydeandres.dk/",
+"https://commons.wikimedia.org/wiki/File:BR_Leget%C3%B8j_Kongensgade.jpg"
+],
+"pic": "2019",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "15",
+"state": "empty",
+"kind": "vacant",
+"frame": "#1c1c1c",
+"ground_col": "#eceae4",
+"door": "middle",
+"panes": 5,
+"sill": 0.2,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+562.81,
+-102.62
+],
+[
+568.59,
+-112.28
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133408-kongensgade"
+],
+"pic": "about 2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "13",
+"name": "Shawarma Village",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "SHAWARMA VILLAGE",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+568.31,
+-112.52
+],
+[
+572.38,
+-119.36
+]
+]
+],
+"src": [
+"https://wolt.com/da/dnk/odense/restaurant/shawarma-village",
+"https://www.companyspace.com/rent/office-spaces/odense-c/3603094",
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "10",
+"name": "Cafe Marcello's",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "CAFE MARCELLO'S",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+580.79,
+-155.48
+],
+[
+575.73,
+-146.56
+]
+]
+],
+"src": [
+"https://marcellos.dk/odense",
+"https://wolt.com/da/dnk/odense/restaurant/marcellos-odense"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "9",
+"name": "Carlsens Barbershop",
+"state": "open",
+"kind": "hairdresser",
+"sign": {
+"text": "CARLSENS BARBERSHOP",
+"font": "bold",
+"col": "#ffffff",
+"on": "wall",
+"board": null,
+"where": "whole front",
+"sub": null
+},
+"frame": "#3a4150",
+"door": "middle",
+"panes": 3,
+"sill": 0.7,
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+582.71,
+-137.32
+],
+[
+589.34,
+-148.57
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Carlsens_Barbershop,_Kongensgade_9.jpg",
+"https://carlsensbarbershop.dk/saloner/odense-kongensgade/"
+],
+"pic": "2022",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Kongensgade",
+"no": "1",
+"name": "The Folk",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "the folk",
+"font": "round",
+"col": "#f0503c",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#c8c8c8",
+"door": "left",
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+604.81,
+-175.32
+],
+[
+608.44,
+-181.6
+]
+]
+],
+"src": [
+"https://thefolk.dk/",
+"https://www.visitodense.com/folk-coffee-shop-gdk1146028"
+],
+"pic": "about 2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Kongensgade",
+"no": "2A",
+"name": "Helle Elmgreen",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "Helle Elmgreen",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+608.99,
+-204.28
+],
+[
+598.35,
+-185.88
+]
+]
+],
+"src": [
+"https://www.helleelmgreen.dk/",
+"map data (work/shops/list.json)"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Lille Gråbrødrestræde",
+"no": "2",
+"name": "Klosterkroen",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Klosterkroen",
+"font": "serif",
+"guess": 1
+},
+"awning": {
+"col": "#c2303a",
+"text": null
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+824.19,
+-34.18
+],
+[
+813.11,
+-21.61
+]
+]
+],
+"src": [
+"https://www.klosterkroen.dk/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"pic": 2026,
+"how": "this shop (inside only)",
+"conf": "high"
+},
+{
+"street": "Mageløs",
+"no": "12",
+"name": "James Dean Dance Bar",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "James Dean Dance Bar",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+657.78,
+-243.09
+],
+[
+634.51,
+-228.51
+]
+]
+],
+"src": [
+"https://studenterguiden.dk/byguider/odense/barer/james-dean-dance-bar-2/",
+"https://www.tv2fyn.dk/odense/kendt-bar-i-odense-leverer-voldsomt-underskud"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Mageløs",
+"no": "10",
+"name": "SLICED",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "SLICED",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+671.8,
+-249.25
+],
+[
+669.56,
+-248.52
+]
+]
+],
+"src": [
+"https://wolt.com/da/dnk/odense/restaurant/froyo-odense"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Mageløs",
+"no": "10",
+"name": "Helsam",
+"state": "open",
+"kind": "health_food",
+"sign": {
+"text": "Helsam",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+674.08,
+-249.99
+],
+[
+671.84,
+-249.26
+]
+]
+],
+"src": [
+"https://www.helsam.dk/butikker/fyn/helsemin-odense"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Mageløs",
+"no": "9A",
+"name": "mageløs",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "mageløs",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+681.12,
+-238.9
+],
+[
+705.89,
+-245.2
+]
+]
+],
+"src": [
+"https://lonelind.dk/butik/mageloes/",
+"https://www.proff.dk/firma/magel%C3%B8s-vtina-gersdorff-hansen-og-susanne-lund-borgaard/odense-c/virksomhedsr%C3%A5dgivning/GQA7LHI043Z"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Mageløs",
+"no": "7",
+"name": "Mai's Wok Asia Kitchen",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Mais WOK",
+"font": "bold",
+"col": "#ffffff",
+"on": "glass",
+"board": "#6c7480",
+"where": "over door",
+"sub": "ASIA KITCHEN"
+},
+"blade": {
+"shape": "tall",
+"col": "#c3272b",
+"text": "",
+"tcol": "#ffffff"
+},
+"frame": "#f2f2f0",
+"door": "middle",
+"panes": 4,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+713.92,
+-246.1
+],
+[
+717.73,
+-245.5
+]
+]
+],
+"src": [
+"https://www.visitodense.com/mais-wok-gdk1158767"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Mageløs",
+"no": "7",
+"name": "The Peach Pit",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "The Peach Pit",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+717.77,
+-245.49
+],
+[
+721.59,
+-244.9
+]
+]
+],
+"src": [
+"https://wolt.com/en/dnk/odense/restaurant/the-peach-pit"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Mageløs",
+"no": "7",
+"name": "Friluftslageret",
+"state": "open",
+"kind": "outdoor",
+"sign": {
+"text": "FRILUFTSLAGERET",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+721.63,
+-244.89
+],
+[
+725.44,
+-244.29
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Mageløs",
+"no": "1",
+"name": "Nao Sushi",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Nao Sushi",
+"font": "serif",
+"guess": 1
+},
+"ground_col": "#768492",
+"awning": {
+"col": "#c9ccd0",
+"text": null
+},
+"door": "corner",
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+737.12,
+-242.99
+],
+[
+742.94,
+-241.43
+]
+]
+],
+"src": [
+"https://migogodense.dk/sushi-i-2-plan-ny-restaurant-aabner-paa-fed-placering/",
+"https://www.visitdenmark.com/denmark/plan-your-trip/nao-sushi-sushi-and-cocktails-gdk1163163"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Mageløs",
+"no": "1",
+"name": "No Stress Bar",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "No Stress Bar",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+742.98,
+-241.42
+],
+[
+748.8,
+-239.86
+]
+]
+],
+"src": [
+"https://www.visitodense.com/no-stress-bar-odense-gdk1142869"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Mageløs",
+"no": "1",
+"name": "Paradis Is",
+"state": "open",
+"kind": "ice_cream",
+"sign": {
+"text": "Paradis Is",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+748.84,
+-239.85
+],
+[
+754.66,
+-238.28
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Nørregade",
+"no": "32",
+"name": "Mộc Chay",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Mộc Chay",
+"font": "bold",
+"guess": 1
+},
+"blade": {
+"shape": "square",
+"col": "#f2f1ec",
+"text": "MỘC CHAY",
+"tcol": "#1f4a33"
+},
+"frame": "#3c3f42",
+"ground_col": "#8c929b",
+"awning": {
+"col": "#2c2d2f",
+"text": null
+},
+"panes": 2,
+"sill": 0.1,
+"goods_kind": "tables",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+904.08,
+196.81
+],
+[
+894.98,
+199.38
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-100-vegansk-cafe-abnet-i-odense/"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pantheonsgade",
+"no": "3F",
+"name": "studio ellil",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "studio ellil",
+"font": "script",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": "interiør & café"
+},
+"frame": "#8d9296",
+"door": "right",
+"panes": 1,
+"sill": 0.5,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+446.91,
+-217.82
+],
+[
+448.21,
+-222.44
+]
+]
+],
+"src": [
+"https://www.visitodense.com/studio-ellil-interior-cafe-odense-gdk1150175"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pantheonsgade",
+"no": "3E",
+"name": "Forno",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Forno",
+"font": "serif",
+"col": "#5f7f4a",
+"on": "board",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#8d9296",
+"door": "left",
+"panes": 1,
+"sill": 0.4,
+"goods_kind": "tables",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+448.22,
+-222.48
+],
+[
+449.48,
+-226.92
+]
+]
+],
+"src": [
+"https://www.fornocafe.dk/"
+],
+"pic": "2026 (drawing)",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pantheonsgade",
+"no": "2",
+"name": "Franks Poolhouse",
+"state": "open",
+"kind": "sports_centre",
+"sign": {
+"text": "Franks Poolhouse",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+452.79,
+-259.88
+],
+[
+438.71,
+-240.62
+]
+]
+],
+"src": [
+"https://frankspoolhouse.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Pogestræde",
+"no": "31A",
+"name": "Restaurant SL",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant SL",
+"font": "bold",
+"guess": 1
+},
+"blade": {
+"shape": "square",
+"col": "#23303a",
+"text": "RESTAURANT SL",
+"tcol": "#35b6e6"
+},
+"frame": "#5f8296",
+"ground_col": "#d4b66e",
+"awning": {
+"col": "#2b2d30",
+"text": null
+},
+"panes": 3,
+"sill": 0.0,
+"goods_kind": "tables",
+"outside": [
+"menu frames"
+],
+"at": [
+[
+[
+766.02,
+-170.49
+],
+[
+773.1,
+-167.83
+]
+]
+],
+"src": [
+"https://www.visitodense.com/restaurant-sl-gdk1160206",
+"https://migogodense.dk/valeria-og-camilo-abner-unik-kaffebar-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pogestræde",
+"no": "31",
+"name": "Olea Specialty Coffee",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Olea Specialty Coffee",
+"font": "thin",
+"guess": 1
+},
+"frame": "#f4f1e8",
+"ground_col": "#d4b66e",
+"door": "right",
+"panes": 2,
+"sill": 0.5,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"A-board"
+],
+"at": [
+[
+[
+773.13,
+-167.82
+],
+[
+782.46,
+-164.32
+]
+]
+],
+"src": [
+"https://www.visitodense.com/olea-specialty-coffee-gdk1158322",
+"https://migogodense.dk/valeria-og-camilo-abner-unik-kaffebar-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pogestræde",
+"no": "24-28",
+"name": "dr. Adams",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "dr. Adams",
+"font": "serif",
+"col": "#ffffff",
+"on": "board",
+"board": "#23262b",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#23262b",
+"text": "dr. Adams",
+"tcol": "#ffffff"
+},
+"frame": "#17181a",
+"ground_col": "#262729",
+"awning": {
+"col": "#c8ced6",
+"text": null
+},
+"door": "middle",
+"panes": 4,
+"sill": 0.3,
+"goods_kind": "clothes",
+"outside": [
+"planters",
+"cargo bike"
+],
+"at": [
+[
+[
+805.5,
+-162.32
+],
+[
+795.31,
+-166.0
+]
+]
+],
+"src": [
+"https://www.visitodense.com/dr-adams-clothing-gdk935461"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Pogestræde",
+"no": "20-22",
+"name": "Kjærs Bøger",
+"state": "open",
+"kind": "books",
+"sign": {
+"text": "Kjærs Bøger",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "books",
+"outside": [],
+"at": [
+[
+[
+815.78,
+-158.61
+],
+[
+805.53,
+-162.31
+]
+]
+],
+"src": [
+"https://kjaersboeger.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Sankt Gertruds Stræde",
+"no": "5",
+"name": "Visit",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Visit",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [
+"A-board",
+"cafe tables"
+],
+"at": [
+[
+[
+707.92,
+-39.49
+],
+[
+722.53,
+-31.08
+]
+]
+],
+"src": [
+"https://bar-visit.dk/",
+"https://migogodense.dk/odense-bar-kommer-med-opraab-disse-gaester-er-ikke-velkomne/"
+],
+"pic": 2024,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Sankt Gertruds Stræde",
+"no": "3",
+"name": "Tove Sprogøes Bar",
+"state": "open",
+"kind": "pub",
+"sign": {
+"text": "TOVE SPROGØES BAR",
+"font": "hand",
+"col": "#e9dcc4",
+"on": "wall",
+"board": "#1f4444",
+"where": "whole front",
+"sub": "FADØL 15 HANER"
+},
+"frame": "#22302f",
+"ground_col": "#1f4444",
+"awning": {
+"col": "#e8d5b5",
+"text": null
+},
+"door": "left",
+"panes": 3,
+"sill": 0.5,
+"goods_kind": "bar",
+"outside": [
+"cafe tables"
+],
+"at": [
+[
+[
+722.52,
+-31.09
+],
+[
+730.68,
+-26.51
+]
+]
+],
+"src": [
+"https://migogodense.dk/abner-nyt-brunt-vaertshus-i-odense/",
+"https://migogodense.dk/kendt-restaurant-lukker-i-odense/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"pic": 2025,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Smedestræde",
+"no": "3",
+"name": "Piccolo Take Away",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Piccolo Take Away",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+715.89,
+-185.98
+],
+[
+708.06,
+-164.29
+]
+]
+],
+"src": [
+"https://denmarkguide.dk/en/odense/pizzeria/piccolo-take-away/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Smedestræde",
+"no": "2",
+"name": "Affäire",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Affäire",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+716.81,
+-169.82
+],
+[
+717.33,
+-171.67
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Smedestræde",
+"no": "2",
+"name": "Tingstedet",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Tingstedet",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+717.34,
+-171.71
+],
+[
+717.86,
+-173.57
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Smedestræde",
+"no": "2",
+"name": "Change",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "CHANGE",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+717.87,
+-173.61
+],
+[
+718.39,
+-175.46
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Smedestræde",
+"no": "4",
+"name": "Blossom Copenhagen",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "Blossom Copenhagen",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+720.01,
+-179.52
+],
+[
+723.47,
+-188.22
+]
+]
+],
+"src": [
+"https://www.proff.dk/firma/blossom-copenhagen-retail-aps/odense-c/guld-og-s%C3%B8lvvarer/GVBDDJI00JP"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Smedestræde",
+"no": "12",
+"name": "Vandal Vintage",
+"state": "open",
+"kind": "second_hand",
+"sign": {
+"text": "Vandal Vintage",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+729.2,
+-221.12
+],
+[
+730.39,
+-226.04
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-secondhand-tojbutik-abner-odense/",
+"https://www.instagram.com/vandal_vintage_shops/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "19",
+"name": "Kok & Vin",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Kok & Vin",
+"font": "sans",
+"col": "#1d2024",
+"on": "wall",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#3a3d42",
+"ground_col": "#666a73",
+"door": "right",
+"panes": 2,
+"sill": 0.15,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+674.31,
+22.78
+],
+[
+679.27,
+12.45
+]
+]
+],
+"src": [
+"https://migogodense.dk/historisk-odense-ejendom-far-nye-ejere/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "12",
+"name": "Gråbrødre P-hus",
+"state": "open",
+"kind": "parking",
+"sign": {
+"text": "Gråbrødre P-hus",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+694.19,
+-42.58
+],
+[
+670.81,
+4.49
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "11",
+"name": "Asian Hut",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Asian Hut",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+695.01,
+-18.92
+],
+[
+699.95,
+-28.7
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "11",
+"name": "LoveShoppen",
+"state": "open",
+"kind": "erotic",
+"sign": {
+"text": "LoveShoppen",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+699.97,
+-28.74
+],
+[
+704.91,
+-38.52
+]
+]
+],
+"src": [
+"https://loveshoppen.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "10",
+"name": "Design Cykler",
+"state": "open",
+"kind": "bicycle",
+"sign": {
+"text": "Design Cykler",
+"font": "bold",
+"col": "#ffffff",
+"on": "board",
+"board": "#111214",
+"where": "over door",
+"sub": null
+},
+"frame": "#f4f4f2",
+"door": "middle",
+"panes": 4,
+"sill": 0.3,
+"goods_kind": "goods",
+"outside": [
+"flag",
+"bicycles",
+"bench"
+],
+"at": [
+[
+[
+702.71,
+-52.44
+],
+[
+694.57,
+-42.37
+]
+]
+],
+"src": [
+"https://www.designcykler.dk/pages/butikker"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "7B",
+"name": "KORK Vinbaren",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "KORK VINBAREN",
+"font": "serif",
+"guess": 1
+},
+"frame": "#4a2a1e",
+"ground_col": "#6b6661",
+"awning": {
+"col": "#e6dfcf",
+"text": null
+},
+"door": "corner",
+"goods_kind": "bar",
+"outside": [
+"planters",
+"cafe tables"
+],
+"at": [
+[
+[
+710.61,
+-49.52
+],
+[
+713.18,
+-53.17
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/kendt-vinbar-solgt/"
+],
+"pic": 2025,
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "6",
+"name": "(to let)",
+"state": "empty",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+713.09,
+-65.28
+],
+[
+702.74,
+-52.47
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1686993"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Store Gråbrødrestræde",
+"no": "5",
+"name": "(to let)",
+"state": "empty",
+"sign": {
+"text": "TIL LEJE",
+"font": "bold",
+"col": "#ffffff",
+"on": "glass",
+"board": "#14284b",
+"where": "whole front",
+"sub": null
+},
+"frame": "#2e3236",
+"ground_col": "#262729",
+"ground_mat": "brick",
+"door": "left",
+"panes": 3,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+713.21,
+-53.22
+],
+[
+728.03,
+-74.04
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1133394"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "104",
+"state": "empty",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+400.38,
+-322.31
+],
+[
+395.6,
+-325.7
+]
+]
+],
+"src": [
+"https://migogodense.dk/hvor-aergerligt-heidi-lukker-sin-fysiske-butik/",
+"https://migogodense.dk/lukker-kendt-butik-efter-fire-ar/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "95",
+"name": "Klingenberg Ost",
+"state": "open",
+"kind": "cheese",
+"sign": {
+"text": "KLINGENBERG OST",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+419.82,
+-296.19
+],
+[
+430.82,
+-289.35
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "102",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+426.48,
+-306.61
+],
+[
+412.61,
+-315.09
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "93",
+"name": "Skoringen",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "SKORINGEN",
+"font": "bold",
+"col": "#2a2a2a",
+"on": "wall",
+"board": "#f3f2ee",
+"where": "over windows",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#1f2124",
+"text": "SKORINGEN",
+"tcol": "#ffffff"
+},
+"frame": "#f0f0ee",
+"ground_col": "#eceae4",
+"goods_kind": "shoes",
+"outside": [
+"shoe racks"
+],
+"at": [
+[
+[
+430.92,
+-289.29
+],
+[
+439.57,
+-283.96
+]
+]
+],
+"src": [
+"https://dk.trustpilot.com/review/www.skoringen.dk/location/odense-c-vestergade",
+"https://migogodense.dk/ramen-restaurant-abner-i-odense/",
+"https://commons.wikimedia.org/wiki/File:Fynbus_line_10C_on_Vestergade.jpg"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "91",
+"state": "empty",
+"sign": {
+"text": "Nr. 91.",
+"font": "script",
+"col": "#f2f2f2",
+"on": "board",
+"board": "#141414",
+"where": "over door",
+"sub": null
+},
+"ground_col": "#262729",
+"door": "right",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+439.52,
+-283.99
+],
+[
+444.0,
+-281.05
+]
+]
+],
+"src": [
+"https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "100",
+"name": "Jysk Rejsebureau",
+"state": "open",
+"kind": "travel_agency",
+"sign": {
+"text": "Jysk Rejsebureau",
+"font": "sans",
+"col": "#ffffff",
+"on": "wall",
+"board": "#4a4f5a",
+"where": "over windows",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#1f4a38",
+"text": "JYSK REJSEBUREAU",
+"tcol": "#ffffff"
+},
+"frame": "#f0f0ee",
+"ground_col": "#768492",
+"sill": 0.7,
+"goods_kind": "clean",
+"outside": [],
+"at": [
+[
+[
+440.08,
+-298.71
+],
+[
+426.84,
+-307.07
+]
+]
+],
+"src": [
+"https://migogodense.dk/snart-abner-nyt-ad-libitum-restaurant-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "91",
+"name": "FroYo",
+"state": "open",
+"kind": "ice_cream",
+"sign": {
+"text": "FroYo",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#eceae4",
+"ground_col": "#262729",
+"door": "middle",
+"panes": 2,
+"sill": 0.0,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+444.03,
+-281.03
+],
+[
+448.52,
+-278.09
+]
+]
+],
+"src": [
+"https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "89",
+"name": "Emils Hot House",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Emils Hot House",
+"font": "slab",
+"col": "#d8232a",
+"on": "board",
+"board": "#141414",
+"where": "whole front",
+"sub": "AMERICAN DEEP PAN PIZZA"
+},
+"frame": "#e6e6e2",
+"door": "middle",
+"panes": 4,
+"sill": 0.0,
+"goods_kind": "food",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+448.52,
+-278.09
+],
+[
+454.41,
+-274.2
+]
+]
+],
+"src": [
+"https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "98",
+"name": "Ramenhus",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Ramenhus",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#7a4a28",
+"ground_col": "#eceae4",
+"door": "left",
+"panes": 4,
+"sill": 0.8,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+450.18,
+-292.21
+],
+[
+440.13,
+-298.68
+]
+]
+],
+"src": [
+"https://migogodense.dk/ramen-restaurant-abner-i-odense/",
+"https://migogodense.dk/slut-efter-faa-maaneder-restaurant-lader-til-at-vaere-lukket/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "96C",
+"name": "Moe's Taco",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "MOE'S TACO",
+"font": "bold",
+"col": "#ffffff",
+"on": "board",
+"board": "#141414",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#1a1a1a",
+"text": "",
+"tcol": "#d8322c"
+},
+"frame": "#f0f0ee",
+"ground_col": "#5caaa6",
+"panes": 3,
+"sill": 0.2,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+453.39,
+-288.52
+],
+[
+449.42,
+-291.15
+]
+]
+],
+"src": [
+"https://migogodense.dk/slut-efter-faa-maaneder-restaurant-lader-til-at-vaere-lukket/",
+"work/shops/list.json"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "89",
+"name": "7-Eleven",
+"state": "open",
+"kind": "convenience",
+"sign": {
+"text": "7-ELEVEN",
+"font": "bold",
+"col": "#e4552b",
+"on": "lightbox",
+"board": "#ffffff",
+"where": "right part, orange-green-red stripes",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#ffffff",
+"text": "7-ELEVEN",
+"tcol": "#e4552b"
+},
+"frame": "#e8e8e4",
+"ground_col": "#eceae4",
+"door": "corner",
+"panes": 2,
+"sill": 0.5,
+"goods_kind": "bright",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+454.44,
+-274.17
+],
+[
+460.33,
+-270.28
+]
+]
+],
+"src": [
+"https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/",
+"https://dansk-byudvikling.dk/7-eleven-aabner-ny-stor-butik-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "96B",
+"name": "Restaurant Vestergade",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant Vestergade",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+457.38,
+-285.87
+],
+[
+453.42,
+-288.5
+]
+]
+],
+"src": [
+"https://www.visitodense.com/restaurant-vestergade-gdk1148115"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "96A",
+"name": "Della Casa",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Della Casa",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+461.38,
+-283.21
+],
+[
+457.42,
+-285.84
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "85",
+"name": "AudioNova",
+"state": "open",
+"kind": "hearing_aids",
+"sign": {
+"text": "AudioNova",
+"font": "sans",
+"col": "#ffffff",
+"on": "board",
+"board": "#20242a",
+"where": "over door",
+"sub": null
+},
+"frame": "#f0efe9",
+"ground_col": "#262729",
+"door": "corner",
+"panes": 3,
+"sill": 0.4,
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+470.32,
+-263.69
+],
+[
+476.47,
+-260.02
+]
+]
+],
+"src": [
+"https://migogodense.dk/froyo-flytter-og-holder-aabent-hele-aaret/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "81",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+476.62,
+-259.69
+],
+[
+485.16,
+-254.77
+]
+]
+],
+"src": [
+"https://migogodense.dk/stor-kaede-abner-ny-butik-i-odense-i-dag/"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "94",
+"name": "C&C (former Humac)",
+"state": "open",
+"kind": "electronics",
+"sign": {
+"text": "C&C",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#111111",
+"text": "Apple mark, Premium Partner",
+"tcol": "#ffffff"
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+482.58,
+-271.01
+],
+[
+474.11,
+-276.79
+]
+]
+],
+"src": [
+"https://cec.ee/en/kauplused/odense",
+"https://migogodense.dk/butikschef-beder-om-hjaelp-rotter-haerger-aebletrae-bag-gaagaden/",
+"https://migogodense.dk/naegter-at-betale-beskyttelsespenge-kendt-sushi-sted-faar-smadret-vinduesparti/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "79",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+486.02,
+-254.39
+],
+[
+490.39,
+-252.51
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "92",
+"name": "Umashi",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "UMASHI",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#6b2226",
+"sill": 0.3,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+491.28,
+-266.61
+],
+[
+482.66,
+-270.97
+]
+]
+],
+"src": [
+"https://umashi.dk",
+"https://migogodense.dk/naegter-at-betale-beskyttelsespenge-kendt-sushi-sted-faar-smadret-vinduesparti/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "77",
+"name": "Istanbul Barbeque",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Istanbul Barbeque",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+492.12,
+-251.79
+],
+[
+497.42,
+-249.54
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "75",
+"name": "Brød",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "BRØD",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+497.92,
+-249.29
+],
+[
+504.61,
+-246.48
+]
+]
+],
+"src": [
+"work/shops/list.json",
+"https://migogodense.dk/nu-abner-brod-med-endnu-en-butik/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "75A",
+"name": "Allestedlund",
+"state": "open",
+"kind": "florist",
+"sign": {
+"text": "Allestedlund",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+504.65,
+-246.46
+],
+[
+511.34,
+-243.65
+]
+]
+],
+"src": [
+"https://www.visitodense.com/lifestyle-shop-allestedlund-gdk1156981"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "90",
+"name": "Det lille høreapparat",
+"state": "open",
+"kind": "hearing_aids",
+"sign": {
+"text": "Det lille høreapparat",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+506.58,
+-260.01
+],
+[
+493.6,
+-265.4
+]
+]
+],
+"src": [
+"work/shops/list.json",
+"https://migogodense.dk/opkoeb-til-140-millioner-barfoed-vil-give-odense-city-nyt-liv/"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "75D",
+"name": "Bar/Café Unika",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "BAR/CAFÉ UNIKA",
+"font": "thin",
+"guess": 1
+},
+"frame": "#1f3a33",
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters"
+],
+"at": [
+[
+[
+511.38,
+-243.63
+],
+[
+518.07,
+-240.81
+]
+]
+],
+"src": [
+"https://migogodense.dk/kendt-cafe-har-faet-flyvende-start-pa-ny-adresse/",
+"https://www.visitodense.com/cafe-unika-gdk1125803"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "88",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+514.08,
+-254.91
+],
+[
+505.9,
+-258.3
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "86",
+"name": "mood",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "mood",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+525.98,
+-252.41
+],
+[
+514.85,
+-256.78
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "73",
+"name": "Café Cuckoo's Nest",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Cuckoo's Nest",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"blade": {
+"shape": "tall",
+"col": "#1c2a33",
+"text": "",
+"tcol": "#ffffff"
+},
+"frame": "#f4f4f2",
+"ground_col": "#eceae4",
+"panes": 7,
+"sill": 0.9,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+532.02,
+-235.79
+],
+[
+536.59,
+-234.15
+]
+]
+],
+"src": [
+"https://www.visitodense.com/cafe-cuckoos-nest-gdk613144",
+"https://commons.wikimedia.org/wiki/File:Vestergade_73_(Odense).jpg",
+"https://www.companyspace.com/rent/shops/odense-c/3211733"
+],
+"pic": "unknown, old",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "73",
+"name": "O'TAY",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "O'TAY",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+536.63,
+-234.14
+],
+[
+541.21,
+-232.5
+]
+]
+],
+"src": [
+"https://www.visitodense.com/otay-gdk1141428"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "84",
+"name": "Imerco Home",
+"state": "open",
+"kind": "houseware",
+"sign": {
+"text": "imerco",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+540.68,
+-247.11
+],
+[
+525.94,
+-252.09
+]
+]
+],
+"src": [
+"https://www.imerco.dk/find-imerco",
+"https://www.companyspace.com/rent/shops/odense-c/3211733"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "71",
+"state": "empty",
+"frame": "#b3282c",
+"door": "left",
+"panes": 1,
+"sill": 0.5,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+540.92,
+-231.79
+],
+[
+553.25,
+-227.61
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211733",
+"https://migogodense.dk/athletes-foot-lukker-og-giver-vilde-rabatter/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "82",
+"name": "Pinoc",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "PINOC",
+"font": "sans",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#151515",
+"text": "PINOC",
+"tcol": "#ffffff"
+},
+"frame": "#f2f0ea",
+"ground_col": "#a04e3a",
+"goods_kind": "clothes",
+"outside": [
+"clothes rack",
+"bench with cushions"
+],
+"at": [
+[
+[
+551.78,
+-243.21
+],
+[
+544.92,
+-245.59
+]
+]
+],
+"src": [
+"https://www.visitodense.com/pinoc-odense-fashion-and-interiors-under-one-roof-gdk1163815",
+"https://commons.wikimedia.org/wiki/File:Apoteket_%C3%98rnen.jpg"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "71",
+"name": "Intersport",
+"state": "open",
+"kind": "sports",
+"sign": {
+"text": "INTERSPORT",
+"font": "bold",
+"col": "#1d4f9c",
+"on": "board",
+"board": "#ffffff",
+"where": "over passage",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#ffffff",
+"text": "Intersport mark",
+"tcol": "#d52b1e"
+},
+"frame": "#d9d6cf",
+"door": "left",
+"panes": 5,
+"sill": 0.5,
+"goods_kind": "clothes",
+"outside": [
+"A-board",
+"flag"
+],
+"at": [
+[
+[
+553.29,
+-227.6
+],
+[
+565.62,
+-223.41
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211733",
+"https://www.companyspace.com/rent/office-spaces/odense-c/1956472"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "80",
+"name": "Apoteket Ørnen",
+"state": "open",
+"kind": "pharmacy",
+"sign": {
+"text": "apotek",
+"font": "slab",
+"col": "#b08a2c",
+"on": "wall",
+"board": "#8c9089",
+"where": "right half",
+"sub": "Apoteket Ørnen"
+},
+"blade": {
+"shape": "wide",
+"col": "#e9dfbf",
+"text": "apotek",
+"tcol": "#b08a2c"
+},
+"frame": "#1d2a38",
+"ground_col": "#8c8d8e",
+"door": "middle",
+"panes": 3,
+"sill": 0.1,
+"goods_kind": "bright",
+"outside": [
+"bicycles",
+"thin plant stands"
+],
+"at": [
+[
+[
+562.38,
+-239.61
+],
+[
+551.72,
+-243.23
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Apoteket_%C3%98rnen.jpg"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "67",
+"name": "Normal",
+"state": "open",
+"kind": "chemist",
+"sign": {
+"text": "NORMAL",
+"font": "bold",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+565.66,
+-223.4
+],
+[
+585.39,
+-216.7
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211733",
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "76",
+"name": "SuperBrugsen Delikatesse",
+"state": "open",
+"kind": "supermarket",
+"sign": {
+"text": "SuperBrugsen",
+"font": "bold",
+"col": "#ffffff",
+"on": "board",
+"board": "#a3242b",
+"where": "on the awnings",
+"sub": null
+},
+"frame": "#2b2d30",
+"awning": {
+"col": "#a3242b",
+"text": "SuperBrugsen"
+},
+"panes": 5,
+"sill": 0.4,
+"goods_kind": "bright",
+"outside": [
+"flower and fruit crates",
+"bicycles"
+],
+"at": [
+[
+[
+585.28,
+-231.71
+],
+[
+562.44,
+-239.59
+]
+]
+],
+"src": [
+"https://commons.wikimedia.org/wiki/File:Superbrugsen_Vestergade.jpg",
+"https://migogodense.dk/opkoeb-til-140-millioner-barfoed-vil-give-odense-city-nyt-liv/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "65",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+585.42,
+-216.69
+],
+[
+593.69,
+-213.51
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "74",
+"state": "empty",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+595.35,
+-229.46
+],
+[
+585.45,
+-232.21
+]
+]
+],
+"src": [
+"https://migogodense.dk/opkoeb-til-140-millioner-barfoed-vil-give-odense-city-nyt-liv/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "63",
+"name": "Bagelboden",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Bagelboden",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+599.52,
+-211.29
+],
+[
+608.1,
+-207.3
+]
+]
+],
+"src": [
+"https://bagelboden.dk",
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "72",
+"name": "Aaskov",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Aaskov",
+"font": "round",
+"guess": 1
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+602.52,
+-227.47
+],
+[
+595.39,
+-229.45
+]
+]
+],
+"src": [
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "70",
+"name": "Matas",
+"state": "open",
+"kind": "chemist",
+"sign": {
+"text": "matas",
+"font": "slab",
+"col": "#ffffff",
+"on": "wall",
+"board": "#8f8d86",
+"where": "centre",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#1b2a3c",
+"text": "matas",
+"tcol": "#ffffff"
+},
+"frame": "#f3f3f1",
+"ground_col": "#8c8d8e",
+"ground_mat": "brick",
+"door": "middle",
+"panes": 5,
+"sill": 0.05,
+"goods_kind": "bright",
+"outside": [
+"goods trolleys"
+],
+"at": [
+[
+[
+617.88,
+-223.21
+],
+[
+602.56,
+-227.46
+]
+]
+],
+"src": [
+"https://migogodense.dk/stor-kaede-abner-ny-butik-i-odense-i-dag/",
+"https://migogodense.dk/kaede-abner-stor-eksklusiv-butik-midt-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "61",
+"name": "Winther's",
+"state": "open",
+"kind": "tea",
+"sign": {
+"text": "Winther's",
+"font": "script",
+"col": "#c9a94e",
+"on": "wall",
+"board": "#eadfae",
+"where": "over windows",
+"sub": null
+},
+"frame": "#1b2422",
+"ground_col": "#e2d496",
+"awning": {
+"col": "#1c1f20",
+"text": null
+},
+"door": "corner",
+"panes": 3,
+"sill": 0.9,
+"goods_kind": "food",
+"outside": [
+"cafe tables",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+621.12,
+-201.29
+],
+[
+628.88,
+-198.06
+]
+]
+],
+"src": [
+"https://migogodense.dk/kaempe-forvandling-nu-staar-winthers-nye-smukke-konditori-klar/",
+"https://migogodense.dk/ikonisk-butik-reddet-fra-lukning/"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "68",
+"name": "Proud Mary Pub",
+"state": "open",
+"kind": "pub",
+"sign": {
+"text": "PROUD MARY",
+"font": "serif",
+"col": "#d3b36a",
+"on": "board",
+"board": "#123b3a",
+"where": "over door",
+"sub": "PUB"
+},
+"frame": "#12201f",
+"ground_col": "#323c32",
+"goods_kind": "bar",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+621.18,
+-222.6
+],
+[
+617.87,
+-223.2
+]
+]
+],
+"src": [
+"https://migogodense.dk/stor-kaede-abner-ny-butik-i-odense-i-dag/",
+"https://migogodense.dk/topgunn-og-kliken-indtager-proud-mary/",
+"https://migogodense.dk/kaede-abner-stor-eksklusiv-butik-midt-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "61",
+"name": "Rituals",
+"state": "open",
+"kind": "cosmetics",
+"sign": {
+"text": "RITUALS",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+628.92,
+-198.04
+],
+[
+636.68,
+-194.81
+]
+]
+],
+"src": [
+"work/shops/list.json",
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "59",
+"state": "empty",
+"frame": "#3a3e43",
+"ground_col": "#515152",
+"panes": 6,
+"sill": 0.2,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+636.72,
+-194.79
+],
+[
+645.39,
+-188.51
+]
+]
+],
+"src": [
+"https://migogodense.dk/kaede-abner-pa-central-placering-i-gagaden/",
+"https://www.visitodense.com/fdb-furniture-odense-gdk1105147",
+"https://www.companyspace.com/rent/office-spaces/odense-c/3211730"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "59",
+"name": "Værkstedsbutikken",
+"state": "open",
+"kind": "craft",
+"sign": {
+"text": "Værkstedsbutikken",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+645.42,
+-188.48
+],
+[
+654.1,
+-182.2
+]
+]
+],
+"src": [
+"https://www.visitodense.com/art-wares-vaerkstedsbutikken-gdk1139551"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "64",
+"name": "Profil Optik",
+"state": "open",
+"kind": "optician",
+"sign": {
+"text": "Profil Optik",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+646.18,
+-200.11
+],
+[
+638.75,
+-204.93
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379",
+"work/shops/list.json"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "62",
+"name": "foot:loose",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "foot:loose",
+"font": "thin",
+"col": "#f4f4f4",
+"on": "wall",
+"board": "#62666b",
+"where": "right half",
+"sub": null
+},
+"frame": "#4b4f54",
+"ground_col": "#8c8d8e",
+"door": "middle",
+"panes": 3,
+"sill": 0.3,
+"goods_kind": "shoes",
+"outside": [],
+"at": [
+[
+[
+655.28,
+-192.31
+],
+[
+645.37,
+-198.82
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "57",
+"name": "Flying Tiger Copenhagen",
+"state": "open",
+"kind": "variety_store",
+"sign": {
+"text": "flying tiger",
+"font": "bold",
+"col": "#2a2a2a",
+"on": "wall",
+"board": "#ffffff",
+"where": "centre",
+"sub": "copenhagen"
+},
+"blade": {
+"shape": "square",
+"col": "#ffffff",
+"text": "tiger head",
+"tcol": "#1a1a1a"
+},
+"frame": "#f2f2f0",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#3b3e42",
+"text": null
+},
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "bright",
+"outside": [
+"A-board",
+"goods on the pavement"
+],
+"at": [
+[
+[
+656.92,
+-182.49
+],
+[
+662.65,
+-178.73
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/office-spaces/odense-c/3211730",
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "60",
+"state": "empty",
+"frame": "#3d3f38",
+"ground_col": "#35352d",
+"door": "middle",
+"panes": 2,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+658.58,
+-190.31
+],
+[
+655.8,
+-192.0
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379",
+"https://migogodense.dk/nu-abner-matas-pa-ny-adresse/"
+],
+"pic": "2026 (visualisation)",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "55",
+"name": "Tanken",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "TANKEN",
+"font": "hand",
+"col": null,
+"on": "glass",
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#e9e6dc",
+"ground_col": "#eae0c4",
+"awning": {
+"col": "#1b1c1e",
+"text": null
+},
+"door": "left",
+"panes": 4,
+"sill": 1.3,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+665.92,
+-174.29
+],
+[
+669.81,
+-171.73
+]
+]
+],
+"src": [
+"https://migogodense.dk/aabner-med-lidt-specielt-tilbud/",
+"https://migogodense.dk/helt-unikt-cafe-koncept-abner-i-odense/",
+"https://www.visitodense.com/tanken-gdk1161967",
+"https://www.companyspace.com/rent/office-spaces/odense-c/3778948"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "58",
+"name": "Skechers",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "SKECHERS",
+"font": "bold",
+"col": "#ffffff",
+"on": "board",
+"board": "#1b1b1d",
+"where": "over windows",
+"sub": null
+},
+"frame": "#e8e8e6",
+"ground_col": "#eceae4",
+"panes": 2,
+"sill": 0.3,
+"goods_kind": "shoes",
+"outside": [],
+"at": [
+[
+[
+669.48,
+-183.01
+],
+[
+661.11,
+-188.59
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/1133379",
+"https://migogodense.dk/nye-skobutikker-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "55",
+"name": "The Burger",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "THE BURGER",
+"font": "bold",
+"col": "#f2f2f2",
+"on": "glass",
+"board": null,
+"where": "basement window",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#151515",
+"text": "THE BURGER",
+"tcol": "#f2f2f2"
+},
+"frame": "#5a3a2a",
+"door": "middle",
+"panes": 3,
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+669.84,
+-171.7
+],
+[
+673.74,
+-169.14
+]
+]
+],
+"src": [
+"https://migogodense.dk/helt-unikt-cafe-koncept-abner-i-odense/",
+"https://www.companyspace.com/rent/office-spaces/odense-c/3778948",
+"work/shops/list.json"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "53",
+"name": "SUIT CLUB",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "SUIT CLUB",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#22252a",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#2b2e33",
+"text": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+673.82,
+-169.09
+],
+[
+678.16,
+-166.13
+]
+]
+],
+"src": [
+"https://dk.trustpilot.com/review/suitclub.dk/location/odense",
+"https://migogodense.dk/snart-slut-kendt-kaede-lukker-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "56",
+"state": "empty",
+"frame": "#f2f2f0",
+"ground_col": "#515152",
+"door": "middle",
+"panes": 4,
+"sill": 0.3,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+679.58,
+-176.41
+],
+[
+669.57,
+-182.95
+]
+]
+],
+"src": [
+"https://migogodense.dk/kendt-odenseaner-kober-ejendom-midt-i-gagaden/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "51",
+"state": "empty",
+"frame": "#25282c",
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+680.62,
+-164.49
+],
+[
+687.89,
+-159.61
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/2982251",
+"https://migogodense.dk/snart-slut-kendt-kaede-lukker-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "54",
+"state": "empty",
+"frame": "#23272c",
+"ground_col": "#768492",
+"door": "left",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+688.08,
+-170.91
+],
+[
+679.64,
+-176.38
+]
+]
+],
+"src": [
+"https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/",
+"https://migogodense.dk/denne-dag-abner-kaede-ny-og-stor-butik-i-gagaden/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "49",
+"name": "Restaurant Bouillon",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "BOUILLON",
+"font": "serif",
+"col": "#f2f0e8",
+"on": "wall",
+"board": "#1e1d1b",
+"where": "over passage",
+"sub": "PARISER PASSAGEN"
+},
+"blade": {
+"shape": "square",
+"col": "#17181a",
+"text": "PARISER PASSAGEN",
+"tcol": "#c9b27a"
+},
+"goods_kind": "tables",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+691.82,
+-158.59
+],
+[
+694.98,
+-155.81
+]
+]
+],
+"src": [
+"https://www.visitodense.com/restaurant-bouillon-gdk1144647",
+"https://restaurantbouillon.dk/en/history/",
+"https://www.companyspace.com/rent/shops/odense-c/2982251",
+"https://migogodense.dk/snart-slut-kendt-kaede-lukker-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "49",
+"name": "Matas",
+"state": "open",
+"kind": "chemist",
+"sign": {
+"text": "matas",
+"font": "slab",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#2c2d2e",
+"ground_col": "#847a6c",
+"panes": 4,
+"sill": 0.0,
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+695.01,
+-155.79
+],
+[
+698.18,
+-153.02
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-abner-matas-pa-ny-adresse/",
+"https://migogodense.dk/kaede-abner-stor-eksklusiv-butik-midt-i-odense/"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "45",
+"state": "empty",
+"frame": "#1d2024",
+"ground_col": "#262729",
+"awning": {
+"col": "#16181a",
+"text": null
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+696.92,
+-148.49
+],
+[
+704.83,
+-141.55
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/commercial-properties/odense-c/4900267",
+"https://migogodense.dk/nu-abner-matas-pa-ny-adresse/"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "52",
+"name": "Bog & idé",
+"state": "open",
+"kind": "books",
+"sign": {
+"text": "Bog & idé",
+"font": "serif",
+"col": "#f5f3ee",
+"on": "wall",
+"board": null,
+"where": null,
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#d5202c",
+"text": "Bog&idé",
+"tcol": "#ffffff"
+},
+"frame": "#1e2733",
+"ground_col": "#eceae4",
+"ground_mat": "brick",
+"door": "middle",
+"panes": 6,
+"sill": 0.1,
+"goods_kind": "books",
+"outside": [
+"book tables",
+"card racks",
+"A-board"
+],
+"at": [
+[
+[
+697.48,
+-164.81
+],
+[
+688.04,
+-170.94
+]
+]
+],
+"src": [
+"https://migogodense.dk/denne-dag-abner-kaede-ny-og-stor-butik-i-gagaden/",
+"https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/",
+"https://www.bog-ide.dk/boghandler/51350-boi-odense-city"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "50",
+"name": "Tingstedet",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Tingstedet",
+"font": "script",
+"col": "#f2f2f2",
+"on": "board",
+"board": "#101010",
+"where": "whole front",
+"sub": "Odense Pilsner"
+},
+"frame": "#3a2418",
+"panes": 3,
+"sill": 0.0,
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+699.14,
+-163.31
+],
+[
+697.33,
+-164.48
+]
+]
+],
+"src": [
+"https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "50",
+"state": "empty",
+"frame": "#f5f5f3",
+"ground_col": "#eceae4",
+"panes": 2,
+"sill": 1.0,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+700.98,
+-162.11
+],
+[
+699.17,
+-163.29
+]
+]
+],
+"src": [
+"https://migogodense.dk/to-butikker-bliver-lagt-sammen-kaede-vil-skabe-stort-oplevelsesunivers/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "47",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+704.86,
+-141.53
+],
+[
+709.82,
+-137.18
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "43",
+"name": "ONLY",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "ONLY",
+"font": "bold",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+710.02,
+-135.29
+],
+[
+726.0,
+-123.5
+]
+]
+],
+"src": [
+"https://migogodense.dk/danmarks-stoerste-international-kaede-aabner-kaempe-butik-i-odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "48",
+"name": "Frederik",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Frederik",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+720.79,
+-138.21
+],
+[
+710.87,
+-148.33
+]
+]
+],
+"src": [
+"work/shops/list.json",
+"https://migogodense.dk/saa-er-der-goodiebags-og-drinks-populaer-toejbutik-fejrer-ny-adresse/",
+"https://www.companyspace.com/rent/shops/odense-c/2982251"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "41",
+"name": "H&M",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "H&M",
+"font": "script",
+"col": "#cc071e",
+"on": "wall",
+"board": "#efefec",
+"where": "repeated over windows",
+"sub": null
+},
+"frame": "#8b8f92",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#b3202a",
+"text": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+726.02,
+-123.49
+],
+[
+737.67,
+-114.43
+]
+]
+],
+"src": [
+"https://migogodense.dk/stor-nyhed-kaempe-herretoejs-brand-aabner-stor-butik-paa-fed-placering/",
+"work/shops/list.json"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "39",
+"name": "Jack & Jones",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "JACK & JONES",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#1c1d20",
+"ground_col": "#262729",
+"door": "corner",
+"panes": 4,
+"sill": 0.6,
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+737.92,
+-114.69
+],
+[
+745.63,
+-109.38
+]
+]
+],
+"src": [
+"https://migogodense.dk/stor-nyhed-kaempe-herretoejs-brand-aabner-stor-butik-paa-fed-placering/",
+"https://migogodense.dk/hvor-aergerligt-heidi-lukker-sin-fysiske-butik/"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "42",
+"name": "NEYE",
+"state": "open",
+"kind": "bag",
+"sign": {
+"text": "NEYE",
+"font": "serif",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"frame": "#6a6b68",
+"ground_col": "#555a59",
+"sill": 0.2,
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+744.38,
+-121.21
+],
+[
+738.02,
+-125.99
+]
+]
+],
+"src": [
+"https://www.neye.dk/neyes-butikker/neye-odense-vestergade/",
+"https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "40",
+"name": "Boii Studios",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Boii Studios",
+"font": "round",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "centre",
+"sub": null
+},
+"frame": "#101012",
+"ground_col": "#5d6064",
+"awning": {
+"col": "#15161a",
+"text": null
+},
+"door": "middle",
+"panes": 2,
+"sill": 0.45,
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+748.9,
+-118.1
+],
+[
+744.5,
+-121.3
+]
+]
+],
+"src": [
+"https://boiistudios.com/",
+"https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/",
+"https://migogodense.dk/politianmelder-tojbutik-i-odense/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "37",
+"name": "Friluftsland",
+"state": "open",
+"kind": "outdoor",
+"sign": {
+"text": "FRILUFTSLAND",
+"font": "bold",
+"col": "#ffffff",
+"on": "lightbox",
+"board": "#20352c",
+"where": "over door",
+"sub": null
+},
+"ground_col": "#eae0c4",
+"goods_kind": "clothes",
+"outside": [
+"clothes rack"
+],
+"at": [
+[
+[
+754.02,
+-104.49
+],
+[
+762.4,
+-99.7
+]
+]
+],
+"src": [
+"https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/",
+"https://migogodense.dk/odense-butik-toejdonationer-ukraine/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "40",
+"name": "PIECES",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "PIECES",
+"font": "bold",
+"col": "#ffffff",
+"on": "wall",
+"board": "#5d6064",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "wide",
+"col": "#e9a58c",
+"text": "PIECES",
+"tcol": "#1a1a1a"
+},
+"frame": "#c8c4b8",
+"ground_col": "#777778",
+"awning": {
+"col": "#141416",
+"text": null
+},
+"panes": 3,
+"sill": 0.3,
+"goods_kind": "clothes",
+"outside": [
+"clothes rack"
+],
+"at": [
+[
+[
+755.6,
+-113.2
+],
+[
+751.4,
+-116.4
+]
+]
+],
+"src": [
+"https://migogodense.dk/aergerlig-nyhed-kaede-lukker-sin-butik-i-gagaden/",
+"https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/"
+],
+"pic": "2023 and 2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "35",
+"name": "Madam Rosé",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Madam Rosé",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+762.42,
+-99.69
+],
+[
+780.97,
+-89.05
+]
+]
+],
+"src": [
+"https://migogodense.dk/kage-vin-og-sliders-ny-toejbutik-aabner-med-stor-fest/",
+"https://migogodense.dk/skifter-navn-populaer-butik-far-ny-ejer/",
+"https://migogodense.dk/tojbutik-med-brugskunst-abner-i-odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "38",
+"name": "name it",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "name it",
+"font": "round",
+"col": "#ffffff",
+"on": "wall",
+"board": "#15171b",
+"where": "over door",
+"sub": null
+},
+"frame": "#111317",
+"ground_col": "#262729",
+"door": "middle",
+"panes": 2,
+"sill": 0.25,
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+763.28,
+-109.41
+],
+[
+757.09,
+-113.01
+]
+]
+],
+"src": [
+"https://migogodense.dk/kaede-abner-pa-central-placering-i-gagaden/",
+"https://migogodense.dk/aergerlig-nyhed-kaede-lukker-sin-butik-i-gagaden/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "36",
+"name": "C. Antonsen",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "C. ANTONSEN",
+"font": "serif",
+"col": "#c9a45c",
+"on": "board",
+"board": "#2a1a18",
+"where": "whole front",
+"sub": null
+},
+"frame": "#1d2421",
+"ground_col": "#b5aa9a",
+"door": "right",
+"sill": 0.7,
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+769.88,
+-104.31
+],
+[
+763.02,
+-108.35
+]
+]
+],
+"src": [
+"https://www.guldsmed-antonsen.dk/",
+"https://migogodense.dk/aergerlig-nyhed-kaede-lukker-sin-butik-i-gagaden/",
+"https://migogodense.dk/kaede-abner-pa-central-placering-i-gagaden/"
+],
+"pic": "2025 and 2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "34",
+"name": "Guldsmed Surel",
+"state": "open",
+"kind": "jewelry",
+"sign": {
+"text": "GULDSMED SUREL",
+"font": null,
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "jewelry",
+"outside": [],
+"at": [
+[
+[
+777.88,
+-100.81
+],
+[
+770.68,
+-105.05
+]
+]
+],
+"src": [
+"https://surel.dk/",
+"https://migogodense.dk/ikonisk-odense-ejendom-solgt/"
+],
+"pic": "2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "33",
+"name": "Café Vivaldi",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "Café Vivaldi",
+"font": "script",
+"col": "#ffe9a8",
+"on": "wall",
+"board": "#a8452f",
+"where": "over door",
+"sub": null
+},
+"frame": "#a5532b",
+"ground_col": "#e8e8e5",
+"awning": {
+"col": "#e9dfc0",
+"text": null
+},
+"door": "corner",
+"sill": 0.5,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"flag",
+"A-board"
+],
+"at": [
+[
+[
+781.0,
+-89.03
+],
+[
+787.45,
+-85.33
+]
+]
+],
+"src": [
+"https://cafevivaldi.dk/cafe/Odense-Vestergade",
+"https://commons.wikimedia.org/wiki/File:Vestergade-Odense.jpg",
+"https://commons.wikimedia.org/wiki/File:Cultural_street_sign_in_Odense.jpg"
+],
+"pic": "2018 and 2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "32",
+"name": "Vero Moda",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "VERO MODA",
+"font": "sans",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#e9ecd8",
+"text": "VERO MODA",
+"tcol": "#2a2a2a"
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+785.98,
+-96.51
+],
+[
+778.04,
+-100.88
+]
+]
+],
+"src": [
+"https://migogodense.dk/kendt-tojbutik-holder-lukket-i-naesten-to-uger/",
+"https://migogodense.dk/snart-klar-i-odense-mega-populaert-toejbrand-aabner-eneste-butik-paa-fyn/"
+],
+"pic": "2023",
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "30",
+"name": "Shaping New Tomorrow",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "SHAPING NEW TOMORROW",
+"font": "sans",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+793.28,
+-92.21
+],
+[
+785.79,
+-96.36
+]
+]
+],
+"src": [
+"https://migogodense.dk/shaping-new-tomorrow-inviterer-til-eksklusivt-suit-event/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "26-28",
+"name": "(empty)",
+"state": "empty",
+"kind": "vacant",
+"frame": "#3a3a3a",
+"ground_col": "#a98b7d",
+"door": "middle",
+"panes": 3,
+"sill": 0.35,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+801.18,
+-86.91
+],
+[
+797.81,
+-88.79
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-sker-der-endelig-noget-ikonisk-ejendom-solgt/",
+"https://migogodense.dk/vild-afsloering-international-mode-gigant-satser-stort-paa-odense/",
+"https://dagsordener.odense.dk/pdf/GetDagsorden/f2b82487-dd7a-49fc-9169-dd01527c21f3"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "25",
+"name": "Message",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "MESSAGE",
+"font": "sans",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"awning": {
+"col": "#26262a",
+"text": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+810.52,
+-73.69
+],
+[
+817.4,
+-70.0
+]
+]
+],
+"src": [
+"https://www.message.dk/butikker",
+"https://commons.wikimedia.org/wiki/File:Ove_Sprogøes_Plads.jpg"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "24",
+"name": "JOE & THE JUICE",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "JOE & THE JUICE",
+"font": "bold",
+"col": "#f2d9a0",
+"on": "lightbox",
+"board": "#141414",
+"where": "over door",
+"sub": "at Magasin"
+},
+"blade": {
+"shape": "round",
+"col": "#d98a86",
+"text": "JOE",
+"tcol": "#2a1a1a"
+},
+"frame": "#1a1a1a",
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+817.18,
+-79.51
+],
+[
+810.61,
+-82.09
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-sker-der-endelig-noget-ikonisk-ejendom-solgt/"
+],
+"pic": "2023",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "25",
+"name": "Søstrene Grene",
+"state": "open",
+"kind": "variety_store",
+"sign": {
+"text": "Søstrene Grene",
+"font": "serif",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "bright",
+"outside": [],
+"at": [
+[
+[
+817.44,
+-69.98
+],
+[
+824.32,
+-66.29
+]
+]
+],
+"src": [
+"https://sostrenegrene.com/da/butikker/vestergade-odense-s-9663"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "23",
+"name": "Sjölin",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "Sjölin",
+"font": "serif",
+"guess": 1
+},
+"frame": "#17181b",
+"ground_col": "#bfc0c0",
+"panes": 4,
+"sill": 0.35,
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+824.52,
+-66.59
+],
+[
+841.33,
+-57.19
+]
+]
+],
+"src": [
+"https://migogodense.dk/landsdaekkende-kaede-rykker-ind-i-gagaden/",
+"https://sjolin.dk/pages/find-din-naermeste-sjolin-butik",
+"https://sjolin.dk/pages/sjolin-odense"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "18-20",
+"name": "Magasin",
+"state": "open",
+"kind": "department_store",
+"sign": {
+"text": "Magasin",
+"font": "serif",
+"col": "#1f2a33",
+"on": "board",
+"board": "#f5f5f3",
+"where": "centre",
+"sub": null
+},
+"frame": "#16171a",
+"door": "middle",
+"sill": 0.1,
+"goods_kind": "clothes",
+"outside": [
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+836.0,
+-69.4
+],
+[
+826.6,
+-74.5
+]
+],
+[
+[
+826.6,
+-74.5
+],
+[
+817.2,
+-79.5
+]
+]
+],
+"src": [
+"https://www.visitodense.com/magasin-odense-gdk725929"
+],
+"pic": "2013",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "16",
+"name": "Spejder Sport",
+"state": "open",
+"kind": "outdoor",
+"sign": {
+"text": "SPEJDER SPORT",
+"font": "bold",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "clothes",
+"outside": [],
+"at": [
+[
+[
+850.0,
+-63.4
+],
+[
+836.2,
+-69.3
+]
+]
+],
+"src": [
+"https://www.spejdersport.dk/butikker/odense"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "21",
+"name": "JUNE Bar",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "JUNE BAR",
+"font": "slab",
+"guess": 1
+},
+"ground_col": "#80887a",
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+852.22,
+-51.99
+],
+[
+856.81,
+-50.12
+]
+]
+],
+"src": [
+"https://junebar.dk/",
+"https://migogodense.dk/kan-du-heller-ikke-vente-faa-dit-tinderbox-armbaand-foer-tid/",
+"https://migogodense.dk/landsdaekkende-kaede-rykker-ind-i-gagaden/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "21",
+"name": "Starbucks",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "STARBUCKS",
+"font": "sans",
+"col": "#f4f4f2",
+"on": "wall",
+"board": "#85857f",
+"where": "over door",
+"sub": null
+},
+"frame": "#1d1b1b",
+"ground_col": "#85857f",
+"awning": {
+"col": "#3b2629",
+"text": null
+},
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"parasols",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+856.85,
+-50.1
+],
+[
+861.44,
+-48.23
+]
+]
+],
+"src": [
+"https://migogodense.dk/landsdaekkende-kaede-rykker-ind-i-gagaden/",
+"https://migogodense.dk/kom-til-kaffesmagning-hos-starbucks-i-odense/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "12",
+"name": "Sinnerup",
+"state": "open",
+"kind": "houseware",
+"sign": {
+"text": "SINNERUP",
+"font": "bold",
+"col": "#2a2a2c",
+"on": "board",
+"board": "#b4b4b4",
+"where": "over door",
+"sub": null
+},
+"frame": "#4b342b",
+"ground_col": "#b3aea4",
+"awning": {
+"col": "#1c1c1e",
+"text": null
+},
+"door": "middle",
+"sill": 0.1,
+"goods_kind": "goods",
+"outside": [
+"baskets with goods"
+],
+"at": [
+[
+[
+868.28,
+-57.41
+],
+[
+859.65,
+-61.28
+]
+]
+],
+"src": [
+"https://www.visitodense.com/sinnerup-odense-home-and-lifestyle-gdk725936"
+],
+"pic": "about 2013",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "19",
+"name": "ECCO",
+"state": "open",
+"kind": "shoes",
+"sign": {
+"text": "ECCO",
+"font": "sans",
+"col": null,
+"on": null,
+"board": null,
+"where": null,
+"sub": null
+},
+"goods_kind": "shoes",
+"outside": [],
+"at": [
+[
+[
+868.32,
+-45.79
+],
+[
+874.35,
+-44.11
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "17",
+"name": "Rådhuskælderen",
+"state": "open",
+"kind": "nightclub",
+"sign": {
+"text": "RÅDHUSKÆLDEREN",
+"font": "sans",
+"col": "#3fae49",
+"on": "lightbox",
+"board": "#0b0b0c",
+"where": "over door",
+"sub": "DISKOTEK & BAR"
+},
+"ground_col": "#6e7050",
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+880.82,
+-42.19
+],
+[
+884.41,
+-41.07
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "17",
+"name": "Tea Buddies",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Tea Buddies",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+884.45,
+-41.06
+],
+[
+888.04,
+-39.94
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "17",
+"name": "Jay's Döner",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Jay's Döner",
+"font": "script",
+"col": "#ffffff",
+"on": "lightbox",
+"board": "#0b0b0c",
+"where": "over door",
+"sub": "Ægte Berliner Döner"
+},
+"blade": {
+"shape": "square",
+"col": "#f4f1e6",
+"text": "BERLIN DÖNER Jay's Döner",
+"tcol": "#8a5a1c"
+},
+"frame": "#2a2a28",
+"ground_col": "#6e7050",
+"goods_kind": "food",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+888.07,
+-39.93
+],
+[
+891.66,
+-38.81
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/",
+"https://migogodense.dk/takeaway-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "15",
+"name": "KOI Sushi",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "KOi",
+"font": "thin",
+"col": "#ffffff",
+"on": "glass",
+"board": null,
+"where": "over door",
+"sub": "MORE THAN SUSHI"
+},
+"frame": "#9a6238",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#e6e0cf",
+"text": null
+},
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "tables",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+891.72,
+-38.79
+],
+[
+898.55,
+-36.65
+]
+]
+],
+"src": [
+"https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/",
+"https://migogodense.dk/koi-sushi-flytter-i-nyt/",
+"https://migogodense.dk/stor-guide-spisesteder-med-ad-libitum-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "10",
+"name": "Carl Hansen & Søn",
+"state": "open",
+"kind": "furniture",
+"sign": {
+"text": "CARL HANSEN & SØN",
+"font": "thin",
+"col": "#e9e4da",
+"on": "wall",
+"board": "#7a3b2c",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "round",
+"col": "#1b1b1b",
+"text": "CHS",
+"tcol": "#8a8f6a"
+},
+"frame": "#2b2e33",
+"door": "middle",
+"sill": 0.5,
+"goods_kind": "goods",
+"outside": [
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+892.58,
+-50.2
+],
+[
+880.48,
+-53.18
+]
+]
+],
+"src": [
+"https://www.visitodense.com/carl-hansen-son-flagship-store-gdk1135880",
+"https://www.carlhansen.com/en/stores/flagship-store-odense"
+],
+"pic": "about 2022-2024",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "15",
+"name": "Restaurant Umage",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant Umage",
+"font": "bold",
+"guess": 1
+},
+"frame": "#a8703c",
+"ground_col": "#eceae4",
+"awning": {
+"col": "#ddd6c2",
+"text": null
+},
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+898.59,
+-36.64
+],
+[
+905.42,
+-34.49
+]
+]
+],
+"src": [
+"https://restaurantumage.dk/velkommen",
+"https://migogodense.dk/trods-store-ambitioner-restaurant-lukket/",
+"https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "13",
+"name": "Albert",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Albert",
+"font": "sans",
+"guess": 1
+},
+"frame": "#f0efe9",
+"ground_col": "#4a4846",
+"awning": {
+"col": "#d8d2c0",
+"text": null
+},
+"door": "left",
+"goods_kind": "tables",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+905.42,
+-34.49
+],
+[
+908.33,
+-33.26
+]
+]
+],
+"src": [
+"https://migogodense.dk/hos-albert-i-odense-er-drikkevarerne-med-i-prisen/",
+"https://migogodense.dk/ny-restaurant-og-vinbar-abner-i-odense/",
+"https://albert-res.dk/"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "13",
+"name": "Fysioterapeuterne Bryggergården",
+"state": "open",
+"kind": "physiotherapist",
+"sign": {
+"text": "FYSIOTERAPEUTERNE BRYGGERGÅRDEN",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+908.36,
+-33.24
+],
+[
+911.27,
+-32.01
+]
+]
+],
+"src": [],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vestergade",
+"no": "11",
+"name": "MASH",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "MASH",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+911.32,
+-31.99
+],
+[
+925.38,
+-25.81
+]
+]
+],
+"src": [
+"https://migogodense.dk/trods-store-ambitioner-restaurant-lukket/",
+"https://migogodense.dk/tronskifte-paa-mash-kendt-ansigt-bliver-ny-restaurantchef/",
+"https://www.mashsteak.dk/restauranter/vis/mash-odense"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "9",
+"name": "Champagniet",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Champagniet",
+"font": "thin",
+"guess": 1
+},
+"frame": "#33383d",
+"ground_col": "#4b4c4f",
+"door": "middle",
+"panes": 2,
+"sill": 0.5,
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+925.42,
+-25.79
+],
+[
+930.0,
+-23.77
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-abner-populaer-bar-midt-i-gagaden/",
+"https://champagniet.dk/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "9",
+"name": "LILLY",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "LILLY",
+"font": "serif",
+"col": "#d9d9d6",
+"on": "board",
+"board": "#4b4c4f",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#b9bcbf",
+"text": "LILLY",
+"tcol": "#ffffff"
+},
+"frame": "#33383d",
+"ground_col": "#515152",
+"door": "middle",
+"panes": 2,
+"sill": 0.5,
+"goods_kind": "clothes",
+"outside": [
+"A-board"
+],
+"at": [
+[
+[
+930.04,
+-23.75
+],
+[
+934.62,
+-21.73
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-abner-populaer-bar-midt-i-gagaden/"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "7",
+"name": "Tante Grøn",
+"state": "open",
+"kind": "sewing",
+"sign": {
+"text": "TANTE GRØN",
+"font": "sans",
+"guess": 1
+},
+"blade": {
+"shape": "round",
+"col": "#f2f2ee",
+"text": "TANTE GRØN",
+"tcol": "#2f5d4a"
+},
+"ground_col": "#77787a",
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+940.22,
+-18.49
+],
+[
+945.27,
+-15.52
+]
+]
+],
+"src": [
+"https://www.tantegroen.dk/",
+"https://migogodense.dk/tante-gron-40-ar/",
+"https://migogodense.dk/nu-abner-populaer-bar-midt-i-gagaden/",
+"https://www.matchoffice.com/dk/lease/stores/5000-odense-c/vestergade-203607"
+],
+"pic": "2026",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "5A",
+"name": "BRØD",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "BRØD",
+"font": "sans",
+"guess": 1
+},
+"frame": "#e8e8e6",
+"ground_col": "#4a535e",
+"door": "right",
+"panes": 3,
+"sill": 0.35,
+"goods_kind": "food",
+"outside": [
+"cafe tables",
+"planters"
+],
+"at": [
+[
+[
+945.22,
+-15.29
+],
+[
+950.47,
+-12.18
+]
+]
+],
+"src": [
+"https://migogodense.dk/nu-abner-brod-med-endnu-en-butik/",
+"https://www.matchoffice.com/dk/lease/stores/5000-odense-c/vestergade-203607"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "5",
+"name": "Restaurant Madeleine",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Restaurant Madeleine",
+"font": "serif",
+"guess": 1
+},
+"frame": "#1c1d20",
+"awning": {
+"col": "#1a1a1c",
+"text": null
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+950.51,
+-12.16
+],
+[
+958.87,
+-7.22
+]
+]
+],
+"src": [
+"https://www.visitodense.com/restaurant-madeleine-gdk1156938",
+"https://migogodense.dk/5-stjerner-kendt-anmelder-storroser-odense-restaurant/",
+"https://www.matchoffice.com/dk/lease/stores/5000-odense-c/vestergade-203607"
+],
+"pic": "2025",
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "3",
+"name": "Konrad",
+"state": "open",
+"kind": "clothes",
+"sign": {
+"text": "KONRAD",
+"font": "serif",
+"col": "#b8934a",
+"on": "wall",
+"board": "#4a4a4b",
+"where": "centre",
+"sub": null
+},
+"frame": "#15171a",
+"door": "middle",
+"panes": 4,
+"sill": 0.1,
+"goods_kind": "clothes",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+958.72,
+-6.89
+],
+[
+972.28,
+1.13
+]
+]
+],
+"src": [
+"https://migogodense.dk/eksklusiv-tojforretning-skifter-navn/",
+"https://migogodense.dk/ulrik-storm-er-klar-eksklusiv-herremode-midt-i-gaagaden/",
+"https://www.konradshop.dk"
+],
+"pic": "2022",
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vestergade",
+"no": "1",
+"name": "Det Glade Vanvid",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Det Glade Vanvid",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+972.52,
+0.91
+],
+[
+977.4,
+4.03
+]
+]
+],
+"src": [
+"https://migogodense.dk/paa-onsdag-starter-det-glade-vanvid-kendte-kokke-aabner-ny-restaurant-i-odense/",
+"https://migogodense.dk/frederik-barfoed-elsker-odense/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "1",
+"name": "Me Mother's Street Food",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Me Mother's Street Food",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [
+"cafe tables"
+],
+"at": [
+[
+[
+977.43,
+4.05
+],
+[
+982.31,
+7.17
+]
+]
+],
+"src": [
+"https://www.visitodense.com/me-mothers-street-food-gdk1114082"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vestergade",
+"no": "1",
+"name": "Lagkagehuset",
+"state": "open",
+"kind": "bakery",
+"sign": {
+"text": "Lagkagehuset",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+982.35,
+7.2
+],
+[
+987.23,
+10.32
+]
+]
+],
+"src": [
+"https://migogodense.dk/guide-jordbaertaerte/"
+],
+"how": "name only",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "51",
+"name": "Vintapper",
+"state": "open",
+"kind": "nightclub",
+"sign": {
+"text": "VINTAPPER",
+"font": "hand",
+"col": "#f0e6d6",
+"on": "wall",
+"board": "#1f3a33",
+"where": "over door",
+"sub": null
+},
+"frame": "#17191a",
+"door": "middle",
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+595.51,
+-55.52
+],
+[
+599.8,
+-63.5
+]
+]
+],
+"src": [
+"https://migogodense.dk/ga-i-byen-sted-skifter-koncept-efter-et-ar/",
+"https://migogodense.dk/fantastisk-nyhed-ny-natklub-aabner-i-odense/",
+"https://www.companyspace.com/rent/shops/odense-c/1543939"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "57",
+"name": "Forever Odense",
+"state": "open",
+"kind": "bar",
+"sign": {
+"text": "Forever Odense",
+"font": "serif",
+"guess": 1
+},
+"goods_kind": "bar",
+"outside": [],
+"at": [
+[
+[
+595.61,
+-47.82
+],
+[
+596.63,
+-49.72
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "low"
+},
+{
+"street": "Vintapperstræde",
+"no": "53",
+"name": "(to let, was Antik Blå)",
+"state": "empty",
+"frame": "#22302c",
+"door": "middle",
+"panes": 3,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+596.65,
+-49.75
+],
+[
+597.68,
+-51.66
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/1543939"
+],
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "18",
+"name": "Becco Sandwich Bar",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "Becco Sandwich Bar",
+"font": "bold",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+597.35,
+-67.98
+],
+[
+589.2,
+-52.0
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/men-er-det-her-odenses-bedste-sandwich/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "16",
+"name": "Mr. Torp",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "MR. TORP",
+"font": "serif",
+"col": "#ffffff",
+"on": "board",
+"board": "#15171a",
+"where": "over door",
+"sub": null
+},
+"frame": "#1c1e1f",
+"ground_col": "#a88c78",
+"door": "corner",
+"goods_kind": "tables",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+599.49,
+-72.18
+],
+[
+597.37,
+-68.02
+]
+]
+],
+"src": [
+"https://mrtorp.dk/",
+"https://migogodense.dk/indbrud-hos-populaer-cafe/",
+"https://www.visitodense.com/mr-torp-small-classic-cafe-gdk1102336"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "49",
+"name": "The Pie Project",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "The Pie Project",
+"font": "thin",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+600.71,
+-63.02
+],
+[
+603.39,
+-68.0
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://thepieproject.dk/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "47",
+"name": "(to let, was Balance Cafe)",
+"state": "empty",
+"frame": "#3a443e",
+"door": "middle",
+"panes": 2,
+"sill": 0.9,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+603.41,
+-68.04
+],
+[
+607.2,
+-75.09
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/restaurants/odense-c/4441170",
+"https://migogodense.dk/joanna-abner-cafe-med-sund-mad-midt-i-odense/"
+],
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "43",
+"name": "(to let, was Sjölin)",
+"state": "empty",
+"frame": "#2b352f",
+"door": "left",
+"panes": 4,
+"sill": 0.9,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+607.22,
+-75.13
+],
+[
+610.77,
+-81.75
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/4441171",
+"https://migogodense.dk/landsdaekkende-kaede-rykker-ind-i-gagaden/",
+"https://sjolin.dk/pages/kontakt"
+],
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "41",
+"name": "(to let)",
+"state": "empty",
+"blade": {
+"shape": "square",
+"col": "#26282b",
+"text": "",
+"tcol": "#ffffff"
+},
+"frame": "#1f2b27",
+"door": "middle",
+"panes": 3,
+"sill": 0.9,
+"goods_kind": "goods",
+"outside": [
+"planters"
+],
+"at": [
+[
+[
+609.91,
+-82.32
+],
+[
+614.29,
+-90.48
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/shops/odense-c/3211729"
+],
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "10-14",
+"name": "Hanzō",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Hanzō",
+"font": "slab",
+"guess": 1
+},
+"goods_kind": "tables",
+"outside": [],
+"at": [
+[
+[
+611.19,
+-100.18
+],
+[
+606.59,
+-92.38
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/hanzo-abner-i-odense/"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "6",
+"name": "The Burger Concept",
+"state": "open",
+"kind": "fast_food",
+"sign": {
+"text": "The Burger Concept",
+"font": "round",
+"guess": 1
+},
+"ground_col": "#d8d6d0",
+"goods_kind": "food",
+"outside": [
+"cafe tables",
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+616.32,
+-122.29
+],
+[
+621.01,
+-119.5
+]
+]
+],
+"src": [
+"https://migogodense.dk/ja-tak-burger-kaede-abner-midt-i-odense/",
+"https://migogodense.dk/kendt-burgerkaede-konkurs-lukker-restaurant-i-odense/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"pic": 2025,
+"how": "this shop",
+"conf": "medium"
+},
+{
+"street": "Vintapperstræde",
+"no": "8",
+"name": "Marcantonio",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Marcantonio",
+"font": "serif",
+"col": "#3a2a14",
+"on": "board",
+"board": "#e9a51f",
+"where": "whole front",
+"sub": null
+},
+"frame": "#d9d2c6",
+"awning": {
+"col": "#e9a51f",
+"text": "Marcantonio"
+},
+"panes": 3,
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"planters"
+],
+"at": [
+[
+[
+619.99,
+-111.78
+],
+[
+615.79,
+-104.79
+]
+]
+],
+"src": [
+"https://marcantonio.dk",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "37",
+"name": "Olivia Brasserie",
+"state": "open",
+"kind": "restaurant",
+"sign": {
+"text": "Olivia Brasserie",
+"font": "script",
+"col": "#d8b56a",
+"on": "board",
+"board": "#7a1f2e",
+"where": "whole front",
+"sub": null
+},
+"blade": {
+"shape": "round",
+"col": "#c8242b",
+"text": "Olivia Brasserie",
+"tcol": "#ffffff"
+},
+"frame": "#1d1f1f",
+"awning": {
+"col": "#7a1f2e",
+"text": "Olivia Brasserie"
+},
+"goods_kind": "tables",
+"outside": [
+"cafe tables",
+"planters"
+],
+"at": [
+[
+[
+622.21,
+-99.72
+],
+[
+624.54,
+-103.98
+]
+]
+],
+"src": [
+"https://olivia-brasserie.dk/",
+"https://migogodense.dk/det-vaelter-ind-med-gaester-pa-kendt-spisested/",
+"https://commons.wikimedia.org/wiki/File:Olivia_Brasserie_i_Vintapperstræde.JPG"
+],
+"pic": 2026,
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "31",
+"name": "Christian Firtal",
+"state": "open",
+"kind": "pub",
+"sign": {
+"text": "CHRISTIAN FIRTAL",
+"font": "serif",
+"col": "#f4f2ea"
+},
+"blade": {
+"shape": "square",
+"col": "#e9e0c8",
+"text": "CHRISTIAN FIRTAL",
+"tcol": "#3a3026"
+},
+"frame": "#1c2420",
+"door": "middle",
+"goods_kind": "bar",
+"outside": [
+"cafe tables",
+"A-board",
+"planters"
+],
+"at": [
+[
+[
+624.56,
+-104.02
+],
+[
+626.89,
+-108.28
+]
+]
+],
+"src": [
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://www.visitodense.com/",
+"https://commons.wikimedia.org/wiki/File:Christian_Firtal_i_Vintapperstræde.JPG"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "2",
+"name": "(to let)",
+"state": "empty",
+"frame": "#f2f2f0",
+"ground_col": "#55565a",
+"panes": 4,
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+627.88,
+-142.71
+],
+[
+622.94,
+-145.67
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/commercial-properties/odense-c/3869722"
+],
+"how": "this shop",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "29",
+"name": "Swapfiets",
+"state": "open",
+"kind": "bicycle_rental",
+"sign": {
+"text": "Swapfiets",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "goods",
+"outside": [],
+"at": [
+[
+[
+631.11,
+-109.12
+],
+[
+634.88,
+-115.38
+]
+]
+],
+"src": [
+"https://swapfiets.dk/stores"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "25",
+"name": "Kaffe & Thehuset",
+"state": "open",
+"kind": "tea",
+"sign": {
+"text": "Kaffe & Thehuset",
+"font": "sans",
+"guess": 1
+},
+"goods_kind": "food",
+"outside": [],
+"at": [
+[
+[
+634.9,
+-115.41
+],
+[
+638.82,
+-121.94
+]
+]
+],
+"src": [
+"https://www.kaffe-thehuset.dk/",
+"https://pub.fvst.dk/publikationer/Smileydata.xml"
+],
+"how": "name only",
+"conf": "high"
+},
+{
+"street": "Vintapperstræde",
+"no": "4",
+"name": "Old Irish Pub",
+"state": "open",
+"kind": "pub",
+"sign": {
+"text": "THE OLD IRISH PUB",
+"font": "serif",
+"col": "#d9a72e",
+"on": "board",
+"board": "#1f2a1c",
+"where": "over door",
+"sub": null
+},
+"frame": "#f2f0ea",
+"ground_col": "#9c2b2b",
+"goods_kind": "bar",
+"outside": [
+"cafe tables",
+"parasols"
+],
+"at": [
+[
+[
+638.09,
+-134.18
+],
+[
+632.63,
+-126.34
+]
+]
+],
+"src": [
+"https://www.companyspace.com/rent/commercial-properties/odense-c/3869721",
+"https://pub.fvst.dk/publikationer/Smileydata.xml",
+"https://migogodense.dk/old-irish-pub-skal-udvide/",
+"https://migogodense.dk/her-kan-du-fejre-st-patricks-day-i-odense/"
+],
+"how": "this shop",
+"conf": "low"
+},
+{
+"street": "Vintapperstræde",
+"no": "13",
+"name": "SMYKBAR",
+"state": "open",
+"kind": "cafe",
+"sign": {
+"text": "SMYKBAR",
+"font": "serif",
+"col": "#b08a3c",
+"on": "board",
+"board": "#f3f1ec",
+"where": "over door",
+"sub": null
+},
+"blade": {
+"shape": "square",
+"col": "#f3f1ec",
+"text": "SMYKBAR",
+"tcol": "#b08a3c"
+},
+"frame": "#20231f",
+"goods_kind": "tables",
+"outside": [
+"planters",
+"A-board"
+],
+"at": [
+[
+[
+648.91,
+-139.12
+],
+[
+651.79,
+-143.99
+]
+]
+],
+"src": [
+"https://www.visitodense.com/smykbar-odense-gdk1138638",
+"https://www.visitodense.com/vintapperstraede-by-the-latin-quarter-gdk1139925",
+"https://migogodense.dk/her-skal-smykbar-ligge/"
+],
+"pic": 2024,
+"how": "this shop",
+"conf": "high"
+}
+]
+}

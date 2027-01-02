@@ -40,7 +40,7 @@ T('Langesøstien under Åløkke Allé',(-388.2,482.3),(-357.8,507.6),4,2.7,col=G
 Br('Stibro over Odense Å (Fruens Bøge)',[(121.6,-1424.6),(129.6,-1405)],[(125.1,-1425.5),(133.3,-1405.6)],(2,19.5),th=.5,rise=.4,col=DRK,rail='pipe',rc=BLK,top='asphalt2'),
 Br('Cykelbro over Odense Å (Hunderup)',[(207.8,-1242),(238,-1252)],[(209.2,-1237.9),(239.3,-1247.5)],(2,29.5),th=.4,rib=2.3,col=LGT,rail='pipe',rc=ZNK,top='asphalt2'), # east half hidden by trees: E, mirrored
 Br('Kastanievej over Odense Å',[(345.6,-894.7),(379,-904.5)],[(349.5,-882.1),(380.9,-891.8)],(5.8,26.8),piers=[(11.4,'cut',1.),(21.6,'cut',1.)],th=.7,col=LGT,rail='bars',rc=LGT,top='slab'),
-Br('Slusebroen i Munke Mose',[(492.9,-461),(514.6,-496.2)],[(498.7,-456.7),(519.8,-493.1)],(3,38),piers=[(20,'wall',.8),(32,'wall',.8)],th=.5,col=GRY,rail='pipe',rc=ZNK,top='concrete'),
+Br('Slusebroen i Munke Mose',[(492.2,-459.8),(515.6,-497.3)],[(497.3,-456.6),(520.3,-493.6)],(2.2,39),piers=[(5,'cut',.9),(9.6,'cut',.9),(14.2,'cut',.9),(18.8,'wall',1.4),(29.4,'wall',1.)],th=.5,eb=.5,col=LGT,col2=(20,(74,78,82)),rail='wire',rc=(104,110,114),top='wood',gaps=((19.6,28.6),(23.2,28.4)),prof=[(0,7.75),(5,7.95),(14,8.1),(24,8.05),(34,7.85),(44.2,7.6)]), # timber deck of about 2008; see lm_filosof.py
 T('Jarlsberggade under banen',(279,489.3),(277,576.3),9,4.1,((271.7,489),(290.5,489.7)),((267.6,575.8),(286.6,576.7)),arch=2.7,col=BRK,mat='brick',inside=GRY,rail='pipe',rc=ZNK,ring=1),
 T('Stitunnel under Næsbyvej',(128.3,802.5),(149,814.8),4.7,3.6,((131.8,799.8),(114.8,813.2)),((144.8,817),(154.1,809.9)),arch=2.2,col=LGT,inside=GRY,rail='pipe',rc=ZNK,wings=[[(131.2,793.8,8.8),(131.8,799.8,11.2)],[(124.9,805.2,11.2),(116.3,800.6,6.8)],[(144.8,817,11.2),(146.6,826.7,6.4)],[(151.9,811.5,11.2),(160.4,811.1,8.4)]]),
 Br('Klaregade/Klosterbakken over Odense Å',[(841.8,-473.9),(836,-448.5)],[(857.5,-469),(850.6,-445.2)],(2,22),th=.5,rise=.5,col=GRY,rail='pipe',rc=BLK,top='slab'),
@@ -56,7 +56,7 @@ Br('Jernbanen over Thomas B. Thriges Gade',[(1057.4,588.8),(1098.7,594.9)],[(105
 cross=lambda a,b:a[0]*b[1]-a[1]*b[0]
 class Site:
     def __init__(s,k,d):
-        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,dl=None,prof=None,close=0,below=1),**d)
+        s.k=k;s.__dict__.update(dict(piers=[],th=.6,eb=None,cant=0,rise=0,rib=0,haunch=0,H=None,arch=0,tun=0,col=GRY,inside=None,mat='concrete',rail=None,rc=BLK,top=None,wings=[],holes=[],ring=0,dl=None,prof=None,close=0,below=1,gaps=None,col2=None),**d)
         s.A=np.array(s.A,float);s.B=np.array(s.B,float);s.ea=s.A[1]-s.A[0];s.L=float(np.linalg.norm(s.ea));s.ea/=s.L;s.D0=Polygon([*s.A,*s.B[::-1]]).buffer(0);s.D=s.D0
         s.holes=[list(Polygon(h).buffer(-.5,join_style='mitre').exterior.coords)[:-1] for h in s.holes]
         for h in s.holes: s.D=s.D.difference(Polygon(h).buffer(0))
@@ -292,16 +292,20 @@ def railing(tiles,s,P,Z,out):
     from scipy.interpolate import interp1d
     c=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];L=c[-1]
     if L<1: return
-    f=interp1d(c,np.c_[P-out*.14,Z],axis=0);k=s.rail;col=s.rc;st={'pipe':2.,'bars':2.,'wood':1.25,'truss':2.05}[k];n=max(1,round(L/st));q=f(np.linspace(0,L,n+1));h=1.1;mt='wood' if k=='wood' else 'metal'
+    f=interp1d(c,np.c_[P-out*.14,Z],axis=0);k=s.rail;col=s.rc;st={'pipe':2.,'bars':2.,'wood':1.25,'truss':2.05,'wire':2.}[k];n=max(1,round(L/st));q=f(np.linspace(0,L,n+1));h=1.1;mt='wood' if k=='wood' else 'metal'
     for i in range(n+1):
         m=tiles.get(_key(q[i]))
         if m is None: continue
         a=q[i]
-        if k=='wood': d=(q[min(i+1,n)]-q[max(i-1,0)])[:2];d/=np.linalg.norm(d);m.box('wood',a[:2],d,(-d[1],d[0]),.11,.11,a[2]-.25,a[2]+1.12,col)
+        if k=='wire': # flat plates that lean in over the deck, thick round hand rail on brackets, thin wires
+            o=-(f(min(c[-1],.01))*0+np.r_[out[min(i,len(out)-1)],0])[:2];d=(q[min(i+1,n)]-q[max(i-1,0)])[:2];d/=np.linalg.norm(d);O3=np.r_[o,0];rod(m,'metal',a-[0,0,.3],a+O3*.05+[0,0,1.02],.03,col,.11);rod(m,'metal',a+O3*.05+[0,0,1.0],a+O3*.2+[0,0,1.13],.03,col,.05)
+        elif k=='wood': d=(q[min(i+1,n)]-q[max(i-1,0)])[:2];d/=np.linalg.norm(d);m.box('wood',a[:2],d,(-d[1],d[0]),.11,.11,a[2]-.25,a[2]+1.12,col)
         else: d=(q[min(i+1,n)]-q[max(i-1,0)])[:2];d/=np.linalg.norm(d);w=.09 if k=='truss' else .05;m.box('metal',a[:2],d,(-d[1],d[0]),w,w,a[2]-(.35 if k=='truss' else 0),a[2]+(1.3 if k=='truss' else h),col)
         if i==n: continue
         b=q[i+1];up=lambda p,z:(p[0],p[1],p[2]+z)
         if k=='wood': rod(m,'wood',up(a,1.12),up(b,1.12),.12,col,.05);[rod(m,'metal',up(a,z),up(b,z),.03,ZNK) for z in(.4,.75)]
+        elif k=='wire':
+            for z,w,e,cc in((1.17,.085,.2,(176,172,164)),(.94,.04,.05,(178,184,188)),*[(.12+j*.12,.012,.01+.005*j,(150,156,160)) for j in range(7)]): rod(m,'metal',a+O3*e+[0,0,z],b+O3*e+[0,0,z],w,cc)
         elif k=='truss': [rod(m,'metal',up(a,z),up(b,z),.12,col) for z in(-.3,1.3)];rod(m,'metal',up(a,-.3) if i%2 else up(a,1.3),up(b,1.3) if i%2 else up(b,-.3),.06,col);[rod(m,'metal',up(a,z),up(b,z),.03,ZNK) for z in(.35,.7,1.)]
         elif k=='pipe': [rod(m,'metal',up(a,z),up(b,z),w,col) for z,w in((h,.06),(.78,.03),(.45,.03),(.14,.03))]
         else:
@@ -352,13 +356,13 @@ def _geo(g,tiles,s,far):
             else: bt=s.under(fx[k],v)
             r=np.array([[*p[i],bt[0]],[*p[i+1],bt[1]],[*p[i+1],zt[i+1]],[*p[i],zt[i]]]);m=tiles.get(_key(p[k].mean(0)))
             if m is None: continue
-            r=r if sg*E<0 else r[[1,0,3,2]];m.quad(s.mat,*r,C);ins=-s.dl*sg*.3;t=[r[3],r[2],r[2]+[*ins,0],r[3]+[*ins,0]];m.quad('concrete',*t,C*1.02)
+            r=r if sg*E<0 else r[[1,0,3,2]];m.quad(s.mat,*r,C if not s.col2 or m_<s.col2[0] else np.array(s.col2[1],float));ins=-s.dl*sg*.3;t=[r[3],r[2],r[2]+[*ins,0],r[3]+[*ins,0]];m.quad('concrete',*t,C*1.02)
             if s.ring and a<m_<b: # ring of light stones round the arch
                 o=s.dl*sg*.06;w=.5;z=lambda c:np.array([*(c[:2]+o),c[2]]);lo0,lo1=r[0],r[1];m.quad('concrete',z(lo0),z(lo1),z(lo1)+[0,0,w],z(lo0)+[0,0,w],(196,192,182))
             if s.rail and i==0: pass
         if s.rail and not far:
-            n=np.array([s.ea[1],-s.ea[0]]);n=n*np.sign(n@s.dl)*sg;l=steps(0,s.L,2);p=s.pt(l,v)
-            railing(tiles,s,p,s.z(p[:,0],p[:,1])+up,np.broadcast_to(n,p.shape))
+            n=np.array([s.ea[1],-s.ea[0]]);n=n*np.sign(n@s.dl)*sg;
+            for l in rails_of(s,v): l=steps(*l,2);p=s.pt(l,v);railing(tiles,s,p,s.z(p[:,0],p[:,1])+up,np.broadcast_to(n,p.shape))
     for h in s.holes: # light gap between two decks
         h=np.array(Polygon(h).exterior.coords);h=h if Polygon(h).exterior.is_ccw else h[::-1]
         for p,q in zip(h,h[1:]):
@@ -430,11 +434,14 @@ def _cells(p,s):
     from surfaces import cells
     return cells(p,s)
 # ---------- riding: the lower level for the page ----------
+def rails_of(s,v):
+    """pieces of railing on one side: open where steps or a lawn meet the deck"""
+    g=s.gaps and s.gaps[1 if v>.5 else 0];return [(0,g[0]),(g[1],s.L)] if g else [(0,s.L)]
 def rails_solid():
     """railings on top"""
     o=[]
     for s in SITES:
-        if s.D.intersects(AREA) and (s.rail or s.tun): x=np.array([0,s.L]);o+=[LineString(s.pt(x,np.full(2,v))).buffer(.22) for v in(0.,1.)]+[Polygon(h).buffer(.1) for h in s.holes]
+        if s.D.intersects(AREA) and (s.rail or s.tun): o+=[LineString(s.pt(np.array(x),np.full(2,v))).buffer(.22) for v in(0.,1.) for x in rails_of(s,v)]+[Polygon(h).buffer(.1) for h in s.holes]
     return o
 def wings_solid(): return [LineString([p[:2] for p in w]).buffer(.3) for s in SITES for w in s.wings if s.D.intersects(AREA)]
 CLS={'asphalt':1,'asphalt2':2,'cycle':3,'slab':4,'setts':5,'cobble':6,'gravel':7,'ballast':10,'concrete':4,'wood':4,'rubber':7}

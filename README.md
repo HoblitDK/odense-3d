@@ -6,6 +6,7 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 
 ## Ride it
 - Online: open the GitHub Pages link of this project.
+- On a phone the map opens in a lighter version: fewer people and cars, no sport, smaller textures.
 - On Windows: download the project and double-click `start.bat`.
 - Elsewhere: `python -m http.server 8377 --directory web`, then open `http://localhost:8377/`.
 
@@ -23,6 +24,8 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 **Measured:** outlines, road edges, traffic islands, roofs and terrain (GeoDanmark and the Danish height model), trees on the official map, and windows, doors and wall colours on more than 10,000 houses (slanted aerial photos from 2025).
 
 **Estimated:**
+- The lettering of shops whose sign no picture shows, and how a shared front is divided (who has which shop is researched, January 2027)
+- How many spectators come to the stadium, and when there is a match
 - Windows and doors on walls no photo shows, and shop goods and interiors everywhere
 - Kinds of trees and plants, and cars in the bays
 - Ground under trees and in deep shade

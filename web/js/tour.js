@@ -1,4 +1,4 @@
-// Guided tours between the stops in news.json: the way is found along the map's own streets, then either the visitor steers
+// Guided tours past the places in news.json, one unbroken ride without stops: the way is found along the map's own streets, then either the visitor steers
 // (a line on the ground and an arrow show the way) or the vehicle and the camera move by themselves. Loaded when a tour starts.
 import * as THREE from 'three';
 const C=Math.cos,N=Math.sin,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(N(a),C(a)),ss=(a,b,v)=>{v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v)},ease=(dt,k)=>1-Math.exp(-dt*k);
@@ -61,20 +61,20 @@ export class Tour{
   constructor(G,kind,auto,stops,done){Object.assign(this,{G,kind,auto,S:stops,done,k:0,s:0,v:0,lat:0,hold:0,wait:0,w:0,pause:false,fade:1,on:true,t:0,log:[]});this.q=K[kind];
     const h=G.V.heli;if(G.bike===h&&kind!='heli'){h.place(h.x,h.z,h.a);h.alt=0;h.out=false}G.ride(kind);if(auto)G.say('',0);this.b=G.bike;
     if(kind=='heli')this.L=new Arc(stops,(x,z)=>this.gr(x,z));else{this.way=new Way(G,kind);this.L=this.way.route(stops)}
-    this.put(this.L.stops[0]);fadeTo(1,'Henter '+stops[0].title);this.f={to:0,wait:1,t0:performance.now()};this.env(stops[0],true);this.ui();this.arrive(0)}
+    this.put(this.L.stops[0]);fadeTo(1,'Henter '+stops[0].title);this.f={to:0,wait:1,t0:performance.now()};this.env(stops[0],true);this.ui();this.arrive(0);if(auto)this.hold=0}
   gr(x,z){const W=this.G.W;return W.in(x,z)||!W.edge?W.ht(x,z):W.edge.ht(x,z)}
   // ---- what the visitor sees
-  ui(){const H=HUD();H.classList.add('tour');this.card=H.appendChild(el('<section id="tcard" aria-live="polite"><small></small><h2></h2><p></p><div id="tnext" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z"/></svg><span></span></div><i><u></u></i></section>'));this.bar=H.appendChild(el('<nav id="tbar" aria-label="Rundtur"><button data-t="steer"></button><button data-t="pause">Pause</button><button data-t="next">Næste stop</button><button data-t="end">Afslut</button></nav>'));
+  ui(){const H=HUD();H.classList.add('tour');this.card=H.appendChild(el('<section id="tcard" aria-live="polite"><small></small><h2></h2><p></p><div id="tnext" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z"/></svg><span></span></div><i><u></u></i></section>'));this.bar=H.appendChild(el('<nav id="tbar" aria-label="Rundtur"><button data-t="steer"></button><button data-t="pause">Pause</button><button data-t="next">Næste sted</button><button data-t="end">Afslut</button></nav>'));
     this.bar.onclick=e=>{const k=e.target.dataset?.t;if(k){if(k=='pause')this.pauseSet(!this.pause);else this[k]();e.target.blur()}};this.guide();this.mode()}
   mode(){const H=HUD();H.classList.toggle('auto',this.auto);this.bar.children[0].textContent=this.auto?'Overtag styringen':'Kør for mig';this.bar.children[1].hidden=!this.auto;this.pause=false;this.bar.children[1].textContent='Pause';this.card.classList.toggle('self',!this.auto);if(this.i!==undefined)this.show(this.hold>0)}
-  text(){const s=this.S[this.i],c=this.card.children;c[0].textContent=`${VB[this.kind]}, stop ${this.i+1} af ${this.S.length}`;c[1].textContent=s.title;c[2].textContent=s.text;this.show(true)}
+  text(){const s=this.S[this.i],c=this.card.children;c[0].textContent=`${VB[this.kind]}, sted ${this.i+1} af ${this.S.length}`;c[1].textContent=s.title;c[2].textContent=s.text;this.show(true)}
   show(v){this.card.classList.toggle('away',!v&&this.auto);this.card.classList.toggle('brief',!v)}
   // hour and weather of a stop; the visitor's own come back when the tour ends
   env(s,now){const E=this.G.E;this.own??={h:E.h,rt:E.rt};if(s.time!=null){this.hr=s.time;this.hs=Math.max(.035,Math.abs(s.time-E.h)/60);if(now){E.h=this.hr;this.G.light(true)}}if(s.rain!=null){E.rt=s.rain;if(now)E.rain=E.rt}if(s.time!=null||s.rain!=null||s.wet!=null)this.wet=s.wet?1:0;if(now&&(this.wet||E.rt))this.G.U.wet.value=1;
     if(now&&s.time!=null){const G=this.G;this.cold=G.hold=true;Promise.race([G.warm(),new Promise(a=>setTimeout(a,12000))]).finally(()=>{this.cold=G.hold=false})}} // night needs other graphics programs: built behind the dark screen
   sky(dt){const E=this.G.E;if(this.wet)this.G.U.wet.value=1;if(this.hr==null||E.h==this.hr)return;const d=this.hr-E.h;if(this.eh!=null&&this.eh!=E.h){this.hr=null;this.own.h=E.h;return}this.ht=(this.ht||0)+dt;if(this.ht<.1)return;E.h=Math.abs(d)<.04?this.hr:E.h+Math.sign(d)*Math.min(Math.abs(d),this.hs);this.ht=0;this.eh=E.h;this.G.light(E.h==this.hr)}
-  arrive(i){this.i=i;this.k=i+1;if(i)this.env(this.S[i]);this.hold=this.S[i].seconds||8;this.h0=this.hold;this.text();this.log.push({i,t:this.t});this.S[i].sent=0;this.L2=null}
-  steer(){if(this.f)return;if(this.auto){this.auto=false;this.mode();this.release();this.G.say(this.kind=='heli'?'Du styrer nu. Flyv mod den gule søjle.':'Du styrer nu. Følg den gule linje.',3500)}else{this.auto=true;this.cy=undefined;this.mode();const[s,d]=this.L.near(this.b.x,this.b.z,this.L.stops[this.i]-3),e=Math.abs(wrap(this.L.dir(s,1)-this.b.a));this.hold=0;if(this.kind=='heli'&&d<60||d<2&&e<.5&&s>this.s-60){this.s=s;this.v=Math.max(0,this.b.v);this.lat=0;this.off=[this.b.x-this.L.at(s)[0],this.b.z-this.L.at(s)[1]];if(this.kind=='heli')this.y=this.b.y}else this.jump(Math.min(s,this.L.stops[this.k]??this.L.L))}}
+  arrive(i){this.i=i;this.k=i+1;if(i)this.env(this.S[i]);this.ct=this.hold=this.S[i].seconds||8;if(this.auto)this.hold=this.k<this.S.length?0:3;this.h0=this.hold||1;this.text();this.log.push({i,t:this.t});this.S[i].sent=0;this.L2=null}
+  steer(){if(this.f)return;if(this.auto){this.auto=false;this.mode();this.release();this.G.say(this.kind=='heli'?'Du styrer nu. Flyv mod den gule søjle.':'Du styrer nu. Følg den gule linje.',3500)}else{this.auto=true;this.cy=undefined;this.mode();const[s,d]=this.L.near(this.b.x,this.b.z,Math.max(0,this.L.stops[this.i]-this.q.see-3)),e=Math.abs(wrap(this.L.dir(s,1)-this.b.a));this.hold=0;if(this.kind=='heli'&&d<60||d<2&&e<.5&&s>this.s-60){this.s=s;this.v=Math.max(0,this.b.v);this.lat=0;this.off=[this.b.x-this.L.at(s)[0],this.b.z-this.L.at(s)[1]];if(this.kind=='heli')this.y=this.b.y}else this.jump(Math.min(s,this.L.stops[this.k]??this.L.L))}}
   // hand the vehicle over with the speed it has
   release(){const b=this.b;b.v=this.v;if(this.kind=='heli'){b.v=Math.max(0,this.v*C(wrap(this.L.dir(this.s,4)-b.a)));b.vy=0;b.air=true}this.L2=null}
   pauseSet(v){this.pause=v;this.bar.children[1].textContent=v?'Fortsæt':'Pause'}
@@ -90,7 +90,7 @@ export class Tour{
   put(s){const L=this.L,b=this.b;this.s=cl(s,0,L.L);this.v=0;this.lat=this.lt=0;this.off=null;this.cy=undefined;this.wait=0;this.L2=null;const p=L.at(this.s);b.x=p[0];b.z=p[1];b.v=b.st=0;b.a=L.dir(this.s,this.q.hd||6);b.pitch=b.roll2=0;if(b.lean!==undefined)b.lean=0;
     if(this.kind=='heli'){b.y=this.y=L.pt(this.s).y;b.air=true;b.rpm=1;b.vy=b.side=0;b.alt=b.y-this.gr(b.x,b.z);this.ya=b.a;this.yr=0}else b.y=L.y(this.s)??this.G.W.gy(b.x,b.z);this.G.W.update(b.x,b.z,b.y)}
   // full speed of this moment: bends, the next stop, and whoever is in the way
-  free(dt){const L=this.L,q=this.q,G=this.G,b=this.b,e=L.stops[this.k]??L.L;let v=Math.min(L.top(this.s),L.top(this.s+this.v*.25),Math.sqrt(2*q.dn*Math.max(0,e-this.s))+.06);if(this.kind=='heli')return v;
+  free(dt){const L=this.L,q=this.q,G=this.G,b=this.b,e=L.L;let v=Math.min(L.top(this.s),L.top(this.s+this.v*.25),Math.sqrt(2*q.dn*Math.max(0,e-this.s))+.06);if(this.kind=='heli')return v;
     const car=this.kind=='car',hl=car?2.35:this.kind=='bike'?.95:.3,hw=car?.95:.35,far=hl+5+this.v*this.v/q.dn*.6+(car?5:0),ob=this.near??=[];ob.length=0;const add=(x,z,r,o,mv)=>{if(Math.abs(x-b.x)<far+4&&Math.abs(z-b.z)<far+4)ob.push([x,z,r,o,mv])},life=G.life;
     if(this.ghost>0)this.ghost-=dt;else{for(const p of life.ped)if(p.on)add(p.x,p.z,.32,p,!p.st);for(const p of life.cyc)if(p.on)for(const o of[-.5,.5])add(p.x+C(p.a)*o,p.z-N(p.a)*o,.42,p,1);for(const p of life.cars)if(p.on)for(const[x,z,r]of life.traf.dots(p))add(x,z,r,p,2);for(const T of life.tr)for(const u of T.u)if(u.x!==undefined&&!u.bad)for(let o=-u.hl;o<=u.hl;o+=1.2)add(u.x+C(u.a)*o,u.z-N(u.a)*o,1.35,T,3)}
     // sideways room: on foot and by bicycle people are passed, a car keeps its lane
@@ -101,10 +101,10 @@ export class Tour{
   move(dt){const L=this.L,q=this.q,b=this.b,G=this.G;const nx=this.S[this.k];if(nx?.tram&&!nx.sent&&L.stops[this.k]-this.s<75){nx.sent=1;this.tram(nx)}if(this.kind=='car'&&(this.ck=(this.ck||0)-dt)<0){this.ck=.5;this.clear()}if(this.hold>0||this.pause)this.v=Math.max(0,this.v-q.dn*2*dt);
     if(this.pause){this.pose(dt,0);return}
     if(this.hold>0){this.hold-=dt;if(this.hold<=0){if(this.k>=this.S.length){this.finish();return}this.show(false)}this.pose(dt,0);return}
-    const e=L.stops[this.k]??L.L,v=this.free(dt),v0=this.v;this.v+=cl(v-this.v,-q.dn*2.6*dt,q.up*dt);if(this.v<0)this.v=0;const ds=Math.min(this.v*dt,Math.max(0,e-this.s));this.s+=ds;this.pose(dt,ds,(this.v-v0)/dt);
-    if(e-this.s<.12){this.v=0;if(this.k<this.S.length)this.arrive(this.k);else this.finish();return}
-    // held up for six seconds: a short dark moment, and the road is clear
-    this.wait=this.v<.12?this.wait+dt:Math.max(0,this.wait-dt*3);if(this.wait>6){this.wait=0;this.moved=(this.moved||0)+1;this.why=this.bl;const o=this.bl;this.f={to:1,run:()=>{if(this.kind=='car')this.clear(1);if(o&&!o.u)o.on=0;else if(o){let s=this.s;for(let k=0;k<30&&s<e-2;k++){s+=1.5;const p=L.at(s);if(!o.u.some(u=>u.x!==undefined&&Math.hypot(u.x-p[0],u.z-p[1])<u.hl+3))break}this.put(s)}this.ghost=2.5;this.f={to:0,t0:performance.now()}}}}}
+    const e=L.L,v=this.free(dt),v0=this.v;this.v+=cl(v-this.v,-q.dn*2.6*dt,q.up*dt);if(this.v<0)this.v=0;const ds=Math.min(this.v*dt,Math.max(0,e-this.s));this.s+=ds;this.pose(dt,ds,(this.v-v0)/dt);
+    if(this.ct>0&&(this.ct-=dt)<=0)this.show(false);if(this.k<this.S.length&&L.stops[this.k]-this.s<(this.k==this.S.length-1?.12:this.q.see*.55)){this.arrive(this.k);return}
+    // held up for a few seconds: a short dark moment, and the road is clear
+    this.wait=this.v<.12?this.wait+dt:Math.max(0,this.wait-dt*3);if(this.wait>2.5){this.wait=0;this.moved=(this.moved||0)+1;this.why=this.bl;const o=this.bl;this.f={to:1,run:()=>{if(this.kind=='car')this.clear(1);if(o&&!o.u)o.on=0;else if(o){let s=this.s;for(let k=0;k<30&&s<e-2;k++){s+=1.5;const p=L.at(s);if(!o.u.some(u=>u.x!==undefined&&Math.hypot(u.x-p[0],u.z-p[1])<u.hl+3))break}this.put(s)}this.ghost=2.5;this.f={to:0,t0:performance.now()}}}}}
   pose(dt,ds,acc=0){const L=this.L,b=this.b,q=this.q,W=this.G.W;let[x,z]=L.at(this.s);
     if(this.off){const k=Math.exp(-dt*1.2);this.off[0]*=k;this.off[1]*=k;x+=this.off[0];z+=this.off[1];if(Math.hypot(...this.off)<.01)this.off=null}
     if(this.kind=='heli'){const S=this.S,i=this.k,w=this.look(),h=L.dir(this.s,8);let want=h;if(w[1]>.01){const l=S[w[0]].look,a=Math.atan2(l[1]+z,l[0]-x);want=h+wrap(a-h)*w[1]}const yr=cl(wrap(want-b.a)*.9,-.45,.45)*(calm?.6:1);this.yr+=(yr-this.yr)*ease(dt,1.6);b.a+=this.yr*dt;
@@ -146,7 +146,7 @@ export class Tour{
   ribbon(L,s0,s1){const g=this.gd[0].geometry,p=g.attributes.position,u=g.attributes.uv,W=this.G.W,n=90,e=Math.min(s1,s0+80),w=this.kind=='car'?.5:.28;for(let i=0;i<n;i++){const s=s0+(e-s0)*i/(n-1),q=L.at(s),h=L.dir(s,1);for(const k of[0,1]){const o=k?w:-w,x=q[0]+N(h)*o,z=q[1]+C(h)*o;p.setXYZ(i*2+k,x,(L.y(s)??W.gy(x,z))+.07,z);u.setXY(i*2+k,k,s/(w*3.4))}}p.needsUpdate=u.needsUpdate=true}
   // the line to the next stop when the visitor steers; a new way is found when they leave it
   tick(dt){if(!this.on)return;const b=this.b,c=this.card.children,bar=c[4].firstChild;
-    if(this.auto){bar.style.width=this.hold>0?(1-this.hold/this.h0)*100+'%':'0';c[3].hidden=true;for(const m of this.gd)m.visible=false;return}
+    if(this.auto){bar.style.width=this.s/this.L.L*100+'%';c[3].hidden=true;for(const m of this.gd)m.visible=false;return}
     if(this.hold>0){this.hold-=dt;if(this.hold<=0){if(this.k>=this.S.length){this.finish();return}this.show(false)}}bar.style.width='0';
     const S=this.S[this.k];for(const m of this.gd)m.visible=!!S;c[3].hidden=!S;if(!S)return;const hel=this.kind=='heli';let to,m;
     if(hel){to=[S.x,-S.n];m=Math.hypot(to[0]-b.x,to[1]-b.z)}

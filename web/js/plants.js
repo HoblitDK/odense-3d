@@ -1,6 +1,7 @@
 // Trees, shrubs, hedges and grass. Trees are grown here in code: trunk, limbs and twigs reach for points spread through the measured crown,
 // twigs carry pictures of real leaf shapes (tools/leaves.py). Far away a tree is a picture of itself, taken from six sides when the page starts.
 import * as THREE from 'three';
+import {PHONE,STEP} from './phone.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {U,tex,patchMat} from './materials.js';
 // kinds, by the number in world.glz. cb: lowest branches (share of height), cr: crown radius at 14 m, a,b: outline, up: how steep the limbs are, sz: twig in metres, n: number of twig groups, tr: trunk radius
@@ -77,7 +78,7 @@ export function leafMat(map,lv,fl=1,px=512){const m=new THREE.MeshStandardMateri
 function woodMat(lv){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,map:tex('bark.jpg'),normalMap:tex('bark_n.jpg',false)});m.color.setRGB(1.5,1.5,1.5);m.normalScale.set(1.3,1.3);
   return patchMat(m,{wood:lv,uni:{uTD:TD,uNR:NR},vert:s=>s.replace('#include <common>','#include <common>\nuniform float uTime;varying float vFd;').replace('#include <begin_vertex>',WIND(0)).replace('#include <project_vertex>',FVS),frag:f=>f.replace('#include <common>','#include <common>\nvarying float vFd;uniform vec4 uTD;uniform vec2 uNR;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+FADE(lv)+(lv<2?NEAR:''))})}
 // ---------- all trees of the map ----------
-const AZ=6,EL=[0,.72],PX=128;
+const AZ=6,EL=[0,.72],PX=PHONE?STEP?32:64:128;
 export class Grove{
   constructor(W,list){this.W=W;const var_=[],S=W.s,maps={},mp=n=>maps[n]??=tex(`twig_${n}.webp`,true,false);this.maps=maps;
     const need=(k,b,s)=>{const key=k*10+b*4+s;return(this.ix??={})[key]??=(var_.push({k,b,s,L:[]}),var_.length-1)};
@@ -94,7 +95,7 @@ export class Grove{
   far(list,S,edge){const n=list.length,A=new Float32Array(n*4),B=new Float32Array(n*4),C=new Float32Array(n*3);list.forEach((p,i)=>{const r=hs(p[0],p[2],2),q=hs(p[2],p[0],8),a=Math.cos(p[3]),b=Math.sin(p[3]);A.set([p[0],p[1],p[2],p[3]],i*4);B.set([p.sz[0],p.sz[1],p.vi,hs(p[0],p[2],9)],i*4);C.set([.84+.34*r,.9+.2*r-.04*q,.82+.3*q],i*3)});
     const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.setAttribute('iA',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('iB',new THREE.InstancedBufferAttribute(B,4));g.setAttribute('iC',new THREE.InstancedBufferAttribute(C,3));g.instanceCount=n;
     const cols=Math.ceil(Math.sqrt(this.v.length*AZ*EL.length)),rows=Math.ceil(this.v.length*AZ*EL.length/cols);if(!edge)this.grid=[cols,rows];const sz=this.v.map(v=>this.half(v.g));while(sz.length<40)sz.push(new THREE.Vector2(1,1));
-    const mk=()=>new THREE.WebGLRenderTarget(cols*PX,rows*PX,{samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4});if(!edge)this.rt=[mk(),mk()];
+    const mk=()=>new THREE.WebGLRenderTarget(cols*PX,rows*PX,{samples:PHONE?0:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4});if(!edge)this.rt=[mk(),mk()];
     const m=new THREE.MeshStandardMaterial({roughness:.9,envMapIntensity:.8,alphaTest:.38,alphaToCoverage:true,side:2});m.defines={USE_UV:''};
     patchMat(m,{far:1,uni:{uTD:edge?{value:new THREE.Vector4(0,0,-6,-5)}:TD,tC:{value:this.rt[0].texture},tN:{value:this.rt[1].texture},uGrid:{value:new THREE.Vector2(cols,rows)},uHs:{value:sz},uSunD:U.sunD},
       vert:s=>s.replace('#include <common>',`#include <common>
