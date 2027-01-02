@@ -18,6 +18,7 @@ def setup():
     return osm,g,bd
 _s=None
 def work(args):
+    import landmarks
     """build all buildings in some tiles; returns merged meshes"""
     global _s
     keys,route,rides=args
@@ -25,17 +26,20 @@ def work(args):
     osm,g,bd=_s;rt=LineString(route).buffer(26);out={};rides=[LineString(c) for c in rides];rt_=STRtree(rides)
     bak=os.path.join(ROOT,'web','data','tiles')
     for k in keys:
-        H,F,G=Mesh(),Mesh(),Mesh();bd.win=[];bd.signs=[];errs=[]
+        H,F,G=Mesh(),Mesh(),Mesh();WL=[];bd.win=[];bd.signs=[];errs=[]
         for b in bd.bs:
             if tkey(b.c)!=k: continue
             hero=b.hero or getattr(b,'gate',False) or b.p.intersects(rt)
             try:
                 if hero:
                     w0=bd.win;bd.win=[];Q=Mesh();bd.build(b,Q,True);gp=[l for l in bd.passages if l.distance(b.p)<1.5];bd.win=w0+(ride.gate(b,Q,bd.win,gp) if gp else bd.win);ride.terraces(b,Q,[rides[i] for i in rt_.query(b.p.buffer(2.5),predicate='intersects')]);H.extend(Q)
-                w,s=bd.win,bd.signs;bd.win,bd.signs=[],[];bd.build(b,F if hero else G,False);bd.win,bd.signs=w,s
+                w,s=bd.win,bd.signs;bd.win,bd.signs=[],[];T=Mesh();bd.build(b,T,False);(F if hero else G).extend(T);bd.win,bd.signs=w,s
+                if b.id in landmarks.CUSTOM and b.id not in landmarks.OPEN and b.id not in landmarks.SKIPB:
+                    U=ride.drawn(g,b,T)
+                    if U is not None: WL.append((b.id,U,U.area-b.p.area))
             except Exception: errs.append((b.id,traceback.format_exc()))
         # far copies: split into buildings that have a hero twin and those that do not
-        out[k]=(H.merged(),F.merged(),G.merged(),bd.win,bd.signs,errs)
+        out[k]=(H.merged(),F.merged(),G.merged(),bd.win,bd.signs,errs,WL)
     return out
 def main():
     t0=time.time();os.makedirs(OUT+'/tiles',exist_ok=True);osm,g,bd=setup();log=lambda m:print(f'{time.time()-t0:5.1f}s {m}',flush=True)
@@ -57,11 +61,11 @@ def main():
     for m in landmarks.load_mods():
         if hasattr(m,'extra'): m.extra(P,gt,far)
     log('props '+str({k:len(v) for k,v in P.I.items()}))
-    bad=[];wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
+    bad=[];WALLS=[];wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
     for f in fut: # same order as keys
-        for k,(H,F,G,w,s,e) in f.result().items():
+        for k,(H,F,G,w,s,e,wl) in f.result().items():
             for i,tb in e[:2]: print('ERR',i,tb[-400:])
-            bad+=[i for i,_ in e]
+            bad+=[i for i,_ in e];WALLS+=wl
             if far[k].m: q=Mesh();[q.add(a,c[0],c[1],c[3],c[4],c[2],c[5]) for a,c in G.items()];q.extend(far[k]);G=q.merged()
             errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp,tail=np.array([(q[0],q[2],-q[1],q[3],-q[4],q[5],q[6],q[7],q[8]/255,q[9]/255,q[10]/255,q[11]) for q in w],np.float32).tobytes());size+=os.path.getsize(f'{OUT}/tiles/{fn}')
             a,b=lod.write(f'{OUT}/tiles/{k[0]}_{k[1]}.lod.glz',[gl[k].merged(),F,G]);ls[0]+=a;ls[1]+=b
@@ -74,7 +78,7 @@ def main():
     xs=np.arange(X0,X1+1,2);ns=np.arange(N0,N1+1,2);gx,gn=np.meshgrid(xs,ns);hz=g.h(gx.ravel(),gn.ravel(),True);bridges.nodes(gx.ravel(),gn.ravel(),hz);hz[shapely.distance(AREA,shapely.points(gx.ravel(),gn.ravel()))>12]=0;hq=np.diff(np.round(hz*100).astype(np.int16).reshape(gx.shape),axis=1,prepend=0).astype(np.int16).tobytes();open(OUT+'/height.glz','wb').write(gzip.compress(hq,8,mtime=0))
     import bounce;bounce.run(g,bd,P.I.get('tree',[]),OUT+'/light.glz');log('bounce light')
     # class map 0.5 m
-    im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride])
+    log('walls outside the outline: '+str(len(WALLS))+' houses '+str([(i,round(a)) for i,_,a in sorted(WALLS,key=lambda q:-q[2])[:30]]));im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride],[u for _,u,_ in WALLS])
     bridges.write(g,im,OUT+'/low.glz');a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
     W_=json.dumps({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))

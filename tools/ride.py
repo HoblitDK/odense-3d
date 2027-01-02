@@ -31,7 +31,28 @@ def openings(lines):
     for l in lines:
         c=np.array(l.coords);f=lambda v:v/max(np.linalg.norm(v),1e-6);c[0]-=f(c[1]-c[0])*.9;c[-1]+=f(c[-1]-c[-2])*.9;r.append(LineString(c))
     return r
-def classmap(g,bd,solid=(),lines=()):
+THIN={'metal','railglass','fabric','frame','steel','leaf','bark','hedge','grass','glow','paint'}
+def drawn(g,b,M):
+    """where the walls of a hand-made house stand outside its outline on the map: outline and walls together, or None"""
+    S_=[]
+    for mat,L in M.m.items():
+        if mat.split('_')[0] in THIN: continue
+        for P,F,*_ in L:
+            T=P[F];n=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);l=np.linalg.norm(n,axis=1);ok=(l>1e-6)&(np.abs(n[:,2])<.15*np.maximum(l,1e-9));T=T[ok]
+            if not len(T): continue
+            z=g.h(T[:,:,0].mean(1),T[:,:,1].mean(1))+1.;T=T[(T[:,:,2].min(1)<z)&(T[:,:,2].max(1)>z)];z=z[:0] if not len(T) else g.h(T[:,:,0].mean(1),T[:,:,1].mean(1))+1.
+            for t,h in zip(T,z): # cut at chest height
+                q=[]
+                for i in range(3):
+                    u,v=t[i],t[(i+1)%3]
+                    if (u[2]<h)!=(v[2]<h): q.append(u[:2]+(v[:2]-u[:2])*(h-u[2])/(v[2]-u[2]))
+                if len(q)==2 and math.dist(*q)>.15: S_.append(q)
+    if not S_: return None
+    L=shapely.linestrings(np.array(S_));d=shapely.distance(L,b.p);L=L[(d<3.5)&~shapely.covered_by(L,b.p.buffer(.3))]
+    if not len(L): return None
+    U=unary_union([b.p.buffer(.05),unary_union(list(L)).buffer(.2)]);U=U.union(U.buffer(1.7,join_style='mitre').buffer(-1.75,join_style='mitre'));U=unary_union([Polygon(q.exterior,[r for r in q.interiors if Polygon(r).area>12]) for q in polys(U)])
+    return U if U.area-b.p.area>1 else None
+def classmap(g,bd,solid=(),lines=(),walls=()):
     """0.5 m class map; 8 water, 9 building, 12 other solid things. Bits 6-7 hold the height of the paving above the terrain: 0, 1 = 0.07 m, 2 = 0.10 m. Use value & 15 for the class"""
     from PIL import Image,ImageDraw
     im=Image.new('L',(W_,H_),0);d=ImageDraw.Draw(im)
@@ -52,12 +73,13 @@ def classmap(g,bd,solid=(),lines=()):
     for b in bd.bs:
         if b.id in landmarks.OPEN or b.id in landmarks.SKIPB: continue
         if b.t.get('building') not in('roof','carport') and num(b.t.get('layer'),0)<1 or b.hero and b.t.get('building')!='roof': draw(b.p,9)
+    for p in walls: draw(p,9)
     # the pixel grid makes walls up to 0.5 m thicker: reopen real gaps beside and between houses where a path runs, right up to the drawn wall
     a=np.array(im);B=[b.p for b in bd.bs];T=STRtree(B);im.paste(0,(0,0,W_,H_))
     for l in [w['l'] for w in g.ways if w['h'] not in SKIP]+list(lines):
         for q in polys(l.buffer(.8)):
             i=T.query(q.buffer(.5),predicate='intersects')
-            if len(i): draw(q.difference(unary_union([B[k] for k in i])),1)
+            if len(i): draw(q.difference(unary_union([B[k] for k in i]+[u for u in walls if u.distance(l)>.05 and u.intersects(q)])),1)
     a[(np.array(im)==1)&(a==9)]=4;im=Image.fromarray(a);d=ImageDraw.Draw(im)
     for l in bd.passages: draw(l.buffer(1.7),4)
     a=np.array(im);a[a==8]=4
