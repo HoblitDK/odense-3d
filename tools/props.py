@@ -42,8 +42,8 @@ class Props:
         if not hit: return p
         d=s.moved.setdefault(k,[0,0]);d[1]+=1
         if k not in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'): return None
-        U=unary_union([s.ca[j].intersection(s.road.intersection(P.buffer(9))) if s.ck[j] else s.ca[j] for j in s.cw.query(P.buffer(6),predicate='intersects')]);B=U.boundary
-        if U.is_empty or B.is_empty: return p
+        U=unary_union([s.ca[j].intersection(s.road.intersection(P.buffer(9))) if s.ck[j] else s.ca[j] for j in s.cw.query(P.buffer(6),predicate='intersects')]);U=unary_union([q for q in polys(U)]);B=U.boundary
+        if U.is_empty or B is None or B.is_empty: return p
         q=np.array(shapely.ops.nearest_points(B,P)[0].coords[0]);o=q-np.array(p,float);e=np.linalg.norm(o)
         if e>4.6: return None
         q=q+(o/e if e>1e-6 else np.zeros(2))*(r+.12);Q=Point(q)
@@ -303,6 +303,16 @@ class Props:
                     sp=q+np.array([-d[1],d[0]])*sg*(w['w']/2+.8)
                     if s.free(sp,.2) and all(s.wl[i].distance(Point(sp))>=1 for i in s.wt.query(Point(sp).buffer(1))): 
                         seen.add(k);z=float(s.g.h(*sp,True)[0]);s.names.append([round(sp[0],2),round(z+.1,2),round(-sp[1],2),round(math.atan2(d[1],d[0])+math.pi/2,3),n]);s.solid.append(Point(sp).buffer(.06));break
+    def arrow(s,p,o):
+        """the painted arrow that fits a blob in the photo; it points the way the traffic goes in that lane"""
+        import arrows
+        if not hasattr(s,'aw'): s.aw=[w for w in s.g.ride if w['h'] in('primary','secondary','tertiary','trunk','primary_link','secondary_link','tertiary_link','unclassified') and w['l'].length>3];s.at=STRtree([w['l'] for w in s.aw])
+        w=s.aw[s.at.nearest(o)];l=w['l'];d=l.distance(o)
+        if d>9: return None
+        k=l.project(o);a=np.array(l.interpolate(max(0,k-1.5)).coords[0]);b=np.array(l.interpolate(min(l.length,k+1.5)).coords[0]);u=(b-a)/max(np.hypot(*(b-a)),1e-6);side=u[0]*(o.y-a[1])-u[1]*(o.x-a[0])
+        one=w['t'].get('oneway')
+        if one=='-1' or one not in('yes','1') and side>0: u=-u
+        r=arrows.fit(p,math.atan2(u[1],u[0]));return r and r[0]
     def marks(s,tiles):
         """lines and arrows read in the aerial photo (marks.py); gives a test: is there a real line near p?"""
         M=marks.load();A=np.array(M['line']).reshape(-1,5);c=(A[:,:2]+A[:,2:4])/2;k=np.array([inside(*q,1) for q in c],bool) if len(A) else np.zeros(0,bool);A,c=A[k],c[k]
@@ -320,7 +330,9 @@ class Props:
         for q in M['shape']:
             p=Polygon(np.array(q).reshape(-1,2));o=p.centroid
             if not inside(o.x,o.y,1) or not s.dr.contains(o) or p.area>6: continue
-            k=tkey((o.x,o.y))
+            p=s.arrow(p.buffer(0),o)
+            if p is None: s.noarrow=getattr(s,'noarrow',0)+1;continue
+            o=p.centroid;k=tkey((o.x,o.y))
             if k in tiles: v,f=tri(p);tiles[k].add('paint',np.c_[v[:,:2],s.g.h(v[:,0],v[:,1],True)+.022],f,v[:,:2],(238,238,232))
         s.nmark=len(A)
         def real(p,r,d=None): return any(d is None or abs(D[j]@d)<.3 for j in T.query_ball_point(p,r))

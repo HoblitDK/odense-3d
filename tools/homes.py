@@ -478,7 +478,7 @@ def gable(s,b,M,e,E,ts,hs):
 def roofbits(s,b,M,q,P,E,main,r):
     """chimneys, dormers, roof windows, solar panels, vents. q: footprint of this roof part"""
     from buildings import hp
-    if b.rs not in('gabled','half-hipped','hipped') or len(P)<2 or b.style=='shed': return
+    if b.rs not in('gabled','half-hipped','hipped') or len(P)<2 or b.style=='shed' or math.hypot(*P[0][:2])<.05: return
     S,ty,era=b.sp,b.ty,b.sp.get('era',b.ty);K=Q();v2=unit(np.array([-P[0][0],-P[0][1]]));ax=np.array([-v2[1],v2[0]]);qq=np.array(q.exterior.coords);lo,hi=(qq@ax).min(),(qq@ax).max();sl=math.hypot(P[0][0],P[0][1]);rv=(P[0][2]-P[1][2])/(2*sl);rh=P[0][2]-sl*rv;mk=lambda u:ax*u+v2*rv;Ln=hi-lo
     if rh<.7 or Ln<4 or ty in BIG: return
     if ty in('hus50','villa','murer','funkis','farm','block30','row') or era=='type70' and S['v']<.6:

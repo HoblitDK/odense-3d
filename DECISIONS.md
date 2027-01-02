@@ -118,3 +118,17 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 
 ## Version 1.2
 - Share links hold only place, direction, vehicle, hour and rain. The fault list is kept in localStorage and never leaves the browser by itself.
+
+## Version 1.3
+
+- A wall that faces the sun but is dark and bluish in the slanted photo lies in a shadow: it is treated as a wall in shade (`walls.data`). The sunny walls that remain decide the colour.
+- Roof planes that dive under 2.15 m at the wall are turned about their top edge (`roofs.lifted`). A fit steeper than 61 degrees followed a wall or a tree and is dropped; the rules make the roof. ESTIMATED there.
+- Measured trees are the tops of crowns, not trunks, so they can lie over the street. `Props.aside` moves things in a carriageway or on a path to the nearest edge (at most 4.6 m) or leaves them out. Traffic islands keep their trees: the ground there is not road.
+- Small water in paving (3-220 m2) is a fountain with a raised rim. Rim and height are ESTIMATED.
+- Cars, people and lamps in the street sources are right; the roads were not moved.
+- A large roof that is level on more than 60 percent of its area ends at a wall: the steep planes along its edge come from measurements that mix roof and ground (`roofs.boxed`).
+- Hand-made buildings in the centre: `lm_centre_a.py` (City Hall and three churches) and `lm_centre_b.py` (eight more). Shapes come from the height model, the slanted photos and free pictures that were only looked at. ESTIMATED: depth of niches and mouldings, court sides nobody has photographed, the theatre's gable relief, clock hands.
+- Ships: all names, types, berths, routes and waiting times are ESTIMATED. Only one vessel at a time uses each stretch of water. The coaster appears and disappears far up the canal.
+- Sport: which grounds are in use, how many play and the team colours are ESTIMATED; no club names. Archery stays empty.
+- Pictures the user sends are only looked at, never copied or published.
+- The AI testers wait until South-west, Bolbro and the old town are done (the user's choice).

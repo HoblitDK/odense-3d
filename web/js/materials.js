@@ -166,7 +166,10 @@ export function make(){
    litter:std('grass',[2.1,2.1],{macro:.45,rain:.3,r:1,c:0xb9a582,ground:'float s=vn(vW.xz*.16+5.),l=mix(vn(vW.xz*7.),.5,smoothstep(8.,40.,length(vW-cameraPosition))),g=mix(vn(vW.xz*1.3+2.),.5,smoothstep(50.,120.,length(vW-cameraPosition)));l=l*.7+g*.3;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.72,.5),mix(vec3(.05,.034,.02),vec3(.135,.092,.05),l)*(.35+6.5*dot(diffuseColor.rgb,vec3(.33))),smoothstep(.4,.72,s*.75+b*.25));'}),soil:std('gravel',[1.6,1.6],{macro:.3,c:0x8a7258}),rubber:std('asphalt',[2,2],{c:0xc8795a,macro:.1,rain:.7}),
    hedge:std('hedge',[1.35,1.35],{n:1.3,r:.8,macro:.2,vert:s=>s.replace('#include <begin_vertex>',`#include <begin_vertex>
 {vec3 q=(modelMatrix*vec4(position,1.)).xyz*2.1;transformed+=vec3(sin(q.x*1.7+q.z*2.3+q.y),sin(q.x*2.9+q.z*1.9)*.8,sin(q.z*2.1-q.x*1.3+q.y*1.7))*.045/length(modelMatrix[0].xyz);}`)}),paint:std(null,0,{r:.7,po:1,macro:.22,rain:.9,ground:PA}),
-   frame:std(null,0,{r:.55})});
+   frame:std(null,0,{r:.55}),
+   // painted things that shine at night: warm lamps behind pale walls and along edges, and a pool lit from below
+   lit:std(null,0,{r:.6,frag:f=>f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.6,.1)*uNight*.62;')}),
+   poollit:std(null,0,{r:.4,frag:f=>f.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(.12,1.,.72)*uNight*.85;')})});
   M.railglass=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.1,transparent:true,opacity:.34,side:2});
   for(const k of['brick','plaster','concrete','wood','cladding']){const b=M[k],m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:b.roughness,map:b.map,normalMap:b.normalMap});M[k+'_w']=patch(m,{wall:1,win:1})}
   M.glass=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.06,metalness:.12,envMapIntensity:1.5}),{inst:1});

@@ -216,6 +216,19 @@ def lifted(R,z,ring):
             f=(t-lim)/(t-float(h.min()));N.append((a*f,w*f,(t+z)*(1-f)+c*f))
         o.append((p,N,e))
     return o
+def boxed(R):
+    """a large roof that is level nearly everywhere ends at a wall, not in a slope: the steep planes along its edge come from measurements that mix roof and ground"""
+    o=[]
+    for p,P,e in R:
+        if p.area>150 and len(P)>1:
+            x0,y0,x1,y1=p.bounds;st=max(.7,math.sqrt(p.area)/40);X,Y=np.meshgrid(np.arange(x0,x1,st),np.arange(y0,y1,st));m=shapely.contains_xy(p,X.ravel(),Y.ravel());x,y=X.ravel()[m],Y.ravel()[m]
+            if len(x)>30:
+                k=np.array([a*x+w*y+c for a,w,c in P]).argmin(0);lv=[i for i,(a,w,_) in enumerate(P) if math.hypot(a,w)<.14];n=sum((k==i).sum() for i in lv)
+                if lv and n>.6*len(x):
+                    global BOX;BOX+=1;P=[P[i] for i in lv]
+        o.append((p,P,e))
+    return o
+BOX=0
 def apply(b,obb,split):
     """measured roof on a building: pieces relative to the eave, eave height, kind. False when the height model does not fit"""
     k=key(b.p)
@@ -229,6 +242,7 @@ def apply(b,obb,split):
     err=float(np.median(np.concatenate(D))) if D else 9 # half of the points: trees, dormers and chimneys may stick out
     if err>.45 or A<.9*b.p.area: return False
     xy=np.array(b.p.exterior.coords);z=b.z;lo=[]
+    R=boxed(R)
     if b.p.area>45 and b.style!='shed' and b.t.get('building') not in('garage','garages','carport','shed','roof','greenhouse'): R=lifted(R,z,b.p.exterior)
     if b.p.area>45 and max(steep(P) for _,P,_ in R)>1.85: return False # steeper than 61 degrees: the fit followed a wall or a tree, the rules make a better roof
     for p,P,_ in R:

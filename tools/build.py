@@ -54,10 +54,11 @@ def main():
     for m in landmarks.load_mods():
         if hasattr(m,'extra'): m.extra(P,gt,far)
     log('props '+str({k:len(v) for k,v in P.I.items()}))
-    wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
+    bad=[];wins={};signs=[];tiles={};errs=0;size=0;ls=[0,0];trs=[0,0,0,0]
     for f in fut: # same order as keys
         for k,(H,F,G,w,s,e) in f.result().items():
             for i,tb in e[:2]: print('ERR',i,tb[-400:])
+            bad+=[i for i,_ in e]
             if far[k].m: q=Mesh();[q.add(a,c[0],c[1],c[3],c[4],c[2],c[5]) for a,c in G.items()];q.extend(far[k]);G=q.merged()
             errs+=len(e);grp={'ground':gt[k].merged(),'hero':H,'far':F,'base':G};fn=f'{k[0]}_{k[1]}.glz';write_glb(f'{OUT}/tiles/{fn}',grp,tail=np.array([(q[0],q[2],-q[1],q[3],-q[4],q[5],q[6],q[7],q[8]/255,q[9]/255,q[10]/255,q[11]) for q in w],np.float32).tobytes());size+=os.path.getsize(f'{OUT}/tiles/{fn}')
             a,b=lod.write(f'{OUT}/tiles/{k[0]}_{k[1]}.lod.glz',[gl[k].merged(),F,G]);ls[0]+=a;ls[1]+=b
@@ -76,5 +77,6 @@ def main():
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))
     ex.shutdown()
     if not os.environ.get('ODM_AREA'): import coverage;coverage.run()
+    import rules;rules.run(bd,json.loads(W_),bad)
     log('done')
 if __name__=='__main__': main()

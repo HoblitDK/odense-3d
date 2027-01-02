@@ -19,13 +19,13 @@ def line(i): o=obj(i);return LineString(o['g']) if o else LineString()
 _w=None
 def water():
     global _w
-    if _w is None: _w=poly(CANAL).intersection(box(-120,1000,800,2250));shapely.prepare(_w)
+    if _w is None: import lm_bath;_w=poly(CANAL).union(lm_bath.gang(lm_bath.GE).buffer(.03,join_style='mitre')).intersection(box(-120,1000,800,2250));shapely.prepare(_w)
     return _w
 # ---------- terrain: level quays with a sharp edge instead of the survey's two metre slope ----------
 def terrain():
     from scipy.ndimage import distance_transform_edt as edt,gaussian_filter as gf
     x0,n0,x1,n1=30,1040,720,1990;i0,j0=x0-GX,n0-GN;H=common._H;S=H[j0:j0+n1-n0,i0:i0+x1-x0];gx,gn=np.meshgrid(np.arange(x0,x1),np.arange(n0,n1));W=shapely.contains_xy(water(),gx,gn);N=shapely.contains_xy(NAT,gx,gn)
-    dl=edt(~W);dw=edt(W);good=(~W)&(dl>3.2)&(S>.9);ij=edt(~good,return_distances=False,return_indices=True);F=S[ij[0],ij[1]];F=gf(F,2.5);m=((W&(dw<4.5))|(~W&(dl<=3.2)))&~N;S[m]=F[m]
+    dl=edt(~W);dw=edt(W);good=(~W)&(dl>3.2)&(S>.9);ij=edt(~good,return_distances=False,return_indices=True);F=S[ij[0],ij[1]];F=gf(F,2.5);m=((W&(dw<4.5))|(~W&(dl<=3.2)))&~N;S[m]=F[m];import lm_bath;lm_bath.level()
     # the survey reads the open water as 0; the fixed level replaces the percentile rule of surfaces.py for this basin
     import surfaces;G=surfaces.Ground
     if not hasattr(G,'_hb'):
@@ -34,6 +34,8 @@ def terrain():
             for o in g.osm: # bright cast concrete in the map is drawn as concrete slabs
                 if o['t'].get('surface')=='concrete' and 'g' in o and ZONE.contains(Point(o['g'][0])): o['t']={**o['t'],'surface':'paving_stones'}
             b(g);g.waterlv=[(p,ZW if p.area>2e4 and p.intersects(ZONE) else z) for p,z in g.waterlv]
+            for i,(p,z) in enumerate(g.waterlv): # the drawn surface follows the same level
+                if z==ZW: g.wl[i].z=ZW;g.wl[i].t=None
         G.build=build
 # ---------- ground ----------
 def surf(osm):
@@ -50,8 +52,6 @@ def surf(osm):
     # sports and play areas on Byens Oe; sand for beach and volleyball
     for i in(851942548,851942550): put('gravel',poly(i))
     put('asphalt',poly(851942549));put('rubber',poly(392304762));put('rubber',poly(392304761).buffer(-1));put('rubber',unary_union([poly(134019071),poly(134019131)]))
-    b=poly(487162563)
-    if not b.is_empty: put('wood',b.union(poly(1126484700)).union(poly(1126484698)))
     put('wood',poly(1067545815).difference(W))
     # granite and concrete strip along the edge, then yards
     isl={k:poly(k) for k in(BYENS,SILO,DOM)};strip=W.buffer(6.5).difference(W)
@@ -67,7 +67,7 @@ def surf(osm):
 # ---------- helpers ----------
 class Ctx:
     """near and far meshes with a safe lookup, ground heights, and the riding lines that must stay free"""
-    def __init__(s,P,near,far): s.P,s.n,s.f=P,near,far;s.W=water();s.R=random.Random(11);s.void=Mesh()
+    def __init__(s,P,near,far): s.P,s.n,s.f=P,near,far;s.W=water();s.R=random.Random(11);s.void=Mesh();s.bol=[]
     def N(s,p):
         from surfaces import tkey
         return s.n.get(tkey(p),s.void)
@@ -114,8 +114,8 @@ def kind(m):
     if poly(DOM).buffer(1).contains(Point(m)): return 'gran'
     if poly(BYENS).buffer(1).contains(Point(m)): return 'pile'
     if poly(SILO).buffer(1).contains(Point(m)): return 'conc' if x>395+(1632-n)*.28 else 'pile'
-    if poly(487162563).buffer(.5).contains(Point(m)): return 'hull'
-    if n<1245: return 'gran'
+    if poly(487162563).buffer(.5).contains(Point(m)): return None   # the bath: lm_bath.py
+    if n<1245: return 'prom'   # the inner basin round the bath: rusty sheet piling with a brown steel edge, as in the slanted aerial photos
     return 'pile' if n<1490 else 'conc'
 def quays(C):
     W=C.W;cnt=0
@@ -128,11 +128,11 @@ def quays(C):
             if not W.contains(Point(m+n*.2)): n=-n
             k=kind(m)
             if not k: continue
-            col={'pile':RUST,'prom':RUST,'conc':(150,146,138),'gran':(136,134,130),'hull':(58,60,64)}[k];ns=max(1,round(L/3))
+            col={'pile':RUST,'prom':RUST,'conc':(150,146,138),'gran':(136,134,130)}[k];ns=max(1,round(L/3))
             for i in range(ns):
                 p,q=a+(b-a)*i/ns,a+(b-a)*(i+1)/ns;zp,zq=C.z(p),C.z(q);face(C.F(p),'concrete' if k!='gran' else 'granite',[(*(p+n*.03),ZW-.5),(*(q+n*.03),ZW-.5),(*(q+n*.03),zq),(*(p+n*.03),zp)],col,(*n,0))
                 M=C.N(p);mm=(p+q)/2;e=np.linalg.norm(q-p);zt=(zp+zq)/2;up=.34 if k=='prom' else .1
-                w,cm,cc={'pile':(.5,'steel',(96,62,48)),'prom':(.34,'concrete',CORTEN),'conc':(.6,'granite',(178,174,166)),'gran':(.7,'granite',(186,182,174)),'hull':(.3,'wood',(120,96,74))}[k]
+                w,cm,cc={'pile':(.5,'steel',(96,62,48)),'prom':(.34,'concrete',CORTEN),'conc':(.6,'granite',(178,174,166)),'gran':(.7,'granite',(186,182,174))}[k]
                 bx(M,cm,mm+n*(.14-w/2),d,n,e+.02,w,zt-.3,zt+up,cc,True)
                 if k in('pile','prom'): # sheet piling
                     t=0;P=[]
@@ -146,11 +146,11 @@ def quays(C):
                     for z in np.arange(ZW+.35,zt-.3,.45): face(M,'granite',[(*(p+n*.045),z),(*(q+n*.045),z),(*(q+n*.045),z+.03),(*(p+n*.045),z+.03)],(70,68,64),(*n,0))
                 # weed line at the water
                 face(M,'concrete',[(*(p+n*(.33 if k in('pile','prom') else .06)),ZW-.1),(*(q+n*(.33 if k in('pile','prom') else .06)),ZW-.1),(*(q+n*(.33 if k in('pile','prom') else .06)),ZW+.16),(*(p+n*(.33 if k in('pile','prom') else .06)),ZW+.16)],(52,58,40),(*n,0))
-            if L>5 and k!='hull': # fittings
+            if L>5: # fittings
                 cnt+=1
                 for s in np.arange(4,L-1,13):
                     q=a+d*s-n*.75;g=Point(q).buffer(.25)
-                    if C.clear(g,.9): C.P.solid.append(g);z=C.z(q);M=C.N(q);cyl(M,'metal',q,.2,z,z+.42,(44,46,48),10,.16);cyl(M,'metal',q,.27,z+.42,z+.54,(44,46,48),10)
+                    if C.clear(g,.9): C.P.solid.append(g);z=C.z(q);C.bol.append(V(*q,z));M=C.N(q);cyl(M,'metal',q,.2,z,z+.42,(44,46,48),10,.16);cyl(M,'metal',q,.27,z+.42,z+.54,(44,46,48),10)
                 for s in np.arange(9,L-1,27): # ladder, yellow grips at the top
                     q=a+d*s+n*.36;z=C.z(q-n*1.)
                     for o in(-.22,.22): beam(C.N(q),'metal',(*(q+d*o),ZW-.3),(*(q+d*o),z+.1),.05,(206,172,40));beam(C.N(q),'metal',(*(q+d*o),z+.1),(*(q+d*o-n*.55),z+.22),.05,(206,172,40))
@@ -206,118 +206,79 @@ def piers(C):
             for s in(-L/2+.3,L/2-.3): bx(C.N(c),'steel',c+d*s,d,n,.35,B-2.,zt-.02,zt+.02,(150,150,150))
 def DIR(i):
     return {1126952014:V(-.5,.87),1126952015:V(-.5,.87),1126952016:V(.52,-.85),1126952017:V(.5,-.87),1126952018:V(.5,-.87)}[i]
-def bath(C):
-    """Odense Havnebad: timber deck shaped like a hull, pools with light blue lining, a long changing house (that is building 1126484701)"""
-    p=poly(614864823);b=poly(487162563)
-    if p.is_empty: return
-    c=V(*p.centroid.coords[0]);M=C.F(c);r=np.array(p.minimum_rotated_rectangle.exterior.coords);a,e=r[1]-r[0],r[2]-r[1]
-    if np.linalg.norm(a)<np.linalg.norm(e): a,e=e,a
-    L,B=np.linalg.norm(a),np.linalg.norm(e);d,n=a/L,e/B;z=C.z(c)
-    C.P.solid.append(p.buffer(-.2))
-    for q in polys(b.union(poly(1126484700)).union(poly(1126484698)).buffer(-.05)): # weathered planks on top of the plain ground surface
-        for g in polys(q.intersection(b).buffer(-.05)): M.flat('wood',g,z+.025,(150,128,104))
-    for q,l,w in((c+d*3.6,L-9.2,B-2.2),(c-d*(L/2-2.9),4.2,B-2.2)): # swimming pool and children's pool. ESTIMATED split
-        bx(M,'frame',q,d,n,l+.7,w+.7,z-.1,z+.22,(222,226,224));bx(M,'glassroof',q,d,n,l,w,z,z+.225,(96,176,196))
-        for o in(-w/4,0,w/4) if l>8 else []: bx(C.N(q),'paint',q+n*o,d,n,l-1.5,.16,z+.2,z+.229,(40,84,120))
-    q=b.buffer(-.45).exterior;l=LineString(q.coords);gap=unary_union([poly(1126484700).buffer(.9),poly(1126484698).buffer(.9)]+[w.buffer(1.3) for w in C.P.wl if w.intersects(b)])
-    for s in polys_l(l.difference(gap)):
-        if s.length>1.5: rail(C,s.coords,1.15)
-    for s,o in((-9,-7.6),(0,-7.8),(8,-7.6)): # sun loungers
-        q=c+d*s+n*o
-        if b.buffer(-1).contains(Point(q)) and C.solid(Point(q).buffer(.6)): bx(C.N(q),'wood',q,d,n,1.9,.7,z+.3,z+.37,(168,136,100));bx(C.N(q),'wood',q-d*.8,d,n,.1,.7,z+.3,z+.9,(168,136,100))
-    q=c+d*(L/2+1.4);bx(M,'frame',q,d,n,1.2,1.2,z+1.9,z+2.0,WHITE);[beam(C.N(q),'metal',(*(q+d*x+n*y),z),(*(q+d*x*.8+n*y*.8),z+1.9),.07,(190,190,186)) for x in(-.5,.5) for y in(-.5,.5)];C.solid(Point(q).buffer(.6)) # lifeguard seat
 def polys_l(g): return [g] if g.geom_type=='LineString' else [q for q in getattr(g,'geoms',[]) if q.geom_type=='LineString']
 # ---------- boats ----------
-def hull(M,c,a,L,B,fb,col,deck_='wood',dc=(176,150,118),sheer=.35,bot=(96,42,38),blunt=False):
-    """boat hull, bow along angle a. Returns (point function(s,t), deck height function)"""
-    u,v=ax(a);c=V(*c);T=[-1,-.8,-.35,.15,.5,.74,.9,1];f=[.95,1,1,1,1,.95,.72,.3] if blunt else [.74,.86,1,1,.84,.57,.29,.02];pt=lambda s,t:c+u*s+v*t;dz=lambda s:ZW+fb*(1+sheer*max(0,s/(L/2)+.1)**2)
-    X=[(t*L/2,w*B/2) for t,w in zip(T,f)]
-    for (s0,w0),(s1,w1) in zip(X,X[1:]):
-        for g in(-1,1):
-            A=lambda s,w,k,z,e=0:(*pt(s*(1-e*(s>0)),g*w*k),z);o=(*(v*g+u*.15),0)
-            face(M,'frame',[A(s0,w0,.8,ZW-.4,.06),A(s1,w1,.8,ZW-.4,.06),A(s1,w1,.9,ZW+.1,.03),A(s0,w0,.9,ZW+.1,.03)],bot,o)
-            face(M,'frame',[A(s0,w0,.9,ZW+.1,.03),A(s1,w1,.9,ZW+.1,.03),A(s1,w1,1,dz(s1)),A(s0,w0,1,dz(s0))],col,o)
-        face(M,deck_,[(*pt(s0,-w0*.97),dz(s0)-.05),(*pt(s1,-w1*.97),dz(s1)-.05),(*pt(s1,w1*.97),dz(s1)-.05),(*pt(s0,w0*.97),dz(s0)-.05)],dc,(0,0,1))
-    s,w=X[0];face(M,'frame',[(*pt(s,-w*.85),ZW-.4),(*pt(s,w*.85),ZW-.4),(*pt(s,w),dz(s)),(*pt(s,-w),dz(s))],col,(*-u,0))
-    if blunt: s,w=X[-1];face(M,'frame',[(*pt(s,-w*.85),ZW-.4),(*pt(s,w*.85),ZW-.4),(*pt(s,w),dz(s)),(*pt(s,-w),dz(s))],col,(*u,0))
-    return pt,dz,u,v
 def cabin(M,c,u,v,l,w,z0,z1,col,glass=(28,36,42),band=(.45,.82),top=(226,226,220)):
     """deck house with a dark window band"""
     bx(M,'frame',c,u,v,l,w,z0,z1,col);h=z1-z0;bx(M,'glassroof',c,u,v,l*.9,w+.03,z0+h*band[0],z0+h*band[1],glass);bx(M,'glassroof',c,u,v,l+.03,w*.84,z0+h*band[0],z0+h*band[1],glass);bx(M,'frame',c,u,v,l+.25,w+.2,z1,z1+.07,top,True)
-def boat(C,c,a,ty,L,col=WHITE,k=0):
-    F,N,R=C.F(c),C.N(c),random.Random(int(c[0]*7+c[1]*13))
-    if ty=='sail':
-        B=L*.31;pt,dz,u,v=hull(F,c,a,L,B,L*.1,col,'frame',(214,206,190),.25,R.choice([(40,60,110),(110,40,36),(50,54,58)]));z=dz(0);q=pt(L*.05,0);bx(F,'frame',q,u,v,L*.36,B*.5,z-.05,z+.42,(238,236,230));bx(N,'glassroof',q,u,v,L*.3,B*.5+.02,z+.16,z+.3,(30,38,46));bx(N,'wood',pt(-L*.3,0),u,v,L*.22,B*.5,z-.04,z+.05,(168,128,88))
-        m=pt(L*.1,0);H=L*1.25;beam(F,'frame',(*m,z),(*m,z+H),.13,(206,208,208));b=pt(-L*.34,0);beam(F,'frame',(*m,z+1.25),(*b,z+1.3),.1,(200,202,202));beam(F,'fabric',(*(m-u*.3),z+1.42),(*b,z+1.42),.26,R.choice([(34,54,96),(36,70,58),(120,40,40),(214,210,198)]))
-        for e in(pt(L*.49,0),pt(-L*.48,0),pt(L*.06,B*.45),pt(L*.06,-B*.45)): beam(N,'metal',(*e,dz(0)+.1),(*m,z+H*.97),.018,(150,152,154))
-        beam(N,'frame',(*pt(L*.1,-B*.34),z+H*.55),(*pt(L*.1,B*.34),z+H*.55),.05,(200,202,202));beam(F,'fabric',(*pt(L*.48,0),dz(L/2)+.2),(*m,z+H*.8),.1,(220,216,206))
-        for s in(.44,.2,-.1,-.4):
-            for g in(-1,1): w=B*(.45 if s<.3 else .22);beam(N,'metal',(*pt(L*s,g*w),dz(L*s)),(*pt(L*s,g*w),dz(L*s)+.6),.025,(190,192,194))
-    elif ty=='motor':
-        B=L*.34;pt,dz,u,v=hull(F,c,a,L,B,L*.105,col,'frame',(206,200,186),.3,R.choice([(40,60,110),(50,54,58)]));z=dz(0);cabin(F,pt(-L*.02,0),u,v,L*.42,B*.68,z-.05,z+1.35,(238,238,234));bx(F,'frame',pt(L*.27,0),u,v,L*.18,B*.5,z,z+.4,(234,234,230));beam(N,'metal',(*pt(-L*.1,0),z+1.4),(*pt(-L*.1,0),z+2.6),.04,(200,200,200))
-        rl=[pt(L*.47,0),pt(L*.36,B*.28),pt(L*.15,B*.42)];
-        for p,q in zip(rl,rl[1:]): beam(N,'metal',(*p,dz(L*.4)+.55),(*q,z+.6),.03,(196,198,200))
-        rl=[pt(L*.47,0),pt(L*.36,-B*.28),pt(L*.15,-B*.42)]
-        for p,q in zip(rl,rl[1:]): beam(N,'metal',(*p,dz(L*.4)+.55),(*q,z+.6),.03,(196,198,200))
-    elif ty=='skiff':
-        B=L*.34;pt,dz,u,v=hull(F,c,a,L,B,.42,col,'wood',(120,92,66),.3);[bx(N,'wood',pt(L*s,0),u,v,.24,B*.82,ZW+.38,ZW+.45,(176,140,98)) for s in(-.25,.05,.28)];bx(N,'metal',pt(-L*.5-.12,0),u,v,.3,.3,ZW+.1,ZW+.95,(40,42,46))
-    elif ty=='cutter': # fishing boat with wheelhouse aft
-        B=L*.3;pt,dz,u,v=hull(F,c,a,L,B,1.15,col,'wood',(150,124,96),.5,(60,36,34));z=dz(0);w=pt(-L*.24,0);cabin(F,w,u,v,2.8,B*.52,z-.05,z+2.3,(238,236,228),band=(.55,.85),top=(190,84,40));m=pt(L*.14,0)
-        beam(F,'frame',(*m,z),(*m,z+6.4),.17,(186,140,84));beam(F,'frame',(*m,z+1.6),(*pt(-L*.14,0),z+4.6),.12,(186,140,84));beam(F,'frame',(*pt(-L*.36,0),z),(*pt(-L*.36,0),z+4.4),.13,(186,140,84))
-        for e in(pt(L*.48,0),pt(L*.1,B*.45),pt(L*.1,-B*.45),pt(-L*.36,0)): beam(N,'metal',(*e,z+.4),(*m,z+6.3),.025,(70,70,70))
-        for g in(-1,1): bx(N,'frame',pt(-L*.05,g*B*.485),u,v,L*.7,.1,z-.1,z+.42,col)
-        bx(N,'wood',pt(L*.02,0),u,v,1.5,1.3,z-.05,z+.4,(150,110,72));cyl(N,'metal',pt(L*.3,0),.35,z,z+.5,(70,80,86),10);cyl(N,'metal',pt(-L*.24,0),.1,z+2.3,z+3.3,(50,50,52),8)
-    elif ty=='tug':
-        B=L*.34;pt,dz,u,v=hull(F,c,a,L,B,1.3,(40,42,46),'metalroof',(112,74,60),.6,(110,44,38));z=dz(0);cabin(F,pt(L*.02,0),u,v,L*.4,B*.56,z-.05,z+2.4,WHITE,band=(.5,.75));cabin(F,pt(L*.08,0),u,v,L*.2,B*.46,z+2.45,z+4.7,(232,120,48),band=(.35,.85));cyl(F,'frame',pt(-L*.13,0),.5,z+2.4,z+5,(232,120,48),12);m=pt(L*.04,0);beam(F,'frame',(*m,z+4.7),(*m,z+8.6),.14,(220,220,214))
-        for s in np.linspace(-.45,.42,10):
-            for g in(-1,1): w=B*.5*(1 if s<.1 else 1-(s-.1)*1.1);cyl(N,'metal',pt(L*s,g*(w+.1)),.3,z-.75,z-.25,(32,32,34),8)
-    elif ty=='ship': # small coaster, accommodation aft
-        B=L*.165;pt,dz,u,v=hull(F,c,a,L,B,2.3,col,'metalroof',(120,64,52),.55,(128,44,38),True);z=dz(0)
-        bx(F,'metalroof',pt(L*.07,0),u,v,L*.56,B*.72,z-.1,z+1.15,(92,112,104));n=7
-        for i in range(n): bx(N,'metalroof',pt(L*(.07-.28+.56*(i+.5)/n),0),u,v,L*.56/n-.25,B*.78,z+1.15,z+1.38,(104,126,116))
-        for f,(l,w) in enumerate([(L*.15,B*.86),(L*.13,B*.8),(L*.1,B*.74)]): cabin(F,pt(-L*.37,0),u,v,l,w,z+f*2.5,z+f*2.5+2.45,WHITE,band=(.45,.75) if f<2 else (.35,.85))
-        cyl(F,'frame',pt(-L*.43,0),.85,z+5,z+10.2,(40,70,110),14);m=pt(-L*.35,0);beam(F,'frame',(*m,z+7.6),(*m,z+12.5),.22,WHITE);beam(F,'frame',(*(m-v*1.4),z+10.6),(*(m+v*1.4),z+10.6),.12,WHITE);m=pt(L*.42,0);beam(F,'frame',(*m,z+.5),(*m,z+7),.2,WHITE)
-        for g in(-1,1):
-            for s in np.arange(-.47,.36,.045): beam(N,'metal',(*pt(L*s,g*B*.48),z-.05),(*pt(L*s,g*B*.48),z+1),.05,(220,220,214))
-            for zz in(.5,1.): beam(N,'metal',(*pt(-L*.47,g*B*.48),z+zz),(*pt(L*.36,g*B*.48),z+zz),.045,(220,220,214))
-    elif ty=='barge':
-        B=L*.2;pt,dz,u,v=hull(F,c,a,L,B,1.25,(70,82,92),'metalroof',(110,92,78),.05,(70,46,40),True);z=dz(0);bx(F,'metalroof',pt(0,0),u,v,L*.72,B*.74,z,z+.8,(92,76,62));bx(F,'gravel',pt(0,0),u,v,L*.69,B*.66,z+.5,z+.82,(190,176,150))
-        for s in(-.44,.44):
-            for g in(-1,1): cyl(N,'metal',pt(L*s,g*B*.36),.14,z,z+.5,DARK,8)
-def moor(C,A,B,specs,gap=.7,rev=False):
-    """boats one behind the other alongside the quay A->B; specs: (distance from A to the middle, type, length, colour)"""
-    A,B=V(*A),V(*B);d=(B-A)/np.linalg.norm(B-A);n=V(d[1],-d[0]);n=n if C.W.contains(Point(A+(B-A)*.5+n*4)) else -n;a=math.atan2(d[1],d[0])+(math.pi if rev else 0)
-    for s,ty,L,col in specs:
-        bw=L*{'ship':.165,'barge':.2}.get(ty,.34);q=A+d*s+n*(bw/2+gap);fp=LineString([q-d*L/2,q+d*L/2]).buffer(bw/2,cap_style='flat')
-        if not C.W.contains(fp): print('harbour: no water for',ty,np.round(q));continue
-        boat(C,q,a,ty,L,col)
-        for k in(-.42,.42): e=q+d*L*k-n*bw*.3;f=q+d*(L*k*1.25)-n*(bw/2+gap+.7);beam(C.N(e),'fabric',(*e,ZW+1.2),(*f,C.z(f-n*.3)+.4),.05,(206,196,170)) # mooring lines
+# The shapes are in ships.py. Places, types, names and colours are ESTIMATED / invented; web/js/ships.js has the ships that sail; their berths stay empty (BERTH: middle, length, width, angle)
+BERTH=[((485.5,1614.1),58,12,-1.244),((385.6,1290.2),19,8,2.088),((372.2,1629.),11,4,.341),((112,1525.9),11,4,0)]
+def piles_(C):
+    if not hasattr(C,'pr'): C.pr=unary_union([poly(i).buffer(.15) for i in(1067545815,1067546757,1067546758,1067546756,392298861,614864823,487162563,1126952014,1126952015,1126952016,1126952017,1126952018)]+[line(i).buffer(1.1,cap_style='flat') for i in(332388757,332388758,332388759,392310469)]);C.fp=[Polygon([V(*c)+ax(a)[0]*x+ax(a)[1]*y for x,y in((-l/2,-w/2),(l/2,-w/2),(l/2,w/2),(-l/2,w/2))]) for c,l,w,a in BERTH]
+    return C.pr
+def room(C,c,a,ty,L,m=.15):
+    """True when the hull lies in open water, clear of piers, bridges and other boats"""
+    import ships
+    u,v=ax(a);B=L*ships.BEAM[ty];g=Polygon([V(*c)+u*x+v*y for x,y in((-L/2,-B*.46),(L*.2,-B/2),(L*.5,0),(L*.2,B/2),(-L/2,B*.46))]).buffer(m)
+    return g if C.W.contains(g) and not piles_(C).intersects(g) and not any(f.intersects(g) for f in C.fp) else None
+def boat(C,c,a,ty,L,col=WHITE,name='',sides=(-1,1),**k):
+    import ships
+    g=room(C,c,a,ty,L)
+    if g is None: print('harbour: no water for',ty,np.round(c));return None
+    C.fp.append(g);K=ships.Kit(C.F(c),C.N(c),c,a,ZW);R=random.Random(int(c[0]*7+c[1]*13))
+    if ty in('sail','motor','skiff'): k.update(R=R,sides=sides)
+    f=ships.KIND[ty];H=f(K,L,col,**({'name':name} if name else {}),**k);C.nb=getattr(C,'nb',0)+1;return K,H
+def rope(C,p,q,sag=.25,w=.05,col=(206,196,170)):
+    p,q=np.array(p,float),np.array(q,float);P=[p+(q-p)*t-(0,0,4*sag*t*(1-t)) for t in(0,.25,.5,.75,1)]
+    for a,b in zip(P,P[1:]): beam(C.N(p),'fabric',a,b,w,col)
+def moor(C,A,B,specs,gap=.55,rev=False):
+    """boats one behind the other alongside the quay A->B; specs: (distance from A to the middle, type, length, colour, name, more)"""
+    import ships
+    A,B=V(*A),V(*B);d=(B-A)/np.linalg.norm(B-A);n=V(d[1],-d[0]);n=n if C.W.contains(Point(A+(B-A)*.5+n*4)) else -n;a=math.atan2(d[1],d[0])+(math.pi if rev else 0);u,v=ax(a);side=1 if v@n<0 else -1
+    for s,ty,L,col,*r in specs:
+        bw=L*ships.BEAM[ty];big=ty in('ship','barge','tug');g=gap+(.45 if big else .1);q=None
+        for e in(0,.5,1,1.5,2,2.5,3,3.5): # further out when a pier is in the way
+            if room(C,A+d*s+n*(bw/2+g+e),a,ty,L) is not None: q=A+d*s+n*(bw/2+g+e);break
+        if q is None: print('harbour: no water for',ty,np.round(A+d*s));continue
+        K,H=boat(C,q,a,ty,L,col,r[0] if r else '',(side,),**(r[1] if len(r)>1 else {}))
+        for t,o in((.04,-.13),(.1,.16),(.9,-.16),(.95,.13)): # stern and bow lines and two springs, to the nearest bollard
+            x,y,z=H.p(t,H.top(t),side);f=K.xy(x,y);w=f+u*o*L*(1 if big else .8);k=w-n*((w-A)@n)-n*.75;zz=C.z(k)+.1
+            if big and C.bol:
+                b=min(C.bol,key=lambda b:np.hypot(*(b[:2]-k)))
+                if np.hypot(*(b[:2]-k))<7.5 and abs(b[:2]-f).sum()>1: k,zz=b[:2],b[2]+.38
+            rope(C,(*f,ZW+z+.1),(*k,zz),.3 if big else .15,.07 if big else .03,(70,104,150) if ty=='tug' else (206,196,170))
 def boats(C):
-    R=random.Random(4);HC=[WHITE,(238,236,228),(34,52,92),(226,222,210),(120,34,34),(38,66,58)]
+    R=random.Random(4);HC=[WHITE,(238,236,228),WHITE,(34,52,92),(226,222,210),(120,34,34),(38,66,58),(150,190,206)];NM=['BRISE','MAAGEN','VILDAND','SOLVEJ','TITTE','HAVKAT','LYKKE','FREJA','STINE','REJEN','PUST','KAPTAJN','LILLEMOR','VIGGO','DUEN','FLORA'];nm=lambda:R.choice(NM)
+    ty=lambda:R.choice([('sail',{}),('sail',{}),('motor',{'kind':0}),('motor',{'kind':1}),('motor',{'kind':2}),('motor',{'kind':3})])
     # Gamle Havnekaj, along the timber pier (as in the 2014 photo: small yachts, cutters further north)
-    moor(C,(439.2,1344.2),(447.9,1327.9),[(8,'cutter',11,(176,40,36))]);e=V(448.5,1325);f=V(488.9,1257.3);L=np.linalg.norm(f-e);s=5
-    while s<L-7: k=R.choice([8.2,9.4,10.5,7.4]);moor(C,e,f,[(s+k/2,R.choice(['sail','sail','motor']),k,R.choice(HC))],1.1);s+=k+2.2
+    moor(C,(439.2,1344.2),(447.9,1327.9),[(8,'cutter',11,(176,40,36),'ELLEN')]);e=V(448.5,1325);f=V(488.9,1257.3);L=np.linalg.norm(f-e);s=5
+    while s<L-7: k=R.choice([8.2,9.4,10.5,7.4,6.2]);t,o=ty();moor(C,e,f,[(s+k/2,t,k,R.choice(HC),nm(),{**o,'cover':R.choice([(34,54,96),(36,70,58),(120,40,40),(206,200,186)])})],.9);s+=k+2.2
     # Byens Oe, east quay
-    moor(C,(399.5,1257.9),(293.6,1444.1),[(68,'cutter',14,(40,76,120)),(86,'cutter',12,(192,52,40)),(104,'motor',11,WHITE),(139,'tug',20,DARK),(178,'barge',34,DARK)])
+    moor(C,(399.5,1257.9),(293.6,1444.1),[(68,'cutter',14,(40,76,120),'SØLVPIL'),(86,'cutter',12,(196,56,40),'STINE'),(104,'motor',11,WHITE,'HAVKAT',{'kind':1}),(139,'tug',20,(30,32,36),'BAMSEN'),(178,'barge',34,(70,82,92),'FLADEN 7')])
     # Siloeen and the east quay: freight
-    moor(C,(404.4,1630.2),(479.6,1410),[(70,'ship',62,(36,62,96))]);moor(C,(449.8,1737.1),(536.9,1479.9),[(60,'tug',18,DARK),(122,'ship',54,(112,40,38))],rev=True);moor(C,(397.7,1791.1),(449.8,1737.1),[(36,'barge',30,DARK)])
+    moor(C,(404.4,1630.2),(479.6,1410),[(70,'ship',62,(36,62,96),'HAVGLIMT')]);moor(C,(449.8,1737.1),(536.9,1479.9),[(60,'tug',17,(24,92,84),'TRINE',{'top':(224,178,48)}),(214,'ship',50,(44,92,74),'NORDKROG',{'fun':(44,92,74),'hatch':(140,92,70),'load':.9,'gear':False})],rev=True);moor(C,(397.7,1791.1),(449.8,1737.1),[(36,'barge',30,(122,60,44),'FLADEN 2',{'heap':(120,112,104)})])
     # inner basin
-    moor(C,(590.1,1299.9),(523.4,1415.1),[(20,'sail',9,WHITE),(33,'motor',8.4,WHITE),(60,'sail',10.4,(34,52,92)),(75,'motor',9.4,(238,236,228)),(98,'sail',8.6,WHITE)]);moor(C,(632.1,1313.4),(536.9,1479.9),[(30,'sail',11,WHITE),(46,'cutter',12,(38,66,58)),(70,'motor',9,WHITE),(118,'sail',12,(120,34,34))])
-    moor(C,(571.4,1122.1),(541.2,1174.6),[(18,'skiff',4.6,(190,150,60)),(25,'skiff',4.8,(60,110,140))]);moor(C,(514.4,1153.5),(473.8,1223.8),[(36,'skiff',5,WHITE)])
-    moor(C,(142.5,1158.7),(145.8,1459),[(150,'barge',38,DARK)])
+    moor(C,(590.1,1299.9),(523.4,1415.1),[(20,'sail',9,WHITE,'FREJA'),(33,'motor',8.4,WHITE,'TITTE'),(60,'sail',10.4,(34,52,92),'PUST'),(75,'motor',9.4,(238,236,228),'VILDAND',{'kind':2}),(98,'sail',8.6,WHITE,'LYKKE',{'cover':(120,40,40)})]);moor(C,(632.1,1313.4),(536.9,1479.9),[(30,'sail',11,WHITE,'FLORA'),(46,'cutter',12,(38,66,58),'REJEN'),(70,'motor',9,WHITE,'DUEN',{'kind':1}),(96,'sail',12,(120,34,34),'SOLVEJ')])
+    moor(C,(514.4,1153.5),(473.8,1223.8),[(36,'skiff',5,WHITE)])
+    moor(C,(142.5,1158.7),(145.8,1459),[(150,'barge',38,(60,72,70),'FLADEN 4')])
     # marina of the club Frem: boats on both sides of the pier, bow to the pier
     l=line(332388757)
     if l.length>50:
         for g in(-1,1):
             s=8
             while s<l.length-6:
-                p=V(*l.interpolate(s).coords[0]);q=V(*l.interpolate(s+.5).coords[0])-p;d=q/np.linalg.norm(q);n=V(-d[1],d[0])*g;k=R.choice([6.2,7.4,8.4,9.2]);c=p+n*(1.5+k/2)
-                if C.W.contains(LineString([c-n*k/2,c+n*k/2]).buffer(k*.19)): boat(C,c,math.atan2(-n[1],-n[0]),R.choice(['sail','sail','motor','motor','skiff']),k,R.choice(HC));e=p+n*(k+3)+d*2.1;cyl(C.N(e),'wood',e,.1,ZW-.5,1.5,(120,104,84),6)
+                p=V(*l.interpolate(s).coords[0]);q=V(*l.interpolate(s+.5).coords[0])-p;d=q/np.linalg.norm(q);n=V(-d[1],d[0])*g;k=R.choice([6.2,7.4,8.4,9.2]);t,o=ty() if R.random()<.88 else('skiff',{});k=4.8 if t=='skiff' else k;c=p+n*(1.7+k/2);a=math.atan2(-n[1],-n[0])
+                if R.random()<.93 and room(C,c,a,t,k) is not None:
+                    K,H=boat(C,c,a,t,k,R.choice(HC),'' if t=='skiff' else nm(),(-1,1),**({} if t=='skiff' else {**o,'cover':R.choice([(34,54,96),(36,70,58),(120,40,40),(206,200,186)])}))
+                    for w in(-1,1): b=H.p(.9,H.top(.9),w);rope(C,(*K.xy(b[0],b[1]),ZW+b[2]+.05),(*(p+n*1.+d*w*.9*(1 if d@K.v>0 else -1)),.82),.05,.03);b=H.p(.05,H.top(.05),w);e=p+n*(k+2.6)+d*w*2.1*(1 if d@K.v>0 else -1);rope(C,(*K.xy(b[0],b[1]),ZW+b[2]+.05),(*e,1.25),.1,.03)
+                e=p+n*(k+2.6)+d*2.1
+                if C.W.contains(Point(e).buffer(.3)): cyl(C.N(e),'wood',e,.1,ZW-.5,1.6,(120,104,84),7)
                 s+=4.3
     # kayaks on the low pontoon of the canoe club
-    for i in range(6): c=(232+i*3.1,1182.9);bx(C.N(c),'frame',V(*c),(1,0),(0,1),2.8,.5,.62,.85,[(212,60,44),(236,186,50),(60,120,170)][i%3])
+    for i in range(6): c=(232+i*3.1,1182.9);M=C.N(c);col=[(212,60,44),(236,186,50),(60,120,170)][i%3];import ships;K=ships.Kit(M,M,c,math.pi/2,1.35);K.tube(M,'frame',[(-2.3,0,.28),(-1.3,0,.24),(0,0,.22),(1.3,0,.24),(2.3,0,.3)],[.03,.2,.28,.2,.03],col,8);K.box(M,'metal',-.15,0,.8,.34,.44,.5,(34,36,38))
     for c in((250,1175),(300,1182),(350,1190),(470,1290),(390,1390),(200,1300),(560,1390)): # buoys
         if C.W.contains(Point(c).buffer(1)): cyl(C.N(c),'frame',V(*c),.28,ZW-.2,ZW+.35,(206,60,40),10,.1)
+    import lm_bath;B=lm_bath.full();d=sorted((round(f.distance(B),1),np.round(f.centroid.coords[0]).tolist()) for f in C.fp);print('harbour: boats',C.nb,'nearest to the bath',d[:3])
 def extra(P,near,far):
-    C=Ctx(P,near,far);quays(C);piers(C);bath(C);boats(C)
+    C=Ctx(P,near,far);quays(C);piers(C);boats(C)
     import lm_harbour_q;lm_harbour_q.things(C)

@@ -354,25 +354,25 @@
    "street": null,
    "wall": [
     [
-     718.71,
-     69.68
+     714.6,
+     70.7
     ],
     [
-     710.2,
-     74.14
+     707.6,
+     74.2
     ]
    ],
    "out": [
-    0.464,
-    0.886
+    0.447,
+    0.894
    ],
-   "wall_len_m": 9.6,
-   "height_m": 14,
+   "wall_len_m": 7.8,
+   "height_m": 12.0,
    "along": 0.5,
    "roof": false
   },
-  "width_m": 6.5,
-  "height_m": 0.6,
+  "width_m": 4.6,
+  "height_m": 0.42,
   "on_at_night": true,
   "source": "https://commons.wikimedia.org/wiki/File:First_Hotel_Grand_Odense.jpg",
   "picture_year": 2025,
@@ -392,21 +392,21 @@
    "street": "Jernbanegade",
    "wall": [
     [
-     726.35,
-     37.58
+     725.0,
+     37.4
     ],
     [
-     723.25,
-     56.15
+     720.8,
+     65.9
     ]
    ],
    "out": [
-    0.986,
-    0.165
+    0.989,
+    0.146
    ],
-   "wall_len_m": 18.8,
-   "height_m": 8.5,
-   "along": 0.6,
+   "wall_len_m": 28.8,
+   "height_m": 8.75,
+   "along": 0.51,
    "roof": false
   },
   "width_m": 4.5,
@@ -430,25 +430,25 @@
    "street": null,
    "wall": [
     [
-     718.71,
-     69.68
+     714.87,
+     71.24
     ],
     [
-     710.2,
-     74.14
+     707.87,
+     74.74
     ]
    ],
    "out": [
-    0.464,
-    0.886
+    0.447,
+    0.894
    ],
-   "wall_len_m": 9.6,
-   "height_m": 4.3,
+   "wall_len_m": 7.8,
+   "height_m": 4.35,
    "along": 0.5,
    "roof": false
   },
-  "width_m": 5,
-  "height_m": 0.4,
+  "width_m": 2.7,
+  "height_m": 0.34,
   "on_at_night": null,
   "source": "https://commons.wikimedia.org/wiki/File:First_Hotel_Grand_Odense.jpg",
   "picture_year": 2025,
@@ -1216,25 +1216,25 @@
    "street": null,
    "wall": [
     [
-     438.7,
-     -95.45
+     411.5,
+     -110.8
     ],
     [
-     451.93,
-     -111.63
+     432.4,
+     -93.7
     ]
    ],
    "out": [
-    -0.774,
-    -0.633
+    0.634,
+    -0.773
    ],
-   "wall_len_m": 20.9,
-   "height_m": 5,
-   "along": 0.6,
+   "wall_len_m": 27.0,
+   "height_m": 5.2,
+   "along": 0.62,
    "roof": false
   },
-  "width_m": 4,
-  "height_m": 0.6,
+  "width_m": 3.6,
+  "height_m": 0.5,
   "on_at_night": true,
   "source": "https://www.visitodense.dk (Café Biografen)",
   "picture_year": null,

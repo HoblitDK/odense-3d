@@ -422,7 +422,7 @@ CUSTOM={
  153182611:flats(5,3.0,mat='brick',col=(162,104,84),pan=(84,82,82),bal='glass',every=3,shopf=True),756480090:flats(5,3.0,col=(234,234,230),pan=(130,122,112),bal='stag'),756480091:flats(6,3.0,mat='brick',col=(176,132,104),bal='glass'),756480092:flats(5,3.0,col=(226,226,222),bal='stag'),12645201:flats(6,3.0,mat='brick',col=(190,150,120),pan=(92,86,80),bal='glass',shopf=True),
  190246415:flats(4,3.5,mat='brick',col=(150,92,76),pan=(70,72,76),bal='none',every=99,bay=3.4),937409167:flats(4,3.1,mat='brick',col=(190,152,122),bal='glass',shopf=True),937409165:flats(5,3.1,mat='brick',col=(150,98,82),bal='glass',shopf=True),
  937409166:flats(3,3.9,g=5.,mat='brick',col=(176,128,102),pan=(80,78,78),bal='glass',every=4,bay=4.2,shopf=True,top='set'),
- 1126484701:shed('wood',(150,118,86),2.9,'flat',gates=0,win=False),1126484702:shed('wood',(120,92,68),2.7,'flat',gates=0,win=False),190246768:toldkammer,
+ 190246768:toldkammer,
  # Pakhuskajen
  1175868319:warehouse_flats(BR,4),1175868320:warehouse_flats(BR[::-1],4),1175868321:warehouse_flats(BR[1:]+BR[:1],3),1175868322:warehouse_flats(BR,2,pitch=34),
  # Sverigesgade and the east quay

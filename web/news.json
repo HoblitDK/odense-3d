@@ -1,14 +1,25 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "date": "2027-01-02",
   "featured": "bike",
   "news": [
-    "Del et sted: Ét tryk kopierer et link, der åbner kortet, hvor du står.",
-    "Meld en fejl: Gem stedet med ét tryk, og skriv en note. Listen bliver i din egen browser.",
-    "Trækroner skjuler ikke længere cyklisten, og aftenen er lidt lysere.",
-    "Siden 1.1: målte facader på over 10.000 huse, lysreklamer, P-kælder, broer og nye træer. Se dem på rundturene."
+    "Modelleret i hånden: rådhuset, Odense Slot, teatret, Brandts, Gråbrødre Kloster, First Hotel Grand, Sankt Albani Kirke, Vor Frue Kirke og Sct. Hans Kirke.",
+    "Nye skibe i havnen. Fire af dem sejler, lægger til og sejler igen.",
+    "Folk dyrker sport på byens baner: fodbold, tennis, basketball, løb, skating og meget mere.",
+    "Husene er rettet: over 1.200 næsten sorte huse har fået deres rigtige farve, og over 1.000 skæve tage og lave mure er lavet om.",
+    "Træer, lygtepæle og andre ting står ikke længere midt på veje og stier."
   ],
   "history": [
+    {
+      "version": "1.2",
+      "date": "2027-01-02",
+      "news": [
+        "Del et sted: Ét tryk kopierer et link, der åbner kortet, hvor du står.",
+        "Meld en fejl: Gem stedet med ét tryk, og skriv en note. Listen bliver i din egen browser.",
+        "Trækroner skjuler ikke længere cyklisten, og aftenen er lidt lysere.",
+        "Siden 1.1: målte facader på over 10.000 huse, lysreklamer, P-kælder, broer og nye træer. Se dem på rundturene."
+      ]
+    },
     {
       "version": "1.1",
       "date": "2027-01-02",
@@ -33,11 +44,11 @@
   ],
   "tours": {
     "bike": [
-      {"x": 1134, "n": 276, "look": [1095, 255, 3], "title": "Ramsherred", "text": "Vinduer, døre og farver er målt på de rigtige facader.", "seconds": 10},
-      {"x": 1092, "n": 254, "look": [1075, 241, 2.5], "title": "H.C. Andersens Hus", "text": "Det gule hjørnehus er en af byens mest kendte bygninger.", "seconds": 9},
-      {"x": 1030, "n": 33, "look": [985, 2, 4], "title": "Overgade", "text": "Kantsten og belægning følger de målte kanter i gaden.", "seconds": 7},
-      {"x": 900, "n": -44, "look": [925, -85, 5], "title": "Flakhaven", "text": "Cyklister og gående krydser pladsen foran rådhuset.", "seconds": 9},
-      {"x": 790, "n": -94, "look": [750, -112, 3], "title": "Vestergade", "text": "Gågaden er fuld af mennesker, der går, står og taler sammen.", "seconds": 8}
+      {"x": 812, "n": 338, "look": [811, 300, 6], "title": "Odense Slot", "text": "Slottet er modelleret i hånden med kviste, hjørnesten og gårdhave.", "seconds": 9},
+      {"x": 724, "n": 98, "look": [712, 68, 7], "title": "First Hotel Grand", "text": "Det gamle hotel har fået tårne, karnapper og lysende navn.", "seconds": 9},
+      {"x": 935, "n": -85, "look": [965, -45, 8], "title": "Rådhuset", "text": "Facaden fra 1883 har tvillingevinduer, tinder og ur.", "seconds": 10},
+      {"x": 1052, "n": -22, "look": [1100, -18, 12], "title": "Sankt Albani Kirke", "text": "Spiret rejser sig fra fire gavle over Albani Torv.", "seconds": 9},
+      {"x": 1345, "n": 100, "look": [1378, 132, 9], "title": "Vor Frue Kirke", "text": "Trappegavle, klokkeåbninger og tag af bly.", "seconds": 9}
     ],
     "walk": [
       {"x": 1146, "n": 282, "look": [1115, 262, 2.5], "title": "Hele gaden", "text": "Hvert hus har sin egen højde, farve og port.", "seconds": 9},
@@ -52,11 +63,10 @@
       {"x": 1320, "n": 195, "look": [1334, 150, 4], "title": "Mod Overgade", "text": "Taget på hvert hus har sin målte form og farve.", "seconds": 8}
     ],
     "heli": [
-      {"x": 1000, "n": 150, "h": 60, "look": [1110, 265, 0], "title": "H.C. Andersen Kvarteret", "text": "Tagene i den gamle by er målt fra luften og har deres rigtige farver.", "seconds": 10},
-      {"x": 1120, "n": -20, "h": 75, "look": [960, -170, 0], "title": "Domkirken og Eventyrhaven", "text": "Træerne i parken langs åen står på deres rigtige pladser.", "seconds": 9},
-      {"x": 800, "n": -330, "h": 70, "look": [680, -480, 0], "title": "Munke Mose", "text": "37.500 rigtige træer er sat ind i byen.", "seconds": 9},
-      {"x": 420, "n": -60, "h": 70, "look": [620, -40, 0], "title": "Vestergade fra luften", "text": "Gårde og baghuse har fået deres egne tage.", "seconds": 8},
-      {"x": 560, "n": 330, "h": 75, "look": [740, 500, 0], "title": "Banegården", "text": "Her ser du letbanen, sporene og Kongens Have på én gang.", "seconds": 9}
+      {"x": 1000, "n": -150, "h": 50, "look": [1010, -30, 0], "title": "Rådhuset og Albani Torv", "text": "Rådhuset og kirken er modelleret i hånden.", "seconds": 9},
+      {"x": 760, "n": 370, "h": 50, "look": [811, 290, 0], "title": "Slottet og Kongens Have", "text": "Se ned i slotsgården og over mod den gamle by.", "seconds": 9},
+      {"x": 430, "n": 1390, "h": 40, "look": [540, 1500, 0], "title": "Skibene i havnen", "text": "Skibene har nye skrog, og nogle af dem sejler ud og kommer tilbage.", "seconds": 12},
+      {"x": 330, "n": 1245, "h": 22, "look": [285, 1262, 0], "title": "Sport på havnen", "text": "Der spilles beachvolley og køres på skateboard.", "seconds": 10}
     ],
     "aften": {"vehicle": "bike", "name": "Aften på cykel", "stops": [
       {"x": 985, "n": -1, "look": [940, -24, 4], "title": "Vestergade om aftenen", "text": "Butikkerne har lys i vinduerne, og gadelamperne spejler sig i den våde gade.", "seconds": 9, "time": 21.3, "wet": 1},

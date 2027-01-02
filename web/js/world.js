@@ -9,7 +9,7 @@ import {Field,Windows,simplify,low,view} from './lod.js';
 export const gz=async(u,n=3)=>{let r;try{r=await fetch(u)}catch(e){if(n){await new Promise(a=>setTimeout(a,400));return gz(u,n-1)}throw e}if(!r.ok)throw Error(u+' '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
 const plant=m=>patchMat(m,{plant:1,frag:f=>f.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;float faceDirection=1.;')});
 // tile files hold steps between numbers (see pack() in tools/meshio.py): add them up again
-async function glz(u){const b=await gz(u),n=new DataView(b).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),o=28+n;
+export async function glz(u){const b=await gz(u),n=new DataView(b).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),o=28+n;
   for(const v of g.bufferViews){if(!v.d)continue;const a=o+v.byteOffset;if(v.d<3){const q=v.d==1?new Uint16Array(b,a,v.n/2):new Uint32Array(b,a,v.n/4);for(let i=1;i<q.length;i++)q[i]+=q[i-1]}
     else if(v.d==3){const q=new Int16Array(b,a,v.n/2),s=q.slice(),c=s.length/4;for(let k=0;k<4;k++){let p=0;for(let i=0;i<c;i++){p+=s[k*c+i];q[i*4+k]=p}}}
     else{const q=new Uint32Array(b,a,v.n/4),s=q.slice(),c=s.length/2;for(let i=0;i<c;i++){q[i*2]=s[i];q[i*2+1]=s[c+i]}}}return b}

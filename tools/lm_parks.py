@@ -357,7 +357,7 @@ def shores(k):
                     M.add('fabric',V,F,np.zeros((len(V),2)),np.array(C),(0,0,1));k.n['reeds']=k.n.get('reeds',0)+1
 def ducks(k):
     P=k.P;R=random.Random(8)
-    for p,z in P.g.waterlv:
+    for (p,_z),lv in zip(P.g.waterlv,P.g.wl):
         g=p.buffer(-3.5)
         if p.area<500 or g.is_empty: continue
         a,b,c,d=g.bounds;n=min(7,1+int(p.area/3000));m=0
@@ -368,8 +368,11 @@ def ducks(k):
             m+=1
             for _ in range(R.randint(2,5)):
                 x=q+np.array([R.uniform(-2.5,2.5),R.uniform(-2.5,2.5)]);M=k.M(x)
-                if M is not None and p.buffer(-1).contains(Point(x)): bird(M,x,R.uniform(0,6.28),z,m==1 and p.area>2500,R)
+                if M is not None and p.buffer(-1).contains(Point(x)): bird(M,x,R.uniform(0,6.28),float(lv(*x)),m==1 and p.area>2500,R)
 def bird(M,c,t,z,swan,R):
+    if swan: # rounded body with raised wing tips, neck in an S
+        import ships
+        K=ships.Kit(M,M,c,t,z);W=(244,244,240);K.tube(M,'fabric',[(-.72,0,.3),(-.5,0,.2),(-.1,0,.12),(.3,0,.14),(.5,0,.24)],[.03,.17,.27,.22,.08],W,8,flat=.8);K.tube(M,'fabric',[(.42,0,.2),(.56,0,.42),(.5,0,.66),(.5,0,.84),(.6,0,.93),(.7,0,.9)],[.1,.06,.045,.045,.06,.04],W,6);K.tube(M,'fabric',[(.7,0,.9),(.84,0,.84)],[.035,.012],(226,126,44),5);return
     d=np.array([math.cos(t),math.sin(t)]);n=np.array([-d[1],d[0]]);f=2.3 if swan else 1.;W=(244,244,240) if swan else R.choice([(120,104,86),(150,146,138)]);H=W if swan else R.choice([(30,92,62),(118,96,74)]);P=lambda x,y,h:(*(c+d*x*f+n*y*f),z+h*f)
     V=[P(.2,0,-.02),P(.05,.11,.04),P(-.16,.08,.07),P(-.3,0,.12),P(-.16,-.08,.07),P(.05,-.11,.04),P(.02,0,.15),P(.05,.1,-.03),P(-.16,.07,-.03),P(-.16,-.07,-.03),P(.05,-.1,-.03)];M.add('fabric',V,[(0,1,6),(1,2,6),(2,3,6),(3,4,6),(4,5,6),(5,0,6),(0,7,1),(7,8,2),(7,2,1),(8,3,2),(9,10,5),(9,5,4),(10,0,5),(3,9,4)],np.zeros((11,2)),W)
     h=.55 if swan else .22;beam(M,'fabric',P(.16,0,.05),P(.2,0,h),.07*f*.8,H);beam(M,'fabric',P(.17,0,h),P(.31,0,h-.03),.075*f*.8,H);beam(M,'fabric',P(.31,0,h-.04),P(.38,0,h-.05),.035*f,(226,140,50))
@@ -378,7 +381,7 @@ def boats(k,W):
     P=k.P
     for near,m,kind in(((652,-640),13430666,1),((560,-650),None,0)):
         best=None
-        for p,z in P.g.waterlv:
+        for p,z in zip([w[0] for w in P.g.waterlv],P.g.wl): # wl gives the drawn surface, which falls along the river
             if kind and not 5000<p.area<20000 or not kind and p.area<30000: continue
             for r in[p.exterior]:
                 c=np.array(shapely.segmentize(LineString(r.coords),3).coords)
@@ -386,7 +389,7 @@ def boats(k,W):
                     q=(a+b)/2;ds=np.linalg.norm(q-np.array((598,-748) if kind else (478,-585)))
                     if (best is None or ds<best[0]) and inside(*q,3): best=(ds,q,unit(b-a)*(1 if r.is_ccw else -1),p,z)
         if best is None or best[0]>60: continue
-        _,q,d,p,z=best;n=np.array([-d[1],d[0]]);M=k.M(q+n*3);L=9. if kind else 3.
+        _,q,d,p,z=best;n=np.array([-d[1],d[0]]);z=float(z(*(q+n*4)));M=k.M(q+n*3);L=9. if kind else 3.
         if M is None: continue
         WD=(150,128,102);bx(M,'wood',q+n*(L/2-.6),n,d,L+1.2,1.8 if kind else 9,z+.42,z+.54,WD,True)
         for x in np.arange(.6,L,2.4):
@@ -396,16 +399,26 @@ def boats(k,W):
                 c=q+n*(2.2+(i//2)*2.7)+d*(2.4 if i%2 else -2.4)
                 if p.buffer(-.8).contains(Point(c)): swanboat(M,c,d if i%2 else -d,z,i)
         else:
-            c=q+n*5.2;K=(238,238,234);bx(M,'metal',c,d,n,11,2.7,z-.2,z+.75,(40,74,120),False);bx(M,'metal',c,d,n,11.2,2.8,z+.75,z+.85,K);bx(M,'metal',c-d*.6,d,n,8.6,2.5,z+2.55,z+2.65,K,True);[bx(M,'metal',c+d*x+n*y,d,n,.06,.06,z+.8,z+2.6,K) for x in(-4.8,-2.2,.6,3.5) for y in(-1.15,1.15)];[bx(M,'wood',c+d*x,d,n,.5,1.9,z+.85,z+1.25,(160,112,76)) for x in(-4,-2.8,-1.6,-.4,.8,2)]
+            c=q+n*5.4;import ships;K=ships.Kit(M,M,c,math.atan2(d[1],d[0]),z);H=ships.Hull(12.5,2.9,.72,rf=1.3,ra=.1,td=.62,tw=.55,pd=2.2,pw=1.8,sd=.86,sw=.7,ta=.25,flare=.9,sheer=(.35,.05),bul=lambda t:.22);W=(238,238,234);BL=(36,70,120)
+            H.skin(K,[0,.1,.3,.5,.65,.76,.86,.94,.98,1],[(60,40,38),W,BL,BL],(150,118,84),bands=(-.4,.08,.2),mid=(.5,1.),dmat='wood',inner=W,cap=W);H.strake(K,-6,6,lambda x:H.top(H.t(x,.7))-.16,.1,W,9) # river boat with benches below a canopy; the name is INVENTED
+            K.grid(M,'fabric',[[(x,y,2.72+.16*(1-(y/1.35)**2)) for y in(-1.35,-.7,0,.7,1.35)] for x in(-5.2,-1,3.4)],[W]*4,(0,0,1));K.grid(M,'fabric',[[(x,y,2.7+.16*(1-(y/1.35)**2)) for y in(-1.35,-.7,0,.7,1.35)] for x in(-5.2,-1,3.4)],[(206,206,200)]*4,(0,0,-1))
+            for g in(-1,1):
+                K.grid(M,'fabric',[[(x,g*1.36,2.5),(x,g*1.36,2.74)] for x in(-5.2,3.4)],[BL],(0,g,0));[K.bar(M,'metal',(x,g*1.28,.8),(x,g*1.3,2.74),.05,W) for x in(-5,-2.2,.6,3.2)];K.face(M,'glassroof',[(3.5,g*.1,1.0),(3.3,g*1.2,1.0),(3.3,g*1.2,1.7),(3.5,g*.1,1.7)],(90,110,118),(1,0,0))
+            for x in(-4.4,-3.4,-2.4,-1.4,-.4,.6,1.6): K.box(M,'wood',x,0,.42,2.1,.7,1.12,(164,116,78));K.box(M,'wood',x-.22,0,.06,2.1,1.12,1.5,(164,116,78))
+            H.name(K,'AASEN',4.1,.5,.24);H.stern(K,'AASEN',.45,.2)
+            for t,e in((.05,-1.),(.93,1.)): p_=H.p(t,H.top(t),-1 if K.v@n>0 else 1);b=K.xy(p_[0]+e,0)-n*(5.4-.9);K.line(M,'fabric',[(p_[0],p_[1],p_[2]),(*[(b-c)@K.u,(b-c)@K.v],.6)],.04,(206,196,170))
         k.n['jetties']=k.n.get('jetties',0)+1
 def swanboat(M,c,d,z,i):
-    n=np.array([-d[1],d[0]]);W=(246,246,242);P=lambda x,y,h:(*(c+d*x+n*y),z+h)
-    for y in(-.5,.5): bx(M,'metal',c+n*y,d,n,2.3,.42,z-.1,z+.34,W);M.add('metal',[P(1.15,y-.21,.34),P(1.15,y+.21,.34),P(1.15,y+.21,-.1),P(1.15,y-.21,-.1),P(1.6,y,.3)],[(0,4,1),(1,4,2),(3,4,0),(2,4,3)],[(0,0)]*5,W)
-    bx(M,'metal',c-d*.1,d,n,1.5,.7,z+.3,z+.42,[(60,120,190),(210,70,60),(236,190,60)][i%3]);bx(M,'metal',c-d*.45,d,n,.12,1.1,z+.42,z+1.0,[(60,120,190),(210,70,60),(236,190,60)][i%3])
-    A=[(1.0,.3),(1.35,.75),(1.15,1.2),(1.1,1.5),(1.32,1.68)]
-    for p,q in zip(A,A[1:]): beam(M,'metal',P(p[0],0,p[1]),P(q[0],0,q[1]),.2,W)
-    beam(M,'metal',P(1.3,0,1.68),P(1.55,0,1.6),.1,(232,130,40))
-    for sg in(1,-1): M.add('fabric',[P(.5,sg*.72,.3),P(-1.1,sg*.72,.34),P(-1.35,sg*.66,.95),P(-.3,sg*.72,.75)],[(0,1,2),(0,2,3)],[(0,0)]*4,W)
+    """pedal boat shaped like a swan: one rounded body, tail, wings folded along the sides, neck in an S and two seats"""
+    import ships
+    K=ships.Kit(M,M,c,math.atan2(d[1],d[0]),z);W=(246,246,242);S=[(60,120,190),(210,70,60),(236,190,60)][i%3]
+    K.tube(M,'frame',[(-1.62,0,.62),(-1.3,0,.42),(-.8,0,.26),(0,0,.2),(.75,0,.26),(1.2,0,.38),(1.42,0,.5)],[.05,.34,.56,.66,.56,.34,.1],W,12,flat=.72)
+    K.tube(M,'frame',[(1.12,0,.42),(1.36,0,.72),(1.34,0,1.05),(1.16,0,1.34),(1.14,0,1.6),(1.28,0,1.78),(1.46,0,1.76)],[.24,.17,.12,.1,.1,.13,.1],W,8)
+    K.tube(M,'frame',[(1.5,0,1.76),(1.6,0,1.73),(1.78,0,1.67)],[.07,.06,.02],(232,126,36),6);[K.box(M,'metal',1.38,g*.12,.05,.02,1.79,1.84,(24,24,26)) for g in(-1,1)];K.box(M,'metal',1.49,0,.06,.15,1.76,1.83,(24,24,26))
+    for g in(-1,1): K.tube(M,'frame',[(.62,g*.56,.5),(.3,g*.64,.62),(-.4,g*.64,.7),(-1.1,g*.5,.86),(-1.5,g*.36,1.02)],[.06,.2,.24,.16,.03],W,7,flat=1.25)
+    K.box(M,'frame',-.05,0,1.5,.96,.5,.7,(226,226,220))
+    for g in(-1,1): K.box(M,'fabric',-.3,g*.25,.44,.42,.7,.8,S);K.prism(M,'fabric',[(-.62,g*.25-.21),(-.5,g*.25-.21),(-.5,g*.25+.21),(-.62,g*.25+.21)],.74,[(-.72,g*.25-.19),(-.64,g*.25-.19),(-.64,g*.25+.19),(-.72,g*.25+.19)],1.22,S)
+    K.bar(M,'metal',(.42,0,.7),(.3,0,1.02),.04,(70,72,74));K.bar(M,'metal',(.3,-.14,1.02),(.3,.14,1.02),.04,(70,72,74))
 # ---------- allotments ----------
 VEG=[(150,196,90),(110,160,80),(190,214,120),(96,140,96),(170,120,130),(128,176,104)]
 def allotment(k,A,i):

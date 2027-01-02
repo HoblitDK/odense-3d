@@ -27,7 +27,7 @@ def apply(osm):
         if o['type']=='node' or 'building' not in t or 'building:part' in t: out.append(o);continue
         p=poly_of(o)
         if p is None or not inside(p.centroid.x,p.centroid.y): out.append(o);continue
-        fix=o['id'] in fixed or t['building'] in ODD or B_BOX.contains(p.centroid) or pt is not None and len(pt.query(p,predicate='contains'))>0 or o['id'] in landmarks.NAMED or t.get('name')=='Odense Koncerthus'
+        fix=o['id'] not in landmarks.GEO and (o['id'] in fixed or t['building'] in ODD or B_BOX.contains(p.centroid) or pt is not None and len(pt.query(p,predicate='contains'))>0 or o['id'] in landmarks.NAMED or t.get('name')=='Odense Koncerthus')
         B.append([o,p,fix,[]])
     bt=STRtree([b[1] for b in B]);lone=[]
     for i,(g,a) in enumerate(G):
@@ -63,7 +63,32 @@ def apply(osm):
         if not q: continue
         r=max(polys(p.difference(unary_union([l.buffer(1.2) for l in q]))),key=lambda v:v.area,default=None)
         if r is not None and r.area>.8*p.area: out[k]=mk(o['id'],r.simplify(.05),o['t'],o['geo']);n['shaved']=n.get('shaved',0)+1
-    LOG.update(n);return out
+    out=single(out,landmarks,n);LOG.update(n);return out
+def single(out,landmarks,n):
+    """no two houses in the same place: the same house from both maps is kept once, a house inside another one is cut out of it"""
+    I=[];P=[];own=lambda o:o['id'] in landmarks.CUSTOM
+    for i,o in enumerate(out):
+        t=o['t']
+        if o['type']=='node' or 'building' not in t or 'building:part' in t or t['building'] in('roof','carport','bridge','grandstand','no','stadium') or num(t.get('min_height'),0) or num(t.get('building:min_level'),0) or num(t.get('layer'),0): continue
+        p=poly_of(o)
+        if p is not None and p.area>6 and inside(p.centroid.x,p.centroid.y): I.append(i);P.append(p if p.is_valid else p.buffer(0))
+    gone=set();new={};t=STRtree(P);R=sorted({(min(a,b),max(a,b)) for a,b in t.query(P,predicate='intersects').T.tolist() if a!=b})
+    for a,b in R:
+        if a in gone or b in gone: continue
+        if P[a].area<P[b].area: a,b=b,a
+        v=P[a].intersection(P[b]).area
+        if v<.3*P[b].area: continue
+        A,B=out[I[a]],out[I[b]]
+        if own(A) and own(B): continue
+        if v>.7*P[a].area: # the same house twice
+            k=lambda o,p:(own(o),bool(o['t'].get('name')),bool(o.get('geo')),p.area);gone.add(b if k(A,P[a])>=k(B,P[b]) else a);n['twice']=n.get('twice',0)+1;continue
+        if own(A): gone.add(b);n['inside']=n.get('inside',0)+1;continue
+        r=max(polys(P[a].difference(P[b].buffer(.02)).buffer(-.4,join_style='mitre').buffer(.4,join_style='mitre')),key=lambda v:v.area,default=None)
+        if r is None or r.area<.3*P[a].area: gone.add(b);n['inside']=n.get('inside',0)+1;continue
+        P[a]=r.simplify(.05);new[a]=1;n['cut']=n.get('cut',0)+1
+    for a in new:
+        if a not in gone: o=out[I[a]];out[I[a]]=mk(o['id'],P[a],o['t'],o.get('geo') or 1)
+    g={I[a] for a in gone};return [o for i,o in enumerate(out) if i not in g]
 def mk(id,g,t,k):
     r=[np.array(g.exterior.coords)]
     if not g.interiors: return {'id':id,'type':'way','t':t,'g':r[0],'geo':k}

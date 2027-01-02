@@ -114,10 +114,10 @@ def override(b,parent):
 # surf(osm)        -> [(material, polygon)]  ground surfaces put on top of the mapped ones
 # terrain()        -> changes common._H (the height grid) before anything is built
 # extra(P,near,far)   props.Props after its own run; near/far: dict (i,j)->Mesh, near is seen to 260 m, far also in the distant copy
-MODS=[];OPEN=set();SKIPB=set()
+MODS=[];OPEN=set();SKIPB=set();GEO=set() # GEO: hand-made buildings that take the measured outline
 def load_mods():
     import glob,importlib
     if MODS: return MODS
     for f in sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))):
-        m=importlib.import_module(os.path.basename(f)[:-3]);MODS.append(m);CUSTOM.update(getattr(m,'CUSTOM',{}));OPEN.update(getattr(m,'OPEN',()));SKIPB.update(getattr(m,'SKIP',()))
+        m=importlib.import_module(os.path.basename(f)[:-3]);MODS.append(m);CUSTOM.update(getattr(m,'CUSTOM',{}));OPEN.update(getattr(m,'OPEN',()));SKIPB.update(getattr(m,'SKIP',()));GEO.update(getattr(m,'GEO',()))
     return MODS
