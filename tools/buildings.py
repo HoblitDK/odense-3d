@@ -26,6 +26,16 @@ BRICK=[(164,100,80),(150,92,76),(176,116,92),(198,168,124),(206,182,140),(142,86
 LIME=[(232,206,140),(236,226,204),(226,190,112),(214,150,104),(190,104,80),(240,236,226),(216,206,178),(226,178,140),(204,140,92),(238,222,172),(196,204,196),(222,196,160)] # limewash colours of the old houses, ESTIMATED
 PLASTER2=[(228,214,184),(236,230,216),(214,190,150),(204,198,184),(222,196,146),(198,160,126),(216,206,196),(190,196,186),(232,220,196),(206,176,140),(180,120,96)]
 BRICK1900=[(168,96,74),(156,88,70),(178,110,84),(204,176,128),(186,128,98),(146,84,68),(212,186,142)]
+def roofbays(b):
+    """places for cars on the roof of a car park: [(middle, along the row, across, number)]; rows along the long sides and a double row in the middle"""
+    o=obb(b.p);c,u,v,L,W=o[:5];q=b.p.buffer(-.45);out=[];rows=[-W/2+3,W/2-3]+([-2.55,2.55] if W>28 else [])
+    for r in rows:
+        for j,k in enumerate(np.arange(-L/2+(2 if abs(r)>4 else 8),L/2-(1.5 if abs(r)>4 else 7),2.5)):
+            m=c+u*k+v*r
+            if r>4 and k>L/2-9: continue # the stair house
+            if q.contains(Polygon([m+u*a*1.2+v*d*2.4 for a,d in((-1,-1),(1,-1),(1,1),(-1,1))])): out.append((m,u,v,len(out)))
+    return out
+
 class B: pass
 def rng(i): return random.Random(i*7919+13)
 def unit(v): return v/max(np.linalg.norm(v),1e-9)
@@ -61,6 +71,14 @@ def load(osm,ground):
                 for i in tr.query(q):
                     a=fp[i].intersection(q).area
                     if a>best: best=a;b.f=fd[i] if a>.3*min(q.area,fp[i].area) and (q.area<3*fp[i].area or not CORE_P.contains(q.centroid)) else b.f # a shed's record says nothing about a whole block
+    dt=STRtree([b.p for b in out]);gone=set();nm=[] # two outlines of the same house: the measured one stays
+    for i,j in dt.query([b.p for b in out],predicate='intersects').T:
+        a,b=out[i],out[j]
+        if i==j or i in gone or j in gone or a.id in landmarks.CUSTOM or not b.geo or a.geo and b.p.area<a.p.area or a.t.get('min_height') or a.p.intersection(b.p).area<.8*a.p.area or a.p.area<.5*b.p.area: continue
+        gone.add(i);nm.append(a.id)
+        if a.t.get('building')=='parking': b.t={**b.t,'building':'parking','parking':'multi-storey'};b.t.pop('name',None);b.name=a.name
+    if nm: print('double outlines dropped',nm)
+    out=[b for i,b in enumerate(out) if i not in gone]
     if any(b.geo for b in out): # measured houses: a low annex and its high main house become two
         import roofs,copy;M=[b for b in out if b.geo and b.id not in landmarks.CUSTOM and b.id not in landmarks.SKIPB];roofs.pre([b.p for b in M]);ids={id(b) for b in M};new=[]
         for b in out:
@@ -643,6 +661,12 @@ class Builder:
             for q in polys(inner):
                 c=np.array(q.exterior.coords)
                 for a,d in zip(c,c[1:]): M.quad('felt',(*d,E),(*a,E),(*a,E+ph),(*d,E+ph),b.rc)
+            if b.t.get('building')=='parking': # cars stand on the roof: bays instead of skylights, one stair house
+                for m,u,v,_ in roofbays(b):
+                    for k in(-1.25,1.25): a_,c_=m+u*k-v*2.4,m+u*k+v*2.4;M.quad('paint',(*(a_-u*.05),E+.03),(*(a_+u*.05),E+.03),(*(c_+u*.05),E+.03),(*(c_-u*.05),E+.03),(225,225,220))
+                o=obb(b.p);q=o[0]+o[1]*(o[3]/2-3.2)+o[2]*(o[4]/2-2.6)
+                if b.p.contains(Point(q).buffer(2)): bx(M,'cladding',q,o[1],o[2],4.6,3.2,E,E+2.6,(176,180,182))
+                return
             if (hero or b.p.area>300) and getattr(b,'ty',None) not in homes.HOME:
                 o=obb(b.p)
                 for k in range(min(6,int(b.p.area/160)+(1 if b.p.area>80 else 0))):

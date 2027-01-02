@@ -1,9 +1,9 @@
 """Fixed rules, checked at the end of every build, so that a fault that is corrected once cannot come back unseen.
-Each rule counts the places that break it and compares with the limit in LIMIT (what is known and accepted). Writes work/rules.json; prints RULE BROKEN for the ones over the limit."""
+Each rule counts the places that break it and compares with the limit in LIMIT (what is known and accepted; of things in the road about 55 are lamps on bridge decks above a road). Writes work/rules.json; prints RULE BROKEN for the ones over the limit."""
 import json,math,os,numpy as np,shapely
 from collections import Counter
 from shapely.geometry import Point,LineString
-LIMIT={'build faults':0,'tall sheds':0,'nearly black':15,'low walls':60,'too steep':12,'higher than measured':25,'things in the road':30,'overlapping houses':60}
+LIMIT={'build faults':0,'tall sheds':0,'nearly black':15,'low walls':60,'too steep':12,'higher than measured':25,'things in the road':70,'overlapping houses':60}
 ROAD={'residential','tertiary','secondary','unclassified','secondary_link','tertiary_link','living_street','service'}
 def xy(p): return round(float(p[0])),round(float(p[1]))
 def things(W,road=None,beds=(),laid=None):

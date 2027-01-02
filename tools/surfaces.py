@@ -1,5 +1,5 @@
 """Ground: classifies all land into surface polygons, drapes them on the terrain, adds kerbs, markings, rails, bridges, water."""
-import sys,time,math,numpy as np,shapely,kerbs,bridges,islands
+import sys,time,math,numpy as np,shapely,kerbs,bridges,islands,opendata
 KON=kerbs.on()
 from common import *
 from meshio import Mesh
@@ -147,7 +147,8 @@ class Ground:
         out=[];taken=Polygon();bw=water.difference(deckU)
         def take(mat,p,lift):
             nonlocal taken
-            q=p.difference(taken)
+            import cover
+            q=cover.ov(shapely.difference,p,taken)
             if not q.is_empty: out.append([mat,lift,q]);taken=unary_union([taken,p])
         M={k:U(v) for k,v in L['mat'].items()}
         taken=bw
@@ -166,6 +167,12 @@ class Ground:
             q=p.difference(unary_union(sm)) if sm else p
             by.setdefault({'asphalt':'asphalt2'}.get(m,m),[]).append(q)
         for m in by: take(m,U(by[m]),.1)
+        if KON: # where no map says it, the infrared band of the photo does
+            import cover
+            H=[shapely.force_2d(q) for q,_ in opendata.geo()['Bygning'] if q.intersects(EXT)];ped=unary_union([w['l'].buffer(13) for w in g.ways if w['h']=='pedestrian']+[B_BOX.buffer(4)]);free=EXT.difference(taken)
+            old=free.intersection(CORE);yd=cover.fill(old,H,ped,{3:'grass',2:'slab'},60);rest=old.difference(unary_union([ped,*H,*[p for _,p in yd]])).buffer(-2.6).buffer(2.9,join_style='mitre').intersection(old) # a yard in the old town is asphalt with clear beds and paving; narrow strips by the street stay pavement
+            for m,p in yd+[('asphalt2',unary_union([p for p in polys(rest) if p.area>60]))]+cover.fill(free.difference(CORE),H,B_BOX.buffer(4),{1:'asphalt2',2:'slab'}): g.cover=getattr(g,'cover',0)+p.area;take(m,p,.1)
+            print('ground read from the photo',round(getattr(g,'cover',0)),'m2')
         take('slab',CORE.intersection(EXT),.1);take('grass',EXT,.1)
         g.out=out;bridges.finish(g,low)
         # small water in the middle of paving is a fountain: water in a raised stone basin, not a hole in the square

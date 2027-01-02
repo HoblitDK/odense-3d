@@ -97,7 +97,7 @@ class Props:
     def run(s,tiles):
         from scipy.spatial import cKDTree
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
-        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}),'trees given a bed',len(getattr(s,'beds',[])),'false trees left out',getattr(s,'ghost',0))
+        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.roofcars();s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}),'trees given a bed',len(getattr(s,'beds',[])),'false trees left out',getattr(s,'ghost',0))
     # kinds drawn by web/js/plants.js: 0 maple 1 lime 2 birch 3 spruce 4 horse chestnut 5 beech 6 plane 7 oak 8 willow 9 small garden tree 10 pollarded lime
     GEN=[('ace',0),('til',1),('betul',2),('aesc',4),('fag',5),('carp',5),('plat',6),('quer',7),('sali',8),('pop',2),('frax',0),('ulm',1),('prun',9),('mal',9),('pyr',9),('sorb',9),('crat',9),('magn',9),('rob',0),('aln',2)]
     def kind(s,p,sc):
@@ -450,6 +450,13 @@ class Props:
                     for k in np.arange(-L/2+1.3,L/2-1.2,2.5):
                         m=c+u*k+v*r
                         if near is None or near.distance(Point(m))>13: bay(m,u,v,big)
+    def roofcars(s):
+        from buildings import roofbays
+        for b in s.bld.bs:
+            if b.t.get('building')!='parking' or b.rs!='flat' or not inside(*b.p.centroid.coords[0],1): continue
+            r=random.Random(b.id)
+            for m,u,v,_ in roofbays(b):
+                if r.random()<.42: s.put('car',m,math.atan2(v[1],v[0])+(math.pi if r.random()<.5 else 0),v=r.randrange(64),z=b.z+b.eave+.02)
     def paintg(s,tiles,a,b):
         k=tkey(a)
         if k not in tiles: return

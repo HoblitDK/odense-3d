@@ -9,10 +9,13 @@ from meshio import Mesh,write_glb
 OUT=os.path.join(ROOT,'web','data')
 COL={'glass':(.25,.32,.36),'frame':(1,1,1)}
 def setup():
-    import yards,street,outlines;osm=outlines.apply(load_osm());osm=osm+yards.objects(osm);osm=osm+street.objects(osm);import realthings;osm=realthings.objects(osm);g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
+    import yards,street,outlines,landmarks;osm=outlines.apply(load_osm());osm=osm+yards.objects(osm);osm=osm+street.objects(osm);import realthings;osm=realthings.objects(osm);g=Ground(osm);bl=buildings.load(osm,g);tr=STRtree([b.p for b in bl]);new,glog=ride.gateways(osm,g,lambda l:len(tr.query(l,predicate='intersects'))>0);bd=Builder(osm,g);have=unary_union(bd.passages);bd.passages+=ride.openings([l for l in new if not have.buffer(.5).contains(l)]);bd.glog=glog
     for l in bd.passages: # a gateway is only open in the detailed model
         for i in bd.tree.query(l,predicate='intersects'): bd.bs[i].gate=True
-    buildings.photo_walls(bd);return osm,g,bd
+    buildings.photo_walls(bd)
+    for b in bd.bs: # a wall read as nearly black was in the shade: dark, but with its material still to be seen
+        if b.id not in landmarks.CUSTOM and getattr(b,'wc',None) is not None and np.mean(b.wc)<62: k=62-float(np.mean(b.wc));b.wc=tuple(float(v)+k*f for v,f in zip(b.wc,(1.06,1,.94)))
+    return osm,g,bd
 _s=None
 def work(args):
     """build all buildings in some tiles; returns merged meshes"""
