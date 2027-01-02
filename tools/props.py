@@ -281,6 +281,20 @@ class Props:
                     for try_ in(sg,-sg):
                         n=np.array([-d[1],d[0]])*try_;q=p+n*(w['w']/2+(.55 if w.get('cy_'+('left' if try_>0 else 'right'))!='track' else 2.5))
                         if s.free(q,.25): s.put('lamp',q,math.atan2(-n[1],-n[0]),v=1 if core or h in('pedestrian','footway','cycleway') else 0,solid=.12,sep=15);break
+        # the map of lamp posts has gaps: a street in town is never dark for more than about 45 m. These posts are ESTIMATED
+        q=[(l_[0],-l_[2]) for l_ in s.I.get('lamp',[])]+[tuple(o['p']) for o in s.osm if 'p' in o and o['t'].get('highway')=='street_lamp'];n0=len(q)
+        for w in s.g.ways:
+            t,h=w['t'],w['h']
+            if '_lo' in t or t.get('lit')=='no' or not(h in DRIVE-{'service'} or h in('pedestrian','cycleway') or h in('footway','service','path') and t.get('lit')=='yes'): continue
+            for p,d,sd in along(w['l'],6,5):
+                if min((math.hypot(p[0]-x,p[1]-n) for x,n in q),default=99)<24: continue
+                for of in(.55,2.5,1.2,3.6):
+                    ok=False
+                    for sg in(1,-1):
+                        n=np.array([-d[1],d[0]])*sg;k=p+n*(w['w']/2+of)
+                        if s.free(k,.25) and s.put('lamp',k,math.atan2(-n[1],-n[0]),v=0 if h in DRIVE else 1,solid=.12,sep=15): q.append(tuple(k));ok=True;break
+                    if ok: break
+        s.nlamp=len(q)-n0
         for o in s.osm:
             if 'p' not in o: continue
             t,p=o['t'],np.array(o['p']);hw=t.get('highway')

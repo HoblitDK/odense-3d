@@ -36,7 +36,7 @@ def run(g,bd,trees,out):
                 t=(tp-G-z)/ds;mt[q]=np.maximum(mt[q],np.where(isb,t,np.minimum(t,.6)));tr[q]*=1-td*np.clip(((tt-G-z)/ds-mt[q])*1.2,0,.7)
                 if q==0: n=(t>best)&isb;best=np.where(n,t,best);cc[n]=C[J,I][n]
         f=1/np.sqrt(1+np.maximum(mt,0)**2) # share of a cosine-weighted slice that is open: 1-sin(h)^2 softened to 1-sin(h)
-        sky+=(1-np.maximum(mt,0)*f)*(.25+.75*tr)/N;v=best/np.sqrt(1+best**2);bc+=cc*(v[...,None]+.15);bw+=v+.15
+        sky+=(1-np.maximum(mt,0)*f)*(.5+.5*tr)/N;v=best/np.sqrt(1+best**2);bc+=cc*(v[...,None]+.15);bw+=v+.15
     bc=.6*bc/bw[...,None]+.4*C[yi,xi]
     # cells inside a house take the light of their open neighbours
     from numpy import roll
@@ -48,7 +48,8 @@ def run(g,bd,trees,out):
             n=(ok==0)&(m>0);v[n]=s[n]/m[n];ok[n]=1
         sky[q]=np.where(ok>0,v,1);
         if q==0: bc=np.where(ok[...,None]>0,c,bc)
-    L=np.concatenate([np.moveaxis(sky,0,-1),np.sqrt(np.clip(bc,0,1)),T[sl,sl][...,None]],-1);L=(np.clip(L*255,0,255)/6+.5).astype(np.uint8)*6;L=np.minimum(L.astype(int),252).astype(np.uint8)
+    from scipy.ndimage import gaussian_filter;Tb=np.clip(gaussian_filter(T,3.2)[sl,sl]*1.5,0,.6) # the light between the trunks changes slowly
+    L=np.concatenate([np.moveaxis(sky,0,-1),np.sqrt(np.clip(bc,0,1)),Tb[...,None]],-1);L=(np.clip(L*255,0,255)/6+.5).astype(np.uint8)*6;L=np.minimum(L.astype(int),252).astype(np.uint8)
     o=np.moveaxis(L,-1,0);o=np.diff(o.astype(np.int16),axis=2,prepend=0).astype(np.uint8)
     b=gzip.compress(np.array([w,h],np.uint32).tobytes()+o.tobytes(),8,mtime=0);open(out,'wb').write(b);print('bounce light',w,h,len(b)//1000,'kB; mean sky at the ground',round(float(sky[0].mean()),2));return sky,bc
 if __name__=='__main__':

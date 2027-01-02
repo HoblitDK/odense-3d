@@ -36,11 +36,12 @@ def main(D,J=3):
     W=json.loads(gzip.open(D+'/world.glz').read());P=collections.defaultdict(list)
     for k,L in W['props'].items():
         for p in L or []: P[(int((p[0]-X0)//TILE),int((-p[2]-N0)//TILE))].append((k,p))
-    down=[];gone=set()
+    down=[];up=[]
     for (i,j),L in P.items():
         f=f'{D}/tiles/{i}_{j}.glz'
         if not os.path.exists(f): continue
         M=[(P_,F) for nm,mat,P_,F in meshes(f) if mat not in('leaf','hedge')];V=np.concatenate([P_[F] for P_,F in M]);lo,hi=V.min(1),V.max(1)
+        Gr=[P_[F] for nm,mat,P_,F in meshes(f) if nm.startswith('ground') and mat!='water'];Gr=np.concatenate(Gr) if Gr else np.zeros((0,3,3));gl,gh=Gr.min(1),Gr.max(1)
         x=np.array([p[:3] for _,p in L],float);t=cKDTree(x[:,[0,2]]) if len(x) else None
         # height of every triangle straight below each object
         order=np.argsort(lo[:,0]);
@@ -52,6 +53,11 @@ def main(D,J=3):
             if not len(z): continue # beside everything: leave it to the rule list
             g=y-z.max()
             if g>.3: (down.append((k,round(float(g),2))),p.__setitem__(1,round(float(z.max()),2)))
-    print('objects set down',len(down),collections.Counter(k for k,_ in down));o=json.dumps(W,separators=(',',':')).encode()
-    if down: open(D+'/world.glz','wb').write(gzip.compress(o,9,mtime=0))
+        for (k,p),(a,y,c) in zip(L,x): # an object under the ground is lifted to the nearest surface above it
+            y=p[1];m=(gl[:,0]<=a)&(gh[:,0]>=a)&(gl[:,2]<=c)&(gh[:,2]>=c)&(gh[:,1]>=y-.3)&(gl[:,1]<=y+2);v=Gr[m]
+            if not len(v): continue
+            e1,e2=v[:,1]-v[:,0],v[:,2]-v[:,0];dt=e1[:,0]*e2[:,2]-e1[:,2]*e2[:,0];ok=np.abs(dt)>1e-6;v,e1,e2,dt=v[ok],e1[ok],e2[ok],dt[ok];ra,rc=a-v[:,0,0],c-v[:,0,2];s=(ra*e2[:,2]-rc*e2[:,0])/dt;u=(e1[:,0]*rc-e1[:,2]*ra)/dt;k_=(s>=-1e-3)&(u>=-1e-3)&(s+u<=1.001);z=v[:,0,1]+s*e1[:,1]+u*e2[:,1];z=z[k_]
+            if len(z) and not (np.abs(z-y)<.18).any() and ((z>y)&(z<y+2)).any(): q=z[(z>y)&(z<y+2)].min();up.append((k,round(float(q-y),2)));p[1]=round(float(q),2)
+    print('objects lifted',len(up),collections.Counter(k for k,_ in up),sorted(up,key=lambda q:-q[1])[:5]);print('objects set down',len(down),collections.Counter(k for k,_ in down));o=json.dumps(W,separators=(',',':')).encode()
+    if down or up: open(D+'/world.glz','wb').write(gzip.compress(o,9,mtime=0))
 if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else 'web/data',int(sys.argv[2]) if len(sys.argv)>2 else 3)
