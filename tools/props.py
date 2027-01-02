@@ -420,6 +420,7 @@ class Props:
                 s.put(k,p,a,v=0,lift=.012 if s.dr.contains(P) else .082 if s.road.contains(P) else .112)
         # cable cabinets at the back of the pavement, ESTIMATED: about one each 130 m, they are on no free map
         pv=unary_union([p for m,l,p in s.g.out if m in('slab','setts','cobble')]);shapely.prepare(pv)
+        hard=unary_union([p for m,l,p in s.g.out if m in('asphalt','asphalt2')]);shapely.prepare(hard)
         for w in s.g.ways:
             if w['h'] in('residential','tertiary','secondary') and not w['t'].get('bridge'):
                 for p,d,_ in along(w['l'],170,37):
@@ -427,7 +428,7 @@ class Props:
                     O=[o for o in np.arange(.8,5,.2) if pv.contains(Point(p+n*(w['w']/2+o)))]
                     for o in((O[-1]+.1,O[-1]-.15) if O and O[-1]-O[0]>.9 else ()):
                         q=p+n*(w['w']/2+o)
-                        if s.free(q,.35): s.put('cab',q,math.atan2(-n[1],-n[0])+math.pi/2,v=R.choice((0,1,1)),solid=.45,sep=40);break
+                        if s.free(q,.35) and hard.distance(Point(q))>.45: s.put('cab',q,math.atan2(-n[1],-n[0])+math.pi/2,v=R.choice((0,1,1)),solid=.45,sep=40);break
     def ok_green(s,q):
         if not hasattr(s,'gr'): s.gr=unary_union([p for m,l,p in s.g.out if m in('grass','soil','litter')]).intersection(B_BOX.buffer(50));shapely.prepare(s.gr)
         return s.gr.contains(Point(q))

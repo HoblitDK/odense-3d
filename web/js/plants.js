@@ -82,20 +82,21 @@ export class Grove{
   constructor(W,list){this.W=W;const var_=[],S=W.s,maps={},mp=n=>maps[n]??=tex(`twig_${n}.webp`,true,false);this.maps=maps;
     const need=(k,b,s)=>{const key=k*10+b*4+s;return(this.ix??={})[key]??=(var_.push({k,b,s,L:[]}),var_.length-1)};
     for(const p of list){const h=p[4]*10,K=KIND[p[5]]||KIND[0],big=!K.small&&h>9.2?1:0,r=hs(p[0],p[2],1),vi=need(p[5],big,(p[5]<2||p[5]==5)&&big&&r>.5?1:0);p.h=h*(.97+.06*hs(p[2],p[0],5));p.vi=vi;var_[vi].L.push(p)}
-    this.v=var_;const wm=[woodMat(0),woodMat(1)],lm={},t0=performance.now();
+    this.v=var_;this.wm=[woodMat(0),woodMat(1)];const lm={},t0=performance.now();
     for(const v of var_){const g=v.g=grow(v.k,v.b,3+v.s*5),nm=KIND[v.k].n,M=lm[nm]??=[leafMat(mp(nm),0),leafMat(mp(nm),1)];v.map=mp(nm);
-      const sz=p=>{const sy=p.h/g.H,c=p[6]?p[6]/2/g.cr:sy*(.92+.2*hs(p[0],p[2],3));return p.sz=[Math.min(Math.max(c,sy*.62),sy*1.45),sy]};v.L.forEach(sz);
-      const tint=(p,c)=>{const r=hs(p[0],p[2],2),q=hs(p[2],p[0],8);return c.setRGB(.84+.34*r,.9+.2*r-.04*q,.82+.3*q)};
-      W.inst(v.L,[[g.leaf[1],M[1],tint],[g.wood[1],wm[1]]],TD0[3],{mid:[[TD0[1],[[g.leaf[0],M[0],tint],[g.wood[0],wm[0]]]]],band:1,sz:p=>p.sz,keep:45,scale:0})}
+      const sz=p=>{const sy=p.h/g.H,c=p[6]?p[6]/2/g.cr:sy*(.92+.2*hs(p[0],p[2],3));return p.sz=[Math.min(Math.max(c,sy*.62),sy*1.45),sy]};v.L.forEach(sz);v.M=M;v.sz=sz;
+      this.models(v,v.L)}
     this.ms=performance.now()-t0;this.far(list,S);
     this.bk=tex('bark.jpg');Promise.all([this.bk,...Object.values(maps)].map(t=>new Promise(a=>{const f=()=>t.image?.width||t.source.data?.width?a():setTimeout(f,30);f()}))).then(()=>this.bake(W.R))}
+  size(p){this.v[p.vi].sz(p)}
+  models(v,L){const g=v.g;const tint=(p,c)=>{const r=hs(p[0],p[2],2),q=hs(p[2],p[0],8);return c.setRGB(.84+.34*r,.9+.2*r-.04*q,.82+.3*q)};this.W.inst(L,[[g.leaf[1],v.M[1],tint],[g.wood[1],this.wm[1]]],TD0[3],{mid:[[TD0[1],[[g.leaf[0],v.M[0],tint],[g.wood[0],this.wm[0]]]]],band:1,sz:p=>p.sz,keep:45,scale:0})}
   setK(k){TD.value.set(TD0[0]*k,TD0[1]*k,TD0[2]*k,TD0[3]*k)}
-  far(list,S){const n=list.length,A=new Float32Array(n*4),B=new Float32Array(n*4),C=new Float32Array(n*3);list.forEach((p,i)=>{const r=hs(p[0],p[2],2),q=hs(p[2],p[0],8),a=Math.cos(p[3]),b=Math.sin(p[3]);A.set([p[0],p[1],p[2],p[3]],i*4);B.set([p.sz[0],p.sz[1],p.vi,hs(p[0],p[2],9)],i*4);C.set([.84+.34*r,.9+.2*r-.04*q,.82+.3*q],i*3)});
+  far(list,S,edge){const n=list.length,A=new Float32Array(n*4),B=new Float32Array(n*4),C=new Float32Array(n*3);list.forEach((p,i)=>{const r=hs(p[0],p[2],2),q=hs(p[2],p[0],8),a=Math.cos(p[3]),b=Math.sin(p[3]);A.set([p[0],p[1],p[2],p[3]],i*4);B.set([p.sz[0],p.sz[1],p.vi,hs(p[0],p[2],9)],i*4);C.set([.84+.34*r,.9+.2*r-.04*q,.82+.3*q],i*3)});
     const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.setAttribute('iA',new THREE.InstancedBufferAttribute(A,4));g.setAttribute('iB',new THREE.InstancedBufferAttribute(B,4));g.setAttribute('iC',new THREE.InstancedBufferAttribute(C,3));g.instanceCount=n;
-    const cols=Math.ceil(Math.sqrt(this.v.length*AZ*EL.length)),rows=Math.ceil(this.v.length*AZ*EL.length/cols);this.grid=[cols,rows];const sz=this.v.map(v=>this.half(v.g));while(sz.length<40)sz.push(new THREE.Vector2(1,1));
-    const mk=()=>new THREE.WebGLRenderTarget(cols*PX,rows*PX,{samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4});this.rt=[mk(),mk()];
+    const cols=Math.ceil(Math.sqrt(this.v.length*AZ*EL.length)),rows=Math.ceil(this.v.length*AZ*EL.length/cols);if(!edge)this.grid=[cols,rows];const sz=this.v.map(v=>this.half(v.g));while(sz.length<40)sz.push(new THREE.Vector2(1,1));
+    const mk=()=>new THREE.WebGLRenderTarget(cols*PX,rows*PX,{samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4});if(!edge)this.rt=[mk(),mk()];
     const m=new THREE.MeshStandardMaterial({roughness:.9,envMapIntensity:.8,alphaTest:.38,alphaToCoverage:true,side:2});m.defines={USE_UV:''};
-    patchMat(m,{far:1,uni:{uTD:TD,tC:{value:this.rt[0].texture},tN:{value:this.rt[1].texture},uGrid:{value:new THREE.Vector2(cols,rows)},uHs:{value:sz},uSunD:U.sunD},
+    patchMat(m,{far:1,uni:{uTD:edge?{value:new THREE.Vector4(0,0,-6,-5)}:TD,tC:{value:this.rt[0].texture},tN:{value:this.rt[1].texture},uGrid:{value:new THREE.Vector2(cols,rows)},uHs:{value:sz},uSunD:U.sunD},
       vert:s=>s.replace('#include <common>',`#include <common>
 attribute vec4 iA,iB;attribute vec3 iC;uniform vec2 uGrid;uniform vec2 uHs[40];uniform vec3 uSunD;uniform vec4 uTD;varying vec3 vC;varying vec2 vT0,vT1,vRt;varying float vK,vFd;
 vec2 cell(float f){return vec2(mod(f,uGrid.x),floor(f/uGrid.x));}`).replace('#include <begin_vertex>',`
@@ -107,13 +108,17 @@ vec2 cell(float f){return vec2(mod(f,uGrid.x),floor(f/uGrid.x));}`).replace('#in
       frag:f=>f.replace('#include <common>',`#include <common>
 uniform sampler2D tC,tN;uniform vec4 uTD;varying vec3 vC;varying vec2 vT0,vT1,vRt;varying float vK,vFd;`).replace('#include <map_fragment>',`float ig=${IGN};if(ig>=smoothstep(uTD.z,uTD.w,vFd))discard;vec2 tq=fract(ig*7.13+.37)<smoothstep(.2,.8,vK)?vT1:vT0;vec2 gx=dFdx(vT0),gy=dFdy(vT0);vec4 tc=textureGrad(tC,tq,gx,gy),tn=textureGrad(tN,tq,gx,gy);diffuseColor=vec4(tc.rgb*tc.rgb*vC*1.3,min(1.,tc.a*1.25));`)
        .replace('#include <normal_fragment_begin>',`vec3 nl=tn.rgb*2.-1.;nl=vec3(nl.x*vRt.x+nl.z*vRt.y,nl.y,-nl.x*vRt.y+nl.z*vRt.x);vec3 normal=normalize((viewMatrix*vec4(nl,0.)).xyz);vec3 nonPerturbedNormal=normal;float faceDirection=1.;`).replace('#include <lights_fragment_begin>',THRU)});
-    this.m=new THREE.Mesh(g,m);this.m.frustumCulled=false;this.m.receiveShadow=true;this.m.castShadow=false;this.m.visible=false;S.add(this.m)}
+    const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=!edge;o.castShadow=false;o.visible=!!this.baked;S.add(o);(this.pics??=[]).push(o);if(!edge&&!this.m)this.m=o;return o}
+  // trees beyond the detailed map: the same kinds, close ones as real models, the others only as pictures. t: [x,y,z,turn,height in metres]
+  beyond(near,far,S){const big=this.v.map((v,i)=>i).filter(i=>!KIND[this.v[i].k].small&&this.v[i].b),low=this.v.map((v,i)=>i).filter(i=>!this.v[i].b),all=this.v.map((v,i)=>i),pick=p=>{const L=p.h>9.2&&big.length?big:low.length?low:all;return L[Math.floor(hs(p[0],p[2],6)*L.length*.999)]};
+    for(const L of[near,far])for(const p of L){p.h=p[4];p.vi=pick(p);this.size(p)}if(far.length)this.far(far,S,1);if(!near.length)return;const by=this.v.map(()=>[]);for(const p of near)by[p.vi].push(p);this.far(near,S);
+    this.v.forEach((v,i)=>by[i].length&&this.models(v,by[i]))}
   half(g){return new THREE.Vector2(Math.max(g.H/2,g.r)*1.05+.15,g.H/2)}
   // take the pictures
   bake(R){if(!R)return;const t0=performance.now(),S=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100),VS='varying vec2 u;varying vec3 c,n;void main(){u=uv;c=color;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',mat=(l,o)=>new THREE.ShaderMaterial({vertexColors:true,side:2,alphaToCoverage:true,uniforms:{t:{value:null}},vertexShader:VS,fragmentShader:`varying vec2 u;varying vec3 c,n;uniform sampler2D t;void main(){vec4 q=texture2D(t,u);float a=${l?'smoothstep(.3,.5,q.a*1.3)':'1.'};if(a<.02)discard;gl_FragColor=vec4(${o?'normalize(n)*.5+.5':'sqrt(q.rgb*c'+(l?')':'*1.5)')},a);}`}),M=[[mat(1,0),mat(0,0)],[mat(1,1),mat(0,1)]],bark=M[0][1].uniforms.t,bt=this.bk;const keep=R.getRenderTarget(),ac=R.autoClear,cc=new THREE.Color,ca=R.getClearAlpha(),tm=R.toneMapping,sm=R.shadowMap.autoUpdate,sn=R.shadowMap.needsUpdate;R.getClearColor(cc);R.autoClear=false;R.toneMapping=THREE.NoToneMapping;R.shadowMap.autoUpdate=R.shadowMap.needsUpdate=false;bark.value=bt;
     const[co]=this.grid;[0,1].forEach(o=>{const rt=this.rt[o];R.setClearColor(o?0x80ff80:0x5a6a38,0);if(!o)R.setClearColor(new THREE.Color(.3,.36,.2),0);rt.viewport.set(0,0,rt.width,rt.height);rt.scissorTest=false;rt.texture.generateMipmaps=false;R.setRenderTarget(rt);R.clear();const A=new THREE.Mesh(undefined,M[o][0]),B=new THREE.Mesh(undefined,M[o][1]);A.frustumCulled=B.frustumCulled=false;S.clear();S.add(A,B);let f=0;
       this.v.forEach((v,vi)=>{const h=this.half(v.g);A.geometry=v.g.leaf[1];B.geometry=v.g.wood[1];M[o][0].uniforms.t.value=v.map;cam.left=cam.bottom=-h.x;cam.right=cam.top=h.x;cam.updateProjectionMatrix();for(const e of EL)for(let a=0;a<AZ;a++,f++){const w=a/AZ*6.2831853,x=f%co,y=f/co|0;cam.position.set(Math.sin(w)*Math.cos(e)*50,h.y+Math.sin(e)*50,Math.cos(w)*Math.cos(e)*50);cam.up.set(0,1,0);cam.lookAt(0,h.y,0);rt.viewport.set(x*PX+2,y*PX+2,PX-4,PX-4);rt.texture.generateMipmaps=vi==this.v.length-1&&e==EL.at(-1)&&a==AZ-1;R.setRenderTarget(rt);R.render(S,cam)}})});
-    R.setRenderTarget(keep);R.autoClear=ac;R.setClearColor(cc,ca);R.toneMapping=tm;R.shadowMap.autoUpdate=sm;R.shadowMap.needsUpdate=sn;for(const a of M)for(const m of a)m.dispose();this.m.visible=true;this.W.moved=1;this.baked=performance.now()-t0}}
+    R.setRenderTarget(keep);R.autoClear=ac;R.setClearColor(cc,ca);R.toneMapping=tm;R.shadowMap.autoUpdate=sm;R.shadowMap.needsUpdate=sn;for(const a of M)for(const m of a)m.dispose();for(const o of this.pics)o.visible=true;this.W.moved=1;this.baked=performance.now()-t0}}
 const TD0=[30,35,92,104];
 // ---------- shrubs ---------- three looks: dark broad leaves, light small leaves, upright
 export function shrub(v,lod){let R=rnd(v*313+5);const B=new Buf,n=lod==0?78:lod==1?24:9,kk=lod==0?1:lod==1?1.6:2.5,sz=[.46,.4,.44][v],o=V(),d=V(),N=V(),s=V(),p=V(),h=V(),H=[.95,1.05,1.3][v],rr=[.72,.66,.52][v];

@@ -35,8 +35,8 @@ def ground(g,keys):
         put(mat,p.intersection(g.deckU),lift,True,16)
     under=EXT.difference(g.water.buffer(.5))
     put('grass',under,-.35,False,16)  # closes the hairline gaps between coarse pieces
-    for (p,z),lv in zip(g.waterlv,g.wl):
-        for k,c in cells(p.buffer(1.2).intersection(EXT),TILE):
+    for wi,((p,z),lv) in enumerate(zip(g.waterlv,g.wl)):
+        for k,c in cells(p.buffer(0 if wi in g.basin else 1.2).intersection(EXT),TILE):
             for q in (polys(c) if lv.t is None else [q for _,cc in cells(c,32) for q in polys(cc)]) if k in L else []: L[k].flat('water',q,z,(255,255,255),hf=lv)
     D={k:Mesh() for k in keys};bridges.ground(g,L,True);g.deckgeo(D,True)
     for k in D: L[k].extend(D[k])

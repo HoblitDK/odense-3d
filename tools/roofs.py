@@ -219,7 +219,7 @@ def apply(b,obb,split):
         if max(lo)-z<1.5 or E-z>75: return False # nothing stands here in the height model
         E=max(E,z+1.5) if b.p.area<45 else z+1.9
     s=[steep(P) for _,P,_ in R];O=[order([(a,bb,c-E) for a,bb,c in P]) for _,P,_ in R];b.meas=[(p,o[0]) for (p,_,_),o in zip(R,O)];b.merr=err;old=b.eave;b.eave=E-z
-    tops=[P[0][2] for _,P in b.meas];flat=max(s)<.06 and max(tops)-min(tops)<.5
+    tops=[float(model(P,*[np.array([v]) for v in p.representative_point().coords[0]])[0]) for p,P in b.meas];flat=max(s)<.06 and max(tops)-min(tops)<.5
     if flat: b.eave+=float(np.mean(tops));b.meas=[(b.p,[(0,0,0)])]
     hip=any(o[1] and sum(1 for q in o[0][2:] if math.hypot(*q[:2])>.25 and abs(q[0]*o[0][0][0]+q[1]*o[0][0][1])<.4*math.hypot(*q[:2])*math.hypot(*o[0][0][:2])) for o in O)
     b.rs='flat' if flat else 'hipped' if hip else 'gabled' if any(o[1] for o in O) else 'multi';b.pitch=math.atan(max(s));b.rise=None;b.span=8

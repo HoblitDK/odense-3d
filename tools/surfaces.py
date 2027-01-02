@@ -167,6 +167,13 @@ class Ground:
         for m in by: take(m,U(by[m]),.1)
         take('slab',CORE.intersection(EXT),.1);take('grass',EXT,.1)
         g.out=out;bridges.finish(g,low)
+        # small water in the middle of paving is a fountain: water in a raised stone basin, not a hole in the square
+        pave=unary_union([p for m,l,p in out if m in('slab','setts','cobble','tegl','teglgul','teglgraa','asphalt','asphalt2')]);shapely.prepare(pave);g.basin={}
+        for i,(p,z) in enumerate(g.waterlv):
+            if 3<p.area<220 and p.area/p.length**2>.045:
+                ring=p.buffer(1.1).difference(p.buffer(.25))
+                if ring.intersection(pave).area>.6*ring.area:
+                    xy=np.array(shapely.segmentize(p.exterior,1).coords);h=dtm(*xy.T);g.wl[i].t=None;g.wl[i].z=z=float(h.max()+.1+.3);g.waterlv[i]=(p,z);g.basin[i]=(float(h.min()),z)
     def h(g,x,n,deck=False):
         """visible ground height (without surface lift)"""
         x=np.atleast_1d(np.asarray(x,float));n=np.atleast_1d(np.asarray(n,float));z=dtm(x,n)
@@ -189,10 +196,21 @@ class Ground:
         for p in polys(detail.boundary.buffer(2.5).intersection(EXT).difference(unary_union([g.water,g.deckU]))): g.drape(tiles,'asphalt2',p,-.07,False,Polygon())
         # ground under decks
         for p in polys(g.deckU.difference(unary_union([g.water,bridges.U_]))): g.drape(tiles,'gravel',p,-.05,False,detail)
-        for (p,z),lv in zip(g.waterlv,g.wl):
-            for (i,j),c in cells(p.buffer(1.2).intersection(EXT),TILE):
+        for wi,((p,z),lv) in enumerate(zip(g.waterlv,g.wl)):
+            bs=g.basin.get(wi)
+            for (i,j),c in cells((p.buffer(-.1) if bs else p.buffer(1.2)).intersection(EXT),TILE):
                 if (i,j) not in tiles: continue
                 for q in polys(c) if lv.t is None else [q for _,cc in cells(c,12) for q in polys(cc)]: tiles[i,j].flat('water',q,z,(255,255,255),hf=lv)
+            if bs:
+                rim=p.difference(p.buffer(-.38,join_style='mitre'));top=z+.1;k=tkey(p.representative_point().coords[0])
+                if k in tiles:
+                    tiles[k].flat('granite',rim,top,(176,172,164))
+                    for w in polys(rim):
+                        for R_,lo,ex in[(w.exterior,bs[0]-.1,True)]+[(q,z-.05,False) for q in w.interiors]:
+                            c=np.array(R_.coords)[:,:2]
+                            if R_.is_ccw!=ex: c=c[::-1]
+                            for a,b in zip(c,c[1:]): tiles[k].quad('granite',(*a,lo),(*b,lo),(*b,top),(*a,top),(168,164,156))
+                continue
             for outer,ring in [(True,p.exterior)]+[(False,r) for r in p.interiors]:
                 r=np.array(shapely.segmentize(LineString(ring.coords),3).coords)
                 if ring.is_ccw==outer: r=r[::-1]   # wall faces water
