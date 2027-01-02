@@ -174,3 +174,12 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Cloth is drawn from both sides, so a second sheet on the same spot is left out (`tools/meshio.py`).
 - `tools/settle.py` runs after every build: what does not hang together with ground or house is removed, objects are set down on the surface below. Large roof letters are left alone.
 - Bridges are measured with `tools/spans.py`. Result for 1.8: 23 of 176 ways have a step of more than 12 cm (25 cm on tracks), most of them where deck and ground meet. Repair is planned for 1.9 (`FAULTS.md`).
+
+## Version 1.9 (2 January 2027)
+- Every bridge has a 3 m landing at both ends: the deck height runs into the ground there, so no corner of the road is pulled down to the street below.
+- Foot bridges are as wide as their path (they were 6 m wider). Surface from the map, otherwise timber for paths. Timber railings are ESTIMATED. Boardwalks on dry land lie on the ground.
+- The aerial photo of 2026 was searched again for blue cycle fields at signal junctions: only shadows, cars and roofs are blue. None are drawn. A press release of 2008 tells of blue cycle pockets, without places.
+- Lamps: streets with more than about 45 m between known posts get extra ones. ESTIMATED.
+- Light under trees: leaves let some sun through, so parks are no longer almost black.
+- Addresses: Danmarks Adresseregister by way of OpenStreetMap. What is typed stays in the page.
+- The ramp at Klostervej and the roof can be used by all vehicles; an extra level in the class map.
