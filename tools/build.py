@@ -15,6 +15,12 @@ def setup():
     buildings.photo_walls(bd)
     for b in bd.bs: # a wall read as nearly black was in the shade: dark, but with its material still to be seen
         if b.id not in landmarks.CUSTOM and getattr(b,'wc',None) is not None and np.mean(b.wc)<62: k=62-float(np.mean(b.wc));b.wc=tuple(float(v)+k*f for v,f in zip(b.wc,(1.06,1,.94)))
+    o=[]
+    for b in bd.bs: # the map says too few floors for the measured height: fill up, or all windows above would end in one row
+        if b.L>1 and b.id not in landmarks.CUSTOM and b.style not in('shed','gartner') and not b.sacral and b.minh==0 and 2.3<b.fh<4.2:
+            top=b.eave-b.g-b.fh*(b.L-2);k=round((top-b.fh)/b.fh)
+            if top>max(5.2,1.7*b.fh) and k>0 and (b.L>2 or b.t.get('building') in('apartments','residential','office','hotel','dormitory')): b.L+=k;o.append((b.id,b.L,round(b.eave,1)))
+    if o: print('floors added',len(o),o[:40],flush=True)
     return osm,g,bd
 _s=None
 def work(args):
