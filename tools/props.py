@@ -47,7 +47,7 @@ class Props:
             if e<3.2 and k in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'):
                 q=q+(o/e if e>1e-6 else np.zeros(2))*(r+.12);Q=Point(q)
                 if not s.road.contains(Q) and not len(s.bt.query(Q.buffer(r),predicate='intersects')) and not any(not s.ck[j] for j in s.cw.query(Q,predicate='intersects')): d[0]+=1;return tuple(q)
-            if k=='tree' and hasattr(s,'G'): s.beds=getattr(s,'beds',[])+[(round(float(p[0]),2),round(float(p[1]),2))];q=np.array(p,float);s.G.band('soil',q-np.array((.75,0)),q+np.array((.75,0)),1.5,(255,255,255),.03);return p # a measured tree in a wide surface stands in its own bed
+            if k=='tree': return p # put() gives it a bed
             d[1]+=1;return None
         d=s.moved.setdefault(k,[0,0]);d[1]+=1
         if k not in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'): return None
@@ -76,6 +76,10 @@ class Props:
             else:
                 if any(s.wl[i].distance(Point(p))<m for i in s.wt.query(Point(p).buffer(m))): return False
             if near==[] and len(s.bt.query(Point(p).buffer(max(solid*.5,.1)),predicate='intersects')): return False
+        if k not in s.STREET and z is None and s.road.contains(Point(p)): # still on the asphalt after every move
+            if k!='tree' or sc<.5: s.moved.setdefault(k,[0,0])[1]+=1;return False # a bush-sized tree in a carriageway is a wrong measurement
+            s.newbed=p
+        else: s.newbed=None
         if sep:
             c=(int(p[0]//sep),int(p[1]//sep))
             for i in(-1,0,1):
@@ -83,21 +87,24 @@ class Props:
                     for q in s.occ.get((k,c[0]+i,c[1]+j),[]):
                         if (q[0]-p[0])**2+(q[1]-p[1])**2<sep*sep: return False
             s.occ.setdefault((k,*c),[]).append(p)
+        if s.newbed is not None: # a measured tree in a wide surface stands in its own bed
+            s.beds=getattr(s,'beds',[])+[(round(float(p[0]),2),round(float(p[1]),2))];q=np.array(p,float);s.G.band('soil',q-np.array((.75,0)),q+np.array((.75,0)),1.5,(255,255,255),.03)
         z=float(s.g.h(p[0],p[1],True)[0])+lift if z is None else z
+        if k not in s.STREET: s.laid=getattr(s,'laid',set());s.laid.add((k,round(float(p[0]),2),round(float(p[1]),2)))
         s.I.setdefault(k,[]).append([round(float(p[0]),2),round(z,2),round(-float(p[1]),2),round(ang,3),round(sc,2),v]+([round(cr,1)] if cr else []))
         if solid: s.solid.append((Point(p).buffer(solid)))
         return True
     def run(s,tiles):
         from scipy.spatial import cKDTree
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
-        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}),'trees given a bed',len(getattr(s,'beds',[])))
+        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}),'trees given a bed',len(getattr(s,'beds',[])),'false trees left out',getattr(s,'ghost',0))
     # kinds drawn by web/js/plants.js: 0 maple 1 lime 2 birch 3 spruce 4 horse chestnut 5 beech 6 plane 7 oak 8 willow 9 small garden tree 10 pollarded lime
     GEN=[('ace',0),('til',1),('betul',2),('aesc',4),('fag',5),('carp',5),('plat',6),('quer',7),('sali',8),('pop',2),('frax',0),('ulm',1),('prun',9),('mal',9),('pyr',9),('sorb',9),('crat',9),('magn',9),('rob',0),('aln',2)]
     def kind(s,p,sc):
         """kind of a tree nobody has named, ESTIMATED: one kind along a street, willow by water, small garden trees when low, mixed elsewhere"""
         P=Point(p);q=random.Random(f'{p[0]:.1f},{p[1]:.1f}')
         if s.water.distance(P)<5 and q.random()<.5: return 8
-        if not hasattr(s,'kt'): s.kw=[w for w in s.g.ways if w['h'] in DRIVE and w['h']!='service'];s.kt=STRtree([w['l'] for w in s.kw])
+        if not hasattr(s,'kt'): s.kw=[w for w in s.g.ways if (w['h'] in DRIVE or w['h']=='pedestrian') and w['h']!='service'];s.kt=STRtree([w['l'] for w in s.kw])
         i=s.kt.query_nearest(P,max_distance=11,all_matches=False)
         if len(i):
             w=s.kw[i[0]]
@@ -107,7 +114,12 @@ class Props:
     def tree(s,p,t=None,sc=None,small=False):
         import bridges
         if bridges.no_tree(p[0],p[1],s.road): return
-        t=t or {};g=(t.get('genus') or t.get('species') or '').lower();v=0
+        t=t or {}
+        if t.get('real')=='2' and 'pic' not in t: # seen only in the height model: on paving or against a wall it can be a parasol, a sign or the edge of a roof
+            if not hasattr(s,'hard'): s.hard=unary_union([q for m,l,q in s.g.out if m in('slab','setts','cobble','tegl','teglgul','teglgraa','asphalt','asphalt2','concrete','cycle')]);shapely.prepare(s.hard);s.ghost=0
+            P=Point(p);w=num(t.get('diameter_crown')) or 0
+            if w<4.7 and s.hard.contains(P) or w<3.3 and len(s.bt.query(P.buffer(1.7),predicate='intersects')): s.ghost+=1;return
+        g=(t.get('genus') or t.get('species') or '').lower();v=0
         if 'leaf_type' in t and t['leaf_type']=='needleleaved' or g[:4] in('pinu','pice','taxu','lari','abie'): v=3
         else: v=next((c for a,c in s.GEN if g.startswith(a)),None) if g else None
         s.sure='real' in t or 'pic' in t;h=num(t.get('height'));cr=num(t.get('diameter_crown'));sc=sc or ((h/10) if h else (cr/7 if cr else R.uniform(.75,1.15)))
@@ -161,6 +173,13 @@ class Props:
         i=s.bld.wt.nearest(Point(p));l=s.bld.ways[i]['l'];a=l.project(Point(p));q=np.array(l.interpolate(a).coords[0]);r=np.array(l.interpolate(min(a+1,l.length)).coords[0])-np.array(l.interpolate(max(a-1,0)).coords[0]);v=q-np.array(p)
         return math.atan2(r[1],r[0]),math.atan2(v[1],v[0]),np.linalg.norm(v)
     def furniture(s):
+        for f,m in getattr(s.g,'islands',[]): # low shrubs on the planted strips between the lanes
+            if m!='soil' or 2*f.area/f.length<1: continue
+            r=random.Random(f'{f.centroid.x:.0f}');x0,n0,x1,n1=f.bounds;q=f.buffer(-.45)
+            for x in np.arange(x0,x1,1.15):
+                for n in np.arange(n0,n1,1.15):
+                    c=(float(x+r.uniform(-.25,.25)),float(n+r.uniform(-.25,.25)))
+                    if q.contains(Point(c)): s.put('bush',c,r.random()*6,r.uniform(.45,.62),2)
         for o in s.osm:
             t=o['t'];p=o.get('p')
             if p is None: 

@@ -253,7 +253,7 @@ def apply(b,obb,split):
         E=max(E,z+1.5) if b.p.area<45 else z+1.9
     if b.style=='shed' and E-z>6: # no shed is that high
         if b.p.area<28: return False # a tree over a small shed
-        b.style=getattr(getattr(b,'main',None),'style','func');b.style='func' if b.style=='shed' else b.style;b.fh=2.9;b.g=2.9;b.L=1 # a stair tower or wing of the house beside it
+        b.style=getattr(getattr(b,'main',None),'style','func');b.style='func' if b.style=='shed' else b.style;b.fh=2.9;b.g=2.9;b.L=1;b.ty=None # a stair tower or wing of the house beside it
     s=[steep(P) for _,P,_ in R];O=[order([(a,bb,c-E) for a,bb,c in P]) for _,P,_ in R];b.meas=[(p,o[0]) for (p,_,_),o in zip(R,O)];b.merr=err;old=b.eave;b.eave=E-z
     if b.style!='shed' and b.p.area>50 and b.eave<2.45 and b.t.get('building') not in('garage','garages','carport','shed','roof','greenhouse','stable','barn','farm_auxiliary'): b.eave=min(2.45,b.eave+.55) # the height model has the edge of the overhang, and the wall stands further in: doors and windows need the real height
     tops=[float(model(P,*[np.array([v]) for v in p.representative_point().coords[0]])[0]) for p,P in b.meas];flat=max(s)<.06 and max(tops)-min(tops)<.5

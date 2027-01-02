@@ -4,7 +4,8 @@
   "featured": "bike",
   "news": [
     "Omkring 200 lave huse, især i Bolbro, har fået deres døre og vinduer på langsiden.",
-    "Træer, lygtepæle og skabe er flyttet væk fra kørebanen i hele byen. Store træer i brede gader har fået deres eget bed.",
+    "Gaderne har fået deres trafikøer, grønne midterrabatter og hævede cykelstier: omkring 380 steder, målt på de rigtige kantsten.",
+    "Træer, lygtepæle og skabe står ikke længere på kørebanen, og falske træer i gågaderne er væk.",
     "Farvede bånd løber ikke længere hen over vinduerne.",
     "Badegæster og sportsfolk dukker op med det samme og ikke først, når hele byen er hentet.",
     "Ny cykeltur: fra Ansgars Kirke til Vestre Stationsvej og ud til Bolbro."
@@ -68,7 +69,7 @@
   "tours": {
     "bike": [
       {"x": 313, "n": -531, "look": [300, -585, 9], "title": "Ansgars Kirke", "text": "Kirken fra 1902 er modelleret i hånden med tårn, spir og rosenvindue.", "seconds": 10},
-      {"x": -189, "n": -96, "look": [-165, -88, 3], "title": "Vestre Stationsvej", "text": "Træerne står i deres egne bede, og skabe og skilte står ved kantstenen.", "seconds": 9},
+      {"x": -189, "n": -96, "look": [-165, -88, 3], "title": "Vestre Stationsvej", "text": "Træerne står på en grøn rabat, og det nye hvide hus er kommet med.", "seconds": 9},
       {"x": -585, "n": 400, "look": [-598, 416, 2], "title": "Kong Georgs Vej", "text": "De lave huse har fået døre og vinduer.", "seconds": 9}
     ],
     "walk": [

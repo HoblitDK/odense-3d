@@ -146,3 +146,6 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - The height model shows the edge of the roof overhang, not the wall. Houses measured with eaves below 2.45 m get up to 0.55 m more wall, so doors and windows fit. ESTIMATED.
 - A shed measured higher than 6 m is either a tree above it (left as a low shed) or a stair tower of the house beside it (gets that house's style).
 - The road rule now looks at the whole asphalt surface. Things within 3.2 m of the kerb move out; measured trees further in keep their place in a bed, ESTIMATED; the rest is left out.
+- Traffic islands and strips (`tools/islands.py`) are the faces between measured road edges (GeoDanmark Vejkant and Helle) that no lane follows. Grass, shrubs, asphalt or paving is read from the 2026 photo; the plants are ESTIMATED.
+- A tree known only from the height model is left out on paving when its crown is narrower than 4.7 m, and within 1.7 m of a wall when narrower than 3.3 m. Trees on the official tree map always stay.
+- The model is compared with the aerial photo from above with `work/cmp.py`. The photo is only looked at.

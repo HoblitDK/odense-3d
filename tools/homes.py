@@ -280,9 +280,10 @@ def wall(s,b,M,e,z0,E,top):
         elif ty=='shed' and not e['nb'] and b.fe is not None and n@b.fe['n']>.9 and L>1.7: s.addwin(a+d*L*.5+n*.02,b.z,n,.85,1.95,SDOOR,S['door'])
         elif ty!='green' and mat=='wood' and L>1: [rect(mat,x,x+.07,b.z-.1,E,.02,(226,224,214)) for x in(0,L-.07)]
         q.flush(M);return
-    F0=b.z+S['pl'];fh=b.fh;xd=doors_on(b,e);f=b.fe;side='front' if f is not None and n@f['n']>.8 else 'back' if f is not None and (n@f['n']<-.8 or L>12.5 and ty in LIVE and ty not in HOME) else 'end';R=rn(*a,*d,b.id%9973);est=rng(b.seed+{'front':1,'back':2,'end':3}[side]);O=[];bal=[];fc=S['fc'];ground=[float(v) for v in dtm(a[0]+d[0]*np.array([.1,L/2,L-.1])+n[0]*.3,a[1]+d[1]*np.array([.1,L/2,L-.1])+n[1]*.3)];gz=lambda x:float(np.interp(x,[0,L/2,L],ground))
+    F0=b.z+(min(S['pl'],max(.06,b.eave-2.2)) if b.L==1 else S['pl']);fh=b.fh;xd=doors_on(b,e);f=b.fe;side='front' if f is not None and n@f['n']>.8 else 'back' if f is not None and (n@f['n']<-.8 or L>12.5 and ty in LIVE and ty not in HOME) else 'end';R=rn(*a,*d,b.id%9973);est=rng(b.seed+{'front':1,'back':2,'end':3}[side]);O=[];bal=[];fc=S['fc'];ground=[float(v) for v in dtm(a[0]+d[0]*np.array([.1,L/2,L-.1])+n[0]*.3,a[1]+d[1]*np.array([.1,L/2,L-.1])+n[1]*.3)];gz=lambda x:float(np.interp(x,[0,L/2,L],ground))
     def op(x,z,w,h,t,c=None,rec=.11,sh=None,sill=1):
         x0,x1=x-w/2,x+w/2
+        if z+h>E-.06 and E-.06-z>=(1.9 if t in(DOOR,SDOOR,GDOOR,TERR) else .6) and t not in(SHOP,GATE): h=E-.07-z # a low wall: the opening is made to fit
         if x0<.22 or x1>L-.22 or z+h>E-.06 or t not in(SHOP,GDOOR,DOOR,SDOOR,GATE,TERR) and z<gz(x)+.22: return False
         if any(x0<o[1]+.16 and x1>o[0]-.16 and z<o[3]+.12 and z+h>o[2]-.12 for o in O): return False
         O.append((x0,x1,z,z+h,t,c or fc,rec,sh,sill));return True

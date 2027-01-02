@@ -1,5 +1,5 @@
 """Ground: classifies all land into surface polygons, drapes them on the terrain, adds kerbs, markings, rails, bridges, water."""
-import sys,time,math,numpy as np,shapely,kerbs,bridges
+import sys,time,math,numpy as np,shapely,kerbs,bridges,islands
 KON=kerbs.on()
 from common import *
 from meshio import Mesh
@@ -47,7 +47,7 @@ class Ground:
     def __init__(g,osm):
         import pickle,glob;_mods()
         import gartner;from buildings import GARTNER;gartner.seen(osm,GARTNER) # also needed when the ground comes from the cache
-        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','kerbs.py'),bridges.__file__,os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
+        g.osm=osm;t0=time.time();c=os.path.join(ROOT,'tools','__pycache__','ground_cache.pkl');src=[os.path.getmtime(p) for p in(__file__,*sorted(glob.glob(os.path.join(ROOT,'data','facades','*.json'))),os.path.join(ROOT,'tools','street.py'),os.path.join(ROOT,'tools','kerbs.py'),islands.__file__,bridges.__file__,os.path.join(ROOT,'tools','gartner.py'),os.path.join(ROOT,'tools','yards.py'),raw('big/osm0.json'),raw('big/dtm_1m.npy'),os.path.join(ROOT,'tools','area.py'),*sorted(glob.glob(os.path.join(ROOT,'tools','lm_*.py'))))]+[os.environ.get('ODM_AREA','')]
         if os.path.exists(c):
             d=pickle.load(open(c,'rb'))
             if d.pop('src')==src: g.__dict__.update(d);return
@@ -123,7 +123,7 @@ class Ground:
         import landmarks
         g.top=[(m,p) for q in landmarks.MODS if hasattr(q,'surf') for m,p in q.surf(g.osm)]
         U=lambda a: unary_union([p for p in a if not p.is_empty]).intersection(EXT) if a else Polygon()
-        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;road=bridges.closed(road,low);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
+        g.rails=L['rail'];water=U(L['water']);road=U(L['road']);road=road.buffer(3.2,quad_segs=5).buffer(-3.2,quad_segs=5).intersection(EXT) if KON else road;road=bridges.closed(road,low);g.islands=islands.load(EXT,road,[w['l'] for w in g.ways if w['h'] in DRIVE and '_lo' not in w['t'] and not w['br']],[w['l'] for w in g.ways if w['h']=='cycleway' and not w['br']]) if KON else [];isl=unary_union([p for p,_ in g.islands]).difference(unary_union([bridges.U_,*brs])) if g.islands else Polygon();road=road.difference(isl);serv=U(L['service']);park=U(L['parking']);cyc=U(L['cycle']);walk=U(L['walk']);bal=U(L['ballast'])
         # bridges: cluster, take a plane between the two ends
         g.decks=[]
         for c in polys(unary_union([b.buffer(2.5) for b in brs if b.intersects(EXT)])):
@@ -152,6 +152,7 @@ class Ground:
         M={k:U(v) for k,v in L['mat'].items()}
         taken=bw
         for m,p in g.top: take('asphalt2' if m=='asphalt' else m,p.intersection(EXT).difference(road_all),.1)
+        for m in('grass','soil','slab','cycle'): take(m,U([p for p,k in g.islands if k==m]).intersection(isl).difference(serv if m=='cycle' else Polygon()),.07 if m=='cycle' else .12)
         for k in [k for k in M if k.endswith('_road')]: take(k[:-5],M[k].intersection(road),0)
         take('asphalt',road,0);take('asphalt2',serv.difference(CORE) if 0 else serv,.1)
         take('cycle',cyc,.07);take('slab',walk,.1);take('asphalt2',park,.1)
