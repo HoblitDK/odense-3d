@@ -35,6 +35,7 @@ class Gardens:
     def solid(s,p): s.P.solid.append(p)
     def clear(s,geo,r=CLEAR): return not len(s.P.wt.query(geo,predicate='dwithin',distance=r))
     def nobld(s,geo,r=.1): return not len(s.P.bt.query(geo,predicate='dwithin',distance=r))
+    def inroad(s,q,r=.35): return s.P.road.intersects(Point(q).buffer(r)) # on the real carriageway, which can be wider than the map data say
     def near_hard(s,p,r=.05): return len(s.hk.query(Point(p),predicate='dwithin',distance=r))>0
     def lines(s,g): return [q for q in([g] if g.geom_type=='LineString' else getattr(g,'geoms',[])) if q.geom_type=='LineString' and q.length>.7]
     def frame(s,l,step):
@@ -256,11 +257,11 @@ class Gardens:
             if e is None and b.doors: e=s.reach(b.doors[0][0],b.doors[0][1])
             if e is not None:
                 q=e-n*.75+d*w*(1 if r.random()<.5 else -1)
-                if s.clear(Point(q),1.3) and s.nobld(Point(q),.3): z=float(s.h(q)[0]);s.box('metal',q,d,.06,.06,z,z+.95,(70,72,74),'lrfb');s.box('metal',q,d,.38,.24,z+.92,z+1.24,r.choice([(40,42,44),(226,224,216),(150,36,34),(46,72,58)]),'lrfbtu');s.solid(Point(q).buffer(.15))
+                if s.clear(Point(q),1.3) and s.nobld(Point(q),.3) and not s.inroad(q,.2): z=float(s.h(q)[0]);s.box('metal',q,d,.06,.06,z,z+.95,(70,72,74),'lrfb');s.box('metal',q,d,.38,.24,z+.92,z+1.24,r.choice([(40,42,44),(226,224,216),(150,36,34),(46,72,58)]),'lrfbtu');s.solid(Point(q).buffer(.15))
             if r.random()<.7:
                 q=c0+d*(hi+.45 if r.random()<.5 else lo-.45)-n*1.1
                 if s.nobld(Point(q),.05) and plot.contains(Point(q)) and s.clear(Point(q),1.3):
-                    for k in range(r.choice([1,2,2])): s.bin(q-n*.68*k,n,r)
+                    [s.bin(q-n*.68*k,n,r) for k in range(r.choice([1,2,2])) if not s.inroad(q-n*.68*k)]
     def bin(s,q,n,r):
         """wheeled household bin"""
         z=float(s.h(q)[0])+.1;c=r.choice([(66,84,72),(70,74,76),(66,84,72),(58,62,66)]);d=np.array([-n[1],n[0]]);s.box('metal',q,d,.5,.55,z+.05,z+.95,c,'lrfb');s.box('metal',q,d,.56,.64,z+.95,z+1.03,tuple(v*.8 for v in c));s.solid(Point(q).buffer(.3))
@@ -321,7 +322,7 @@ class Gardens:
                     P.put('car',c,math.atan2(d[1],d[0])+(math.pi if ps>0 else 0),v=r2.randrange(64),lift=.02 if w['w']>=7 or not wk else .07);s.solid(R);s.grid(R)
             for p,d,sd in along(l,95,r2.uniform(18,60)):
                 sg=r2.choice([1,-1]);o=np.array([-d[1],d[0]])*sg;q=p+o*(hw+(2.05 if w['t'].get('sidewalk') in('both','left' if sg>0 else 'right') else 1.5))
-                if len(J.query(Point(q),predicate='dwithin',distance=8)) or not s.clear(Point(q),1.35) or not s.nobld(Point(q),.4) or not inside(*q,3) or any(Point(q).distance(k)<.7 for k in s.near_solid(Point(q).buffer(1))): continue
+                if len(J.query(Point(q),predicate='dwithin',distance=8)) or not s.clear(Point(q),1.35) or s.inroad(q) or not s.nobld(Point(q),.4) or not inside(*q,3) or any(Point(q).distance(k)<.7 for k in s.near_solid(Point(q).buffer(1))): continue
                 z=float(s.h(q)[0])+.08;c=r2.choice([(150,158,150),(128,140,130),(168,170,166)]);s.box('metal',q,d,.75,.32,z,z+1.05,c);s.box('metal',q,d,.8,.37,z+1.05,z+1.1,tuple(v*.8 for v in c));s.solid(Point(q).buffer(.35))
     def grid(s,R):
         for i in range(int(R.bounds[0]//8),int(R.bounds[2]//8)+1):

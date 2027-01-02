@@ -77,6 +77,6 @@ def main():
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))
     ex.shutdown()
     if not os.environ.get('ODM_AREA'): import coverage;coverage.run()
-    import rules;rules.run(bd,json.loads(W_),bad)
+    import rules;rules.run(bd,json.loads(W_),bad,road=P.road,beds=set(getattr(P,'beds',[])))
     log('done')
 if __name__=='__main__': main()

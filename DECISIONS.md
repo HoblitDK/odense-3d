@@ -141,3 +141,8 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Painted arrows that could only be seen as blobs in the photo are drawn as standard arrows; where the direction is unknown, none is drawn.
 - Every full build checks eight fixed rules (`tools/rules.py`). A broken rule is printed and written to `work/rules.json`.
 
+
+## Version 1.5
+- The height model shows the edge of the roof overhang, not the wall. Houses measured with eaves below 2.45 m get up to 0.55 m more wall, so doors and windows fit. ESTIMATED.
+- A shed measured higher than 6 m is either a tree above it (left as a low shed) or a stair tower of the house beside it (gets that house's style).
+- The road rule now looks at the whole asphalt surface. Things within 3.2 m of the kerb move out; measured trees further in keep their place in a bed, ESTIMATED; the rest is left out.

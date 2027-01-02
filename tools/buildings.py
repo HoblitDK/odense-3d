@@ -148,7 +148,7 @@ def heights(bd):
         if len(h)<8: continue
         md=float(np.median(h));flat=float(np.percentile(h,70)-np.percentile(h,30))<.7
         if md>40 or md<1.8: continue
-        e=md if flat or b.rs=='flat' else max(1.9,float(np.percentile(h,12)))
+        e=md if flat or b.rs=='flat' else max(1.9 if b.style=='shed' else 2.45,float(np.percentile(h,12)))
         if getattr(b,'ty',None) and abs(e-b.eave)<1.2 or abs(e-b.eave)<.25: continue
         if b.p.area<45 and e-b.eave>3.5: continue # a tree over a small building
         if flat and b.p.area>60: b.rs='flat'
@@ -996,7 +996,7 @@ class Builder:
             if b.L>1 and st=='b1900': # string courses
                 for fl in range(1,b.L):
                     z=G+b.g+b.fh*(fl-1)
-                    if fl==1 or front and fac['sur']: trim(M,cm,a+d*L/2+n*.04,d,n,L,.1,z-.1,z+.06,cc)
+                    if fl==1 or front and fac['sur']: [trim(M,cm,a+d*(u0+u1)/2+n*.04,d,n,u1-u0,.1,z-.1,z+.06,cc) for u0,u1 in homes.clear(L,holes,z-.1,z+.06) if u1-u0>L*.6]
             if front and st=='b1900':
                 if mat=='plaster' and fac['rust'] and not shop: # rusticated ground floor
                     for z in np.arange(G+plh+.35,G+b.g-.25,.42):

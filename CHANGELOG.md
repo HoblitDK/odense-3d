@@ -1,5 +1,13 @@
 # Versions
 
+## 1.5, 2 January 2027
+- About 200 low houses, most of them in Bolbro and the south-west, have doors and windows on the long side
+- Trees, lamps, bins and cabinets are off the whole road surface, also where a street is wider than the map data say; a measured tree in a wide street stands in its own bed
+- Coloured wall bands no longer cross windows
+- Sheds that were measured as tall towers are corrected
+- Bathers and people doing sport appear before the distant city has loaded
+- New bicycle tour: Ansgars Kirke, Vestre Stationsvej and Bolbro
+
 ## 1.4, 2 January 2027
 - Odense Havnebad modelled by hand: platform, sunken pool, 13 zigzag huts, sauna and red and white tower; the pool, the edge and the yellow sheds shine at night
 - Swimmers, guests and a lifeguard at the bath on dry days from 9 to 21

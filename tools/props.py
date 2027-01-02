@@ -39,7 +39,16 @@ class Props:
                 elif h in('cycleway','footway','path','track'): A.append(w['l'].buffer(max(.6,min(w['w'],2.6)/2-.1)));s.ck.append(0)
             s.ca=A;s.cw=STRtree(A)
         P=Point(p);i=s.cw.query(P,predicate='intersects');hit=[j for j in i if not s.ck[j] or s.road.contains(P)]
-        if not hit: return p
+        if not hit:
+            if not s.road.contains(P): return p
+            # on the asphalt but outside the assumed width of every street: the road is wider here than the map data say
+            if not hasattr(s,'rl'): s.rl=[g.boundary for g in polys(s.road)];s.rlt=STRtree(s.rl)
+            d=s.moved.setdefault(k,[0,0]);q=np.array(shapely.ops.nearest_points(s.rl[int(s.rlt.nearest(P))],P)[0].coords[0]);o=q-np.array(p,float);e=np.linalg.norm(o)
+            if e<3.2 and k in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'):
+                q=q+(o/e if e>1e-6 else np.zeros(2))*(r+.12);Q=Point(q)
+                if not s.road.contains(Q) and not len(s.bt.query(Q.buffer(r),predicate='intersects')) and not any(not s.ck[j] for j in s.cw.query(Q,predicate='intersects')): d[0]+=1;return tuple(q)
+            if k=='tree' and hasattr(s,'G'): s.beds=getattr(s,'beds',[])+[(round(float(p[0]),2),round(float(p[1]),2))];q=np.array(p,float);s.G.band('soil',q-np.array((.75,0)),q+np.array((.75,0)),1.5,(255,255,255),.03);return p # a measured tree in a wide surface stands in its own bed
+            d[1]+=1;return None
         d=s.moved.setdefault(k,[0,0]);d[1]+=1
         if k not in('tree','lamp','statue','busstop','bench','bin','sign','cab','rack','bollard'): return None
         U=unary_union([s.ca[j].intersection(s.road.intersection(P.buffer(9))) if s.ck[j] else s.ca[j] for j in s.cw.query(P.buffer(6),predicate='intersects')]);U=unary_union([q for q in polys(U)]);B=U.boundary
@@ -81,7 +90,7 @@ class Props:
     def run(s,tiles):
         from scipy.spatial import cKDTree
         q=[o['p'] for o in s.osm if 'real' in o['t'] and o['t'].get('highway')=='street_lamp'];s.posts=cKDTree(np.array(q)) if q else None
-        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}))
+        s.sure=False;s.real=any('real' in o['t'] for o in s.osm);s.G=gardens.Gardens(s,tiles);s.trees();s.furniture();s.roads(tiles);s.hedges(tiles);s.parking(tiles);s.gartner(tiles);s.small();s.G.run();print('things in the road: moved, left out',getattr(s,'moved',{}),'trees given a bed',len(getattr(s,'beds',[])))
     # kinds drawn by web/js/plants.js: 0 maple 1 lime 2 birch 3 spruce 4 horse chestnut 5 beech 6 plane 7 oak 8 willow 9 small garden tree 10 pollarded lime
     GEN=[('ace',0),('til',1),('betul',2),('aesc',4),('fag',5),('carp',5),('plat',6),('quer',7),('sali',8),('pop',2),('frax',0),('ulm',1),('prun',9),('mal',9),('pyr',9),('sorb',9),('crat',9),('magn',9),('rob',0),('aln',2)]
     def kind(s,p,sc):

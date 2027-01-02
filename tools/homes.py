@@ -8,6 +8,13 @@ HOME={'villa','murer','funkis','hus50','type70','new','allot','farm'}
 LIVE=HOME|{'row','block30','block60','blocknew'}
 BIG={'industry','hall','market','school','office'}
 WHITE,CREAM,DGREEN,BROWN,BLACK,GREY,WINE,TEAK=(244,243,238),(238,232,214),(50,74,62),(84,62,48),(42,43,45),(120,124,126),(112,46,40),(132,90,58)
+def clear(L,O,y0,y1):
+    """the parts of a wall 0..L that have no opening between the heights y0 and y1"""
+    x=0;r=[]
+    for a,b in sorted((o[0]-.1,o[1]+.1) for o in O if o[2]<y1+.08 and o[3]>y0-.08)+[(L,L)]:
+        if a-x>.12: r.append((x,a))
+        x=max(x,b)
+    return r
 RED=[(198,146,120),(186,132,110),(208,156,126),(176,126,108),(190,140,122),(214,166,136)]
 YEL=[(246,224,180),(240,214,168),(250,232,194),(232,204,158),(242,220,184)]
 BRN=[(150,112,92),(138,104,88),(162,122,98),(128,98,86)]
@@ -399,7 +406,7 @@ def wall(s,b,M,e,z0,E,top):
         if x0-x>.06: rect('granite',x,x0,z0,ph,.035,pc);S['pl']>.5 and q.q('granite',pt(x,ph,.035),pt(x0,ph,.035),pt(x0,ph,0),pt(x,ph,0),pc)
         x=max(x,x1)
     if cel: [s.addwin(a+d*((o[0]+o[1])/2)+n*.04,b.z+.28,n,.8,.42,TWO,fc,b.id) for o in O if F0<o[2]<F0+1 and gz((o[0]+o[1])/2)<b.z+.12 and o[1]-o[0]<2.6]
-    if S['band'] and mat in('brick','plaster') and b.L>1 and ty not in BIG: [rect(mat if mat=='brick' else 'plaster',.0,L,F0+fh*fl-.1,F0+fh*fl+.05,.018,(226,214,190) if era=='villa' else S['dark']) for fl in range(1,b.L)]
+    if S['band'] and mat in('brick','plaster') and b.L>1 and ty not in BIG: [rect(mat if mat=='brick' else 'plaster',u0,u1,F0+fh*fl-.1,F0+fh*fl+.05,.018,(226,214,190) if era=='villa' else tuple(v*.8 for v in col)) for fl in range(1,b.L) for u0,u1 in clear(L,O,F0+fh*fl-.1,F0+fh*fl+.05) if u0==0 and u1==L]
     if mat=='brick' and era in('villa','murer','block30') and e.get('eav',True): y=E-.34;q.q(mat,pt(0,y,.05),pt(L,y,.05),pt(L,y+.16,.05),pt(0,y+.16,.05),S['dark']);q.q(mat,pt(0,y,0),pt(L,y,0),pt(L,y,.05),pt(0,y,.05),S['dark'])
     if mat=='concrete' and ty in LIVE|{'office'}: # joints between the wall elements
         m=max(1,round(L/4.8));[rect('metal',L*k/m-.012,L*k/m+.012,F0,E,.006,(128,126,122)) for k in range(1,m) if not any(o[0]-.05<L*k/m<o[1]+.05 for o in O)];[rect('metal',0,L,F0+fh*fl-.012,F0+fh*fl+.012,.006,(128,126,122)) for fl in range(1,b.L)]
