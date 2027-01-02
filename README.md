@@ -30,7 +30,8 @@ Cycle through Odense, Denmark in a web browser: 11.7 km² in one piece, from the
 - The painted silo by the harbour bath (own design), and the fields beyond the distant city
 
 **Missing or unfinished:**
-- The curved ramp to the roof car park on Klostervej
+- Driving up the curved ramp to the roof car park on Klostervej (it can only be seen)
+- Signal lights at 13 small crossings
 - Blue cycle crossings, and cycling on the stairs of Byens Bro
 - A few paths that are blocked by a house or a fence in the map
 - The distant city outside the 11.7 km² is simple boxes and has no traffic

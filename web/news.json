@@ -1,16 +1,25 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "date": "2027-01-02",
   "featured": "heli",
   "news": [
-    "Cyklen låser ikke længere, når du rammer en mur, og du kan bakke fri. Bilen kommer også fri af hegn og ramper.",
-    "80 hektar jord er rettet: asfalt og fliser, hvor kortet før gættede på græs.",
-    "P-pladsen på taget ved Klostervej har fået båse, biler og trappehus. Du kan lande der.",
-    "De to høje boligtårne ved banen har fået vinduer helt op.",
-    "Kameraet holder sig fri af mure, også når helikopteren lander mellem huse.",
-    "Ved kortets kant er der nu marker helt ud til horisonten."
+    "P-pladsen på taget ved Klostervej har fået sin buede rampe.",
+    "Omkring 500 nye lyssignaler: næsten alle signalkryds har nu synlige lys på hvert hjørne.",
+    "Hastigheden viser 0, når du går ind i en mur."
   ],
   "history": [
+    {
+      "version": "1.6",
+      "date": "2027-01-02",
+      "news": [
+        "Cyklen låser ikke længere, når du rammer en mur, og du kan bakke fri. Bilen kommer også fri af hegn og ramper.",
+        "80 hektar jord er rettet: asfalt og fliser, hvor kortet før gættede på græs.",
+        "P-pladsen på taget ved Klostervej har fået båse, biler og trappehus. Du kan lande der.",
+        "De to høje boligtårne ved banen har fået vinduer helt op.",
+        "Kameraet holder sig fri af mure, også når helikopteren lander mellem huse.",
+        "Ved kortets kant er der nu marker helt ud til horisonten."
+      ]
+    },
     {
       "version": "1.5",
       "date": "2027-01-02",

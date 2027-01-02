@@ -1,5 +1,10 @@
 # Versions
 
+## 1.7, 2 January 2027
+- The curved ramp to the roof car park on Klostervej, measured on the aerial photo; the ground under it is levelled
+- Signal poles: 675 instead of 174; 13 small signal crossings are still without
+- The speed shown is what is really covered: 0 against a wall
+
 ## 1.6, 2 January 2027
 - Ground outside the mapped surfaces is read from the infrared and red bands of the 2026 photo: 80 hectares changed from guessed grass to asphalt or paving
 - Roof car park on Klostervej with bays, cars and a stair house (its curved ramp is still missing)
