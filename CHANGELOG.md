@@ -1,5 +1,8 @@
 # Versions
 
+## 1.8.2, 2 January 2027
+- Anyone who had the previous version open up to ten minutes before could get the new page with old files, and nothing started. Every file now carries a stamp made from its content, and an old page fetches itself again (`tools/stamp.py`, test: `work/oldcache.py`)
+
 ## 1.8.1, 2 January 2027
 - New interface, for phone and computer: start page, menus, map, tours, time and weather, photo, report a fault, help. Phone back gesture closes what is on top. Old links still work
 - A notice on the start page: unofficial hobby model, not everything matches reality

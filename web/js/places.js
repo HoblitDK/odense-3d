@@ -1,5 +1,5 @@
 // What the menus hold: places, vehicles, the flat map and the way through the streets. x east, z south, metres.
-export const MAP=new Image,MX=-2552,MZ=-1912,MW=3968,MH=4096;MAP.src='start/map.webp';
+export const MAP=new Image,MX=-2552,MZ=-1912,MW=3968,MH=4096;MAP.src='start/map.webp'+(window.STAMP?'?v='+STAMP:'');
 // a: heading the visitor gets there; without it the place is put on the nearest street. img: picture on the start page
 export const PLACES=[
  {id:'dom',t:'Domkirken',s:'Indre by',p:[948,112],img:'dom'},

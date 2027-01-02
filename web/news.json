@@ -1,5 +1,5 @@
 {
-  "version": "1.8.1",
+  "version": "1.8.2",
   "date": "2027-01-02",
   "featured": "byen",
   "news": [
@@ -11,7 +11,8 @@
     "Styr selv midt i en tur, og lad kortet køre videre for dig bagefter.",
     "Menuerne bliver mørke om aftenen, og uret kan følge klokken i Odense.",
     "Græsset er blevet bedre, og der er mere lys fra lamper og under træer.",
-    "Byen bliver ikke længere sort, når du skifter tur nede i P-kælderen."
+    "Byen bliver ikke længere sort, når du skifter tur nede i P-kælderen.",
+    "Nye versioner vises nu rigtigt, også når du lige har haft den gamle åben."
   ],
   "history": [
     {
