@@ -10,13 +10,15 @@ export class Bike{
   step(dt,i){ // i: {f:-1..1 throttle, s:-1..1 steer, b:brake, sp:sprint}; heading a: +x axis, z=-sin
     const top=i.sp?10.8:6.9,acc=i.f>0?(i.sp?2.4:1.7)*i.f*Math.max(0,1-this.v/top):0;let v=this.v+acc*dt;
     let sl=Math.sin(this.pitch)*3.2;if(i.f>0&&v<1.3)sl=Math.min(sl,acc*.72);v-=sl*dt; // steep ramps: get off and push
-    v-=(.10+.006*v*v)*Math.sign(v)*dt;if(i.b||i.f<0&&v>.1)v=Math.max(0,v-(i.b?6.5:4)*dt);else if(i.f<0)v=Math.max(-1.4,v-1.5*dt);if(i.f<=0&&!i.b&&Math.abs(v)<.06)v=0;if(v>13)v=13;
+    v-=(.10+.006*v*v)*Math.sign(v)*dt;if(i.b||i.f<0&&v>.1)v=Math.max(0,v-(i.b?6.5:4)*dt);else if(i.f<0)v=Math.max(-1.4,v-1.5*dt);if(!(i.f<0)&&!(i.f>0)&&!i.b&&Math.abs(v)<.06)v=0;if(v>13)v=13;
     const c=this.w.c(this.x,this.z,this.y);if(c==0||c==7){if(v>4.6)v-=3*dt}
     const ms=.62/(1+Math.abs(v)*.24),tgt=i.s*ms;this.st+=(tgt-this.st)*Math.min(1,dt*(6+2*Math.abs(tgt)<Math.abs(this.st)?9:6));
-    const yr=v*Math.tan(this.st)/1.1;this.a+=yr*dt;const dx=Math.cos(this.a)*v*dt,dz=-Math.sin(this.a)*v*dt;let nx=this.x+dx,nz=this.z+dz;this.hit=Math.max(0,this.hit-dt);
+    const yr=v*Math.tan(this.st)/1.1,a0=this.a;this.a+=yr*dt;const dx=Math.cos(this.a)*v*dt,dz=-Math.sin(this.a)*v*dt;let nx=this.x+dx,nz=this.z+dz;this.hit=Math.max(0,this.hit-dt);
     const fr=(x,z)=>this.bad(x+Math.cos(this.a)*.62,z-Math.sin(this.a)*.62)||this.bad(x-Math.cos(this.a)*.5,z+Math.sin(this.a)*.5,.2);
     if(fr(nx,nz)){ // slide along the obstacle
-      let ok=0;const h=Math.abs(v)*dt;for(const o of[.25,-.25,.55,-.55,.95,-.95,1.35,-1.35]){const a=this.a+o*Math.sign(v||1),X=this.x+Math.cos(a)*h*Math.cos(o)*Math.sign(v||1),Z=this.z-Math.sin(a)*h*Math.cos(o)*Math.sign(v||1);if(!fr(X,Z)){nx=X;nz=Z;this.a+=o*.16*Math.min(1,Math.abs(v));v*=1-Math.abs(o)*.06;ok=1;break}}
+      let ok=0;const h=Math.abs(v)*dt;for(const o of[.25,-.25,.55,-.55,.95,-.95,1.35,-1.35]){const a=this.a+o*Math.sign(v||1),X=this.x+Math.cos(a)*h*Math.cos(o)*Math.sign(v||1),Z=this.z-Math.sin(a)*h*Math.cos(o)*Math.sign(v||1);if(!fr(X,Z)){nx=X;nz=Z;const a1=this.a;this.a+=o*.16*Math.min(1,Math.abs(v));if(fr(X,Z))this.a=a1;v*=1-Math.abs(o)*.06;ok=1;break}}
+      if(!ok)this.a=a0; // a turn that swings a wheel into something is undone
+      if(!ok&&fr(this.x,this.z)&&!this.bad(this.x,this.z)){let b=null;for(let r=.08;r<1.3&&!b;r+=.08)for(let k=0;k<16;k++){const q=k*.3927,X=this.x+Math.cos(q)*r,Z=this.z+Math.sin(q)*r;if(!fr(X,Z)){b=[X,Z];break}}if(b){const k=Math.min(1,.05/Math.hypot(b[0]-this.x,b[1]-this.z));nx=this.x+(b[0]-this.x)*k;nz=this.z+(b[1]-this.z)*k;v*=.5;ok=1}} // a wheel already inside: eased out
       if(!ok){if(this.bad(this.x,this.z)){const f=this.free(this.x,this.z);nx=f[0];nz=f[1]}else{nx=this.x;nz=this.z}if(Math.abs(v)>1.5)this.hit=.35;v*=Math.abs(v)>1.5?-.15:0}}
     this.odo+=Math.abs(v)*dt;this.x=nx;this.z=nz;this.v=v;this.acc=acc;
     const ca=Math.cos(this.a),sa=Math.sin(this.a),yf=this.w.gy(nx+ca*.58,nz-sa*.58,this.y),yr2=this.w.gy(nx-ca*.52,nz+sa*.52,this.y),y=(yf*.52+yr2*.58)/1.1,k=Math.min(1,dt*16);this.y+=(y-this.y)*k;this.pitch+=(Math.atan2(yf-yr2,1.1)-this.pitch)*k;

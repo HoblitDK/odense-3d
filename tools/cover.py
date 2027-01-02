@@ -51,7 +51,7 @@ def fill(free,bld,keep,M,amin=22):
             for k in M:
                 q=[S[j][1] for j in t.query(c9,predicate='intersects') if S[j][0]==k]
                 if not q: continue
-                g=ov(shapely.intersection,ov(shapely.intersection,unary_union(q),f).buffer(-1.15).buffer(1.3,join_style='mitre'),f);g=unary_union([p for p in polys(g) if p.area>amin])
+                g=ov(shapely.intersection,ov(shapely.intersection,unary_union(q),f).buffer(-1.7,quad_segs=4).buffer(3,quad_segs=4).buffer(-1.2,quad_segs=4).simplify(.12),f);g=unary_union([p for p in polys(g) if p.area>amin])
                 if done is not None: g=ov(shapely.difference,g,done)
                 if g.is_empty: continue
                 done=g if done is None else done.union(g);out[M[k]].append((c,g))

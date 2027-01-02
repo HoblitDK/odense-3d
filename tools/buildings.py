@@ -1064,7 +1064,7 @@ class Builder:
             bx(M,'metal',a+d*L/2+n*.34,d,n,L,.12,E-.28*e.get('sl',0)-.1,E-.28*e.get('sl',0)+.02,(112,116,112),True) if e['eav'] else None
             if L>4 and e['eav'] and not(un and not front): bx(M,'metal',a+d*.25+n*.1,d,n,.09,.09,gz,E-.28*e.get('sl',0)-.1,(112,116,112))
         if shop:
-            bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(b.g-.52,3.1)
+            bc=R.choice([(36,38,40),(52,44,38),(30,50,58),(96,34,30),(228,224,214),(40,62,50)]);yb=G+min(max(b.g-.52,min(2.05,b.eave-.55)),3.1)
             trim(M,'metal',a+d*L/2+n*.05,d,n,L-.3,.12,yb,yb+.44,bc);trim(M,'metal',a+d*L/2+n*.08,d,n,L-.24,.2,yb+.44,yb+.5,bc)
             if st in('old','b1900'): # timber shopfront: posts between the panes, panel below
                 xs=[0.2]+[L*k/nb for k in range(1,nb)]+[L-.2]
@@ -1076,7 +1076,7 @@ class Builder:
                 used.append(x);
                 if st in('old','timber','b1900') and b.core: q0=a+d*min(x+1.9,L-.3);bx(M,'metal',q0+n*.45,n,d,.9,.03,yb+1.0,yb+1.03,(30,30,32));bx(M,'metal',q0+n*.6,n,d,.58,.05,yb+.42,yb+.97,bc)
                 w=min(4.2,L-.5,.6+len(t['name'])*.26);s.signs.append([*(a+d*x+n*.13),yb+.02,*n,w,.4,t['name'],1 if sum(bc)<400 else 0]);t['_used']=1
-            if R.random()<.3 and st!='new':
+            if R.random()<.3 and st!='new' and yb-.68-gz>2.05: # room to walk under it
                 ac=R.choice([(170,40,40),(40,80,60),(230,226,214),(36,60,100),(70,70,72)])
                 for c in cs[::1]:
                     w=L/nb*.94
