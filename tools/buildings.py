@@ -33,6 +33,7 @@ def roofbays(b):
         for j,k in enumerate(np.arange(-L/2+(2 if abs(r)>4 else 8),L/2-(1.5 if abs(r)>4 else 7),2.5)):
             m=c+u*k+v*r
             if r>4 and k>L/2-9: continue # the stair house
+            if b.id==148139727 and math.dist(m,(597,82.5))<6: continue # where the ramp comes up
             if q.contains(Polygon([m+u*a*1.2+v*d*2.4 for a,d in((-1,-1),(1,-1),(1,1),(-1,1))])): out.append((m,u,v,len(out)))
     return out
 

@@ -159,3 +159,4 @@ The user made a free Datafordeler login, so the sources first asked for are now 
 - Hand-made houses can stand up to 3.5 m outside the map's outline. Their drawn walls at chest height also block the way.
 - Beyond the distant city the land is invented fields. ESTIMATED.
 - Cars that meet the visitor nose to nose wait, as in real traffic; the visitor has to back off.
+- Compressed textures (KTX2) are left out. All textures are 9 MB of download; compressed they would save about 250 MB of graphics memory but about double the download, and the map already runs near 100 fps on the test machine.
