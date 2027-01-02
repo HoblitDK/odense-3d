@@ -490,9 +490,9 @@ def patches(g,cm):
         wl=near&((t>-.45/k)&(t<=0)|(t<tb+.45/k)&(t>=tb))&((x<s.v[0])|(x>s.v[1]))&deep&(x>0)&(x<s.L);C[wl]=12 # the face beside the opening
         O.append((i0,j0,np.where(use,np.round(Z*100),-32768).astype(np.int16),C.astype(np.uint8),ins,s.k))
     return O
-def write(g,cm,path):
+def write(g,cm,path,more=()):
     b=[];h=[]
-    for i,j,Z,C,I,k in patches(g,cm): h.append([i,j,Z.shape[1],Z.shape[0],SITES[k].name]);b+=[np.diff(Z,axis=1,prepend=0).astype(np.int16).tobytes(),C.tobytes(),I.astype(np.uint8).tobytes()]
+    for i,j,Z,C,I,k in [*patches(g,cm),*more]: h.append([i,j,Z.shape[1],Z.shape[0],k if isinstance(k,str) else SITES[k].name]);b+=[np.diff(Z,axis=1,prepend=0).astype(np.int16).tobytes(),C.tobytes(),I.astype(np.uint8).tobytes()]
     j=json.dumps(h,ensure_ascii=False).encode();j+=b' '*(-len(j)%4);open(path,'wb').write(gzip.compress(np.array([len(j)],np.int32).tobytes()+j+b''.join(b),8,mtime=0))
 def clear(K,g,cm):
     """distance map for the lower ways: the map of the ground with the lower level pasted in"""

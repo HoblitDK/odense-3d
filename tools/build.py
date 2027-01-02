@@ -85,7 +85,7 @@ def main():
     import bounce;bounce.run(g,bd,P.I.get('tree',[]),OUT+'/light.glz');log('bounce light')
     # class map 0.5 m
     log('walls outside the outline: '+str(len(WALLS))+' houses '+str([(i,round(a)) for i,_,a in sorted(WALLS,key=lambda q:-q[2])[:30]]));im=ride.classmap(g,bd,P.solid,[w['l'] for w in g.ride],[u for _,u,_ in WALLS])
-    bridges.write(g,im,OUT+'/low.glz');a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
+    import lm_ramp;bridges.write(g,im,OUT+'/low.glz',lm_ramp.patch(g,bd,P.I));a=np.array(im);P_=TILE*2;open(OUT+'/class.glz','wb').write(gzip.compress(np.stack([a[(NJ-1-j)*P_:(NJ-j)*P_,i*P_:(i+1)*P_] for i,j in keys]).tobytes(),8,mtime=0))
     W_=json.dumps({'extent':[X0,X1,N0,N1],'tile':TILE,'ni':NI,'nj':NJ,'tiles':tiles,'signs':[[round(v,2) if isinstance(v,float) else v for v in map(lambda q:float(q) if isinstance(q,np.floating) else q,s)] for s in signs],'names':P.names,'props':P.I,'pts':[[round(x,1),round(-n,1)] for x,n in pts],'ways':ways,'route':rt,
         'rails':[{'k':k,'o':t.get('oneway'),'p':[[round(x,1),round(-n,1)] for x,n in l.coords]} for l,k,t in g.rails if 'tunnel' not in t]},ensure_ascii=False,separators=(',',':'));open(OUT+'/world.glz','wb').write(gzip.compress(W_.encode('utf8'),8,mtime=0))
     ex.shutdown()

@@ -15,14 +15,31 @@ def smooth(p,n=3):
     p=np.array(p,float)
     for _ in range(n): p=np.r_[p[:1],np.stack([p[:-1]*.75+p[1:]*.25,p[:-1]*.25+p[1:]*.75],1).reshape(-1,2),p[-1:]]
     return p
+def line(b,gh):
+    """middle line, direction, side vector, distance, ground, roof height, index where it reaches the roof, height, half width"""
+    c=smooth(LINE);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);r=np.c_[d[:,1],-d[:,0]];s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c,axis=0),axis=1))]
+    E=b.z+b.eave;g=gh(c[:,0],c[:,1],True);over=E+.5;e=next(i for i,q in enumerate(c) if i>len(c)//2 and b.p.contains(Point(q)))-1 # where the ramp comes in over the edge of the roof
+    z=np.where(s<=s[e],g[0]+.06+(over-g[0]-.06)*np.clip(s/s[e],0,1),0);z[e+1:]=np.maximum(E+.03,over-(s[e+1:]-s[e]-.9).clip(0)*.17)
+    return c,d,r,s,g,E,over,e,z,np.minimum(W,1.5+s*.12)
+def patch(g,bd,props):
+    """the ramp and the roof as an upper level of the class map, so that one can drive up: (i0, j0, height cm, class, inside). inside 2: the ramp lies on the ground there and always counts"""
+    import shapely
+    from buildings import obb
+    b=next((b for b in bd.bs if b.id==HOUSE),None)
+    if b is None: return []
+    c,d,r,s,gz,E,over,e,z,w=line(b,g.h);L=LineString(c);box=unary_union([b.p,L.buffer(W+.6)]).bounds;i0,j0,i1,j1=int((box[0]-X0)*2)-1,int((box[1]-N0)*2)-1,int((box[2]-X0)*2)+2,int((box[3]-N0)*2)+2
+    X,N=np.meshgrid(X0+(np.arange(i0,i1)+.5)/2,N0+(np.arange(j0,j1)+.5)/2);P=shapely.points(X,N);roof=shapely.contains_xy(b.p,X,N);u=shapely.line_locate_point(L,P);di=shapely.distance(L,P);hw=np.interp(u,s,w)
+    on=(di<hw+.3)&(u>.02)&(u<L.length-.02);Z=np.full(X.shape,np.nan);C=np.full(X.shape,12,np.uint8);Z[roof]=E+.03;C[roof&(shapely.distance(b.p.exterior,P)>.45)]=3
+    zr=np.interp(u,s,z);Z[on]=zr[on];C[on]=np.where((di[on]>hw[on]-.2)&(u[on]<s[e]-.3),12,3)
+    o=obb(b.p);q=o[0]+o[1]*(o[3]/2-3.2)+o[2]*(o[4]/2-2.6);a=(X-q[0])*o[1][0]+(N-q[1])*o[1][1];t=(X-q[0])*o[2][0]+(N-q[1])*o[2][1];C[(abs(a)<2.4)&(abs(t)<1.7)&~on]=12
+    for k in props.get('car',[]):
+        if abs(k[1]-E)<.6 and b.p.contains(Point(k[0],-k[2])): x,n=X-k[0],N+k[2];C[(abs(x*math.cos(k[3])+n*math.sin(k[3]))<2.2)&(abs(-x*math.sin(k[3])+n*math.cos(k[3]))<.95)]=12
+    gr=np.interp(u,s,gz);S=np.where(on&(zr-gr<2.1),2,1);return[(i0,j0,np.where(np.isnan(Z),-32768,np.round(np.nan_to_num(Z)*100)).astype(np.int16),C,S,'P-hus Klostervej')]
 def extra(P,near,far):
     from surfaces import tkey
     b=next((b for b in P.bld.bs if b.id==HOUSE),None)
     if b is None: return
-    c=smooth(LINE);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);r=np.c_[d[:,1],-d[:,0]];s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(c,axis=0),axis=1))]
-    E=b.z+b.eave;g=P.g.h(c[:,0],c[:,1],True);over=E+.5;e=next(i for i,q in enumerate(c) if i>len(c)//2 and b.p.contains(Point(q)))-1 # where the ramp comes in over the edge of the roof
-    z=np.where(s<=s[e],g[0]+.06+(over-g[0]-.06)*np.clip(s/s[e],0,1),0);z[e+1:]=np.maximum(E+.03,over-(s[e+1:]-s[e]-.9).clip(0)*.17)
-    w=np.minimum(W,1.5+s*.12);A,B=c-r*w[:,None],c+r*w[:,None]
+    c,d,r,s,g,E,over,e,z,w=line(b,P.g.h);A,B=c-r*w[:,None],c+r*w[:,None]
     def put(near_):
         M=Mesh()
         for i in range(len(c)-1):
