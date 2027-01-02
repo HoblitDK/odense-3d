@@ -26,6 +26,12 @@ class Props:
         if road and s.road.intersects(P.buffer(r*.6)) or s.rb.intersects(P.buffer(.3)): return False
         if water and s.water.contains(P): return False
         return True
+    def kerbspot(s,u,v,w):
+        """first free place to the right of someone at u heading v: streets are often wider than the map says"""
+        q=np.array([v[1],-v[0]])
+        for o in np.arange(.5,8,.35):
+            sp=u+q*(w+o)
+            if s.free(sp,.15): return sp
     STREET=('car','cover','drain','signal','cyc','pbike','grassy','fountain') # these may stand on the carriageway
     def aside(s,k,p,r):
         """a thing in the carriageway or on a path moves to the nearest edge, or is left out (None). Traffic islands keep their trees: the ground there is not road.
@@ -289,19 +295,32 @@ class Props:
                         for x in np.arange(-W2+.3,W2-.2,1.0): paint(p+n*(x+.25)-d*1.5,p+n*(x+.25)+d*1.5,.5)
                         for sg in(1,-1):
                             sp=p-sg*n*(W2+.6)-sg*d*1.9
-                            if s.free(sp,.2): s.put('sign',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.06)
-                    elif sig:
-                        for e in(-1.6,1.6):
+                            if not sig and s.free(sp,.2): s.put('sign',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.06)
+                    if sig:
+                        for e in(-1.6,1.6) if 'zebra' not in mk else ():
                             for x in np.arange(-W2,W2-.3,.9): paint(p+n*x+d*e,p+n*(x+.5)+d*e,.25)
                         for sg in(1,-1):
-                            sp=p-sg*n*(W2+.5)-sg*d*2
-                            if s.free(sp,.15): s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=0,solid=.1,sep=3)
+                            sp=s.kerbspot(p-sg*d*2,sg*d,W2)
+                            if sp is not None: s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=0,solid=.1,sep=3)
+                elif hw=='traffic_signals' and sum((0<i)+(i<len(w_['l'].coords)-1) for w_,i in c)>2: # in the middle of a junction: one pole for each street, where the kerb begins
+                    for w_,i in c:
+                        L=w_['l'];s0=L.project(Point(L.coords[i]))
+                        for o in(1,-1):
+                            if w_['t'].get('oneway')=='yes' and o>0 or (L.length-s0 if o>0 else s0)<4: continue
+                            for k in np.arange(3,min(24,(L.length-s0 if o>0 else s0)-.5),.5):
+                                u=np.array(L.interpolate(s0+o*k).coords[0]);v=np.array(L.interpolate(s0+o*(k-1)).coords[0])-u;l=np.linalg.norm(v)
+                                if l<.5: continue
+                                v=v/l;sp=s.kerbspot(u,v,w_['w']/2)
+                                if sp is not None:
+                                    s.put('signal',sp,math.atan2(-v[1],-v[0]),v=1,solid=.1,sep=3)
+                                    if not real(u+np.array([v[1],-v[0]])*w_['w']/4,5,v): paint(u+np.array([v[1],-v[0]])*w_['w']/2,u+np.array([v[1],-v[0]])*.1,.35)
+                                    break
                 elif hw=='traffic_signals':
                     for sg in(1,-1):
                         if w['t'].get('oneway')=='yes' and sg<0: continue
                         if not real(p-sg*n*W2/2,5,d): paint(p-sg*n*W2,p-sg*n*.1,.35)
-                        sp=p-sg*n*(W2+.5)
-                        if s.free(sp,.15): s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.1,sep=3)
+                        sp=s.kerbspot(p,sg*d,W2)
+                        if sp is not None: s.put('signal',sp,math.atan2(-sg*d[1],-sg*d[0]),v=1,solid=.1,sep=3)
         # cycle symbols are instances
         for w in (w for w in s.g.ways if '_lo' not in w['t']):
             if w['h']=='cycleway' and w['l'].length>25:
